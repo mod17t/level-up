@@ -1,0 +1,26 @@
+number: 14
+title: Mathématiques discrètes
+app: Volta
+ticket: La certification des outils de Volta
+level: 3
+summary: >
+  Avant d'étendre sa flotte à trois nouvelles villes, Volta veut que ses outils soient certifiés : chaque calcul
+  doit être justifié, pas seulement testé. Tu apprends les mathématiques sur lesquelles reposent les algorithmes
+  des saisons suivantes : la logique et les démonstrations, la récurrence, les ensembles et les relations, le
+  dénombrement, l'arithmétique modulaire jusqu'à un RSA miniature, la théorie des graphes et les probabilités
+  discrètes. Chaque théorème devient un programme, et chaque programme est confronté à une énumération
+  exhaustive sur de petits cas.
+claudeMoment: >
+  Prends une démonstration de la saison (le pavage par triominos, le critère des graphes bipartis ou le
+  théorème des restes chinois). Rédige-la d'abord seul, sur papier, puis demande à Claude de la relire en
+  cherchant une faille : un cas oublié, une étape non justifiée, une hérédité qui ne marche pas au premier pas.
+  Pour chaque remarque, décide toi-même si elle est juste, et justifie ta décision par un contre-exemple ou un
+  argument.
+objectives:
+  - "Écrire une démonstration directe, par contraposée, par l'absurde ou par cas, et réfuter un énoncé par un contre-exemple."
+  - "Démontrer par récurrence simple, forte ou structurelle, et transformer une preuve constructive en algorithme."
+  - "Manipuler ensembles, relations et fonctions : propriétés d'une relation, classes d'équivalence, fermeture transitive."
+  - "Compter sans énumérer : combinaisons, étoiles et barres, inclusion-exclusion, calcul modulo un nombre premier."
+  - "Calculer avec les congruences : Euclide étendu, inverse modulaire, exponentiation rapide, restes chinois, RSA miniature."
+  - "Démontrer et programmer les théorèmes de graphes utiles, et calculer probabilités et espérances exactes."
+prerequisites: "La saison 13 (Python) et les preuves de la saison 4 (invariants, terminaison). Les mathématiques de base de la saison 3 (puissances, logarithmes, fonctions, sommes) suffisent : tout le reste est construit ici, pas à pas."

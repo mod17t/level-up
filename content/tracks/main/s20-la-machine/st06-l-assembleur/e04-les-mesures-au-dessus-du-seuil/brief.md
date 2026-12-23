@@ -1,0 +1,4 @@
+- `[base + indice*taille]` calcule l'adresse d'une case ; la taille est celle d'un élément, en octets.
+- `movsxd` élargit un nombre signé de 32 à 64 bits, depuis un registre ou depuis la mémoire (`DWORD PTR […]`).
+- `xor eax, eax` met tout `rax` à zéro.
+- Une taille ou un indice est un nombre non signé ; une mesure est un nombre signé.

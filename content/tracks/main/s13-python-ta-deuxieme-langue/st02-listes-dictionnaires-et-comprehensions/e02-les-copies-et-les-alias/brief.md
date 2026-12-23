@@ -1,0 +1,4 @@
+- Une variable est une étiquette posée sur un objet : `b = a` ne crée pas de nouvel objet.
+- `list(a)`, `a.copy()`, `dict(d)` copient le premier niveau seulement.
+- `sorted` renvoie une nouvelle liste ; `list.sort` trie sur place et renvoie `None`.
+- Dans une compréhension de dict, une clé déjà vue est remplacée.

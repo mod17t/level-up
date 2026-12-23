@@ -1,0 +1,60 @@
+slug: la-boucle-qui-ne-s-arrete-pas
+title: La boucle qui ne s'arrête pas
+type: quiz
+context: Vigie · revue de code
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.preuve, algo.binary-search]
+estimatedMinutes: 12
+hints:
+  - "Pour chaque boucle, quelle quantité devrait diminuer à chaque tour ? Diminue-t-elle vraiment dans tous les cas ?"
+  - "Essaie la boucle à la main sur deux ou trois éléments, là où les indices se rejoignent."
+why: "Pourquoi suffit-il d'une seule quantité qui ne diminue pas à un tour pour que la boucle puisse ne jamais s'arrêter ?"
+quiz:
+  questions:
+    - prompt: "Cette recherche du premier indice où `$a[$i] >= $x` est proposée en revue. Que se passe-t-il pour `$a = [2, 5]`, `$x = 9` ?"
+      code:
+        language: php
+        source: |
+          $lo = 0; $hi = count($a) - 1;
+          while ($lo < $hi) {
+              $mid = intdiv($lo + $hi, 2);
+              if ($a[$mid] < $x) { $lo = $mid + 1; }
+              else               { $hi = $mid; }
+          }
+          return $lo;
+      choices:
+        - { text: "Elle renvoie 1, alors qu'aucun élément n'atteint 9 : le cas « aucun indice ne convient » est oublié", correct: true }
+        - { text: "Elle tourne sans fin, car `hi = mid` ne fait jamais diminuer l'intervalle de recherche" }
+        - { text: "Elle renvoie -1 : c'est la valeur conventionnelle de la recherche binaire quand aucun élément de la liste n'atteint `$x`" }
+    - prompt: "Même boucle, avec `$hi = count($a)` au départ (au lieu de `count($a) - 1`). Que vaut le résultat pour `$x = 9` ?"
+      choices:
+        - { text: "2 : la case « après la fin » devient un candidat, ce qui signifie « aucun indice ne convient »", correct: true }
+        - { text: "Une erreur, car `$a[2]` n'existe pas et la boucle finit par le lire au dernier tour" }
+        - { text: "1 : changer la borne de départ ne change rien au résultat de la recherche binaire" }
+    - prompt: "Pourquoi la boucle précédente s'arrête-t-elle, alors qu'elle écrit `hi = mid` ?"
+      choices:
+        - { text: "Avec `lo < hi`, `mid` est toujours strictement sous `hi` : `hi = mid` réduit l'intervalle d'au moins 1", correct: true }
+        - { text: "Parce que `intdiv` arrondit vers le haut : `mid` dépasse alors toujours `lo`, ce qui fait avancer `lo` vers `hi` à chaque tour" }
+        - { text: "Elle ne s'arrête pas toujours : seulement quand `$x` est présent dans la liste triée" }
+    - prompt: "Ce compteur de minutes calmes (sans événement) est-il juste ?"
+      code:
+        language: php
+        source: |
+          $calm = 0;
+          $m = 0;
+          while ($m < count($events)) {
+              if ($events[$m] === 0) {
+                  $calm++;
+                  $m++;
+              }
+          }
+      choices:
+        - { text: "Non : à la première minute non calme, `$m` n'avance plus et la boucle tourne sans fin", correct: true }
+        - { text: "Oui : la boucle s'arrête dès que `$m` atteint le nombre de minutes, comme prévu par la condition" }
+        - { text: "Non, mais seulement si `$events` est vide : `count` renvoie alors une valeur négative" }
+    - prompt: "En revue, quelle remarque est la plus utile sur la boucle du compteur ?"
+      choices:
+        - { text: "« Rien ne diminue quand la minute n'est pas calme : sors `$m++` du `if`, et ajoute un test avec une minute active »", correct: true }
+        - { text: "« Remplace le `while` par un `for`, c'est plus lisible et plus courant dans le reste du projet »" }
+        - { text: "« Ajoute un compteur de tours maximal qui coupe la boucle après un million d'itérations »" }

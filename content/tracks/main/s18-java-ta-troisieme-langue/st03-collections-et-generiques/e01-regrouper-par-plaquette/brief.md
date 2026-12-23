@@ -1,0 +1,4 @@
+- `TreeMap` garde ses clés triées, `HashMap` ne garantit aucun ordre.
+- `computeIfAbsent(cle, fabrique)` crée la valeur si la clé est absente, puis la renvoie dans tous les cas.
+- `put` renvoie l'ancienne valeur associée à la clé, ou `null` s'il n'y en avait pas.
+- `substring(debut, fin)` et `indexOf` découpent une chaîne.

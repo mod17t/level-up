@@ -1,0 +1,17 @@
+slug: le-prochain-pic
+title: Le prochain pic
+type: python
+context: Vigie · relevés de charge
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.pile, algo.analyse-amortie]
+difficulty: moyen
+pattern: Pile monotone
+estimatedMinutes: 25
+timeoutMs: 8000
+hints:
+  - "Quels relevés attendent encore leur réponse quand tu lis le relevé suivant ? Dans quel ordre leurs charges sont-elles rangées ?"
+  - "Quand un nouveau relevé arrive, à quels relevés en attente peut-il répondre, et lesquels ne peut-il pas atteindre ?"
+  - "Combien de fois chaque relevé peut-il entrer dans ta structure, et en sortir ?"
+python:
+  entry: pics.py

@@ -1,0 +1,4 @@
+- Le coût amorti est le coût total d'une suite d'opérations, divisé par leur nombre, pour toute suite.
+- Une somme de puissances de 2 jusqu'à `n / 2` reste inférieure à `n`.
+- Une somme qui grandit d'un pas fixe jusqu'à `n` est de l'ordre de `n²`.
+- L'amorti borne le total ; il ne promet rien sur une opération isolée.

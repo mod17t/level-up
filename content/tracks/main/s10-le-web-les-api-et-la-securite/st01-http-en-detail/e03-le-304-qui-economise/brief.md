@@ -1,0 +1,2 @@
+- ETag et If-None-Match : 304 sans corps si la version n'a pas changé.
+- Une empreinte préfixée par W/ est faible : pour un GET, on la compare sans ce préfixe.

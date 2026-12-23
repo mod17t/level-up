@@ -1,0 +1,51 @@
+slug: les-copies-comptees
+title: Les copies comptées
+type: predict
+context: Volta · centre de tri
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.analyse-amortie]
+estimatedMinutes: 12
+hints:
+  - "Pour copies, note la capacité et le total après chaque agrandissement : un agrandissement n'a lieu que quand la taille atteint la capacité."
+  - "Lors d'un incrément, combien de bits passent de 1 à 0, et combien de 0 à 1 ?"
+  - "Pour la pile, qu'est-ce qui fait sortir un indice ?"
+predict:
+  code:
+    language: python
+    source: |
+      def copies(n, agrandir):
+          capacite, taille, total = 1, 0, 0
+          for _ in range(n):
+              if taille == capacite:
+                  total += taille
+                  capacite = agrandir(capacite)
+              taille += 1
+          return total
+
+
+      print(copies(8, lambda c: 2 * c), copies(9, lambda c: 2 * c))
+      print(copies(9, lambda c: c + 2))
+
+      compteur = [0, 0, 0, 0]
+      basculements = 0
+      for _ in range(6):
+          i = 0
+          while i < len(compteur) and compteur[i] == 1:
+              compteur[i] = 0
+              basculements += 1
+              i += 1
+          if i < len(compteur):
+              compteur[i] = 1
+              basculements += 1
+      print(compteur[::-1], basculements)
+
+      releves = [3, 1, 4, 1, 5]
+      pile = []
+      for i, r in enumerate(releves):
+          while pile and releves[pile[-1]] < r:
+              print("dépile", pile.pop(), "pour", i)
+          pile.append(i)
+      print(pile)
+  answers:
+    - "7 15\n16\n[0, 1, 1, 0] 10\ndépile 1 pour 2\ndépile 0 pour 2\ndépile 3 pour 4\ndépile 2 pour 4\n[4]"

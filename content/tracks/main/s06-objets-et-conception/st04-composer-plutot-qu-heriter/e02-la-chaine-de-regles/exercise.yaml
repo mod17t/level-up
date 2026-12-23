@@ -1,0 +1,15 @@
+slug: la-chaine-de-regles
+title: La chaîne de règles
+type: php
+context: Scène · remises
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.composition]
+estimatedMinutes: 12
+hints:
+  - "Que reçoit chaque règle de la chaîne : le prix de départ, ou le résultat de la précédente ?"
+  - Que doit renvoyer une chaîne sans aucune règle ?
+why: Pourquoi `ChainedRules` implémente-t-elle `PricingRule` au lieu d'être une simple fonction utilitaire ?
+php:
+  entry: src/ChainedRules.php
+  bootstrap: bootstrap.php

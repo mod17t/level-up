@@ -1,0 +1,15 @@
+slug: le-rapport-de-mission
+title: Le rapport de mission
+type: python
+context: Volta · journaux de mission
+scaffold: free
+aiPolicy: no-ai
+concepts: [python.bases]
+estimatedMinutes: 40
+hints:
+  - "Quelles sont les étapes du traitement d'une ligne, de la décision de l'ignorer jusqu'au cumul ?"
+  - "Comment savoir si une chaîne représente un nombre décimal, sans écrire d'expression régulière ?"
+  - "Un dict dont la valeur est elle-même un dict : comment créer l'entrée d'un robot la première fois qu'on le voit ?"
+why: Pourquoi attraper ValueError autour de float() plutôt que vérifier la chaîne à l'avance ?
+python:
+  entry: rapport.py

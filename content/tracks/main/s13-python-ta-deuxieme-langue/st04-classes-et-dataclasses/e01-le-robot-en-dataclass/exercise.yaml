@@ -1,0 +1,35 @@
+slug: le-robot-en-dataclass
+title: Le robot en dataclass
+type: quiz
+context: Volta · modèle des robots
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [python.classes]
+estimatedMinutes: 9
+quiz:
+  questions:
+    - prompt: "Que fait Python à l'exécution de Mission(\"M-1\", \"R-07\", 2.5) ?"
+      choices:
+        - { text: "Il appelle le __init__ généré, puis __post_init__, qui vérifie la distance", correct: true }
+        - { text: "Il crée l'objet sans rien vérifier : __post_init__ ne sert qu'aux tests" }
+        - { text: "Il vérifie le type de chaque champ d'après les annotations" }
+    - prompt: "Pourquoi etapes: list[str] = field(default_factory=list) et pas = [] ?"
+      choices:
+        - { text: "Pour que chaque mission ait sa propre liste ; dataclass refuse d'ailleurs une liste comme défaut", correct: true }
+        - { text: "Parce que field est plus rapide que la création d'une liste vide à chaque fois qu'une mission est créée" }
+        - { text: "Pour que la liste soit immuable une fois la mission créée" }
+    - prompt: "m1 = Mission(\"M-1\", \"R-07\", 2.5) et m2 = Mission(\"M-1\", \"R-07\", 2.5). Que vaut m1 == m2 ?"
+      choices:
+        - { text: "True : la dataclass compare les champs", correct: true }
+        - { text: "False : ce sont deux objets différents" }
+        - { text: "Une erreur : il faut écrire __eq__" }
+    - prompt: "Pourquoi terminer() renvoie-t-elle une nouvelle mission au lieu de modifier self.statut ?"
+      choices:
+        - { text: "La dataclass est frozen : toute affectation lèverait FrozenInstanceError", correct: true }
+        - { text: "Parce qu'une méthode ne peut pas modifier les attributs de self en Python, seulement en lire les valeurs" }
+        - { text: "Pour que la mission soit retirée de la flotte" }
+    - prompt: "Que vaut Mission(\"M-1\", \"R-07\", 2.5).etapes après m.etapes.append(\"gare\") sur une autre mission m ?"
+      choices:
+        - { text: "[] : chaque mission a sa propre liste", correct: true }
+        - { text: "[\"gare\"] : les listes sont partagées entre missions" }
+        - { text: "Une erreur, car la dataclass est frozen" }

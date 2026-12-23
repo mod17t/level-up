@@ -1,0 +1,35 @@
+slug: le-tableau-qui-double
+title: Le tableau qui double
+type: quiz
+context: Volta · centre de tri
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.analyse-amortie]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "On ajoute 1024 colis à un Tableau vide. Combien de recopies d'éléments ont lieu au total ?"
+      choices:
+        - { text: "1023 : 1 + 2 + 4 + … + 512, aux agrandissements de capacité 1, 2, 4… 512", correct: true }
+        - { text: "1024 × 1024 / 2 : chaque ajout recopie tout ce qui précède" }
+        - { text: "10 : une recopie par doublement" }
+    - prompt: "Pourquoi dit-on qu'ajouter est O(1) amorti alors qu'un ajout peut recopier 512 éléments ?"
+      choices:
+        - { text: "Sur toute suite de n ajouts, le total des recopies reste sous n : le coût par ajout de la suite est constant", correct: true }
+        - { text: "Parce que les ajouts chers sont rares en moyenne sur des entrées aléatoires, même si une suite peut tous les enchaîner" }
+        - { text: "Parce que la recopie d'une liste ne compte pas dans le calcul de complexité" }
+    - prompt: "On remplace 2 * self.capacite par self.capacite + 64. Que devient le coût de n ajouts ?"
+      choices:
+        - { text: "O(n²) : les recopies valent 1 + 65 + 129 + … jusqu'à n, environ n² / 128", correct: true }
+        - { text: "Toujours O(n) : seule la constante change avec un pas de 64" }
+        - { text: "O(n log n) : le nombre d'agrandissements devient logarithmique" }
+    - prompt: "Pourquoi retirer ne rétrécit-il qu'au quart, et pas dès que le tableau est à moitié vide ?"
+      choices:
+        - { text: "Au bord de la moitié, alterner ajout et retrait recopierait tout à chaque fois ; au quart, n/4 opérations séparent deux changements", correct: true }
+        - { text: "Pour garder de la mémoire en réserve en cas de nouveaux ajouts, sans aucun effet sur le temps de calcul des opérations qui suivent le retrait" }
+        - { text: "Parce qu'un quart du tableau est plus rapide à recopier que la moitié" }
+    - prompt: "Un robot doit recevoir chaque réponse en moins d'une milliseconde. Le Tableau convient-il ?"
+      choices:
+        - { text: "Pas forcément : l'amorti borne le total, pas une opération ; un agrandissement isolé peut dépasser la limite", correct: true }
+        - { text: "Oui : O(1) amorti garantit que chaque opération, prise une par une, prend un temps constant et borné, agrandissement compris" }
+        - { text: "Non, parce qu'un ajout est O(n) en moyenne sur une longue suite" }

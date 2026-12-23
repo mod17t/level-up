@@ -1,0 +1,3 @@
+- `SplPriorityQueue` rend la plus haute priorité d'abord et ne garantit pas d'ordre à priorité égale.
+- Les tableaux PHP se comparent élément par élément.
+- `isset` sur un tableau indexé par clé répond en temps constant.

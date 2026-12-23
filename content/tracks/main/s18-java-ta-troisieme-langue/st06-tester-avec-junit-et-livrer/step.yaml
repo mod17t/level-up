@@ -1,0 +1,26 @@
+title: Tester avec JUnit et livrer
+summary: >
+  Écrire des tests JUnit 5 en partant de PHPUnit, viser les frontières qui distinguent un code juste d'un code
+  presque juste, puis assembler toute la saison dans le tri des puces.
+ticket:
+  id: SIL-1600
+  text: >
+    Aujourd'hui, une personne relit le journal du banc et décide à la main du sort de chaque puce. Silice veut
+    un tri automatique : il lit le journal d'une plaquette, écarte les lignes illisibles, classe chaque puce,
+    et refuse de conclure quand le journal est trop abîmé. Le code doit être testé, car une erreur de tri
+    envoie des puces défectueuses chez les clients.
+introduces: [java.tests]
+objectives:
+  - "Écrire des tests JUnit 5 qui couvrent les frontières, et vérifier qu'ils détectent les versions boguées."
+  - "Comparer des nombres à virgule avec une tolérance, et tester une exception et son message."
+  - "Assembler records, collections, exceptions et streams dans un programme complet et robuste."
+recap:
+  - "JUnit 5 : une méthode @Test par règle, assertEquals(attendu, obtenu), assertThrows qui renvoie l'exception."
+  - "assertEquals entre deux double prend une tolérance en troisième argument."
+  - "Un bon test vise une frontière : pile sur le seuil, juste au-delà, juste en deçà."
+  - "@ParameterizedTest avec @CsvSource exécute le même test sur plusieurs lignes de données."
+checks:
+  - question: "Pourquoi assertEquals(0.3, 0.1 + 0.2) échoue-t-il, et comment l'écrire ?"
+    answer: "0.1 + 0.2 vaut 0.30000000000000004 en binaire ; on écrit assertEquals(0.3, 0.1 + 0.2, 1e-9)."
+  - question: "Un test passe sur le code juste et sur une version où < remplace <=. Que lui manque-t-il ?"
+    answer: "Le cas pile sur la borne : la seule valeur où < et <= donnent des résultats différents."

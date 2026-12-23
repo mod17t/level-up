@@ -1,0 +1,27 @@
+title: Exceptions, ressources et Optional
+summary: >
+  Distinguer les exceptions vérifiées des non vérifiées, créer la sienne, libérer une ressource dans tous les
+  cas avec try-with-resources, et dire qu'une valeur peut manquer avec Optional plutôt qu'avec null.
+ticket:
+  id: SIL-1640
+  text: >
+    Le banc lit ses réglages dans un fichier de calibrage, et une faute de frappe y passe inaperçue jusqu'à ce
+    qu'une plaquette entière soit mal classée. Et après chaque campagne de mesures, des sondes restent
+    réservées : quand une mesure échoue, personne ne les rend. Il faut des erreurs qui disent où chercher, et
+    des sondes toujours rendues.
+introduces: [java.exceptions]
+objectives:
+  - "Choisir entre une exception vérifiée et une exception non vérifiée, et écrire la sienne avec un message utile."
+  - "Libérer une ressource dans tous les cas avec try-with-resources, et prévoir l'ordre d'exécution de try, catch et finally."
+  - "Attraper seulement les erreurs que l'on sait traiter, et laisser passer les autres."
+  - "Renvoyer Optional quand une valeur peut manquer, et le consommer sans get."
+recap:
+  - "Une exception vérifiée (Exception hors RuntimeException) doit être attrapée ou déclarée avec throws ; une RuntimeException signale plutôt une erreur de programmation."
+  - "try (Ressource r = …) appelle close() à la sortie du bloc, même sur une exception ; plusieurs ressources se ferment dans l'ordre inverse."
+  - "finally s'exécute dans tous les cas, après le calcul de la valeur d'un return."
+  - "Optional.empty(), of, ofNullable ; on le consomme avec orElse, map, ifPresent, plutôt qu'avec get."
+checks:
+  - question: "Pourquoi un catch (Exception e) qui journalise et continue est-il dangereux dans une boucle de mesures ?"
+    answer: "Il avale aussi les erreurs de programmation (NullPointerException…), qui devraient arrêter le programme : le bogue passe inaperçu et les résultats sont faux."
+  - question: "Une méthode renvoie Optional<Integer>. Que gagne l'appelant par rapport à un Integer qui peut valoir null ?"
+    answer: "Le type dit que la valeur peut manquer, et l'oblige à traiter le cas (orElse, ifPresent…) au lieu de risquer une NullPointerException."

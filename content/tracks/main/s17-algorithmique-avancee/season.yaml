@@ -1,0 +1,25 @@
+number: 17
+title: Algorithmique avancée
+app: Volta
+ticket: Le centre de tri à grande échelle
+level: 3
+summary: >
+  Volta ouvre un centre de tri qui traite des centaines de milliers de colis par nuit. Les structures de base
+  ne suffisent plus : il faut des files dont le coût total reste linéaire, des compteurs interrogés par plages,
+  un routage par préfixe de code, un câblage minimal des bornes, des badges codés sur quelques bits, des
+  problèmes que personne ne sait résoudre vite et des filtres qui répondent vite au prix d'une petite erreur. Tu
+  apprends à prouver le coût d'une suite d'opérations, puis les structures et les algorithmes qui font tenir un
+  traitement à cette échelle, et à reconnaître ceux qui ne tiendront jamais.
+claudeMoment: >
+  Prends ton arbre de segments ou ta recherche de motif de la saison. Demande à Claude d'en écrire une
+  version, puis écris un programme qui compare les deux à une version naïve évidente sur des milliers de cas
+  aléatoires, y compris des cas pathologiques (chaînes de « a », valeurs qui remontent). Mesure ensuite le
+  temps des trois sur une entrée de cent mille éléments et explique chaque écart avec la complexité.
+objectives:
+  - "Prouver le coût amorti d'une suite d'opérations, et reconnaître une boucle imbriquée qui reste linéaire."
+  - "Répondre à des requêtes de plage avec mises à jour en O(log n) grâce à un arbre de segments."
+  - "Ranger des mots dans un trie, et chercher un motif en O(n + m) avec la fonction préfixe ou un hachage roulant."
+  - "Construire un arbre couvrant minimal et trouver les composantes fortement connexes d'un graphe orienté, sans récursion."
+  - "Représenter un ensemble par un masque de bits, et utiliser le hasard pour la vitesse ou la mémoire avec des tests reproductibles."
+  - "Reconnaître un problème NP-difficile par une réduction, et le traiter : exact borné sur de petites tailles, approximation garantie sinon."
+prerequisites: "Les saisons 15 (graphes, union-find) et 16 (programmation dynamique), en Python."

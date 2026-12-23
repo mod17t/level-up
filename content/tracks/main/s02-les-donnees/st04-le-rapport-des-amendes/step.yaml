@@ -1,0 +1,24 @@
+title: Le rapport des amendes
+summary: >
+  Assembler jointure externe, regroupement et valeurs par défaut pour livrer le rapport demandé, y compris
+  pour les conducteurs sans amende.
+ticket:
+  id: FLO-214
+  text: >
+    Pour chaque conducteur actif : le nombre d'amendes non payées et leur montant total, du plus endetté au
+    moins endetté. Tous les conducteurs actifs apparaissent, même sans amende.
+introduces: [sql.left-join, sql.group-by, sql.coalesce]
+objectives:
+  - "Écrire une jointure externe qui n'oublie personne, avec les filtres au bon endroit."
+  - "Compter et additionner par groupe, en choisissant `COUNT(*)` ou `COUNT(colonne)`."
+  - "Filtrer des groupes avec `HAVING` et remplacer les `NULL` par 0 avec `COALESCE`."
+recap:
+  - "`LEFT JOIN` garde la table de gauche ; les filtres sur la droite vont dans `ON`."
+  - "`COUNT(colonne)` ignore les `NULL`, `COUNT(*)` compte les lignes."
+  - "`WHERE` filtre les lignes avant le regroupement, `HAVING` filtre les groupes après."
+  - "`SUM` sur rien vaut `NULL` : `COALESCE(SUM(…), 0)`."
+checks:
+  - question: "Un client sans commande, `LEFT JOIN orders` puis `COUNT(o.id)` : quelle valeur ?"
+    answer: "0 : la seule ligne du client a `o.id` à `NULL`, que `COUNT(o.id)` ignore."
+  - question: "Pourquoi `WHERE COUNT(*) > 1` est-il refusé ?"
+    answer: "`WHERE` s'exécute avant le regroupement : aucun groupe n'existe encore. On écrit `HAVING COUNT(*) > 1`."

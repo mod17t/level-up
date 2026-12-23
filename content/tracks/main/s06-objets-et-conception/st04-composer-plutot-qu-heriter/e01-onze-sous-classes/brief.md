@@ -1,0 +1,3 @@
+- L'héritage combine mal les comportements : une sous-classe par combinaison.
+- Un objet qui assemble des objets d'une interface peut implémenter lui-même cette interface.
+- Un décorateur enveloppe un objet de la même interface et ajuste son résultat.

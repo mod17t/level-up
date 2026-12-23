@@ -1,0 +1,12 @@
+slug: le-releve-des-amendes
+title: Le relevé des amendes
+type: php
+context: FlottO · amendes
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [sql.left-join, sql.group-by, sql.coalesce, securite.injection-sql, pratiques.lire-un-ticket]
+estimatedMinutes: 40
+why: "Pourquoi le sens du tri choisi par l'utilisateur ne peut-il pas être passé comme paramètre de `execute`, alors que le nom de l'agence le peut ?"
+php:
+  entry: src/FineReport.php
+  bootstrap: bootstrap.php

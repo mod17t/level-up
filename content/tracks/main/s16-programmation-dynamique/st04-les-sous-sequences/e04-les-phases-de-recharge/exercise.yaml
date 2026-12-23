@@ -1,0 +1,15 @@
+slug: les-phases-de-recharge
+title: Les phases de recharge
+type: python
+context: Volta · relevés de batterie
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.sous-sequences]
+estimatedMinutes: 40
+why: Pourquoi l'état de tes tables décrit-il une sous-séquence qui se termine par un relevé donné, et que changent la contrainte d'écart et la somme à la récurrence de la plus longue sous-séquence croissante ?
+hints:
+  - "Pour prolonger une sous-séquence par un relevé, que faut-il savoir de son dernier élément ?"
+  - "Pour la somme, que vaut une sous-séquence réduite à un seul relevé ?"
+  - "Pour reconstruire la réponse, que faut-il retenir pour chaque relevé ?"
+python:
+  entry: releves.py

@@ -1,0 +1,1 @@
+- CSRF : un jeton lié à la session pour toute méthode qui modifie, comparé avec hash_equals, plus Origin et SameSite.

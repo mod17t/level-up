@@ -1,0 +1,11 @@
+slug: le-releve-des-impayes
+title: 'Le relevé des impayés'
+type: sql
+context: FlottO · amendes
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.inner-join, sql.select-where]
+estimatedMinutes: 10
+sql:
+  engine: '5.7'
+  ordered: true

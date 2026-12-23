@@ -1,0 +1,50 @@
+slug: le-bilan-de-la-saison-18
+title: Le bilan de la saison 18
+type: quiz
+context: Silice · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.bases, java.classes, java.collections, java.exceptions, java.streams, java.tests]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "long total = plaquettes * pucesParPlaquette; donne un nombre négatif avec deux int positifs. Pourquoi, alors que total est un long ?"
+      choices:
+        - { text: "Le produit se fait entre deux int et déborde avant d'être converti en long ; il faut (long) plaquettes * pucesParPlaquette", correct: true }
+        - { text: "Un long ne peut pas recevoir directement le résultat d'une multiplication : il faut passer par une variable int intermédiaire" }
+        - { text: "Java arrondit les très grands nombres vers le bas, jusqu'à passer en négatif" }
+    - prompt: "Un champ verdict lu dans le journal vaut « OK », mais verdict == \"OK\" répond false. Que changer ?"
+      choices:
+        - { text: "Écrire \"OK\".equals(verdict) : == compare les objets, equals le contenu", correct: true }
+        - { text: "Appeler verdict.trim() avant le ==, pour retirer les espaces invisibles" }
+        - { text: "Déclarer verdict avec var, pour que Java choisisse la bonne comparaison" }
+    - prompt: "Un record Puce(String id, int frequence) doit refuser une fréquence négative et mettre l'identifiant en majuscules. Où l'écrire ?"
+      choices:
+        - { text: "Dans le constructeur compact, qui valide et peut réaffecter le paramètre id", correct: true }
+        - { text: "Dans l'accesseur id(), qui met en majuscules et vérifie à chaque lecture" }
+        - { text: "Nulle part : un record ne peut contenir aucun code de vérification" }
+    - prompt: "Une classe Plaquette a un champ private final List<Puce> puces et un accesseur qui le renvoie tel quel. Quel est le risque ?"
+      choices:
+        - { text: "L'appelant peut modifier la liste et contourner les règles de la classe ; il faut en renvoyer une copie non modifiable", correct: true }
+        - { text: "Aucun : final empêche toute modification de la liste comme de son contenu, l'appelant ne peut donc que la lire et la parcourir" }
+        - { text: "La liste est copiée à chaque appel de l'accesseur, ce qui est lent" }
+    - prompt: "Une classe utilisée comme clé de HashMap redéfinit equals mais pas hashCode. Que se passe-t-il ?"
+      choices:
+        - { text: "Une clé égale à une clé présente n'est pas retrouvée : elles n'ont pas le même hashCode", correct: true }
+        - { text: "Le code ne compile pas : equals et hashCode doivent être redéfinis ensemble" }
+        - { text: "La HashMap utilise equals seul pour chercher, et tout fonctionne" }
+    - prompt: "Une boucle de mesures attrape catch (Exception e) pour continuer malgré les échecs de sonde. Pourquoi est-ce une erreur ?"
+      choices:
+        - { text: "Elle avale aussi les bogues (NullPointerException…) qui devraient remonter ; on attrape seulement les échecs prévus", correct: true }
+        - { text: "catch (Exception e) n'attrape pas les IOException levées par les sondes : il faut les attraper dans un bloc à part, avant" }
+        - { text: "Le try avec ressources interdit catch (Exception e) sur la même instruction" }
+    - prompt: "puces.stream().filter(…).map(…) est écrit, mais aucun filtre ne s'exécute. Que manque-t-il ?"
+      choices:
+        - { text: "Une opération terminale (toList, collect, count…) : les opérations intermédiaires sont paresseuses", correct: true }
+        - { text: "Un appel à start() sur le stream, pour lancer les opérations dans l'ordre" }
+        - { text: "Il faut un forEach placé avant le filter, pour que les éléments du stream arrivent jusqu'au filtre un par un" }
+    - prompt: "Un test vérifie dansTolerance(1000, 1000, 5) et dansTolerance(2000, 1000, 5). Une version avec < au lieu de <= passe les deux. Que faut-il ajouter ?"
+      choices:
+        - { text: "Un test pile sur la borne, comme dansTolerance(1050, 1000, 5)", correct: true }
+        - { text: "Un test avec une cible plus grande, comme dansTolerance(5000, 5000, 5)" }
+        - { text: "Le même test, répété dix fois pour s'assurer qu'il est stable" }

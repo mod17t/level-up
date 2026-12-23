@@ -1,0 +1,26 @@
+title: De PHP à Java
+summary: >
+  Retrouver en Java ce que tu sais faire en PHP et en Python : fonctions, conditions, boucles, chaînes et
+  exceptions, avec un compilateur qui vérifie les types avant l'exécution, et les différences qui piègent une
+  traduction ligne à ligne.
+ticket:
+  id: SIL-1610
+  text: >
+    Bienvenue chez Silice. Le banc de test mesure chaque puce d'une plaquette ; ses outils sont en Java, mais
+    plusieurs calculs viennent d'anciens scripts PHP recopiés trop vite. Ta première mission : corriger le
+    calcul du rendement d'une plaquette, puis écrire le résumé du journal que le banc produit à chaque passage.
+introduces: [java.bases]
+objectives:
+  - "Traduire une fonction PHP en Java en gardant exactement son comportement."
+  - "Prévoir le résultat d'une division, d'un dépassement d'entier et d'une concaténation en Java."
+  - "Lire un texte ligne par ligne, convertir ses champs et traiter les lignes invalides."
+recap:
+  - "Tout code vit dans une classe ; chaque variable a un type déclaré, vérifié par javac avant l'exécution."
+  - "Entre deux int, / est une division entière : 7 / 2 vaut 3 ; un double dans le calcul donne 3.5."
+  - "Un int dépasse sans erreur au-delà de 2 147 483 647 ; long et un transtypage avant le calcul l'évitent."
+  - "On compare deux chaînes avec equals, jamais avec == qui compare les objets."
+checks:
+  - question: "Pourquoi bonnes / total * 100 vaut-il 0 pour 3 bonnes puces sur 4, même dans une méthode qui renvoie un double ?"
+    answer: "3 / 4 est une division entre deux int, qui vaut 0 ; la conversion en double n'a lieu qu'après."
+  - question: "Un champ lu dans un fichier vaut « OK ». Pourquoi champ == \"OK\" peut-il valoir false ?"
+    answer: "== compare l'identité des objets : la chaîne découpée est un autre objet que le littéral. equals compare le contenu."

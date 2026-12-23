@@ -1,0 +1,4 @@
+- Le glouton par heure de fin maximise le nombre de missions, pas leur valeur.
+- Un tri peut préparer une programmation dynamique : une fois les missions triées par fin, chacune ne dépend que des précédentes.
+- La recherche binaire trouve en O(log n) combien d'éléments d'une liste triée sont inférieurs ou égaux à une valeur.
+- On retrouve les choix en remontant la table.

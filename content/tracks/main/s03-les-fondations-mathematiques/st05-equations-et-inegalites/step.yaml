@@ -1,0 +1,31 @@
+title: Équations et inégalités
+summary: >
+  Mettre un problème en équation, la résoudre en gardant la balance équilibrée, résoudre une inégalité et en
+  tirer un seuil entier, puis vérifier la réponse. Et les premiers mots de la logique : et, ou, non, si… alors,
+  pour tout, il existe.
+ticket:
+  id: ARE-44
+  text: >
+    Indiquer aux organisateurs combien d'inscriptions il faut pour couvrir les frais d'un tournoi, et à une équipe
+    combien de victoires il lui manque pour se qualifier.
+introduces: [maths.equations, maths.logique-de-base]
+objectives:
+  - "Traduire un énoncé en équation ou en inégalité, avec une inconnue nommée."
+  - "Résoudre une équation ou une inégalité (en retournant le sens quand on multiplie par un négatif), et vérifier la solution."
+  - "Trouver le plus petit entier qui vérifie une inégalité, et repérer les cas sans solution."
+  - "Combiner des conditions avec et, ou, non, et lire « si… alors », « pour tout » et « il existe »."
+recap:
+  - "Une équation est une balance : on fait la même opération des deux côtés."
+  - "Une solution se vérifie toujours en la remplaçant dans l'énoncé."
+  - "Multiplier ou diviser une inégalité par un négatif retourne son sens."
+  - "Le plus petit entier n tel que a × n ≥ b (a > 0, b ≥ 0) est l'arrondi vers le haut de b / a ; avec un coefficient nul ou négatif, il n'y a parfois aucune solution."
+  - "« Si A alors B » n'est faux que si A est vraie et B fausse ; un seul contre-exemple réfute un « pour tout »."
+checks:
+  - question: "Résous 4x − 7 = 13."
+    answer: "x = 5 : 4x = 20, puis x = 5. Vérification : 4 × 5 − 7 = 13."
+  - question: "Résous −3x > 12."
+    answer: "x < −4 : on divise par −3, ce qui retourne le sens."
+  - question: "Le plus petit entier n tel que 6n ≥ 40 ?"
+    answer: "7 : 40 / 6 ≈ 6,67, arrondi vers le haut. Vérification : 6 × 6 = 36 < 40 ≤ 42 = 6 × 7."
+  - question: "Comment écrire en PHP « n n'est pas entre 11 et 50 » (bornes comprises) ?"
+    answer: "`$n < 11 || $n > 50` : le contraire d'un « et » est un « ou » des contraires."

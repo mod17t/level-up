@@ -1,0 +1,3 @@
+- Diviser, régner, combiner : le coût se lit sur l'arbre des appels, niveau par niveau.
+- La fusion de deux listes triées coûte O(n) ; elle a été prouvée en saison 4.
+- Un tri par comparaison distingue n! ordres avec des questions à deux issues.

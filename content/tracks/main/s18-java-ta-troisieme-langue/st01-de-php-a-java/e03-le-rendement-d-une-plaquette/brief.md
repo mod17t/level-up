@@ -1,0 +1,4 @@
+- Entre deux `int`, `/` est une division entière ; un `double` dans le calcul la rend décimale.
+- Un `int` déborde sans erreur au-delà de 2 147 483 647 ; un `long` va bien plus loin.
+- `Math.round(x)` arrondit au plus proche et renvoie un `long`.
+- `throw new IllegalArgumentException("…")` signale un argument impossible.

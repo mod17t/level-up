@@ -1,0 +1,3 @@
+- log₂ n : combien de fois diviser n par 2 pour arriver à 1.
+- 2ᵏ = n équivaut à k = log₂ n.
+- Un tour ne se joue pas à moitié ; un chiffre ne s'écrit pas à moitié.

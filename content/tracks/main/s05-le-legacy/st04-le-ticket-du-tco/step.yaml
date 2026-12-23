@@ -1,0 +1,24 @@
+title: Le ticket du TCO
+summary: >
+  Le bilan de la saison, puis son ticket : corriger le calcul du TCO (durée, revente, kilométrage nul) en
+  s'appuyant sur tout ce que la saison a appris.
+ticket:
+  id: FLO-340
+  text: >
+    Le TCO est faux pour les véhicules vendus et pour les périodes qui contiennent des mois courts, et la fiche
+    plante pour un véhicule neuf (0 km). Corriger le calcul.
+introduces: []
+objectives:
+  - "Traduire des règles métier en critères vérifiables et en tests."
+  - "Corriger un calcul règle par règle : durée, revente, arrondis, division par zéro."
+  - "Séparer la correction métier des autres corrections."
+recap:
+  - "Une règle métier = un critère = un test."
+  - "Une valeur absente ou incalculable se représente par `null`, pas par 0."
+  - "Les arrondis suivent la règle, pas l'habitude."
+  - "Un commit, un changement : la correction de sécurité va à part."
+checks:
+  - question: "Pourquoi renvoyer `null` plutôt que `0` pour un coût au kilomètre incalculable ?"
+    answer: "Parce que 0 € par kilomètre serait une fausse information ; `null` dit « pas encore de valeur », que l'interface affichera comme tel."
+  - question: "Combien de mois complets entre le 31 janvier et le 30 avril ?"
+    answer: "2 : on n'a pas encore atteint le 31 du troisième mois (le 30 avril, le troisième mois n'est pas complet)."

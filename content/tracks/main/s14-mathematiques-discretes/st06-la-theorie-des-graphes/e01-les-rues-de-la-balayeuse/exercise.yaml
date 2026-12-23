@@ -1,0 +1,35 @@
+slug: les-rues-de-la-balayeuse
+title: Les rues de la balayeuse
+type: quiz
+context: Volta · voirie
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.graphes]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Le plan a 4 carrefours de degrés 3, 3, 2, 2, et ses rues sont connexes. Que peut faire la balayeuse ?"
+      choices:
+        - { text: "Un chemin eulérien, d'un carrefour de degré 3 à l'autre", correct: true }
+        - { text: "Un cycle eulérien qui revient à son départ" }
+        - { text: "Rien : un degré impair interdit tout parcours eulérien" }
+    - prompt: "Un graphe a 10 sommets, 9 arêtes, et il est connexe. Que peut-on affirmer ?"
+      choices:
+        - { text: "C'est un arbre : il n'a aucun cycle", correct: true }
+        - { text: "Il a exactement un cycle" }
+        - { text: "On ne peut rien dire sans le dessin" }
+    - prompt: "Dans `deux_camps` de l'exemple, une arête (u, v) relie deux sommets tous deux à distance 5 de la racine. Que révèle-t-elle ?"
+      choices:
+        - { text: "Un cycle impair, donc le graphe n'est pas biparti", correct: true }
+        - { text: "Un cycle pair, sans conséquence pour le graphe" }
+        - { text: "Rien : deux sommets à la même distance ne sont jamais voisins" }
+    - prompt: "Pourquoi `deux_camps` renvoie-t-il l'arête fautive plutôt que seulement False ?"
+      choices:
+        - { text: "Pour qu'un humain vérifie l'impossibilité sans relire le code", correct: true }
+        - { text: "Pour pouvoir supprimer cette arête et réessayer" }
+        - { text: "Parce qu'une fonction Python ne peut pas renvoyer False" }
+    - prompt: "Lequel de ces problèmes est NP-complet ?"
+      choices:
+        - { text: "Passer exactement une fois par chaque carrefour", correct: true }
+        - { text: "Passer exactement une fois par chaque rue" }
+        - { text: "Répartir les carrefours en deux camps sans rue interne" }

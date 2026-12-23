@@ -1,0 +1,16 @@
+slug: l-echantillon-de-controle
+title: L'échantillon de contrôle
+type: python
+context: Volta · contrôle qualité
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.probabilistes]
+estimatedMinutes: 45
+timeoutMs: 6000
+why: Pourquoi, avec ton échantillon, le dernier colis du flux a-t-il exactement la même chance d'être contrôlé que le premier ?
+hints:
+  - "Quand le i-ième colis arrive, avec quelle probabilité doit-il être dans l'échantillon, si l'échantillon est juste jusque-là ?"
+  - "Pour mélanger, combien de suites de tirages différentes ta méthode peut-elle produire, et combien y a-t-il d'ordres ?"
+  - "Comment vérifier toi-même qu'aucun colis n'est favorisé ?"
+python:
+  entry: controle.py

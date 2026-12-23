@@ -1,0 +1,23 @@
+slug: predire-les-puissances
+title: Prédire les puissances
+type: predict
+context: Arène · inscriptions
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.puissances]
+estimatedMinutes: 5
+hints:
+  - "Dans `10 ** 3 * 2`, quelle opération PHP fait-elle en premier ?"
+  - "Le plus grand entier PHP vaut 2⁶³ − 1 : 2⁶² et 2⁶³ sont-ils en dessous ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      echo 2 ** 10, PHP_EOL;
+      echo 10 ** 3 * 2, PHP_EOL;
+      echo 2 ** 3 ** 2, PHP_EOL;
+      echo sqrt(81), PHP_EOL;
+      var_dump(is_int(2 ** 62), is_int(2 ** 63));
+  answers:
+    - "1024\n2000\n512\n9\nbool(true)\nbool(false)"

@@ -1,0 +1,3 @@
+- Les flottants ne représentent pas exactement 0,1.
+- == compare après conversion, === compare type et valeur.
+- Une référence laissée par un foreach reste liée au dernier élément.

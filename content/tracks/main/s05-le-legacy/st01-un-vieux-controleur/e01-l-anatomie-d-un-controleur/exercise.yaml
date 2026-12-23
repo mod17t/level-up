@@ -1,0 +1,58 @@
+slug: l-anatomie-d-un-controleur
+title: L'anatomie d'un contrôleur
+type: quiz
+context: FlottO · TCO
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [legacy.controleur-zf1, metier.tco]
+estimatedMinutes: 6
+why: Pourquoi faut-il comprendre ce que calcule ce contrôleur avant de corriger quoi que ce soit ?
+quiz:
+  questions:
+    - prompt: "Quelle adresse appelle cette action ?"
+      code:
+        language: php
+        source: |
+          class Fleet_TcoController extends Zend_Controller_Action
+          {
+              public function showAction()
+              {
+                  $id = $this->_getParam('id');
+                  $vehicles = new Fleet_Model_DbTable_Vehicles();
+                  $vehicle = $vehicles->fetchRow('id = ' . $id);
+                  if (!$vehicle) {
+                      throw new Zend_Controller_Action_Exception('Véhicule introuvable', 404);
+                  }
+                  $end = $vehicle->sold_on ? $vehicle->sold_on : date('Y-m-d');
+                  $months = (int) ((strtotime($end) - strtotime($vehicle->bought_on)) / 2592000);
+                  $tco = $vehicle->price + $vehicle->fuel + $vehicle->maintenance
+                       + $vehicle->insurance_monthly * $months;
+                  $this->view->vehicle = $vehicle;
+                  $this->view->tco = $tco;
+                  $this->view->perKm = $tco / $vehicle->km;
+              }
+          }
+      choices:
+        - { text: "/fleet/tco/show/id/42", correct: true }
+        - { text: "/tco/fleet/42" }
+        - { text: "/Fleet_TcoController/showAction?id=42" }
+    - prompt: "Où est produit le HTML de la page ?"
+      choices:
+        - { text: "Dans le script de vue views/scripts/tco/show.phtml, qui lit $this->vehicle, $this->tco…", correct: true }
+        - { text: "Dans l'action showAction, avec des echo qui écrivent la page morceau par morceau" }
+        - { text: "Dans Fleet_Model_DbTable_Vehicles, qui met en forme les lignes qu'il lit" }
+    - prompt: "Quel est le problème le plus grave de `fetchRow('id = ' . $id)` ?"
+      choices:
+        - { text: "Une injection SQL : $id vient de l'adresse, donc de l'utilisateur", correct: true }
+        - { text: "La lenteur : fetchRow lit toute la table avant de garder la première ligne" }
+        - { text: "Aucun : un identifiant venu de l'adresse est toujours un nombre entier" }
+    - prompt: "Que représente 2592000 ?"
+      choices:
+        - { text: "Le nombre de secondes dans 30 jours : le code suppose que tous les mois font 30 jours", correct: true }
+        - { text: "Le nombre exact de secondes dans un mois, quel que soit le mois" }
+        - { text: "Un identifiant de configuration du module, lu dans application.ini" }
+    - prompt: "Que se passe-t-il pour un véhicule neuf, dont `km` vaut 0 ?"
+      choices:
+        - { text: "Une erreur DivisionByZeroError : la page plante", correct: true }
+        - { text: "perKm vaut 0 : PHP renvoie 0 quand on divise par zéro" }
+        - { text: "perKm vaut INF : la page affiche un coût infini, sans planter" }

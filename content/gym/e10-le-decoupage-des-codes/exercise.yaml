@@ -1,0 +1,17 @@
+slug: le-decoupage-des-codes
+title: Le découpage des codes
+type: python
+context: Volta · codes de suivi
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.tabulation, algo.memoisation]
+difficulty: moyen
+pattern: Programmation dynamique sur les préfixes
+estimatedMinutes: 30
+timeoutMs: 8000
+hints:
+  - "Si tu sais découper au mieux chaque début du code, comment en déduire le meilleur découpage d'un début plus long ?"
+  - "Pour une position donnée, combien de morceaux candidats faut-il essayer au plus, sachant la longueur des segments ?"
+  - "Pourquoi une recherche qui essaie tous les découpages explose-t-elle sur un code fait d'une seule lettre répétée ?"
+python:
+  entry: codes.py

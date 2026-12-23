@@ -1,0 +1,48 @@
+slug: les-lois-et-leurs-limites
+title: Les lois et leurs limites
+type: quiz
+context: Silice · étalonnage
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.fonctions-ordre-superieur]
+estimatedMinutes: 15
+hints:
+  - "Peux-tu refaire le calcul à la main, dans les deux ordres, sur deux ou trois nombres ?"
+  - "Le résultat de la fonction dépend-il seulement de ce qu'elle reçoit ?"
+quiz:
+  questions:
+    - prompt: "derive tient un compteur : elle ajoute 1 à la première mesure reçue, 2 à la deuxième, 3 à la troisième, et ainsi de suite. Peut-on remplacer deux boucles qui l'appliquent par une seule, au nom de la loi de map ?"
+      choices:
+        - { text: "Non : son résultat dépend des appels précédents", correct: true }
+        - { text: "Oui : l'addition est associative, donc l'ordre des appels ne compte pas" }
+        - { text: "Oui, à condition que les deux boucles parcourent la même liste" }
+    - prompt: "f affiche « f », g affiche « g », puis chacune rend sa mesure. Sur deux mesures, on remplace deux boucles (map(f), puis map(g)) par une seule, map(g∘f). Que voit-on changer ?"
+      choices:
+        - { text: "L'affichage : f f g g devient f g f g ; la liste obtenue reste la même", correct: true }
+        - { text: "Rien : la loi de map est démontrée pour toutes les fonctions" }
+        - { text: "La liste obtenue : les mesures n'y sont plus dans le même ordre" }
+    - prompt: "On réduit [20, 3, 5, 2] par soustraction, en partant du premier élément : ((20 - 3) - 5) - 2 = 10. Un collègue réduit les deux moitiés séparément, puis soustrait la seconde de la première. Que trouve-t-il ?"
+      choices:
+        - { text: "14", correct: true }
+        - { text: "10" }
+        - { text: "24" }
+    - prompt: "Trois puces d'une plaquette ont une fréquence moyenne de 3000 MHz. Une autre plaquette n'a qu'une puce, à 2600 MHz. Quelle est la fréquence moyenne des quatre puces ?"
+      choices:
+        - { text: "2900 MHz", correct: true }
+        - { text: "2800 MHz" }
+        - { text: "2700 MHz" }
+    - prompt: "Chaque banc réduit ses propres mesures, puis un serveur réunit les résultats. Que doit envoyer chaque banc pour que le serveur calcule la moyenne exacte ?"
+      choices:
+        - { text: "La somme et le nombre de ses mesures", correct: true }
+        - { text: "Sa moyenne, calculée avec toutes ses décimales" }
+        - { text: "Sa moyenne, sa plus petite et sa plus grande mesure" }
+    - prompt: "Une réduction par addition part de 10 au lieu de 0. Sur une seule boucle, le total est trop grand de 10. Que se passe-t-il si la liste est coupée en quatre morceaux, réduits chacun à partir de 10, puis additionnés ?"
+      choices:
+        - { text: "Le total est trop grand de 40 : chaque morceau compte son départ", correct: true }
+        - { text: "Le total est trop grand de 10, puisque l'addition est associative : seul le premier départ compte" }
+        - { text: "Le total est exact, car les erreurs des morceaux se compensent" }
+    - prompt: "f ajoute 100, et p garde les mesures d'au moins 3000. Sur [2900, 3100], on échange filter(p) et map(f). Les deux ordres donnent-ils la même liste ?"
+      choices:
+        - { text: "Non : map d'abord en garde deux, filter d'abord n'en garde qu'une", correct: true }
+        - { text: "Oui : f et p n'ont pas d'effet de bord, on peut donc toujours les échanger sans risque" }
+        - { text: "Non : filter d'abord en garde deux, map d'abord n'en garde qu'une" }

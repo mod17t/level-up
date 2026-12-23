@@ -1,0 +1,1 @@
+- PKCE : le code_challenge part au début, le code_verifier seulement à l'échange.

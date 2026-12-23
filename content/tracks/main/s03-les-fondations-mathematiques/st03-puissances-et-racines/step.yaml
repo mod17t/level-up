@@ -1,0 +1,28 @@
+title: Puissances et racines
+summary: >
+  Les puissances comme multiplications répétées, leurs règles, les puissances de 2 qui servent à estimer de
+  tête, la racine carrée et les limites des entiers en PHP.
+ticket:
+  id: ARE-42
+  text: >
+    Prévoir en combien de jours les inscriptions, qui doublent chaque jour, atteignent l'objectif, et calculer le
+    côté de la plus petite grille carrée qui accueille tous les joueurs.
+introduces: [maths.puissances]
+objectives:
+  - "Calculer et simplifier des puissances avec leurs règles, sans en inventer."
+  - "Estimer de tête un ordre de grandeur grâce à 2¹⁰ ≈ 1 000."
+  - "Calculer une racine carrée entière exacte, même pour de très grands nombres."
+  - "Savoir où s'arrêtent les entiers PHP et ce qui se passe au-delà."
+recap:
+  - "aᵐ × aⁿ = aᵐ⁺ⁿ, (aᵐ)ⁿ = aᵐˣⁿ, a⁰ = 1 ; aucune règle pour aᵐ + aⁿ."
+  - "2¹⁰ ≈ mille, 2²⁰ ≈ un million, 2³⁰ ≈ un milliard."
+  - "Ce qui double à chaque étape vaut départ × 2ⁿ après n étapes."
+  - "√x défait le carré ; pour une racine entière exacte, on vérifie avec des entiers."
+  - "`PHP_INT_MAX` = 2⁶³ − 1 ≈ 9,2 × 10¹⁸ ; au-delà, PHP passe à un nombre à virgule approché."
+checks:
+  - question: "Que vaut 2³ × 2⁵ ?"
+    answer: "2⁸ = 256 : on additionne les exposants."
+  - question: "Environ combien vaut 2⁴⁰ ?"
+    answer: "Mille milliards : 2⁴⁰ = (2¹⁰)⁴ ≈ 1 000⁴ = 10¹²."
+  - question: "Entre quels entiers se trouve √90 ?"
+    answer: "Entre 9 et 10, car 9² = 81 et 10² = 100."

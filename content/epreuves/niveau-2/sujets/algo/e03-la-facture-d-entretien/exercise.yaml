@@ -1,0 +1,13 @@
+slug: la-facture-d-entretien
+title: "La facture d'entretien"
+type: php
+context: FlottO · facturation des garages
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.fractions-pourcentages, maths.nombres]
+difficulty: facile
+estimatedMinutes: 15
+timeoutMs: 8000
+php:
+  entry: src/Facture.php
+  bootstrap: bootstrap.php

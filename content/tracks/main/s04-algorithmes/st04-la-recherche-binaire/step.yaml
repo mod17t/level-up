@@ -1,0 +1,24 @@
+title: La recherche binaire
+summary: >
+  Retrouver une valeur dans une liste triée en divisant l'espace de recherche par deux à chaque étape :
+  O(log n) au lieu de O(n).
+ticket:
+  id: VIG-35
+  text: >
+    Quand l'agent clique sur une alerte, Vigie doit ouvrir le segment vidéo qui contient l'instant de l'alerte,
+    parmi les dizaines de milliers de segments de la journée. Aujourd'hui, l'ouverture prend plusieurs secondes.
+introduces: [algo.binary-search]
+objectives:
+  - "Tracer une recherche binaire tour par tour."
+  - "Écrire une recherche de borne (« le dernier élément ≤ x ») en O(log n)."
+  - "Tester les cas limites : vide, avant le premier, égalité, après le dernier."
+recap:
+  - "Une liste triée permet d'éliminer la moitié des candidats à chaque comparaison : O(log n)."
+  - "`while ($lo <= $hi)`, `lo = mid + 1`, `hi = mid - 1`."
+  - "Pour une borne, retiens le meilleur candidat et continue du bon côté."
+  - "Teste toujours les bornes : c'est là que naissent les erreurs d'un indice."
+checks:
+  - question: "Combien de tours au plus pour chercher dans 1 000 éléments triés ?"
+    answer: "Une dizaine : 2¹⁰ = 1 024."
+  - question: "Que se passe-t-il si la liste n'est pas triée ?"
+    answer: "La recherche élimine de mauvaises moitiés : le résultat peut être faux, sans aucune erreur."

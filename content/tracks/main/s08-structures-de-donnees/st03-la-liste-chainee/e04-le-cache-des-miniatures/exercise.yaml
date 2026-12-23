@@ -1,0 +1,15 @@
+slug: le-cache-des-miniatures
+title: Le cache des miniatures
+type: php
+context: Vigie · supervision
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.liste-chainee, algo.hashing]
+estimatedMinutes: 30
+hints:
+  - "Chaque rapport d'incident est-il reproduit par un test, avant que tu touches au code ?"
+  - "Dessine la liste et ses quatre sortes de liens (tête, queue, précédent, suivant) avant et après chaque opération."
+why: Pourquoi le cache finissait-il par dépasser sa capacité ?
+php:
+  entry: src/ThumbnailCache.php
+  bootstrap: bootstrap.php

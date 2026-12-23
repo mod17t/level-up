@@ -1,0 +1,16 @@
+slug: les-equipes-de-quai
+title: Les équipes de quai
+type: python
+context: Volta · quais
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.graphes]
+estimatedMinutes: 50
+timeoutMs: 10000
+why: Pourquoi le cycle que tu renvoies est-il toujours de longueur impaire, et pourquoi ses sommets sont-ils tous distincts ?
+hints:
+  - "Pendant le parcours, quelle information garder pour chaque robot, en plus de son équipe, afin de pouvoir remonter vers la racine ?"
+  - "Une arête relie deux robots de la même équipe : que sais-tu de leurs distances à la racine dans un parcours en largeur ?"
+  - "En remontant des deux côtés en même temps, où les deux chemins se rejoignent-ils, et comment assembler le cycle sans répéter ce point ?"
+python:
+  entry: equipes.py

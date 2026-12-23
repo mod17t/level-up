@@ -1,0 +1,26 @@
+title: Jetons et OAuth2
+summary: >
+  L'application mobile et les revendeurs ne passent plus par un cookie, mais par des jetons. Vérifier un JWT
+  jusqu'au bout, et sécuriser l'échange d'un code OAuth2 avec PKCE.
+ticket:
+  id: SCN-940
+  text: >
+    L'application mobile de Scène se connecte désormais via le serveur d'identité de l'entreprise (OAuth2 et
+    OIDC). La vérification des jetons a été codée en dix lignes, et un test d'intrusion a fait accepter un jeton
+    signé « none ».
+introduces: [securite.jetons-oauth2]
+objectives:
+  - "Décrire le flux OAuth2 par code d'autorisation avec PKCE, et le rôle de chaque paramètre."
+  - "Vérifier un JWT complètement : forme, algorithme imposé, signature, dates, audience."
+  - "Sécuriser l'échange d'un code : usage unique, durée courte, redirect_uri exacte, PKCE."
+recap:
+  - "Un JWT se lit sans clé : la signature prouve l'intégrité, pas la confidentialité."
+  - "L'algorithme est imposé par le serveur, jamais lu dans le jeton ; « none » est refusé."
+  - "exp, nbf et aud se vérifient à chaque fois, avec une petite tolérance d'horloge."
+  - "PKCE : le code_challenge part au début, le code_verifier seulement à l'échange."
+  - "Un code d'autorisation sert une fois, peu de temps (la RFC recommande 10 minutes au plus ; Scène, une minute), pour la redirect_uri exacte."
+checks:
+  - question: "Pourquoi ne faut-il jamais lire l'algorithme de vérification dans l'en-tête du jeton ?"
+    answer: "Parce que c'est l'attaquant qui écrit l'en-tête : il peut annoncer « none » et supprimer la signature, ou un autre algorithme qui détourne la clé. Le serveur décide de l'algorithme."
+  - question: "Que protège PKCE ?"
+    answer: "L'échange du code : un code intercepté (par une autre application mobile, un journal) ne peut pas être échangé sans le code_verifier, que seule l'application d'origine connaît."

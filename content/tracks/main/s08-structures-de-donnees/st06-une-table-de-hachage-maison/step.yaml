@@ -1,0 +1,24 @@
+title: Une table de hachage maison
+summary: >
+  Ce qui se cache sous chaque tableau PHP : une fonction de hachage, des cases, des collisions chaînées et un
+  redimensionnement. Puis le ticket de la saison, qui réunit file, table et tas.
+ticket:
+  id: VIG-700
+  text: >
+    Le tableau de bord en direct doit afficher, à tout moment, les caméras les plus actives des cinq dernières
+    minutes, sur un flux de milliers d'événements par seconde.
+introduces: [algo.table-de-hachage]
+objectives:
+  - "Expliquer comment une table de hachage range et retrouve une clé, et ce que coûte une collision."
+  - "Écrire une table de hachage à chaînage, avec redimensionnement au-delà d'un facteur de charge."
+  - "Combiner file, table et tas pour répondre en temps réel sur un flux."
+recap:
+  - "Une clé va dans la case `hash(clé) % capacité` ; les clés qui tombent dans la même case y sont chaînées."
+  - "Une bonne fonction de hachage disperse des clés proches dans des cases éloignées."
+  - "Au-delà d'un facteur de charge (0,75), on double la capacité et on range de nouveau chaque clé : O(1) amorti."
+  - "Un problème en temps réel se résout souvent en combinant plusieurs structures, chacune pour une opération."
+checks:
+  - question: "Pourquoi faut-il ranger de nouveau toutes les clés quand la capacité double ?"
+    answer: "Parce que la case d'une clé est `hash % capacité` : quand la capacité change, la case de presque chaque clé change aussi."
+  - question: "Une fonction de hachage qui additionne les codes des caractères : quel problème ?"
+    answer: "Toutes les anagrammes (`ab`, `ba`) et beaucoup de clés proches tombent dans la même case : les listes s'allongent et la table devient lente."

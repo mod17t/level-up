@@ -1,0 +1,15 @@
+slug: les-missions-rentables
+title: Les missions rentables
+type: python
+context: Volta · optimiseur de la nuit
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.glouton, algo.tabulation, algo.binary-search]
+estimatedMinutes: 35
+hints:
+  - "Pour la mission i (dans l'ordre des fins), quels sont les deux choix possibles, et que vaut chacun ?"
+  - "Les fins sont triées : quelle fonction déjà importée compte en O(log n) les missions qui finissent avant un instant donné ?"
+  - "Pour retrouver les missions, remonte la table : quand la valeur ne change pas, la mission n'était pas nécessaire ; sinon, où faut-il sauter ?"
+why: "Pourquoi un choix glouton ne suffit-il plus quand les missions ont des valeurs différentes ?"
+python:
+  entry: missions.py

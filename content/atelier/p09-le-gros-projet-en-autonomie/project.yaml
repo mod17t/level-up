@@ -1,0 +1,13 @@
+title: Le gros projet en autonomie
+part: A
+build: "Un projet plus ambitieux (un jeu complet, une app avec base de données) mené par Claude sur de longues sessions, avec toi en chef de projet."
+gesture: "Les boucles longues : /goal, les équipes d'agents, une liste de fonctionnalités, un fichier de progression, des commits fréquents, des tests comme critère d'arrêt."
+lasting: "Une boucle d'agents ne tient que si chaque tour vérifie son propre travail."
+verifiedOn: '2026-12-03'
+minutes: 600
+checklist:
+  - "Le projet a une liste de fonctionnalités écrite avant de commencer, chacune avec un critère vérifiable."
+  - "Un fichier de progression permet à une nouvelle session de reprendre là où la précédente s'est arrêtée."
+  - "Chaque fonctionnalité est validée par des tests qui tournent, pas par « Claude dit que c'est fini »."
+  - "Il y a eu au moins dix commits, chacun laissant le projet dans un état qui marche."
+  - "J'ai arrêté une boucle qui partait dans la mauvaise direction, et noté le signal qui me l'a montré."

@@ -1,0 +1,65 @@
+slug: le-bilan-de-la-saison-5
+title: Le bilan de la saison 5
+type: quiz
+context: FlottO · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [legacy.controleur-zf1, legacy.tests-de-caracterisation, legacy.refactoring, securite.injection-sql, algo.hashing, sql.null, tests.premier-test-phpunit]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Avec les conventions de ZF1, quelle méthode répond à l'adresse `/fleet/vehicle/tco/id/42` ?"
+      choices:
+        - { text: '`tcoAction()` de `Fleet_VehicleController`', correct: true }
+        - { text: '`vehicleAction()` de `Fleet_TcoController`' }
+        - { text: '`idAction()` de `Fleet_VehicleController`' }
+    - prompt: "Combien de mois complets entre le 31 janvier et le 28 février de la même année, non bissextile ?"
+      choices:
+        - { text: '0', correct: true }
+        - { text: '1' }
+        - { text: '28' }
+    - prompt: "Le vieux contrôleur écrit `\"SELECT * FROM vehicles WHERE id = \" . $this->_getParam('id')`. Quel est le risque ?"
+      choices:
+        - { text: "Une injection SQL par l'adresse", correct: true }
+        - { text: 'Une division par zéro' }
+        - { text: 'Un mauvais calcul de dates' }
+    - prompt: "D'où vient la valeur attendue d'un test de caractérisation ?"
+      choices:
+        - { text: "De l'exécution du code actuel", correct: true }
+        - { text: 'Des règles métier validées' }
+        - { text: "D'un calcul fait à la main" }
+    - prompt: "Le code actuel renvoie une valeur qui semble fausse. Que fait le test de caractérisation ?"
+      choices:
+        - { text: 'Il fige cette valeur telle quelle', correct: true }
+        - { text: 'Il attend la valeur que dit la règle' }
+        - { text: 'Il saute ce cas' }
+    - prompt: "Le code contient `if ($km >= 15000)`. Quelles entrées choisir pour caractériser cette condition ?"
+      choices:
+        - { text: '14 999 et 15 000', correct: true }
+        - { text: '10 000 et 20 000' }
+        - { text: '15 000 seulement' }
+    - prompt: "Un mutant remplace ce `>=` par `>`, et tous tes tests passent encore. Que manque-t-il ?"
+      choices:
+        - { text: 'Un test au seuil exact', correct: true }
+        - { text: 'Un test avec 0 km' }
+        - { text: 'Rien : le mutant est équivalent' }
+    - prompt: "Qu'est-ce qui distingue un refactoring d'une correction de bug ?"
+      choices:
+        - { text: 'Il ne change aucun résultat', correct: true }
+        - { text: 'Il rend le code plus rapide' }
+        - { text: 'Il ajoute des tests au code' }
+    - prompt: "Pendant un refactoring à petits pas, un test se met à échouer. Que fais-tu ?"
+      choices:
+        - { text: "J'annule le dernier pas", correct: true }
+        - { text: 'Je corrige le test' }
+        - { text: 'Je continue, puis je répare' }
+    - prompt: "Pour vérifier 10 000 immatriculations contre un parc de 50 000 véhicules, quelle approche est la plus rapide ?"
+      choices:
+        - { text: 'Un tableau associatif indexé par plaque', correct: true }
+        - { text: 'Un `in_array` pour chaque plaque' }
+        - { text: 'Deux boucles imbriquées' }
+    - prompt: "`AVG(km)` sur 4 véhicules, dont un a `km` à `NULL` : sur combien de véhicules porte la moyenne ?"
+      choices:
+        - { text: '3', correct: true }
+        - { text: '4' }
+        - { text: '0' }

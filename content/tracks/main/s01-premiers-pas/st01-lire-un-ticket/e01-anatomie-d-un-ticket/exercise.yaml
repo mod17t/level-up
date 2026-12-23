@@ -1,0 +1,31 @@
+slug: anatomie-d-un-ticket
+title: L'anatomie d'un ticket
+type: quiz
+context: Arène · classement
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [pratiques.lire-un-ticket]
+estimatedMinutes: 4
+why: Pourquoi faut-il poser la question du départage avant de coder, plutôt que choisir une règle soi-même ?
+quiz:
+  questions:
+    - prompt: Dans le ticket ARE-12 ci-contre, lequel de ces éléments est un **critère d'acceptation** ?
+      choices:
+        - { text: 'Les organisateurs veulent voir le classement pendant le tournoi.' }
+        - { text: 'Une victoire rapporte 3 points, un nul 1, une défaite 0.', correct: true }
+        - { text: 'L''export PDF fera l''objet d''un autre ticket.' }
+    - prompt: Qu'est-ce qui est explicitement **hors périmètre** ?
+      choices:
+        - { text: 'Le calcul des points.' }
+        - { text: 'Le tri par points décroissants.' }
+        - { text: 'L''export PDF du classement.', correct: true }
+    - prompt: Que fais-tu de la zone d'ombre « deux équipes à égalité de points » ?
+      choices:
+        - { text: 'Je choisis l''ordre alphabétique, c''est le plus simple.' }
+        - { text: 'Je pose la question au responsable du ticket avant de coder.', correct: true }
+        - { text: 'Je laisse PHP décider, l''ordre importe peu.' }
+    - prompt: Combien de critères d'acceptation vérifiables contient ce ticket (le barème compte pour un) ?
+      choices:
+        - { text: '1' }
+        - { text: '2', correct: true }
+        - { text: '3' }

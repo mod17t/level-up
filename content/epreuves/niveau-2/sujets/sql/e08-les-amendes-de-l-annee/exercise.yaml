@@ -1,0 +1,11 @@
+slug: les-amendes-de-l-annee
+title: 'Les amendes de l''année'
+type: sql
+context: FlottO · amendes
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.left-join, sql.group-by]
+estimatedMinutes: 10
+sql:
+  engine: '8.4'
+  ordered: true

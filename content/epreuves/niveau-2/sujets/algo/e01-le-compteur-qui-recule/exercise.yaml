@@ -1,0 +1,13 @@
+slug: le-compteur-qui-recule
+title: 'Le compteur qui recule'
+type: php
+context: FlottO · kilométrage
+scaffold: free
+aiPolicy: no-ai
+concepts: [php.arrays]
+difficulty: facile
+estimatedMinutes: 10
+timeoutMs: 8000
+php:
+  entry: src/Odometer.php
+  bootstrap: bootstrap.php

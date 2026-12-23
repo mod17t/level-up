@@ -1,0 +1,25 @@
+title: Les transactions
+summary: >
+  Grouper plusieurs écritures en un tout, les annuler proprement quand une étape échoue, vérifier dans la
+  transaction, et emboîter un travail transactionnel dans celui d'un appelant avec un point de sauvegarde.
+ticket:
+  id: FLO-1030
+  text: >
+    Trois véhicules apparaissent « affectés » sans aucune ligne dans l'historique des affectations : l'insertion
+    a échoué après la mise à jour du véhicule, et rien n'a été annulé. L'affectation doit devenir tout ou rien.
+introduces: [sql.transactions]
+objectives:
+  - "Expliquer les quatre propriétés ACID et ce que garantit l'atomicité."
+  - "Écrire une transaction PDO avec rollBack dans le chemin d'erreur."
+  - "Utiliser un point de sauvegarde pour annuler une partie d'une transaction ouverte par l'appelant."
+recap:
+  - "Une transaction : toutes ses écritures, ou aucune."
+  - "Le rollBack se fait dans le chemin d'erreur, avant de relancer l'exception ; sans ERRMODE_EXCEPTION, une erreur passe en silence."
+  - "Une instruction qui échoue n'annule pas la transaction : c'est le code qui décide de tout annuler."
+  - "Les vérifications « lire puis écrire » se font dans la transaction."
+  - "SAVEPOINT, ROLLBACK TO et RELEASE annulent une partie d'une transaction sans toucher au reste."
+checks:
+  - question: "Une transaction insère une ligne, puis une seconde insertion échoue sur une contrainte. Le code attrape l'exception et appelle commit. Qu'est-ce qui est enregistré ?"
+    answer: "La première ligne : l'échec d'une instruction n'annule pas la transaction. Seul un rollBack l'aurait annulée."
+  - question: "Pourquoi un service ne doit-il pas appeler beginTransaction si l'appelant a déjà ouvert une transaction ?"
+    answer: "PDO refuse une seconde transaction ; et un commit du service validerait le travail de l'appelant avant qu'il ait fini. On utilise un point de sauvegarde à la place."

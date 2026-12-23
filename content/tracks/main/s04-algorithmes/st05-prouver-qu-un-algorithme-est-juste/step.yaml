@@ -1,0 +1,27 @@
+title: Prouver qu'un algorithme est juste
+summary: >
+  Les tests montrent qu'un code marche sur les cas essayés ; une preuve montre qu'il marche sur tous. Invariant,
+  terminaison, sortie : trois phrases par boucle. Puis la recherche binaire appliquée à la réponse elle-même.
+ticket:
+  id: VIG-45
+  text: >
+    Chaque nuit, Vigie archive les segments vidéo de la journée sur un nombre fixe de disques, dans l'ordre
+    d'enregistrement. Les disques coûtent cher : l'équipe veut la plus petite capacité de disque qui suffit, et
+    la certitude que le calcul est juste pour toutes les journées, pas seulement pour celles qu'on a testées.
+introduces: [algo.preuve]
+objectives:
+  - "Énoncer l'invariant, la terminaison et la conclusion de sortie d'une boucle."
+  - "Repérer une boucle qui peut tourner sans fin ou rater la réponse, en relisant son invariant."
+  - "Chercher par recherche binaire la plus petite valeur qui rend une condition monotone vraie."
+recap:
+  - "Invariant : vrai avant le premier tour, et gardé vrai par chaque tour."
+  - "Terminaison : une quantité entière positive qui diminue strictement à chaque tour."
+  - "Sortie : invariant + condition d'arrêt donnent le résultat annoncé."
+  - "Une question oui/non monotone (non, non, …, oui, oui) se résout par recherche binaire sur la plage des réponses : O(log(plage)) vérifications."
+checks:
+  - question: "Dans `while ($lo <= $hi)`, pourquoi `hi = mid` (au lieu de `mid - 1`) peut-il faire tourner la boucle sans fin ?"
+    answer: "Quand `lo == hi`, `mid` vaut `lo` : `hi = mid` ne change rien, le nombre de candidats ne diminue plus et la condition reste vraie."
+  - question: "Une boucle passe tous les tests, mais tu ne sais pas dire son invariant. Que te manque-t-il ?"
+    answer: "La raison pour laquelle elle marche : sans invariant, rien ne garantit les cas non testés (bornes, données vides, très grandes valeurs)."
+  - question: "« Avec une capacité `c`, tous les segments tiennent-ils sur les disques ? » Pourquoi peut-on chercher `c` par recherche binaire ?"
+    answer: "La réponse est monotone : si `c` suffit, toute capacité plus grande suffit aussi. Les capacités se rangent en « non, non, …, oui, oui » et l'on cherche le premier « oui »."

@@ -1,0 +1,3 @@
+- Une classe implémente une interface avec `implements` et doit en écrire toutes les méthodes.
+- Une règle invalide ne doit pas plus exister qu'un prix invalide : le constructeur vérifie son paramètre.
+- `Price` refuse lui-même toute valeur négative.

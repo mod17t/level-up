@@ -1,0 +1,25 @@
+slug: stride-sur-le-transfert
+title: STRIDE sur le transfert
+type: quiz
+context: Scène · transfert de billets
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [securite.modelisation-menaces]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Un client transfère un billet déjà scanné à l'entrée, puis le revend. Quelle menace, et quelle protection ?"
+      choices:
+        - { text: "Une altération de l'état métier : refuser (409) le transfert d'un billet utilisé", correct: true }
+        - { text: "Un déni de service : limiter le nombre de transferts par client et par jour, pour qu'aucun ne sature le système" }
+        - { text: "Aucune : le billet appartient au client, il en fait ce qu'il veut" }
+    - prompt: "Pourquoi la menace E (élévation de privilège) vise-t-elle la route de contrôle à l'entrée ?"
+      choices:
+        - { text: "Si n'importe quel client connecté peut scanner, il peut invalider les billets des autres", correct: true }
+        - { text: "Parce que les contrôleurs à l'entrée utilisent des mots de passe faibles" }
+        - { text: "Parce que la route est en POST, et qu'un POST modifie toujours des droits" }
+    - prompt: "Quel est le rôle de la colonne « test » du modèle ?"
+      choices:
+        - { text: "Chaque protection est vérifiée automatiquement et ne peut pas disparaître sans qu'un test échoue", correct: true }
+        - { text: "Elle indique au testeur d'intrusion quelles protections essayer de contourner en priorité lors de son audit annuel" }
+        - { text: "Elle est facultative : elle sert seulement de pense-bête pendant l'atelier" }

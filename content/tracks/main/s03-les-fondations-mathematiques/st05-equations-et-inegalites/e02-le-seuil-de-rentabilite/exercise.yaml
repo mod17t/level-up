@@ -1,0 +1,16 @@
+slug: le-seuil-de-rentabilite
+title: Le seuil de rentabilité
+type: php
+context: Arène · budget
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.equations, maths.nombres]
+estimatedMinutes: 20
+hints:
+  - "Écris l'inégalité « recettes ≥ dépenses » avec n joueurs, puis isole n : par quoi divises-tu ?"
+  - "Que se passe-t-il si ce par quoi tu divises vaut zéro, ou est négatif ? Et s'il n'y a aucun frais fixe ?"
+  - "Pour le prix minimal, l'inconnue n'est plus le nombre de joueurs : laquelle est-ce, et que donne l'inégalité ?"
+why: "Pourquoi la rentabilité ne dépend-elle que de la différence entre le prix et le coût par joueur, et pas du prix seul ?"
+php:
+  entry: src/Rentabilite.php
+  bootstrap: bootstrap.php

@@ -1,0 +1,2 @@
+- Corriger le symptôme cache le bug ; corriger la cause le supprime.
+- Le test de reproduction devient un test de non-régression, livré avec le correctif.

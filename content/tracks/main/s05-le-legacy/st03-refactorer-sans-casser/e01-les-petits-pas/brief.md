@@ -1,0 +1,3 @@
+- Refactorer = changer la structure sans changer le comportement.
+- Des tests d'abord, puis de petits pas, tests à chaque pas.
+- Un bloc commenté appelle une extraction de méthode.

@@ -1,0 +1,42 @@
+slug: reconstituer-le-tri
+title: Reconstituer le tri du classement
+type: parsons
+context: Arène · classement
+scaffold: completion
+aiPolicy: no-ai
+concepts: [legacy.lire-du-code, algo.sorting]
+estimatedMinutes: 6
+hints:
+  - Pour trier par points décroissants avec <=>, quel opérande vient à gauche ?
+  - "Que renvoie <=> quand les deux valeurs sont égales, et comment ?: s'en sert-il ?"
+parsons:
+  language: php
+  lines:
+    - "        usort($rows, function (array $a, array $b): int {"
+    - "            return $b['points'] <=> $a['points']"
+    - "                ?: $b['diff'] <=> $a['diff']"
+    - "                ?: $a['team'] <=> $b['team'];"
+    - "        });"
+    - "        return $rows;"
+  distractors:
+    - "            return $a['points'] <=> $b['points']"
+    - "        sort($rows);"
+  php:
+    entry: src/Ranking.php
+    bootstrap: bootstrap.php
+    before: |
+      <?php
+
+      declare(strict_types=1);
+
+      final class Ranking
+      {
+          /**
+           * @param list<array{team: string, points: int, diff: int}> $rows
+           * @return list<array{team: string, points: int, diff: int}>
+           */
+          public static function sort(array $rows): array
+          {
+    after: |2
+          }
+      }

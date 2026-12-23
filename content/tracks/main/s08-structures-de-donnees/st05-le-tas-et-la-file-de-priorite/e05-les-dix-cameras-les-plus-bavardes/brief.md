@@ -1,0 +1,3 @@
+- Pour garder les k meilleurs d'un flux : un tas de taille k dont la racine est le moins bon des éléments gardés.
+- `SplHeap` s'étend en écrivant `compare($a, $b)` ; la racine est l'élément que `compare` place le plus haut.
+- `<=>` compare deux valeurs et renvoie -1, 0 ou 1 ; `strcmp` compare deux chaînes.

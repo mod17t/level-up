@@ -1,0 +1,3 @@
+- `array_shift` retire le premier élément d'un tableau et renumérote les clés restantes.
+- `SplQueue` : premier entré, premier sorti ; `SplPriorityQueue` : la plus haute priorité d'abord.
+- La complexité d'une boucle est le nombre de tours multiplié par le coût de chaque tour.

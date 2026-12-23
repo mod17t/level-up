@@ -1,0 +1,16 @@
+slug: la-cagnotte-du-tournoi
+title: La cagnotte du tournoi
+type: php
+context: Arène · cagnotte
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.fractions-pourcentages, maths.nombres]
+estimatedMinutes: 25
+hints:
+  - "Par quel nombre une remise de 15 % multiplie-t-elle le prix ? Et deux remises de 15 % à la suite ?"
+  - "À quel moment l'arrondi au centime doit-il avoir lieu : après chaque remise, ou une seule fois ?"
+  - "Après avoir arrondi chaque part vers le bas, combien de centimes manque-t-il, et à qui reviennent-ils ?"
+why: "Pourquoi n'arrondit-on qu'une fois, à la fin, plutôt qu'après chaque remise ?"
+php:
+  entry: src/Cagnotte.php
+  bootstrap: bootstrap.php

@@ -1,0 +1,1 @@
+- 401 : qui es-tu ? 403 : je sais qui tu es, et c'est non. 404 : rien ici. 422 : je comprends, mais c'est invalide.

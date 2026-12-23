@@ -1,0 +1,15 @@
+slug: les-trajets-du-robot
+title: Les trajets du robot
+type: python
+context: Volta · trajets en quartier
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.memoisation, algo.recursion]
+estimatedMinutes: 30
+hints:
+  - "Pour trajets, la récurrence est juste : il ne manque que de retenir les réponses déjà calculées. Quel est l'état ?"
+  - "Pour colis_max, que vaut la réponse depuis un carrefour fermé ou hors du plan, et comment l'écarter quand on prend le maximum des trois suites ?"
+  - "Si le cache était partagé entre deux plans, que renverrait le second appel ?"
+why: "Pourquoi créer le cache à chaque appel de `trajets` plutôt qu'au niveau du module ?"
+python:
+  entry: trajets.py

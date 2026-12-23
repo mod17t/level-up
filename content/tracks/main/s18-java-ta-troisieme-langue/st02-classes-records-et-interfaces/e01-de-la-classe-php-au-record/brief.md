@@ -1,0 +1,3 @@
+- Un record est une classe immuable : constructeur, accesseurs, `equals`, `hashCode` et `toString` écrits par Java.
+- Le constructeur compact valide et peut normaliser les paramètres ; Java affecte les champs ensuite.
+- Les accesseurs portent le nom du composant : `m.frequence()`.

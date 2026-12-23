@@ -1,0 +1,3 @@
+- Une table remplie depuis le départ contient, dans chaque case, le meilleur coût pour y arriver.
+- La remontée part de l'arrivée et cherche une voisine dont la valeur explique celle de la case.
+- Une mise à jour sur place lit des valeurs déjà modifiées pendant le même passage.

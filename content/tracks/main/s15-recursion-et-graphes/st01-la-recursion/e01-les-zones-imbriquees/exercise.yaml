@@ -1,0 +1,35 @@
+slug: les-zones-imbriquees
+title: Les zones imbriquées
+type: quiz
+context: Volta · zones de livraison
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.recursion]
+estimatedMinutes: 9
+quiz:
+  questions:
+    - prompt: "Où est le cas de base de nombre_de_zones ?"
+      choices:
+        - { text: "Une zone sans sous-zone : la boucle ne tourne pas, la fonction renvoie 1 sans se rappeler", correct: true }
+        - { text: "Il n'y en a pas : sans if, la fonction ne peut pas s'arrêter et finit par dépasser la limite de récursion" }
+        - { text: "La ligne return 1 + …, toujours exécutée avant la boucle" }
+    - prompt: "Dans quel ordre plus_profonde affiche-t-elle ses lignes « remonte » pour la ville de l'exemple ?"
+      choices:
+        - { text: "gare, nord, sud, ville", correct: true }
+        - { text: "ville, nord, gare, sud" }
+        - { text: "ville, sud, nord, gare" }
+    - prompt: "Que renvoie chemin_vers(ville, \"port\") ?"
+      choices:
+        - { text: "None : aucun sous-arbre ne contient « port », chaque niveau renvoie None", correct: true }
+        - { text: "[\"ville\"] : le chemin s'arrête à la dernière zone visitée" }
+        - { text: "Une liste vide : aucune zone ne correspond, le chemin est vide" }
+    - prompt: "Pourquoi chemin_vers teste-t-il if trouve is not None plutôt que if trouve ?"
+      choices:
+        - { text: "Pour distinguer « pas trouvé » (None) d'un résultat trouvé, sans dépendre de la vérité d'une liste", correct: true }
+        - { text: "Parce que if trouve lève une exception quand trouve vaut None : on ne peut pas tester la vérité de None" }
+        - { text: "Pour que la fonction soit plus rapide, is not étant plus simple à évaluer" }
+    - prompt: "Une arborescence a 5000 niveaux. Que fait nombre_de_zones sur Python ?"
+      choices:
+        - { text: "Elle lève RecursionError : plus de 1000 appels imbriqués", correct: true }
+        - { text: "Elle renvoie 5000, simplement plus lentement qu'avec 10 niveaux" }
+        - { text: "Elle boucle sans fin, puisqu'elle n'atteint jamais le dernier niveau" }

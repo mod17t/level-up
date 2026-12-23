@@ -1,0 +1,11 @@
+slug: le-podium
+title: Le podium
+type: sql
+context: Arène · tournoi
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.group-by, sql.order-by-limit, sql.left-join]
+estimatedMinutes: 8
+sql:
+  engine: '8.4'
+  ordered: true

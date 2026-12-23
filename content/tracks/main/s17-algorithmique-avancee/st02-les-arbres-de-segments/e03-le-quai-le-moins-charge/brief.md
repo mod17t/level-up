@@ -1,0 +1,4 @@
+- Une mise à jour réécrit la feuille, puis recalcule chaque ancêtre à partir de ses deux enfants.
+- Une requête sur `[g, d)` démarre avec l'élément neutre de l'opération.
+- Deux arbres qui résument les mêmes quais doivent toujours rester d'accord.
+- Une opération refusée ne doit laisser aucune trace.

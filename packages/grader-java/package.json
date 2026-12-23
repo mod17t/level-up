@@ -1,0 +1,22 @@
+{
+  "name": "@level-up/grader-java",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compile du code Java 21 et exécute des tests JUnit 5, test par test, avec délai maximal.",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "runner",
+    "assets",
+    "sandbox"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

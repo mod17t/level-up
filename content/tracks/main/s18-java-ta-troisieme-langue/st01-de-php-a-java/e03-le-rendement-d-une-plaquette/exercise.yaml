@@ -1,0 +1,14 @@
+slug: le-rendement-d-une-plaquette
+title: Le rendement d'une plaquette
+type: java
+context: Silice · rendement
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.bases]
+estimatedMinutes: 25
+hints:
+  - "Calcule à la main ce que vaut chaque étape de l'expression avec 3 bonnes puces sur 4 : quel est le type de chaque résultat intermédiaire ?"
+  - "Avec un million de plaquettes de 3000 puces, le produit tient-il dans un int ?"
+why: "Pourquoi la conversion en `long` doit-elle porter sur un opérande, et pas sur le résultat de la multiplication ?"
+java:
+  entry: src/silice/Rendement.java

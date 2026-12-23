@@ -1,0 +1,24 @@
+slug: une-branche-pour-le-ticket
+title: Une branche pour le ticket
+type: parsons
+context: Arène · poste de travail
+scaffold: completion
+aiPolicy: no-ai
+concepts: [outillage.git-bases]
+estimatedMinutes: 4
+hints:
+  - "Avant de créer la branche, ta copie de main contient-elle les derniers commits de l'équipe ?"
+  - "Parmi les commandes proposées, lesquelles réécrivent ou effacent un travail déjà fait ?"
+why: Pourquoi partir d'un main à jour avant de créer la branche du ticket ?
+parsons:
+  language: shell
+  lines:
+    - git switch main
+    - git pull
+    - git switch -c ARE-12-classement
+    - git add src/Standings.php tests/StandingsTest.php
+    - git commit -m "ARE-12 Calculer le classement d'un tournoi"
+    - git push -u origin ARE-12-classement
+  distractors:
+    - git push --force origin main
+    - git reset --hard origin/main

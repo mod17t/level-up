@@ -1,0 +1,4 @@
+- Une fonction rend plusieurs résultats en écrivant dans les cases dont elle a reçu l'adresse : `*mini = …`.
+- Les indices d'un tableau de n cases vont de 0 à n − 1.
+- `size_t` est non signé : quand n vaut 0, `n - 1` est un nombre énorme, et `i >= 0` est toujours vrai.
+- Une boucle qui copie un tableau dans lui-même peut lire une case déjà écrasée.

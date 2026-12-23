@@ -1,0 +1,22 @@
+title: Lire un ticket
+summary: >
+  Avant d'écrire du code, extraire du ticket le besoin, les critères d'acceptation, le hors périmètre et les
+  questions à poser.
+ticket:
+  id: ARE-12
+  text: >
+    Afficher le classement d'un tournoi : victoire 3 points, nul 1, défaite 0 ; classement par points
+    décroissants. L'export PDF fera l'objet d'un autre ticket.
+introduces: [pratiques.lire-un-ticket]
+objectives:
+  - "Ranger chaque phrase d'un ticket : besoin, critères, hors périmètre, zones d'ombre."
+  - "Repérer ce qu'un ticket ne dit pas et qui changerait le code."
+recap:
+  - "Un critère d'acceptation se vérifie par un test : il passe ou il échoue."
+  - "Le hors périmètre protège ton temps : ce qui est exclu n'est pas à coder."
+  - "Une zone d'ombre se pose en question au métier, avant de coder, jamais en règle inventée."
+checks:
+  - question: "« L'application doit être rapide » est-il un critère d'acceptation ?"
+    answer: "Non : rien ne permet de dire si c'est réussi. « La page s'affiche en moins de 2 secondes pour 500 équipes » en serait un."
+  - question: "Quelles quatre questions aident à trouver les zones d'ombre ?"
+    answer: "Les limites (0, le maximum, juste au-dessus), les répétitions, les états de l'objet, les égalités."

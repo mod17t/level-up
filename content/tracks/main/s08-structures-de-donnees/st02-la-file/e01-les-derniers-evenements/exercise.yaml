@@ -1,0 +1,25 @@
+slug: les-derniers-evenements
+title: Les derniers événements
+type: quiz
+context: Vigie · diagnostic
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.file]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Que coûte l'ancienne version pour chaque nouvel événement, une fois les 1 000 atteints ?"
+      choices:
+        - { text: "O(n) : `array_shift` renumérote les 1 000 clés à chaque événement", correct: true }
+        - { text: "O(1) : on ne retire qu'un seul élément, le plus ancien, à chaque fois" }
+        - { text: "O(log n) : PHP retrouve le premier élément par dichotomie" }
+    - prompt: "Après 1 003 événements, dans quelle case le tampon écrira-t-il le suivant ?"
+      choices:
+        - { text: "La case 3", correct: true }
+        - { text: "La case 1 003" }
+        - { text: "La case 0" }
+    - prompt: "Pourquoi `latest()` commence-t-il à `$this->next` quand le tampon est plein ?"
+      choices:
+        - { text: "C'est la case qui sera écrasée en prochain : elle contient le plus ancien", correct: true }
+        - { text: "Parce que la case 0 reste toujours vide dans un tampon circulaire plein" }
+        - { text: "Par simple convention : commencer à la case 0 donnerait le même ordre" }

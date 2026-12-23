@@ -1,0 +1,14 @@
+slug: les-creneaux-reserves
+title: Les créneaux réservés
+type: php
+context: FlottO · réservations de pool
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.intervals, algo.sorting]
+difficulty: moyen
+pattern: Intervalles (fusion après tri)
+estimatedMinutes: 25
+timeoutMs: 6000
+php:
+  entry: src/Slots.php
+  bootstrap: bootstrap.php

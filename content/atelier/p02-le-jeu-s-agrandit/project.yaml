@@ -1,0 +1,13 @@
+title: Le jeu s'agrandit
+part: A
+build: "Ton jeu gagne des sauvegardes, des scores et des niveaux : des changements qui touchent plusieurs fichiers."
+gesture: "Le plan mode (Maj+Tab), le cycle explorer → planifier → coder → commiter, des prompts avec contexte, contraintes et exemples."
+lasting: Bien décrire, c'est la moitié du résultat. On planifie avant d'agir.
+verifiedOn: '2026-12-03'
+minutes: 120
+checklist:
+  - Le jeu sauvegarde une partie et la recharge au lancement suivant.
+  - Un tableau des meilleurs scores survit à la fermeture du jeu.
+  - "Chaque fonctionnalité a commencé en plan mode : j'ai lu et corrigé le plan avant de l'accepter."
+  - J'ai fait au moins un commit par fonctionnalité, avec un message clair.
+  - "J'ai écrit un prompt avec contexte, contrainte et exemple, et comparé le résultat à un prompt vague."

@@ -1,0 +1,15 @@
+slug: le-simplificateur-de-regles
+title: Le simplificateur de règles
+type: java
+context: Silice · règles de tri
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.types-algebriques, algo.recursion]
+estimatedMinutes: 45
+hints:
+  - "Au moment de réécrire un nœud, que sais-tu déjà de ses sous-règles ?"
+  - "Combien de fois ta méthode s'appelle-t-elle sur la même sous-règle ?"
+  - "Que reste-t-il à faire quand aucune des règles de réécriture ne s'applique au nœud ?"
+why: "Pourquoi suffit-il d'examiner chaque nœud une seule fois, à condition de simplifier d'abord ses sous-règles ?"
+java:
+  entry: src/silice/Regles.java

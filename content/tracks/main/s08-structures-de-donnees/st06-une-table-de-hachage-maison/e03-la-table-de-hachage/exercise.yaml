@@ -1,0 +1,15 @@
+slug: la-table-de-hachage
+title: La table de hachage
+type: php
+context: Vigie · index
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.table-de-hachage, algo.complexite]
+estimatedMinutes: 35
+hints:
+  - "Ta fonction `hash` donne-t-elle les valeurs de l'énoncé, avant même d'écrire la recherche ?"
+  - "Au redimensionnement, pourquoi ne peut-on pas simplement recopier les cases ?"
+why: Pourquoi le redimensionnement, qui coûte O(n), ne rend-il pas l'insertion O(n) en moyenne ?
+php:
+  entry: src/HashMap.php
+  bootstrap: bootstrap.php

@@ -1,0 +1,16 @@
+slug: le-routeur-de-l-api
+title: Le routeur de l'API
+type: php
+context: Scène · API revendeurs
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.api-rest, conception.http]
+estimatedMinutes: 40
+hints:
+  - "Qu'est-ce qui doit être vrai, segment par segment, pour qu'un chemin corresponde à un motif ?"
+  - "Quand deux routes correspondent, où se trouve la première différence entre leurs motifs ? Laquelle est la plus précise ?"
+  - "Pour un 405, quelles routes faut-il regarder : celles de la méthode demandée, ou toutes ?"
+why: Pourquoi le routeur sépare-t-il ce qu'il écrit dans la réponse 500 de ce qu'il écrit dans le journal ?
+php:
+  entry: src/Router.php
+  bootstrap: bootstrap.php

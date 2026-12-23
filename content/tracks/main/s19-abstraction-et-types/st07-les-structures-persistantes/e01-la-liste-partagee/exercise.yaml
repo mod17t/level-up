@@ -1,0 +1,30 @@
+slug: la-liste-partagee
+title: La liste partagée
+type: quiz
+context: Silice · registre
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.structures-persistantes]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Combien de nœuds Suivi existent en tout à la fin de l'exemple ?"
+      choices:
+        - { text: "4 : deux pour lundi, puis un pour mardi et un pour essai", correct: true }
+        - { text: "8 : deux pour lundi, puis trois pour mardi et trois pour essai" }
+        - { text: "3 : les nœuds qui contiennent 3000 et 2900 ont été remplacés par les nouveaux" }
+    - prompt: "Que vaut mardi.suite() == lundi ?"
+      choices:
+        - { text: "true : la suite de mardi est l'objet lundi lui-même, pas une copie", correct: true }
+        - { text: "false : mardi a reçu une copie de lundi, égale mais distincte" }
+        - { text: "false : == compare le contenu, et mardi a un élément de plus" }
+    - prompt: "On veut une version de mardi où 2900 est remplacé par 2800. Combien de nœuds Suivi faut-il créer ?"
+      choices:
+        - { text: "3 : celui de 2800, puis ceux qui le précèdent", correct: true }
+        - { text: "1 : le nœud de 2800, que l'on accroche à la place de l'ancien" }
+        - { text: "2 : le nœud de 2800 et la tête, car le nœud de 3000 n'a pas changé" }
+    - prompt: "On remplace le record Suivi par une classe dont on peut modifier la valeur mhz, puis on change 3000 en 3010 dans lundi. Que voit-on ?"
+      choices:
+        - { text: "mardi et essai changent aussi : ils passent par ce même nœud", correct: true }
+        - { text: "Seul lundi change : mardi et essai sont déjà créés" }
+        - { text: "Rien ne change dans mardi, mais essai est modifié, car il a été créé en dernier" }

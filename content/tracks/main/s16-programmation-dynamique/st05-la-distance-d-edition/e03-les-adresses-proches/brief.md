@@ -1,0 +1,3 @@
+- La distance d'édition vaut au moins l'écart entre les deux longueurs.
+- Une case de la table ne peut pas être plus petite que le minimum de la ligne précédente.
+- Trier des tuples les ordonne par leur premier élément, puis par le suivant en cas d'égalité.

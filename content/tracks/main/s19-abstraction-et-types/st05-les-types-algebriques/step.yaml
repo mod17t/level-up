@@ -1,0 +1,25 @@
+title: Les types algébriques
+summary: >
+  Décrire une donnée comme « ceci et cela » (record) ou « ceci ou cela » (interface scellée), la traiter par
+  filtrage par motif, et laisser le compilateur vérifier qu'aucun cas ne manque.
+ticket:
+  id: SIL-1750
+  text: >
+    Les règles de tri sont des `if` imbriqués dans trois programmes différents. Les commerciaux veulent les
+    lire, l'usine veut les évaluer, le service qualité veut les simplifier. L'équipe veut que la règle devienne
+    une donnée, et que l'oubli d'un cas soit une erreur de compilation.
+introduces: [java.types-algebriques]
+objectives:
+  - "Modéliser une donnée avec des records et une interface scellée, de sorte qu'un état impossible ne s'écrive pas."
+  - "Traiter chaque cas avec un switch à motifs, exhaustif et sans default."
+  - "Écrire une fonction récursive sur un arbre d'expressions, et la démontrer par récurrence structurelle."
+recap:
+  - "Un record est un « et » : il porte tous ses composants. Une interface scellée est un « ou » : une valeur est l'un des cas, et la liste est fermée."
+  - "Un switch sans default sur un type scellé ne compile plus dès qu'un cas est ajouté : c'est ce qu'on veut."
+  - "La récursion suit la forme du type : un cas du type, une branche du code, un cas de la preuve."
+  - "Rendre un état impossible à écrire vaut mieux que le vérifier partout."
+checks:
+  - question: "Pourquoi éviter default dans un switch sur une interface scellée ?"
+    answer: "Le jour où l'on ajoute un cas, default l'avale en silence. Sans lui, le compilateur montre chaque endroit à compléter."
+  - question: "Combien de valeurs a un record de deux boolean ? Et une interface scellée à deux cas, chacun portant un boolean ?"
+    answer: "Le record : 2 × 2 = 4 valeurs. L'interface scellée : 2 + 2 = 4 valeurs. Un « et » multiplie, un « ou » additionne."

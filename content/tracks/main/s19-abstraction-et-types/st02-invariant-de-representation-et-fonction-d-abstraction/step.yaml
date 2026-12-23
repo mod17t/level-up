@@ -1,0 +1,25 @@
+title: Invariant de représentation et fonction d'abstraction
+summary: >
+  Séparer ce qu'un objet représente de la façon dont il le stocke : la fonction d'abstraction, l'invariant de
+  représentation, et la preuve que chaque méthode le garde vrai.
+ticket:
+  id: SIL-1720
+  text: >
+    Le planning du banc stocke ses créneaux réservés dans une liste. Certains jours, deux réservations se
+    chevauchent et une plaquette attend pour rien. Chaque méthode semble juste quand on la lit seule. Il manque
+    la règle que toutes doivent respecter.
+introduces: [conception.invariant-de-representation]
+objectives:
+  - "Écrire l'invariant de représentation d'une classe et une méthode qui le vérifie."
+  - "Dire, avec la fonction d'abstraction, quelle valeur un état interne représente, et en déduire equals et toString."
+  - "Démontrer qu'une classe est juste : le constructeur établit l'invariant, chaque méthode le préserve."
+recap:
+  - "L'invariant de représentation dit quels états internes sont permis ; la fonction d'abstraction dit ce que chacun veut dire."
+  - "Deux états internes différents peuvent représenter la même valeur : equals compare les valeurs, pas les champs."
+  - "La preuve est une récurrence sur les appels : le constructeur est la base, chaque méthode est une hérédité."
+  - "Si un objet modifiable de l'état interne sort de la classe, la preuve ne vaut plus rien."
+checks:
+  - question: "Une classe garde une liste triée. Quelle est la base de la preuve de l'invariant, et quelle est l'hérédité ?"
+    answer: "La base : après le constructeur, la liste est triée. L'hérédité : si elle est triée avant un appel, elle l'est encore après, pour chaque méthode."
+  - question: "Une fraction stocke (2, 4), une autre (1, 2). Doivent-elles être égales ?"
+    answer: "Oui : la fonction d'abstraction leur donne la même valeur, un demi. Il faut soit comparer les valeurs, soit imposer la forme réduite dans l'invariant."

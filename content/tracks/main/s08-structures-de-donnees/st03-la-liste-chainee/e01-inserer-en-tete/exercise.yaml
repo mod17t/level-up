@@ -1,0 +1,25 @@
+slug: inserer-en-tete
+title: Insérer en tête
+type: quiz
+context: Vigie · supervision
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.liste-chainee]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Que se passerait-il si on inversait les deux lignes de `pushFront` (d'abord `$this->head = $node`) ?"
+      choices:
+        - { text: "Le nouveau nœud pointerait vers lui-même et le reste de la liste serait perdu", correct: true }
+        - { text: "Rien : l'ordre de deux affectations n'a pas d'importance ici" }
+        - { text: "Une erreur de type, car `$this->head` n'accepte pas un nœud seul" }
+    - prompt: "Que coûte `at(int $k)`, qui renvoie la k-ième valeur ?"
+      choices:
+        - { text: "O(k) : il faut suivre k liens depuis la tête", correct: true }
+        - { text: "O(1), comme dans un tableau : la valeur est rangée à l'indice k" }
+        - { text: "O(log n) : on coupe la liste en deux jusqu'à trouver la position" }
+    - prompt: "Pour ajouter en fin de liste en O(1), que faut-il de plus ?"
+      choices:
+        - { text: "Une référence vers le dernier nœud, tenue à jour", correct: true }
+        - { text: "Un compteur d'éléments, pour savoir où se trouve la fin" }
+        - { text: "Rien : ajouter en fin de liste est déjà en O(1) sans rien ajouter" }

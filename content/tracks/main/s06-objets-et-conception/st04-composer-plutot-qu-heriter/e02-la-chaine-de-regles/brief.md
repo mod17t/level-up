@@ -1,0 +1,3 @@
+- Un paramètre variadique `Type ...$nom` reçoit un nombre quelconque d'arguments, sous forme de liste.
+- Un objet-valeur ne change pas : chaque règle renvoie un nouveau prix.
+- L'ordre d'application des remises change le résultat.

@@ -1,0 +1,25 @@
+slug: array-filter-garde-les-cles
+title: array_filter garde les clés
+type: predict
+context: Arène · scores
+scaffold: completion
+aiPolicy: no-ai
+concepts: [php.arrays]
+estimatedMinutes: 4
+why: Pourquoi array_filter ne renumérote-t-il pas les clés, et quand faut-il appeler array_values ?
+hints:
+  - Sans fonction de rappel, quelles valeurs array_filter retire-t-il ?
+  - Après le filtrage, quelles clés restent, et la clé 1 en fait-elle partie ?
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $goals = [4, 0, 2, 0, 7];
+      $scoring = array_filter($goals);
+
+      echo count($scoring), PHP_EOL;
+      echo implode(',', array_keys($scoring)), PHP_EOL;
+      echo $scoring[1] ?? 'absent';
+  answers:
+    - "3\n0,2,4\nabsent"

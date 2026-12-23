@@ -1,0 +1,17 @@
+slug: la-capacite-des-disques
+title: La capacité des disques
+type: php
+context: Vigie · archivage de nuit
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.preuve, algo.binary-search]
+estimatedMinutes: 35
+timeoutMs: 10000
+hints:
+  - "Si tu connais une capacité, comment vérifies-tu en un seul passage qu'elle suffit ?"
+  - "Si une capacité suffit, que peux-tu dire d'une capacité plus grande ?"
+  - "Quelle est la plus petite capacité qui a une chance de suffire, et la plus grande dont tu sois sûr ?"
+why: "Pourquoi remplir chaque disque au maximum avant de passer au suivant utilise-t-il le moins de disques possible pour une capacité donnée ?"
+php:
+  entry: src/Archives.php
+  bootstrap: bootstrap.php

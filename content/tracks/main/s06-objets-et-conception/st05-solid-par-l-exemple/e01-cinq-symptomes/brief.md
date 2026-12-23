@@ -1,0 +1,3 @@
+- Chaque principe SOLID a un symptôme typique : le tableau du cours les liste.
+- Un bon commentaire de revue nomme le risque concret et propose une piste.
+- Le nom du principe aide à penser, il ne suffit pas à convaincre.

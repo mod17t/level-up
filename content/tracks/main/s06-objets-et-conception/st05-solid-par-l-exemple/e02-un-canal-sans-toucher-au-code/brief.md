@@ -1,0 +1,3 @@
+- Ouvert-fermé : on ajoute un cas en passant un nouvel objet, sans modifier la classe.
+- Un objet invalide ne doit pas exister : le constructeur vérifie ce qu'il reçoit.
+- `instanceof` teste si une valeur implémente une interface ; `array_keys` liste les clés d'un tableau.

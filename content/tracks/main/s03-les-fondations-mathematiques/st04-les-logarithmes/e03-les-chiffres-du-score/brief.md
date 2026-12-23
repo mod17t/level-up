@@ -1,0 +1,3 @@
+- Un entier n ≥ 1 a ⌊log₁₀ n⌋ + 1 chiffres, et ⌊log₂ n⌋ + 1 chiffres en binaire.
+- log₁₀ compte des divisions par 10, log₂ des divisions par 2.
+- Les fonctions `log` de PHP renvoient des nombres à virgule, approchés.

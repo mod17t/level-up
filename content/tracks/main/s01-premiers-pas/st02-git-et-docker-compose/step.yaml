@@ -1,0 +1,19 @@
+title: Git et Docker Compose
+summary: >
+  Préparer ton poste pour le ticket : une branche dédiée, des commits ciblés, et l'application qui tourne en local
+  avec Docker Compose.
+introduces: [outillage.git-bases, outillage.docker-compose]
+objectives:
+  - "Lire `git status` et choisir précisément ce qui part dans un commit."
+  - "Enchaîner les commandes d'un ticket, de la branche à la publication."
+  - "Lire un `compose.yaml` : services, ports, noms d'hôtes."
+recap:
+  - "`git add` fichier par fichier : un commit ne contient que ce que tu as choisi."
+  - "Une branche par ticket, créée depuis un `main` à jour."
+  - "Dans `8080:80`, le premier nombre est le port de ta machine."
+  - "Entre conteneurs, on s'adresse au service par son nom."
+checks:
+  - question: "Quelle commande retire un fichier de l'index sans perdre sa modification ?"
+    answer: "`git restore --staged fichier`."
+  - question: "Depuis le conteneur `web`, quel nom d'hôte utiliser pour joindre le service `db` ?"
+    answer: "`db` : Compose crée un réseau où chaque service est joignable par son nom."

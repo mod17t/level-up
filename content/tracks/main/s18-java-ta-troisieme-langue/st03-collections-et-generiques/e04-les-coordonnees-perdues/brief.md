@@ -1,0 +1,4 @@
+- `HashSet` et `HashMap` rangent un objet d'après `hashCode()`, puis comparent avec `equals()`.
+- Deux objets égaux doivent avoir le même `hashCode` ; `Objects.hash(a, b)` en calcule un.
+- `equals` reçoit un `Object` ; `@Override` fait vérifier au compilateur que la signature est la bonne.
+- `objet instanceof Puce p` teste le type d'un objet et nomme la variable convertie.

@@ -1,0 +1,29 @@
+title: L'isolation
+summary: >
+  Ce que voient deux transactions qui travaillent en même temps, les quatre anomalies, les niveaux d'isolation,
+  ce que lit et verrouille InnoDB, et les trois façons d'éviter la mise à jour perdue.
+ticket:
+  id: FLO-1040
+  text: >
+    Deux agents saisissent le même relevé kilométrique à quelques secondes d'écart, depuis deux écrans. Le second
+    écrase le premier sans rien dire, et le véhicule repasse « disponible » alors qu'il venait d'être envoyé à
+    l'atelier. Il faut que le second soit prévenu.
+introduces: [sql.isolation]
+objectives:
+  - "Reconnaître les quatre anomalies : lecture sale, lecture non répétable, ligne fantôme, mise à jour perdue."
+  - "Situer les niveaux d'isolation, dont REPEATABLE READ, le niveau par défaut d'InnoDB."
+  - "Éviter la mise à jour perdue par un verrou pessimiste, un verrou optimiste ou une écriture atomique."
+  - "Distinguer la lecture sans verrou (MVCC) de la lecture verrouillante, qui verrouille aussi des intervalles en REPEATABLE READ."
+recap:
+  - "Lecture sale, non répétable, fantôme : ce qu'une transaction voit des autres. Mise à jour perdue : ce qu'elle écrase."
+  - "READ UNCOMMITTED < READ COMMITTED < REPEATABLE READ (InnoDB) < SERIALIZABLE : moins d'anomalies, plus d'attente."
+  - "SELECT … FOR UPDATE verrouille la ligne jusqu'au commit : l'autre attend."
+  - "Verrou optimiste : UPDATE … WHERE id = ? AND version = ? ; zéro ligne touchée veut dire conflit."
+  - "Quand le calcul tient dans le SQL, une écriture atomique (SET qty = qty - 1 WHERE qty > 0) évite toute lecture préalable."
+checks:
+  - question: "Pourquoi REPEATABLE READ ne protège-t-il pas de la mise à jour perdue ?"
+    answer: "Chaque transaction lit sa photo, calcule, puis écrit ; rien n'empêche la seconde d'écrire une valeur calculée sur une photo périmée. Il faut un verrou ou une condition sur la version."
+  - question: "Après un conflit détecté par la version, que faire ?"
+    answer: "Recharger la ligne et réappliquer la modification (quelques essais au plus), ou prévenir l'utilisateur que la donnée a changé."
+  - question: "Pourquoi un SELECT … FOR UPDATE qui ne trouve aucune ligne peut-il quand même bloquer une autre transaction ?"
+    answer: "En REPEATABLE READ, InnoDB verrouille l'intervalle de l'index où la ligne se trouverait : personne ne peut y insérer avant le commit. Si deux transactions font cela puis insèrent toutes deux, elles s'interbloquent."

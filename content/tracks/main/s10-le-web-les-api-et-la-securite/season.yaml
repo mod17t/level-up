@@ -1,0 +1,22 @@
+number: 10
+title: Le Web, les API et la sécurité
+app: Scène
+ticket: Un client peut voir les billets d'un autre
+level: 3
+summary: >
+  Retour chez Scène, la billetterie de la saison 6, qui ouvre son API aux revendeurs et à son application mobile.
+  Une faille vient d'être signalée : en changeant un nombre dans l'URL, un client voit les billets d'un autre. Tu
+  apprends ce qui circule vraiment sur le réseau, à concevoir une API propre, à stocker des mots de passe et tenir
+  des sessions, à vérifier des jetons et un flux OAuth2, à fermer les failles du Web, et à chercher les menaces
+  avant qu'un attaquant ne les trouve.
+claudeMoment: >
+  Une fois le ticket de la saison terminé, demande à Claude une revue de sécurité de ton code, sans lui dire ce que
+  tu as corrigé. Compare sa liste à ton modèle de menaces : qu'a-t-il vu que tu avais manqué, et qu'a-t-il signalé
+  à tort ? Vérifie chacune de ses remarques par un test avant de l'accepter.
+objectives:
+  - "Lire et produire des messages HTTP, avec les bonnes méthodes, les bons statuts et les bons en-têtes."
+  - "Concevoir une API REST : ressources, erreurs structurées, pagination, écritures rejouables."
+  - "Stocker et vérifier des mots de passe, et tenir une session sans fixation ni fuite."
+  - "Vérifier un JWT et un échange OAuth2 avec PKCE, sans oublier aucun contrôle."
+  - "Fermer le contrôle d'accès cassé, la XSS, la CSRF et la SSRF, et modéliser les menaces d'une fonctionnalité."
+prerequisites: "Les saisons 1 à 9, en particulier les objets et l'injection de dépendances (saison 6), l'injection SQL (saison 2) et les tests de reproduction (saison 9)."

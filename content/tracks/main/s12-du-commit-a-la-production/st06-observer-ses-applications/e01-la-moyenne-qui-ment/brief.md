@@ -1,0 +1,2 @@
+- La moyenne cache les lenteurs ; le p95 est la durée sous laquelle passent 95 % des requêtes.
+- Un identifiant de requête dans chaque ligne.

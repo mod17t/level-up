@@ -1,0 +1,15 @@
+slug: le-chargement-optimal
+title: Le chargement optimal
+type: python
+context: Volta · chargement des soutes
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.sac-a-dos]
+estimatedMinutes: 35
+hints:
+  - "Remonte la table du dernier colis au premier : qu'est-ce qui montre qu'un colis était nécessaire pour atteindre la valeur de la case ?"
+  - "Pour remplir exactement, qu'est-ce qui distingue une capacité atteignable d'une capacité qui ne l'est pas, dès la ligne sans aucun colis ?"
+  - "Comment représenter une valeur impossible pour qu'elle perde toujours face à une valeur réelle dans un maximum ?"
+why: "Pourquoi suffit-il de changer la première ligne de la table pour passer au chargement exact ?"
+python:
+  entry: chargement.py

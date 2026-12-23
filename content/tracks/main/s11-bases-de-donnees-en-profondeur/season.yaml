@@ -1,0 +1,21 @@
+number: 11
+title: Bases de données en profondeur
+app: FlottO
+ticket: Le tableau de bord des coûts
+level: 3
+summary: >
+  FlottO a grandi : 40 000 véhicules, des millions de relevés, et des pages qui mettent dix secondes. Tu
+  descends sous la requête : comment un index trouve une ligne, ce que dit un EXPLAIN, ce que coûte une boucle
+  de requêtes en PHP, comment une transaction protège plusieurs écritures, ce qui se passe quand deux utilisateurs
+  écrivent en même temps, les fonctions de fenêtrage, et la modélisation qui évite tout cela en amont.
+claudeMoment: >
+  Donne à Claude la requête du ticket de la saison et le schéma, sans ta solution, et demande-lui l'index à
+  créer et pourquoi. Vérifie son raisonnement avec la règle du préfixe : utilise-t-il les colonnes dans le bon
+  ordre ? Propose-t-il un index couvrant, et est-ce justifié ?
+objectives:
+  - "Choisir un index composite à partir des requêtes, avec la règle du préfixe."
+  - "Lire un EXPLAIN et repérer un parcours complet, un tri externe, un N+1."
+  - "Écrire des transactions PDO correctes, avec rollBack dans le chemin d'erreur."
+  - "Éviter la mise à jour perdue avec un verrou optimiste ou pessimiste."
+  - "Écrire des requêtes avec fonctions de fenêtrage, et modéliser un schéma normalisé."
+prerequisites: "Les saisons 2 (SQL), 4 (complexité), 6 (injection de dépendances) et 10 (API)."

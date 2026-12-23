@@ -1,0 +1,2 @@
+- Ajouter : à la fin, puis échanger avec le parent tant qu'il est plus grand.
+- Retirer le minimum : le dernier élément prend la place de la racine, puis descend vers le plus petit enfant.

@@ -1,0 +1,27 @@
+title: Classes et dataclasses
+summary: >
+  Écrire des classes Python (self, attributs, propriétés, méthodes spéciales), laisser les dataclasses générer
+  le constructeur, l'affichage et l'égalité, et protéger les invariants dès la construction.
+ticket:
+  id: VOL-1240
+  text: >
+    Les colis et les robots circulent dans le code sous forme de dicts : une faute de frappe dans une clé, un
+    poids négatif ou un robot ajouté deux fois ne sont découverts qu'au moment de la livraison. L'équipe veut
+    des objets qui refusent les données invalides dès leur création, et une flotte qui se manipule comme une
+    collection Python.
+introduces: [python.classes]
+objectives:
+  - "Écrire une classe avec attributs d'instance, propriétés et méthodes spéciales."
+  - "Utiliser les dataclasses (frozen, order, field, __post_init__) pour des objets de valeur sûrs."
+  - "Faire d'une classe une collection Python (len, in, for, [])."
+recap:
+  - "self est explicite ; un attribut modifiable déclaré dans la classe est partagé par toutes les instances."
+  - "@dataclass génère __init__, __repr__ et __eq__ ; order=True la comparaison ; frozen=True l'immuabilité."
+  - "__post_init__ vérifie les invariants juste après la construction ; on lève ValueError pour une donnée invalide."
+  - "field(default_factory=list) pour une valeur par défaut modifiable ; dataclasses.replace pour une copie modifiée."
+  - "__len__, __iter__, __contains__ et __getitem__ font d'une classe une collection."
+checks:
+  - question: "Que se passe-t-il si on modifie un champ d'une dataclass frozen=True ?"
+    answer: "Python lève FrozenInstanceError : on crée une copie modifiée avec dataclasses.replace."
+  - question: "Sans __eq__, que teste robot_a == robot_b pour une classe ordinaire ?"
+    answer: "L'identité : vrai seulement si c'est le même objet. Une dataclass compare les champs."

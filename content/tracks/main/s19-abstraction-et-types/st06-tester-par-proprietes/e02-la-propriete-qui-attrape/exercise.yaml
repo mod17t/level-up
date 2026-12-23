@@ -1,0 +1,60 @@
+slug: la-propriete-qui-attrape
+title: La propriété qui attrape
+type: quiz
+context: Silice · outils de test
+scaffold: completion
+aiPolicy: no-ai
+concepts: [tests.par-proprietes, maths.logique]
+estimatedMinutes: 14
+hints:
+  - "Prends une petite entrée et écris ce que renvoie la version boguée : la phrase proposée est-elle vraie de ce résultat ?"
+  - "Combien des mille essais tombent exactement sur le cas qui casse ?"
+quiz:
+  questions:
+    - prompt: "Un tri range bien les mesures, mais ne garde qu'un exemplaire de chaque valeur. Quelle propriété l'attrape ?"
+      choices:
+        - { text: "Chaque valeur apparaît autant de fois dans le résultat que dans la liste reçue", correct: true }
+        - { text: "Chaque valeur du résultat est au moins égale à celle qui la précède" }
+        - { text: "Trier le résultat une seconde fois ne change plus rien, quelle que soit la liste reçue" }
+        - { text: "Le résultat n'est jamais plus long que la liste reçue" }
+    - prompt: "Un tri renvoie une copie de la liste reçue, sans rien ranger. Quelle propriété l'attrape ?"
+      choices:
+        - { text: "Chaque valeur du résultat est au moins égale à celle qui la précède", correct: true }
+        - { text: "Le résultat a autant d'éléments que la liste reçue" }
+        - { text: "Trier deux fois donne la même liste que trier une seule fois" }
+        - { text: "Chaque valeur apparaît autant de fois dans le résultat que dans la liste" }
+    - prompt: "arrondir doit donner le premier multiple de 50 qui n'est pas plus petit que x. Quelle propriété attrape cette version ?"
+      code:
+        language: java
+        source: |
+          static int arrondir(int x) {          // x est positif ou nul
+              return (x / 50 + 1) * 50;
+          }
+      choices:
+        - { text: "arrondir(arrondir(x)) est égal à arrondir(x)", correct: true }
+        - { text: "arrondir(x) est un multiple de 50" }
+        - { text: "arrondir(x) n'est jamais plus petit que x" }
+        - { text: "Si x ne dépasse pas y, arrondir(x) ne dépasse pas arrondir(y)" }
+    - prompt: "La recherche de la puce la plus efficace a été réécrite pour aller cent fois plus vite. L'ancienne version est lente, mais sûre. Quelle propriété contrôle le mieux la nouvelle ?"
+      choices:
+        - { text: "Sur le même lot, elle répond comme l'ancienne", correct: true }
+        - { text: "La puce qu'elle renvoie fait toujours partie du lot" }
+        - { text: "Sur un même lot, elle renvoie deux fois de suite la même puce" }
+        - { text: "Elle répond en moins de temps que l'ancienne, sur tous les lots tirés au hasard" }
+    - prompt: "Une règle doit accepter les puces d'au moins 3000 MHz. Elle est écrite avec > au lieu de >=, et 1000 fréquences tirées de 1 à 10 000 passent toutes. Que changer d'abord ?"
+      choices:
+        - { text: "Le générateur, pour qu'il tire souvent le seuil exact et ses deux voisins", correct: true }
+        - { text: "Le nombre d'essais, porté à 2000 pour être certain de tomber sur 3000" }
+        - { text: "La graine, à changer à chaque exécution pour voir d'autres nombres" }
+        - { text: "La propriété, qui est fausse puisqu'elle n'a rien trouvé" }
+    - prompt: "Un test utilise new Random() sans graine et n'affiche rien. Il a échoué une fois cette nuit, puis plus jamais. Quel est le problème ?"
+      choices:
+        - { text: "On ne peut pas rejouer l'échec : ni la graine ni l'entrée n'ont été gardées", correct: true }
+        - { text: "Aucun : puisqu'il passe maintenant à chaque fois, le bogue a disparu" }
+        - { text: "Le test est faux : un test juste ne peut pas échouer une seule fois" }
+    - prompt: "Une propriété passe sur 10 000 entrées tirées au hasard. Que sait-on ?"
+      choices:
+        - { text: "Qu'aucune de ces entrées n'est un contre-exemple", correct: true }
+        - { text: "Que la propriété est vraie pour toutes les entrées" }
+        - { text: "Que la propriété est vraie pour les entrées de cette taille, mais peut-être pas au-delà" }
+        - { text: "Que le code n'a plus de bogue, à une chance sur 10 000 près" }

@@ -1,0 +1,50 @@
+slug: le-bilan-de-la-saison-16
+title: Le bilan de la saison 16
+type: quiz
+context: Volta · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.memoisation, algo.tabulation, algo.sac-a-dos, algo.sous-sequences, algo.distance-edition, algo.glouton]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Une fonction récursive juste devient très lente dès que l'entrée grandit un peu. Que vérifier en premier ?"
+      choices:
+        - { text: "Si les mêmes sous-problèmes reviennent dans l'arbre d'appels : il faut alors mémoïser", correct: true }
+        - { text: "Si Python est assez récent pour optimiser les appels récursifs, comme le font d'autres langages" }
+        - { text: "Si l'ordinateur a assez de mémoire pour garder tous les appels en cours" }
+    - prompt: "Une version mémoïsée échoue sur une route de 2000 bornes avec une erreur de pile. Que faire ?"
+      choices:
+        - { text: "Tabuler : remplir la même table avec des boucles, dans l'ordre des dépendances", correct: true }
+        - { text: "Remplacer @cache par un dict explicite, sans autre changement : la pile ne sert alors plus" }
+        - { text: "Augmenter la capacité du cache" }
+    - prompt: "Une table remplie avec des boucles donne des résultats faux sans aucune erreur. Cause la plus probable ?"
+      choices:
+        - { text: "L'ordre de remplissage : une case lit une voisine pas encore calculée", correct: true }
+        - { text: "La table est trop grande : Python tronque les lignes trop longues" }
+        - { text: "Les valeurs ne sont pas hachables, la table mélange les cases" }
+    - prompt: "Un sac à dos sur une seule ligne compte certains colis plusieurs fois. Pourquoi ?"
+      choices:
+        - { text: "Les capacités sont parcourues dans l'ordre croissant : la case lue contient déjà ce colis", correct: true }
+        - { text: "La ligne a une case de trop en fin de tableau, qui ajoute un colis fantôme à chaque passage" }
+        - { text: "Le maximum devrait être un minimum : on garde trop de colis" }
+    - prompt: "Deux tournées : quel est le plus long parcours commun, dans le même ordre, pas forcément d'affilée ?"
+      choices:
+        - { text: "La plus longue sous-séquence commune", correct: true }
+        - { text: "La plus longue portion commune" }
+        - { text: "La distance d'édition" }
+    - prompt: "Comparer une saisie à 50 000 adresses en ne gardant que celles à distance 2 au plus. Quelle accélération est sûre ?"
+      choices:
+        - { text: "Écarter d'emblée les longueurs trop différentes, et arrêter une table dès qu'une ligne entière dépasse 2", correct: true }
+        - { text: "Ne comparer que les deux premiers caractères de chaque adresse, qui suffisent à écarter les plus éloignées" }
+        - { text: "Calculer la distance pour une adresse sur deux, puis compléter" }
+    - prompt: "Garder le plus grand nombre de missions qui ne se chevauchent pas. Quelle méthode ?"
+      choices:
+        - { text: "Trier par heure de fin et prendre chaque mission compatible : un glouton prouvé optimal", correct: true }
+        - { text: "Trier par heure de début et prendre chaque mission compatible" }
+        - { text: "Essayer tous les sous-ensembles de missions et garder le plus grand : seule méthode sûre d'avoir l'optimum" }
+    - prompt: "Même question, mais chaque mission a une valeur et l'on veut la plus grande valeur totale ?"
+      choices:
+        - { text: "Trier par fin, puis une table : sans la mission, ou avec elle et le meilleur de ce qui finit avant son début", correct: true }
+        - { text: "Le même glouton, mais en triant les missions par valeur décroissante au lieu de les trier par heure de fin" }
+        - { text: "Le même glouton par heure de fin, qui reste optimal" }

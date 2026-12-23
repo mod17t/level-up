@@ -1,0 +1,3 @@
+- ⌈log₂ n⌉ tours pour n équipes : le tableau compte 2 puissance ce nombre de places.
+- 2ᵏ = n équivaut à k = log₂ n, et chaque tour divise par 2 le nombre d'équipes.
+- Vérifie le premier tour, le deuxième et la finale sur l'exemple avant de généraliser.

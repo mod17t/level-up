@@ -1,0 +1,3 @@
+- Ordre d'écriture : `SELECT`, `FROM`, `JOIN … ON`, `WHERE`, `ORDER BY`, `LIMIT`.
+- Une jointure sans `ON` ne s'exécute pas dans cet exercice ; une condition impossible ne renvoie rien.
+- Les alias doivent être déclarés dans `FROM` ou `JOIN` avant d'être utilisés.

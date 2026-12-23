@@ -1,0 +1,52 @@
+slug: le-tableau-des-erreurs
+title: Le tableau des erreurs
+type: quiz
+context: Vigie · tableau de bord
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.explain, sql.index]
+estimatedMinutes: 20
+quiz:
+  questions:
+    - prompt: Pourquoi `idx_created` n'apparaît-il même pas dans `possible_keys` ?
+      choices:
+        - { text: "La condition applique une fonction à la colonne : l'index trie les valeurs brutes de created_at, pas leur année", correct: true }
+        - { text: "MySQL n'utilise qu'un seul index par table, et il a déjà choisi idx_project : les autres ne sont même pas listés" }
+        - { text: "Un index sur une colonne de date ne sert jamais à filtrer" }
+        - { text: "La table est trop grande pour que l'index tienne en mémoire" }
+    - prompt: Que disent ensemble `rows = 1 840 000` et `filtered = 1.00` ?
+      choices:
+        - { text: "MySQL estime lire 1 840 000 lignes via l'index, et n'en garder qu'environ 1 % (18 400) après les autres conditions", correct: true }
+        - { text: "MySQL lira 1 840 000 lignes, dont une seule correspond aux conditions : filtered = 1.00 compte les lignes gardées" }
+        - { text: "MySQL lira toute la table, car rows dépasse le nombre de lignes que l'index peut renvoyer à lui seul" }
+        - { text: "L'index idx_project filtre 99 % des lignes de la table avant la lecture" }
+    - prompt: Quelle réécriture de la condition sur l'année est équivalente **et** permet un parcours d'index par plage ?
+      choices:
+        - { text: "created_at >= '2027-01-01' AND created_at < '2028-01-01'", correct: true }
+        - { text: "created_at BETWEEN '2027-01-01' AND '2027-12-31'" }
+        - { text: "DATE(created_at) BETWEEN '2027-01-01' AND '2027-12-31'" }
+        - { text: "created_at LIKE '2027%'" }
+    - prompt: Avec la condition réécrite, quels index permettent de ne lire que les lignes utiles (projet 42, niveau error, année 2027) ? Coche toutes les bonnes réponses.
+      choices:
+        - { text: "(project_id, level, created_at)", correct: true }
+        - { text: "(level, project_id, created_at)", correct: true }
+        - { text: "(created_at, project_id, level)" }
+        - { text: "(project_id, created_at, level)" }
+        - { text: "Trois index séparés : (project_id), (level), (created_at)" }
+    - prompt: "On crée `(project_id, level, created_at, service)`. Le nouveau plan : `type = range`, `rows = 9 200`, Extra « Using where; Using index; Using temporary; Using filesort ». Que penser de la fin de la ligne Extra ?"
+      choices:
+        - { text: "Le tri porte sur un nombre calculé après le regroupement : aucun index ne peut l'éviter, et sur 9 200 lignes il ne coûte presque rien", correct: true }
+        - { text: "Il faut encore un index sur la colonne errors pour supprimer ce tri, puis relancer EXPLAIN pour vérifier qu'il a disparu" }
+        - { text: "Using temporary signifie que la table events est recopiée en entier sur le disque" }
+        - { text: "L'index n'est finalement pas utilisé, MySQL ayant préféré un parcours trié" }
+    - prompt: Que signifie « Using index » dans ce nouveau plan ?
+      choices:
+        - { text: "Toutes les colonnes nécessaires sont dans l'index : MySQL ne lit pas les lignes de la table", correct: true }
+        - { text: "MySQL a trié le résultat avec l'index, sans table temporaire ni tri supplémentaire après la lecture" }
+        - { text: "MySQL utilise un index pour filtrer, sans plus de précision" }
+    - prompt: Avant de fermer le ticket, comment vérifier le gain réel plutôt qu'une estimation ?
+      choices:
+        - { text: "EXPLAIN ANALYZE, qui exécute la requête et mesure chaque étape", correct: true }
+        - { text: "EXPLAIN FORMAT=JSON, qui donne le temps exact" }
+        - { text: "SHOW INDEX FROM events" }
+        - { text: "Relancer EXPLAIN jusqu'à obtenir un plan plus court" }

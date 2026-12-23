@@ -1,0 +1,14 @@
+title: "Ton agent Claude de A à Z"
+part: A
+build: "Un petit agent en ligne de commande, écrit par toi avec la Messages API ou l'Agent SDK, qui lit ton projet et lance ses tests."
+gesture: "Messages API, appel d'outils (tool use), boucle agentique, mise en cache du prompt (prompt caching), Agent SDK. Nécessite ta propre clé d'API, payante."
+lasting: "La boucle agentique vue de l'intérieur : un modèle, des outils, une boucle et un critère d'arrêt."
+verifiedOn: '2026-12-03'
+minutes: 240
+optional: true
+checklist:
+  - "Ma clé d'API est dans une variable d'environnement, jamais dans le code, jamais commitée, jamais collée dans Level Up."
+  - "L'agent appelle au moins deux outils que j'ai écrits, et la boucle s'arrête d'elle-même (réponse finale ou nombre de tours maximal)."
+  - "J'affiche les tokens consommés et le coût estimé de chaque exécution."
+  - "J'ai mesuré l'effet de la mise en cache du prompt sur un deuxième appel identique."
+  - "J'ai comparé mon agent à Claude Code sur la même tâche et noté ce qui lui manque."

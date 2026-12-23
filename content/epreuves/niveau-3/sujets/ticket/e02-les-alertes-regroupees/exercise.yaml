@@ -1,0 +1,12 @@
+slug: les-alertes-regroupees
+title: 'Les alertes regroupées'
+type: php
+context: Vigie · supervision
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [pratiques.lire-un-ticket, php.immuabilite, algo.sorting]
+estimatedMinutes: 50
+timeoutMs: 8000
+php:
+  entry: src/Incidents.php
+  bootstrap: bootstrap.php

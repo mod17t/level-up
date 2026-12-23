@@ -1,0 +1,25 @@
+title: Les fonctions d'ordre supérieur
+summary: >
+  Des fonctions qui reçoivent ou renvoient des fonctions : écrire soi-même map, filter et reduce, composer,
+  fixer des paramètres, et raisonner sur les lois qui permettent de réécrire sans rien casser.
+ticket:
+  id: SIL-1740
+  text: >
+    Les mesures du banc passent par des corrections : étalonnage, dérive de température, arrondi. Chaque ligne de
+    production a recopié la même boucle avec ses propres corrections au milieu. L'équipe veut écrire la boucle une
+    fois, et combiner les corrections.
+introduces: [java.fonctions-ordre-superieur]
+objectives:
+  - "Écrire une méthode générique qui reçoit une fonction, et une méthode qui en renvoie une."
+  - "Exprimer un calcul sur une liste par une réduction, en choisissant l'élément de départ."
+  - "Utiliser une loi (composition, associativité) pour réécrire un calcul, et reconnaître quand elle ne s'applique pas."
+recap:
+  - "Une fonction est une valeur : on la range dans une variable, on la passe, on la renvoie."
+  - "Une réduction part d'un élément de départ et absorbe les éléments un à un ; map et filter sont des réductions."
+  - "f.andThen(g) applique f puis g ; f.compose(g) applique g puis f."
+  - "Deux map à la suite valent un seul map de la composée, à condition que les fonctions n'aient pas d'effet de bord."
+checks:
+  - question: "Quel élément de départ choisir pour réduire une liste avec la multiplication, et pourquoi ?"
+    answer: "1 : multiplier par 1 ne change rien, et c'est le bon résultat pour une liste vide. Avec 0, tout vaudrait 0."
+  - question: "Pourquoi une réduction en parallèle exige-t-elle une opération associative ?"
+    answer: "Les morceaux sont réduits séparément puis réunis : le résultat ne doit pas dépendre de la place des parenthèses."

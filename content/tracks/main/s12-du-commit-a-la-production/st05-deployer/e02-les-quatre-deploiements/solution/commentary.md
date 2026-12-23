@@ -1,0 +1,4 @@
+- L'ajout ne gêne aucune version ; l'écriture double garde les deux colonnes à jour.
+- La recopie vient après l'écriture double : sinon, les lignes écrites entre-temps manqueraient.
+- La lecture bascule une fois les données complètes ; la suppression attend que plus rien ne lise l'ancienne.
+- Avant d'arrêter d'écrire `driver_id`, on la rend facultative : sinon chaque insertion sans elle serait refusée.

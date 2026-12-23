@@ -1,0 +1,41 @@
+{
+  "hash": "a9decb02ef492202",
+  "results": {
+    "1-base": {
+      "columns": [
+        "plate",
+        "total_cents"
+      ],
+      "rows": [
+        [
+          "PL-404-AA",
+          "16440"
+        ],
+        [
+          "MK-210-BB",
+          "10420"
+        ],
+        [
+          "JN-777-CC",
+          "5000"
+        ]
+      ]
+    },
+    "2-egalites": {
+      "columns": [
+        "plate",
+        "total_cents"
+      ],
+      "rows": [
+        [
+          "BC-500-RR",
+          "5000"
+        ],
+        [
+          "ZT-500-QQ",
+          "5000"
+        ]
+      ]
+    }
+  }
+}

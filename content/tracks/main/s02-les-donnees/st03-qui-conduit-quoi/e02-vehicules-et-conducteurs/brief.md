@@ -1,0 +1,3 @@
+- Une jointure relie deux tables par une colonne commune : repère-la dans le schéma avant d'écrire.
+- Une jointure interne écarte d'elle-même les lignes sans correspondance : relis le ticket pour savoir si c'est voulu.
+- Plusieurs critères de tri : nom, prénom, puis immatriculation.

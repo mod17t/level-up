@@ -1,0 +1,2 @@
+- Chaque nœud connaît le suivant ; modifier `next` change la structure de la liste.
+- Une variable qui contient un objet en est une poignée : deux variables peuvent désigner le même nœud.

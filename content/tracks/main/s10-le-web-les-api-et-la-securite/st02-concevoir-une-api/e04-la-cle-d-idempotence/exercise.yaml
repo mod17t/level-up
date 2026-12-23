@@ -1,0 +1,16 @@
+slug: la-cle-d-idempotence
+title: La clé d'idempotence
+type: php
+context: Scène · API revendeurs
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.api-rest, conception.injection]
+estimatedMinutes: 35
+hints:
+  - "Que faut-il garder, pour chaque client et chaque clé, pour pouvoir rejouer et pour détecter un corps différent ?"
+  - "Deux corps qui ne diffèrent que par l'ordre de leurs clés sont le même corps. Comment les ramener à une même forme avant de calculer l'empreinte ?"
+  - "Faut-il garder la réponse quand l'opération a échoué ? Le client doit-il pouvoir réessayer ?"
+why: Pourquoi ne garde-t-on pas la réponse quand l'opération lève une exception ou renvoie une erreur 5xx ?
+php:
+  entry: src/IdempotencyGuard.php
+  bootstrap: bootstrap.php

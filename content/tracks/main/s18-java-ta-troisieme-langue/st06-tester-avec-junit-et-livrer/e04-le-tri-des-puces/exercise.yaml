@@ -1,0 +1,13 @@
+slug: le-tri-des-puces
+title: Le tri des puces
+type: java
+context: Silice · tri des puces
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [java.tests, java.collections, java.exceptions, java.streams, algo.sorting]
+estimatedMinutes: 90
+difficulty: moyen
+timeoutMs: 8000
+why: Pourquoi le tri refuse-t-il de conclure au-delà de 10 % de lignes invalides, au lieu de trier simplement les lignes lisibles ?
+java:
+  entry: src/silice/TriDesPuces.java

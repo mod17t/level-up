@@ -1,0 +1,3 @@
+- `assertEquals(attendu, obtenu)` : l'attendu d'abord ; entre deux `double`, une tolérance en troisième argument.
+- `assertThrows(Type.class, () -> appel)` vérifie l'exception et la renvoie.
+- `@ParameterizedTest` avec `@CsvSource` exécute le test une fois par ligne.

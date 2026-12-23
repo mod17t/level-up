@@ -1,0 +1,25 @@
+title: Le backtracking
+summary: >
+  Explorer toutes les solutions en les construisant un choix à la fois : choisir, explorer, annuler, et élaguer
+  les branches qui ne peuvent pas aboutir.
+ticket:
+  id: VOL-1320
+  text: >
+    Chaque soir, un opérateur cherche à la main comment remplir les soutes des robots et comment répartir les
+    créneaux de recharge, en essayant des combinaisons dans un tableur. Volta veut des outils qui explorent
+    toutes les possibilités, sans en oublier ni en compter deux fois.
+introduces: [algo.backtracking]
+objectives:
+  - "Écrire un backtracking avec un état partiel, des choix, un arrêt, et l'annulation de chaque choix."
+  - "Distinguer combinaisons et permutations, et produire chaque solution une seule fois."
+  - "Élaguer les branches sans issue en vérifiant les contraintes dès chaque choix."
+recap:
+  - "Choisir (append), explorer (appel récursif), annuler (pop) : l'état revient à ce qu'il était avant le choix."
+  - "Enregistrer une copie de la solution (list(choix)) : la liste partagée va encore changer."
+  - "Combinaisons : ne proposer que les éléments suivants (j + 1) ; permutations : tous les éléments restants."
+  - "Élaguer : abandonner une branche dès qu'une contrainte est violée, pas une fois la solution complète."
+checks:
+  - question: "Toutes les solutions enregistrées sont des listes vides. Quelle est l'erreur probable ?"
+    answer: "On a enregistré la liste partagée elle-même, et non une copie : après les pop, elle est vide."
+  - question: "Les combinaisons de poids apparaissent plusieurs fois dans des ordres différents. Pourquoi ?"
+    answer: "Chaque appel repart du début de la liste au lieu de ne proposer que les éléments suivants : on produit des permutations."

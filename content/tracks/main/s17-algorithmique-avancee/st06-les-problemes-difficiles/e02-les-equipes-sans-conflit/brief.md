@@ -1,0 +1,3 @@
+- Un certificat se vérifie en temps polynomial ; il peut être mal formé (doublons, valeurs hors limites).
+- Une réduction transforme l'instance, appelle l'autre algorithme, puis transforme sa réponse.
+- Un ensemble indépendant ne contient aucune paire de sommets reliés.

@@ -1,0 +1,3 @@
+- Un agrandissement recopie tous les éléments présents.
+- Incrémenter un compteur binaire, c'est remettre à 0 les 1 de poids faible, puis mettre à 1 le premier 0.
+- La pile ne garde que les indices qui attendent encore un relevé plus haut.

@@ -1,0 +1,45 @@
+slug: le-bilan-de-la-saison-12
+title: Le bilan de la saison 12
+type: quiz
+context: FlottO · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [devops.terminal, devops.conteneurs, devops.compose, devops.integration-continue, devops.deploiement, devops.observabilite]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "La sauvegarde nocturne « réussit » mais produit des fichiers vides. Le script contient mysqldump | gzip > f. Quelle ligne manque ?"
+      choices:
+        - { text: "set -o pipefail (dans set -euo pipefail)", correct: true }
+        - { text: "set -x, pour afficher chaque commande avant de l'exécuter" }
+        - { text: "exit 0 à la fin, pour signaler clairement la réussite" }
+    - prompt: "Chaque commit relance composer install dans la construction de l'image. Que changer ?"
+      choices:
+        - { text: "Copier composer.json et composer.lock, installer, puis copier le reste du code ; ajouter .git au .dockerignore", correct: true }
+        - { text: "Ajouter --no-cache à la construction, pour repartir de zéro à chaque fois et ne jamais garder de dépendances périmées" }
+        - { text: "Installer les dépendances après le COPY . ., une fois tout le code copié" }
+    - prompt: "L'application démarre avant que MySQL accepte les connexions. Que changer dans le compose ?"
+      choices:
+        - { text: "Une sonde sur db et condition: service_healthy dans depends_on de app", correct: true }
+        - { text: "Un sleep 30 au début de l'application, le temps que MySQL démarre" }
+        - { text: "Démarrer db à la main d'abord, puis lancer le reste avec compose" }
+    - prompt: "Le pipeline dure 20 minutes ; phpcs (1 min) est hors du chemin critique. Que rapporte le rendre deux fois plus rapide ?"
+      choices:
+        - { text: "Rien sur la durée du pipeline", correct: true }
+        - { text: "30 secondes : la moitié de la durée de phpcs" }
+        - { text: "1 minute : la durée totale de phpcs disparaît" }
+    - prompt: "Un déploiement doit renommer une colonne. Quelle première étape ?"
+      choices:
+        - { text: "Ajouter la nouvelle colonne, sans toucher à l'ancienne", correct: true }
+        - { text: "Renommer la colonne avant de basculer le code, dans une transaction courte" }
+        - { text: "Arrêter le site pendant la migration" }
+    - prompt: "La sonde échoue juste après la bascule du lien current. Que fait le déploiement ?"
+      choices:
+        - { text: "Il rebascule sur la version précédente, puis supprime la nouvelle", correct: true }
+        - { text: "Il supprime la version précédente pour faire de la place" }
+        - { text: "Il attend la prochaine sonde sans rien changer" }
+    - prompt: "Quelle alerte réveille quelqu'un à bon escient ?"
+      choices:
+        - { text: "Taux d'erreur 5xx au-dessus de 5 % sur 5 minutes, avec au moins 20 requêtes", correct: true }
+        - { text: "Une erreur 500, quelle qu'elle soit" }
+        - { text: "La moyenne des durées au-dessus de 500 ms sur toutes les routes, mesurée minute par minute" }

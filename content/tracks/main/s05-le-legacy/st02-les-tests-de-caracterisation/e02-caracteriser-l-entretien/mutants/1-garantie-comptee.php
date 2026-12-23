@@ -1,0 +1,22 @@
+<?php
+// mutant: une facture sous garantie est comptée
+
+declare(strict_types=1);
+
+/** Coût d'entretien retenu pour le TCO. Code de 2014 : son comportement est à figer, pas à corriger. */
+final class LegacyMaintenance
+{
+    /** @param list<array{type: string, amount: float}> $invoices */
+    public static function total(array $invoices): float
+    {
+        $total = 0.0;
+        foreach ($invoices as $invoice) {
+            if ($invoice['amount'] > 1000) {
+                $total += $invoice['amount'] * 0.8;
+            } else {
+                $total += $invoice['amount'];
+            }
+        }
+        return round($total, 2);
+    }
+}

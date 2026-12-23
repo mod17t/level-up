@@ -1,0 +1,26 @@
+slug: les-commandes-de-bisect
+title: Les commandes de bisect
+type: parsons
+context: Arène · bonus
+scaffold: completion
+aiPolicy: no-ai
+concepts: [debogage.dichotomie]
+estimatedMinutes: 4
+hints:
+  - "Le test vient d'être écrit : existera-t-il encore quand bisect remontera vers d'anciens commits ?"
+  - "Quel est le bon commit, et quel est le mauvais ? Dans quel sens bisect les attend-il ?"
+parsons:
+  language: shell
+  lines:
+    - cp tests/BonusTest.php /tmp/BonusTest.php
+    - git bisect start
+    - git bisect bad HEAD
+    - git bisect good v2.3.0
+    - git bisect run vendor/bin/phpunit /tmp/BonusTest.php
+    - git show --stat refs/bisect/bad
+    - git bisect reset
+  distractors:
+    - git bisect good HEAD
+    - git bisect run vendor/bin/phpunit tests/BonusTest.php --repeat 0
+    - git reset --hard v2.3.0
+    - git bisect skip v2.3.0

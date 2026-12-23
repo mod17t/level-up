@@ -1,0 +1,25 @@
+title: Les bugs classiques
+summary: >
+  Reconnaître les familles de bugs qui reviennent dans tous les projets : bornes, arrondis, comparaisons, état
+  partagé, cas vides, temps. Les connaître, c'est savoir quelle hypothèse essayer en premier.
+ticket:
+  id: ARE-840
+  text: >
+    La cagnotte du tournoi a été partagée de travers : un centime manque au total, et une équipe qui n'était pas
+    sur le podium a été payée.
+introduces: [debogage.bugs-classiques]
+objectives:
+  - "Nommer les grandes familles de bugs et le symptôme typique de chacune."
+  - "Prédire les pièges de PHP : flottants, comparaisons souples, références, valeurs falsy."
+  - "Partager une somme en centimes sans perdre ni créer de centime."
+recap:
+  - "Bornes : une boucle qui fait un tour de trop ou de moins (off-by-one)."
+  - "Les flottants ne représentent pas exactement 0,1 : l'argent se compte en centimes entiers."
+  - "== compare après conversion, === compare type et valeur ; array_search peut renvoyer 0."
+  - "Une référence laissée par un foreach modifie le tableau à la boucle suivante."
+  - "Les cas vides, le dernier élément et les fuseaux horaires cachent souvent le bug."
+checks:
+  - question: "Pourquoi ne jamais stocker un montant en euros dans un float ?"
+    answer: "Parce que 0,1 n'a pas de représentation exacte en binaire : les additions et arrondis font apparaître ou disparaître des centimes. On compte en centimes entiers."
+  - question: "Quel est le piège de if (array_search($x, $liste)) ?"
+    answer: "array_search renvoie 0 quand l'élément est en première position, et 0 est faux : il faut tester !== false."

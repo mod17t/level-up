@@ -1,0 +1,274 @@
+diff --git a/index.cjs b/index.cjs
+index c886625f944392d54609f2bce89342ca47d69814..367a9f01074f74c80522787fe34065d933d168e0 100644
+--- a/index.cjs
++++ b/index.cjs
+@@ -52,21 +52,21 @@ async function getPHPLoaderModule(version = import_universal.LatestSupportedPHPV
+   try {
+     switch (version) {
+       case "8.5":
+-        return (await import("@php-wasm/node-8-5")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+       case "8.4":
+-        return (await import("@php-wasm/node-8-4")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+       case "8.3":
+         return (await import("@php-wasm/node-8-3")).getPHPLoaderModule();
+       case "8.2":
+-        return (await import("@php-wasm/node-8-2")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+       case "8.1":
+-        return (await import("@php-wasm/node-8-1")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+       case "8.0":
+-        return (await import("@php-wasm/node-8-0")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+       case "7.4":
+-        return (await import("@php-wasm/node-7-4")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+       case "5.2":
+-        return (await import("@php-wasm/node-5-2")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+     }
+     throw new Error(`Unsupported PHP version ${version}`);
+   } catch (errorCandidate) {
+@@ -1591,19 +1591,19 @@ var import_universal4 = require("@php-wasm/universal");
+ async function getIntlExtensionModule(version = import_universal4.LatestSupportedPHPVersion) {
+   switch (version) {
+     case "8.5":
+-      return (await import("@php-wasm/node-8-5")).getIntlExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getIntlExtensionPath();
+     case "8.4":
+-      return (await import("@php-wasm/node-8-4")).getIntlExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getIntlExtensionPath();
+     case "8.3":
+       return (await import("@php-wasm/node-8-3")).getIntlExtensionPath();
+     case "8.2":
+-      return (await import("@php-wasm/node-8-2")).getIntlExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getIntlExtensionPath();
+     case "8.1":
+-      return (await import("@php-wasm/node-8-1")).getIntlExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getIntlExtensionPath();
+     case "8.0":
+-      return (await import("@php-wasm/node-8-0")).getIntlExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getIntlExtensionPath();
+     case "7.4":
+-      return (await import("@php-wasm/node-7-4")).getIntlExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getIntlExtensionPath();
+   }
+   throw new Error(`Unsupported PHP version ${version}`);
+ }
+@@ -1613,19 +1613,19 @@ var import_universal5 = require("@php-wasm/universal");
+ async function getMemcachedExtensionModule(version = import_universal5.LatestSupportedPHPVersion) {
+   switch (version) {
+     case "8.5":
+-      return (await import("@php-wasm/node-8-5")).getMemcachedExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getMemcachedExtensionPath();
+     case "8.4":
+-      return (await import("@php-wasm/node-8-4")).getMemcachedExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getMemcachedExtensionPath();
+     case "8.3":
+       return (await import("@php-wasm/node-8-3")).getMemcachedExtensionPath();
+     case "8.2":
+-      return (await import("@php-wasm/node-8-2")).getMemcachedExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getMemcachedExtensionPath();
+     case "8.1":
+-      return (await import("@php-wasm/node-8-1")).getMemcachedExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getMemcachedExtensionPath();
+     case "8.0":
+-      return (await import("@php-wasm/node-8-0")).getMemcachedExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getMemcachedExtensionPath();
+     case "7.4":
+-      return (await import("@php-wasm/node-7-4")).getMemcachedExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getMemcachedExtensionPath();
+   }
+   throw new Error(`Unsupported PHP version ${version}`);
+ }
+@@ -1635,19 +1635,19 @@ var import_universal6 = require("@php-wasm/universal");
+ async function getRedisExtensionModule(version = import_universal6.LatestSupportedPHPVersion) {
+   switch (version) {
+     case "8.5":
+-      return (await import("@php-wasm/node-8-5")).getRedisExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getRedisExtensionPath();
+     case "8.4":
+-      return (await import("@php-wasm/node-8-4")).getRedisExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getRedisExtensionPath();
+     case "8.3":
+       return (await import("@php-wasm/node-8-3")).getRedisExtensionPath();
+     case "8.2":
+-      return (await import("@php-wasm/node-8-2")).getRedisExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getRedisExtensionPath();
+     case "8.1":
+-      return (await import("@php-wasm/node-8-1")).getRedisExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getRedisExtensionPath();
+     case "8.0":
+-      return (await import("@php-wasm/node-8-0")).getRedisExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getRedisExtensionPath();
+     case "7.4":
+-      return (await import("@php-wasm/node-7-4")).getRedisExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getRedisExtensionPath();
+   }
+   throw new Error(`Unsupported PHP version ${version}`);
+ }
+@@ -1657,19 +1657,19 @@ var import_universal7 = require("@php-wasm/universal");
+ async function getXdebugExtensionModule(version = import_universal7.LatestSupportedPHPVersion) {
+   switch (version) {
+     case "8.5":
+-      return (await import("@php-wasm/node-8-5")).getXdebugExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getXdebugExtensionPath();
+     case "8.4":
+-      return (await import("@php-wasm/node-8-4")).getXdebugExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getXdebugExtensionPath();
+     case "8.3":
+       return (await import("@php-wasm/node-8-3")).getXdebugExtensionPath();
+     case "8.2":
+-      return (await import("@php-wasm/node-8-2")).getXdebugExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getXdebugExtensionPath();
+     case "8.1":
+-      return (await import("@php-wasm/node-8-1")).getXdebugExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getXdebugExtensionPath();
+     case "8.0":
+-      return (await import("@php-wasm/node-8-0")).getXdebugExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getXdebugExtensionPath();
+     case "7.4":
+-      return (await import("@php-wasm/node-7-4")).getXdebugExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getXdebugExtensionPath();
+   }
+   throw new Error(`Unsupported PHP version ${version}`);
+ }
+diff --git a/index.js b/index.js
+index 23ac55aaeec8e53f5f2335a30dc1417d84be9a76..8978ce138d4435a2e8d5ffed5b46b1611d4ed340 100644
+--- a/index.js
++++ b/index.js
+@@ -20,21 +20,21 @@ async function getPHPLoaderModule(version = LatestSupportedPHPVersion) {
+   try {
+     switch (version) {
+       case "8.5":
+-        return (await import("@php-wasm/node-8-5")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+       case "8.4":
+-        return (await import("@php-wasm/node-8-4")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+       case "8.3":
+         return (await import("@php-wasm/node-8-3")).getPHPLoaderModule();
+       case "8.2":
+-        return (await import("@php-wasm/node-8-2")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+       case "8.1":
+-        return (await import("@php-wasm/node-8-1")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+       case "8.0":
+-        return (await import("@php-wasm/node-8-0")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+       case "7.4":
+-        return (await import("@php-wasm/node-7-4")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+       case "5.2":
+-        return (await import("@php-wasm/node-5-2")).getPHPLoaderModule();
++        return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getPHPLoaderModule();
+     }
+     throw new Error(`Unsupported PHP version ${version}`);
+   } catch (errorCandidate) {
+@@ -1577,19 +1577,19 @@ import { LatestSupportedPHPVersion as LatestSupportedPHPVersion2 } from "@php-wa
+ async function getIntlExtensionModule(version = LatestSupportedPHPVersion2) {
+   switch (version) {
+     case "8.5":
+-      return (await import("@php-wasm/node-8-5")).getIntlExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getIntlExtensionPath();
+     case "8.4":
+-      return (await import("@php-wasm/node-8-4")).getIntlExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getIntlExtensionPath();
+     case "8.3":
+       return (await import("@php-wasm/node-8-3")).getIntlExtensionPath();
+     case "8.2":
+-      return (await import("@php-wasm/node-8-2")).getIntlExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getIntlExtensionPath();
+     case "8.1":
+-      return (await import("@php-wasm/node-8-1")).getIntlExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getIntlExtensionPath();
+     case "8.0":
+-      return (await import("@php-wasm/node-8-0")).getIntlExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getIntlExtensionPath();
+     case "7.4":
+-      return (await import("@php-wasm/node-7-4")).getIntlExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getIntlExtensionPath();
+   }
+   throw new Error(`Unsupported PHP version ${version}`);
+ }
+@@ -1599,19 +1599,19 @@ import { LatestSupportedPHPVersion as LatestSupportedPHPVersion3 } from "@php-wa
+ async function getMemcachedExtensionModule(version = LatestSupportedPHPVersion3) {
+   switch (version) {
+     case "8.5":
+-      return (await import("@php-wasm/node-8-5")).getMemcachedExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getMemcachedExtensionPath();
+     case "8.4":
+-      return (await import("@php-wasm/node-8-4")).getMemcachedExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getMemcachedExtensionPath();
+     case "8.3":
+       return (await import("@php-wasm/node-8-3")).getMemcachedExtensionPath();
+     case "8.2":
+-      return (await import("@php-wasm/node-8-2")).getMemcachedExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getMemcachedExtensionPath();
+     case "8.1":
+-      return (await import("@php-wasm/node-8-1")).getMemcachedExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getMemcachedExtensionPath();
+     case "8.0":
+-      return (await import("@php-wasm/node-8-0")).getMemcachedExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getMemcachedExtensionPath();
+     case "7.4":
+-      return (await import("@php-wasm/node-7-4")).getMemcachedExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getMemcachedExtensionPath();
+   }
+   throw new Error(`Unsupported PHP version ${version}`);
+ }
+@@ -1621,19 +1621,19 @@ import { LatestSupportedPHPVersion as LatestSupportedPHPVersion4 } from "@php-wa
+ async function getRedisExtensionModule(version = LatestSupportedPHPVersion4) {
+   switch (version) {
+     case "8.5":
+-      return (await import("@php-wasm/node-8-5")).getRedisExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getRedisExtensionPath();
+     case "8.4":
+-      return (await import("@php-wasm/node-8-4")).getRedisExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getRedisExtensionPath();
+     case "8.3":
+       return (await import("@php-wasm/node-8-3")).getRedisExtensionPath();
+     case "8.2":
+-      return (await import("@php-wasm/node-8-2")).getRedisExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getRedisExtensionPath();
+     case "8.1":
+-      return (await import("@php-wasm/node-8-1")).getRedisExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getRedisExtensionPath();
+     case "8.0":
+-      return (await import("@php-wasm/node-8-0")).getRedisExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getRedisExtensionPath();
+     case "7.4":
+-      return (await import("@php-wasm/node-7-4")).getRedisExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getRedisExtensionPath();
+   }
+   throw new Error(`Unsupported PHP version ${version}`);
+ }
+@@ -1643,19 +1643,19 @@ import { LatestSupportedPHPVersion as LatestSupportedPHPVersion5 } from "@php-wa
+ async function getXdebugExtensionModule(version = LatestSupportedPHPVersion5) {
+   switch (version) {
+     case "8.5":
+-      return (await import("@php-wasm/node-8-5")).getXdebugExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getXdebugExtensionPath();
+     case "8.4":
+-      return (await import("@php-wasm/node-8-4")).getXdebugExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getXdebugExtensionPath();
+     case "8.3":
+       return (await import("@php-wasm/node-8-3")).getXdebugExtensionPath();
+     case "8.2":
+-      return (await import("@php-wasm/node-8-2")).getXdebugExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getXdebugExtensionPath();
+     case "8.1":
+-      return (await import("@php-wasm/node-8-1")).getXdebugExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getXdebugExtensionPath();
+     case "8.0":
+-      return (await import("@php-wasm/node-8-0")).getXdebugExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getXdebugExtensionPath();
+     case "7.4":
+-      return (await import("@php-wasm/node-7-4")).getXdebugExtensionPath();
++      return (() => { throw new Error("Level Up : seule la version PHP 8.3 est embarquée."); })().getXdebugExtensionPath();
+   }
+   throw new Error(`Unsupported PHP version ${version}`);
+ }

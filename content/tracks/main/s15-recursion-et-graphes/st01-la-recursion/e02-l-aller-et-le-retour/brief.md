@@ -1,0 +1,3 @@
+- Chaque appel attend que l'appel qu'il a lancé se termine avant de continuer.
+- Ce qui est affiché avant l'appel récursif suit la descente ; ce qui est affiché après suit la remontée.
+- Un paramètre (comme un préfixe) peut grandir à chaque niveau de descente.

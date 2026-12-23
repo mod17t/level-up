@@ -1,0 +1,15 @@
+slug: le-cache-qui-choisit-qui-chasser
+title: Le cache qui choisit qui chasser
+type: c
+context: Silice · simulateur de cache
+scaffold: free
+aiPolicy: no-ai
+concepts: [systemes.caches, systemes.pile-et-tas]
+estimatedMinutes: 60
+why: "Pourquoi un cache de 2 voies peut-il faire plus de défauts qu'un cache à correspondance directe de même taille, sur certaines suites d'accès ?"
+hints:
+  - "Que faut-il noter à chaque accès pour savoir, plus tard, quelle ligne a servi le moins récemment ?"
+  - "Dans quel ordre regarder un ensemble : la ligne cherchée, une place vide, la ligne à chasser ?"
+  - "Si la deuxième allocation échoue, que devient la première ?"
+c:
+  entry: cache_lru.c

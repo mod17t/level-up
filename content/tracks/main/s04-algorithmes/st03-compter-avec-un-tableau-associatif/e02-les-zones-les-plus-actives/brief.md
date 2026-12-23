@@ -1,0 +1,2 @@
+- La zone sert de clé ; la valeur compte les détections.
+- `ksort` trie un tableau associatif par ses clés.

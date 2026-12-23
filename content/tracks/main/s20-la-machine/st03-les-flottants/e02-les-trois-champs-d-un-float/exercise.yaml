@@ -1,0 +1,14 @@
+slug: les-trois-champs-d-un-float
+title: Les trois champs d'un float
+type: c
+context: Silice · banc de mesure
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.flottants, systemes.entiers-machine]
+estimatedMinutes: 35
+hints:
+  - "Dans quel ordre tester les catégories pour que chacune n'ait besoin que d'un ou deux contrôles ?"
+  - "Combien vaut le bit le plus bas de la fraction, juste après la virgule de 23 rangs ?"
+  - "Comment multiplier par 2 autant de fois qu'il le faut, et que faire si l'exposant vrai est négatif ?"
+c:
+  entry: flottant.c

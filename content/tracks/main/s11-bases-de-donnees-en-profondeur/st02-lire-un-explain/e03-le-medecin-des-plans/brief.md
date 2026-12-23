@@ -1,0 +1,3 @@
+- type va de const (une ligne) à ALL (toute la table) ; key vide veut dire aucun index utilisé.
+- possible_keys rempli et key vide : l'index existe, la requête l'empêche.
+- Using filesort et Using temporary coûtent cher sur beaucoup de lignes ; DEPENDENT SUBQUERY se réexécute pour chaque ligne.

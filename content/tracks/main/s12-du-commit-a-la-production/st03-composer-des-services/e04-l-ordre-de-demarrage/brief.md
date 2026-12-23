@@ -1,0 +1,2 @@
+- depends_on seul attend le démarrage du conteneur ; condition: service_healthy attend que sa sonde réussisse.
+- Compose démarre par vagues ; une dépendance circulaire rend le démarrage impossible.

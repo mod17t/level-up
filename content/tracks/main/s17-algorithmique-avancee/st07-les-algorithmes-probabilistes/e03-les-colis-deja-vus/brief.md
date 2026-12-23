@@ -1,0 +1,3 @@
+- Un filtre de Bloom n'a aucun faux négatif ; ses faux positifs sont rares, pas impossibles.
+- Le bit `i` d'un octet se lit avec `>>` et `&`, se pose avec `|`.
+- `math.exp`, `math.log` et `math.ceil` font partie de la bibliothèque standard.

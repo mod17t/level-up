@@ -1,0 +1,3 @@
+- Une couche est réutilisée si son instruction et tout ce qui la précède sont identiques ; pour un COPY, le contenu des fichiers compte.
+- Dès qu'une couche est reconstruite, toutes les suivantes le sont.
+- `hash('sha256', $texte)` donne une empreinte ; `fnmatch($motif, $chemin)` compare un chemin à un motif.

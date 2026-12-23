@@ -1,0 +1,41 @@
+{
+  "hash": "76200458ab88f223",
+  "results": {
+    "1-base": {
+      "columns": [
+        "title",
+        "sold"
+      ],
+      "rows": [
+        [
+          "Quatuor à cordes",
+          "1"
+        ],
+        [
+          "Le Malade imaginaire",
+          "3"
+        ],
+        [
+          "Impro du jeudi",
+          "0"
+        ]
+      ]
+    },
+    "2-meme-soir": {
+      "columns": [
+        "title",
+        "sold"
+      ],
+      "rows": [
+        [
+          "Albatros",
+          "0"
+        ],
+        [
+          "Zèbre",
+          "0"
+        ]
+      ]
+    }
+  }
+}

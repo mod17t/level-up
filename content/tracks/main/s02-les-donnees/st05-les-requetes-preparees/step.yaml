@@ -1,0 +1,24 @@
+title: Les requêtes préparées
+summary: >
+  Exécuter une requête depuis PHP avec PDO, en passant la saisie de l'utilisateur comme une donnée, jamais comme du
+  code SQL.
+ticket:
+  id: FLO-230
+  text: >
+    La recherche de véhicules par début d'immatriculation colle la saisie dans la requête. Un testeur a fait
+    afficher tout le parc, véhicules vendus compris, en tapant une apostrophe suivie de OR 1=1. Corriger.
+introduces: [securite.injection-sql]
+objectives:
+  - "Exécuter une requête PDO avec `prepare`, `execute` et `fetchAll`."
+  - "Expliquer comment une saisie concaténée devient du SQL."
+  - "Échapper les jokers de `LIKE` et choisir dans une liste blanche ce qui n'est pas une valeur."
+recap:
+  - "Jamais de saisie concaténée dans une requête : `prepare` puis `execute`."
+  - "Un paramètre est toujours une valeur ; noms de colonnes et mots-clés viennent d'une liste blanche."
+  - "Dans `LIKE`, `%` et `_` restent des jokers : échappe-les, avec `ESCAPE`."
+  - "`ERRMODE_EXCEPTION` : une erreur SQL ne passe jamais en silence."
+checks:
+  - question: "Que fait `-- ` dans une requête SQL ?"
+    answer: "Il commente la fin de la ligne : tout ce qui suit n'est pas exécuté. Une injection s'en sert pour neutraliser les conditions suivantes."
+  - question: "Peut-on écrire `ORDER BY :col` avec une requête préparée ?"
+    answer: "Non : `:col` serait une valeur (une chaîne), pas un nom de colonne. On choisit la colonne dans une liste blanche."

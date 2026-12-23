@@ -1,0 +1,3 @@
+- Une fonction par morceaux change de formule à chaque frontière, sans faire de saut.
+- Teste chaque frontière des deux côtés.
+- Le prix est une fonction croissante du nombre de joueurs : un joueur de plus ne coûte jamais moins cher.

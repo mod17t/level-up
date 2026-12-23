@@ -1,0 +1,15 @@
+slug: la-file-de-priorite-juste
+title: La file de priorité juste
+type: php
+context: FlottO · atelier
+scaffold: free
+aiPolicy: no-ai
+concepts: [php.spl, algo.complexite]
+estimatedMinutes: 25
+hints:
+  - "Qu'est-ce qui distingue deux réparations de même urgence ? Comment le donner à la file ?"
+  - "Pour refuser un doublon rapidement, quelle structure répond « déjà là ? » en temps constant ?"
+why: Pourquoi la priorité donnée à la file contient-elle le numéro d'arrivée, et avec un signe moins ?
+php:
+  entry: src/RepairQueue.php
+  bootstrap: bootstrap.php

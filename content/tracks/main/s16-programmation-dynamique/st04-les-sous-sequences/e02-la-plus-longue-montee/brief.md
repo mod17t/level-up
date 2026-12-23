@@ -1,0 +1,3 @@
+- `fin[i]` décrit la meilleure sous-séquence croissante qui se termine par l'élément `i`.
+- Le précédent d'un élément est celui qui a donné sa meilleure valeur, au moment où elle a été trouvée.
+- La meilleure sous-séquence ne se termine pas forcément au dernier élément.

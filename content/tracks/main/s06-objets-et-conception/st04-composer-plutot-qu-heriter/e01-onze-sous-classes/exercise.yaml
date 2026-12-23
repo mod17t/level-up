@@ -1,0 +1,30 @@
+slug: onze-sous-classes
+title: Onze sous-classes
+type: quiz
+context: Scène · remises
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [conception.composition]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Avec la version composée, que faut-il écrire pour la campagne « étudiant le dimanche, plafonné » ?"
+      choices:
+        - { text: "Aucune classe : on assemble les objets existants", correct: true }
+        - { text: "Une classe `StudentSundayCappedPrice`" }
+        - { text: "Une sous-classe de `ChainedRules`" }
+    - prompt: "Pourquoi `Capped` reçoit-il une `PricingRule` plutôt qu'une `PercentDiscount` ?"
+      choices:
+        - { text: "Pour plafonner n'importe quelle règle, y compris une chaîne", correct: true }
+        - { text: "Parce qu'un constructeur ne peut pas recevoir une classe concrète" }
+        - { text: "Pour que le plafond s'applique toujours avant la remise, jamais après" }
+    - prompt: "`new ChainedRules(new FixedDiscount(500), new PercentDiscount(10))` sur 15,00 € donne :"
+      choices:
+        - { text: "9,00 € : 15 − 5 = 10, puis −10 %", correct: true }
+        - { text: "8,50 € : −10 % = 13,50, puis −5 €" }
+        - { text: "Une erreur : on ne mélange pas les types de remise" }
+    - prompt: "Dans la version par héritage, on change le calcul de `StudentPrice`. Qu'arrive-t-il à `StudentSundayPrice` ?"
+      choices:
+        - { text: "Son résultat change aussi, peut-être sans qu'on le veuille", correct: true }
+        - { text: "Rien : une sous-classe reçoit sa propre copie du code de sa mère au moment où on la déclare" }
+        - { text: "Elle ne se charge plus" }

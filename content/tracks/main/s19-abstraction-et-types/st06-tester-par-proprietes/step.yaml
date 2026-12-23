@@ -1,0 +1,25 @@
+title: Tester par propriétés
+summary: >
+  Vérifier une règle sur des centaines d'entrées tirées au hasard au lieu de trois exemples choisis : trouver de
+  bonnes propriétés, écrire un générateur, et réduire un contre-exemple.
+ticket:
+  id: SIL-1760
+  text: >
+    Le simplificateur de règles passe tous ses tests, et pourtant une puce au rebut a été vendue : la règle
+    simplifiée ne disait plus la même chose que l'originale. Aucun exemple écrit à la main n'avait ce cas.
+    L'équipe veut des tests qui cherchent eux-mêmes ce qui casse.
+introduces: [tests.par-proprietes]
+objectives:
+  - "Trouver des propriétés utiles : aller-retour, invariant, comparaison avec un modèle simple, idempotence."
+  - "Écrire un générateur d'entrées reproductible, qui atteint les cas limites."
+  - "Réduire un contre-exemple jusqu'à un cas lisible."
+recap:
+  - "Une propriété est vraie pour toutes les entrées permises ; une seule entrée qui la viole la réfute."
+  - "Des tests qui passent ne prouvent rien : ils n'ont pas trouvé de contre-exemple, c'est tout."
+  - "La graine du générateur est fixée ou affichée : un échec qu'on ne peut pas rejouer ne sert à rien."
+  - "Réduire, c'est essayer des entrées plus petites tant que l'échec demeure."
+checks:
+  - question: "« La liste triée a la même longueur que l'originale » : cette propriété suffit-elle pour tester un tri ?"
+    answer: "Non : une méthode qui renvoie la liste sans la trier la vérifie. Il faut aussi que le résultat soit ordonné et qu'il contienne les mêmes éléments."
+  - question: "Pourquoi fixer ou afficher la graine d'un générateur aléatoire ?"
+    answer: "Pour rejouer exactement les mêmes entrées : sans elle, un échec observé une fois peut ne jamais se reproduire."

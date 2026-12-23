@@ -1,0 +1,5 @@
+- Une liste est vide, ou bien un premier élément suivi d'une liste.
+- `while (courante instanceof Noeud<T>(T tete, Liste<T> suite))` teste le cas et sort ses deux composants.
+- Un nœud est immuable : on ne change jamais sa suite, on crée un autre nœud.
+- Chaque appel récursif en attente occupe la pile, et la pile est limitée.
+- `Collections.unmodifiableList(liste)` renvoie une vue qui refuse les modifications.

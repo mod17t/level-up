@@ -1,0 +1,16 @@
+slug: l-ordre-de-demarrage
+title: L'ordre de démarrage
+type: php
+context: FlottO · environnement local
+scaffold: free
+aiPolicy: no-ai
+concepts: [devops.compose]
+estimatedMinutes: 40
+hints:
+  - "Sous combien de formes depends_on peut-il s'écrire ? Que contient chacune ?"
+  - "À quel moment un service peut-il entrer dans la vague courante ?"
+  - "Si une vague est vide alors qu'il reste des services, que peux-tu en conclure ?"
+why: Pourquoi une dépendance circulaire empêche-t-elle tout démarrage, et pas seulement celui des services du cycle ?
+php:
+  entry: src/StartupPlan.php
+  bootstrap: bootstrap.php

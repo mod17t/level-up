@@ -1,0 +1,4 @@
+- Le journal se lit comme à l'étape 1 : `split`, `trim`, `Integer.parseInt` et ses exceptions.
+- Le record `Puce` refuse une mesure impossible avec `IllegalArgumentException`, et normalise l'identifiant.
+- `EnumMap`, `Map.copyOf`, `List.copyOf` ; un comparateur se construit par clés successives.
+- Une exception vérifiée s'annonce avec `throws`.

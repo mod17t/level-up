@@ -1,0 +1,4 @@
+- Quatre familles : aller-retour, invariant, comparaison avec un modèle simple, idempotence (refaire ne change rien).
+- Une propriété trop faible reste vraie d'une version boguée : elle ne l'attrape pas.
+- Le générateur décide de ce qui est essayé : un cas qu'il ne produit pas n'est pas testé.
+- Un contre-exemple réfute une propriété ; des essais réussis ne la démontrent pas.

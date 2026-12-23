@@ -1,0 +1,15 @@
+slug: les-regles-bien-formees
+title: Les règles bien formées
+type: php
+context: Vigie · éditeur de règles
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.pile]
+estimatedMinutes: 25
+hints:
+  - "Que faut-il retenir de chaque symbole ouvrant pour pouvoir signaler une erreur plus tard ?"
+  - "Pendant qu'on est entre apostrophes, que fait-on des parenthèses ?"
+why: Pourquoi faut-il garder la position de chaque symbole ouvrant, et pas seulement le symbole ?
+php:
+  entry: src/BracketChecker.php
+  bootstrap: bootstrap.php

@@ -1,0 +1,4 @@
+- Une méthode d'ordre supérieur a deux moments : la fabrication de la fonction, puis chacun de ses appels.
+- `f.andThen(g)` applique `f` puis `g`, `f.compose(g)` applique `g` puis `f`, et `Function.identity()` ne change rien.
+- Une réduction absorbe les éléments un à un ; l'absorbé peut être un nombre, un texte, une liste… ou toute autre valeur.
+- Une lambda ne lit que des variables locales qui ne changent plus ; elle garde une référence vers les objets qu'elle utilise.

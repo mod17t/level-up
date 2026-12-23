@@ -1,0 +1,12 @@
+slug: la-duree-du-chantier
+title: 'La durée du chantier'
+type: python
+context: Volta · révision annuelle des robots
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.tri-topologique, algo.tabulation]
+difficulty: moyen
+estimatedMinutes: 40
+timeoutMs: 10000
+python:
+  entry: chantier.py

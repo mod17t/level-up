@@ -1,0 +1,24 @@
+title: Reproduire le bug
+summary: >
+  Transformer un rapport de bug en un test minimal qui échoue, et rendre reproductible le bug qui dépend du jour,
+  de l'heure ou du fuseau horaire.
+ticket:
+  id: ARE-810
+  text: >
+    Trois rapports de bugs sur le classement ont été corrigés à la va-vite, sans tests, et l'un d'eux est déjà
+    revenu. Plus aucun correctif ne passe en revue sans le test qui reproduit le bug.
+introduces: [debogage.reproduire]
+objectives:
+  - "Extraire d'un rapport de bug l'attendu, l'observé et les données minimales."
+  - "Écrire un test qui échoue sur la version boguée et passe sur la version corrigée."
+  - "Rendre reproductible un bug qui dépend de l'heure, en injectant une horloge."
+recap:
+  - "On reproduit avant de corriger : un test qui échoue pour la bonne raison."
+  - "Le test minimal ne garde que les données nécessaires au bug."
+  - "Un bug qui dépend de l'heure, de l'aléatoire ou de l'ordre se reproduit en contrôlant cette source."
+  - "Le test de reproduction reste dans la suite : il empêche le bug de revenir."
+checks:
+  - question: "Ton test passe du premier coup sur le code bogué. Qu'en conclus-tu ?"
+    answer: "Qu'il ne reproduit pas le bug : les données ou l'assertion ne correspondent pas au rapport. Il faut le faire échouer pour la bonne raison avant de corriger."
+  - question: "Un bug n'arrive que le samedi. Comment l'attraper un mardi ?"
+    answer: "En injectant une horloge dans la classe, et en passant au test une horloge figée un samedi."

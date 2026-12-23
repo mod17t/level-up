@@ -1,0 +1,493 @@
+<title>Maquettes Level Up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool for a professional, calm and serious, never childish
+   IDEA a well-made developer workbench: exact like an architect's drawing, one yellow mark on what to do now
+   PICTURE the competency map, a grid of notions whose fills show real mastery; on the challenge screen, the editor and the test results
+   COLOUR white ground, black ink, concrete planes, safety yellow for the single next action; sober green/red for tests only
+   TYPE Hanken Grotesk for interface, JetBrains Mono for code
+   LAYOUT laptop: sidebar + workspace; 720px: nav on one scrolling line; phone: stacked, order title, picture, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#121212,#f1f1ec);--soft:light-dark(#5b5b57,#b4b4ad);--plane:light-dark(#ececE8,#252523);--plane2:light-dark(#d8d8d4,#33332f);--line:light-dark(#d2d2cd,#3a3a36);--yel:#ffe600;--onyel:#121212;--ok:light-dark(#1d6b34,#5fcf83);--okbg:light-dark(#e6f2ea,#1d2e22);--ko:light-dark(#b3261e,#ff8a80);--kobg:light-dark(#fbeceb,#3a2321);--code:light-dark(#f6f6f3,#121211)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.proto{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px max(2vw,16px);background:var(--ink);color:var(--bg);font-size:13px}
+.proto b{font-weight:600}
+.proto a{text-decoration:none;opacity:.75;padding:2px 0}
+.proto a[aria-current]{opacity:1;border-bottom:2px solid var(--yel)}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 36px)}
+.side{background:var(--plane);padding:20px 14px;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;letter-spacing:-.02em;margin:0 8px 18px}
+.logo i{width:22px;height:22px;background:var(--ink);display:inline-block;clip-path:polygon(0 100%,0 60%,33% 60%,33% 30%,66% 30%,66% 0,100% 0,100% 100%)}
+.side a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;padding:9px 10px;border-radius:6px;font-weight:500}
+.side a:hover{background:var(--plane2)}
+.side a[aria-current]{background:var(--bg);box-shadow:inset 3px 0 0 var(--ink)}
+.side small{font-size:13px;color:var(--soft)}
+.side .sep{height:1px;background:var(--line);margin:12px 8px}
+.side .claude{margin-top:auto}
+main{padding:28px max(3vw,16px) 48px;max-width:1240px}
+.screen{display:none}.screen.on{display:block}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:600}
+h2{font-size:21px;letter-spacing:-.01em;margin:0 0 12px;font-weight:600}
+h3{font-size:16px;margin:0 0 6px;font-weight:600}
+.lead{color:var(--soft);margin:0 0 24px;max-width:66ch}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--bg)}
+.panel.plane{background:var(--plane);border-color:transparent}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.btn{border:1px solid var(--ink);background:transparent;border-radius:8px;padding:10px 16px;font-weight:600;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.go{background:var(--yel);color:var(--onyel);border-color:var(--yel)}
+.btn.go:hover{filter:brightness(.95)}
+.btn.ghost{border-color:var(--line)}
+.btn:hover{background:var(--plane)}
+.btn.go:hover{background:var(--yel)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.tag.noai{border-color:var(--ink)}
+.tag.noai::before{content:"";width:8px;height:8px;border:2px solid var(--ink);border-radius:50%;background:linear-gradient(45deg,transparent 45%,var(--ink) 45% 55%,transparent 55%)}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+.big{font-size:clamp(34px,4vw,46px);font-weight:600;letter-spacing:-.02em;line-height:1}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.next:first-of-type{border-top:0}
+.next p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.bar{height:8px;background:var(--plane2);border-radius:99px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--ink)}
+/* mastery squares */
+.m{width:16px;height:16px;border-radius:3px;display:inline-block;flex:none}
+.m0{border:1.5px dashed var(--soft)}
+.m1{border:1.5px solid var(--ink)}
+.m2{border:1.5px solid var(--ink);background:linear-gradient(135deg,var(--ink) 50%,transparent 50%)}
+.m3{background:var(--ink)}
+.m4{background:var(--ink);box-shadow:inset 0 0 0 3px var(--yel)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.map{display:grid;gap:10px}
+.dom{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:12px;align-items:center}
+.dom .cells{display:flex;flex-wrap:wrap;gap:4px}
+.dom b{font-weight:500}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--soft)}
+.week i{display:block;height:34px;border-radius:5px;background:var(--plane2);margin-bottom:4px}
+.week i.d{background:var(--ink)}
+.week i.t{background:var(--yel);outline:1px solid var(--ink)}
+/* challenge */
+.crumb{font-size:14px;color:var(--soft);margin-bottom:8px}
+.work{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.ticket{background:var(--plane);border-radius:10px;padding:18px}
+.ticket p{margin:0 0 12px}
+.ticket ul{margin:0 0 12px;padding-left:20px}
+.ctx{border-left:3px solid var(--ink);padding:2px 0 2px 12px;margin:14px 0;font-size:15px}
+.editor{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.edhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:var(--plane);font-size:14px}
+pre.code{margin:0;padding:14px 0;background:var(--code);overflow-x:auto;counter-reset:l;line-height:1.7}
+pre.code span.l{display:block;padding:0 16px 0 0}
+pre.code span.l::before{counter-increment:l;content:counter(l);display:inline-block;width:42px;padding-right:14px;text-align:right;color:var(--soft);opacity:.7}
+.k{font-weight:600}
+.s{color:var(--ok)}
+.c{color:var(--soft);font-style:italic}
+.edfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px;border-top:1px solid var(--line)}
+.tests{margin-top:16px}
+.t{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:8px;margin-bottom:8px}
+.t.ok{background:var(--okbg)}
+.t.ko{background:var(--kobg)}
+.t .ico{font-weight:700;font-size:15px;line-height:1.5}
+.t.ok .ico{color:var(--ok)}
+.t.ko .ico{color:var(--ko)}
+.t p{margin:2px 0 0;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600}
+tr.miss td{background:var(--kobg)}
+.help{font-size:14px;color:var(--soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
+/* success */
+.win{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--okbg);border-radius:10px;padding:18px;margin-bottom:16px}
+.win .check{width:44px;height:44px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:var(--bg);font-weight:700;font-size:22px}
+.change{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}
+.approach{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;line-height:1.5;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+label{font-weight:600;display:block;margin-bottom:6px}
+/* review */
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-bottom:18px}
+.dots{display:flex;gap:6px;margin-top:10px}
+.dots i{width:28px;height:6px;border-radius:3px;background:var(--plane2)}
+.dots i.d{background:var(--ink)}
+.dots i.n{background:var(--yel);outline:1px solid var(--ink)}
+.card{max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:12px;padding:22px}
+/* parcours */
+.route{display:grid;gap:0}
+.season{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.season .rail{display:flex;flex-direction:column;align-items:center}
+.season .rail b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;border:2px solid var(--ink);background:var(--bg)}
+.season.done .rail b{background:var(--ink);color:var(--bg)}
+.season.now .rail b{background:var(--yel);color:var(--onyel)}
+.season .rail i{flex:1;width:2px;background:var(--line);min-height:18px}
+.season .body{padding-bottom:20px}
+.season.later{opacity:.72}
+.steps{display:grid;gap:8px;margin-top:10px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.step.cur{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--yel)}
+.step p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.concepts{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--soft);margin-top:6px}
+.concepts span{display:inline-flex;align-items:center;gap:5px}
+.concepts .m{width:12px;height:12px}
+/* claude */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.duo>div{padding:16px}
+.duo>div+div{background:var(--plane)}
+.check-l{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.check-l li{display:flex;gap:10px;align-items:flex-start}
+.check-l input{width:20px;height:20px;margin-top:2px;accent-color:#121212;flex:none}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:14px}
+.shot svg{display:block;width:100%;height:96px;background:var(--plane)}
+.shot div{padding:8px 10px}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0 6px}
+.rung{border-top:6px solid var(--plane2);padding-top:8px;font-size:14px}
+.rung b{display:block;font-size:15px}
+.rung.done{border-color:var(--ink)}
+.rung.now{border-color:var(--yel)}
+.rung span{color:var(--soft)}
+.crit{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none;font-size:15px}
+.crit li{display:flex;gap:8px;align-items:baseline}
+.crit li::before{content:"○";color:var(--soft)}
+.crit li.y::before{content:"●";color:var(--ink)}
+/* fiche */
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px}
+.prose{max-width:68ch}
+.prose p{margin:0 0 14px}
+.note{border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15px;margin-bottom:14px}
+.note h3{font-size:15px}
+.venn{display:block;width:100%;max-width:340px;height:auto;margin:6px 0 16px}
+@media(max-width:1000px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;padding:8px 12px;gap:4px;position:sticky;top:0;z-index:5}.side .logo{margin:0 10px 0 0;font-size:16px;flex:none}.side a{flex:none;white-space:nowrap}.side a small{display:none}.side .sep{display:none}.side .claude{margin-top:0}.side a[aria-current]{box-shadow:inset 0 -3px 0 var(--ink)}.g2,.work{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ladder{grid-template-columns:minmax(0,1fr)}.rung{border-top:0;border-left:6px solid var(--plane2);padding:4px 0 4px 10px}.rung.done{border-color:var(--ink)}.rung.now{border-color:var(--yel)}.g3{grid-template-columns:minmax(0,1fr)}.dom{grid-template-columns:minmax(0,1fr) 44px}.dom .cells{grid-column:1/-1;order:3}.duo{grid-template-columns:minmax(0,1fr)}.rhead{grid-template-columns:minmax(0,1fr)}main{padding-top:20px}}
+@media(prefers-reduced-motion:no-preference){.screen.on{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+
+<nav class="proto" aria-label="Écrans de la maquette">
+  <b>Maquette Level Up</b>
+  <a href="#aujourdhui">1 · Aujourd'hui</a>
+  <a href="#parcours">2 · Parcours</a>
+  <a href="#challenge">3 · Challenge en cours</a>
+  <a href="#reussi">4 · Challenge réussi</a>
+  <a href="#revision">5 · Révision</a>
+  <a href="#competences">6 · Compétences</a>
+  <a href="#fiche">7 · Fiche</a>
+  <a href="#claude">8 · Projet Claude</a>
+  <span style="opacity:.6">Contenu fictif</span>
+</nav>
+
+<div class="app">
+  <nav class="side" aria-label="Navigation principale">
+    <div class="logo"><i></i>Level Up</div>
+    <a href="#aujourdhui" data-nav="aujourdhui">Aujourd'hui</a>
+    <a href="#parcours" data-nav="parcours challenge reussi">Parcours <small>S2</small></a>
+    <a href="#revision" data-nav="revision">Révision <small>6</small></a>
+    <a href="#challenge" data-nav="">Gym algo</a>
+    <a href="#challenge" data-nav="">SQL du jour</a>
+    <a href="#competences" data-nav="competences">Compétences</a>
+    <a href="#fiche" data-nav="fiche">Référentiel</a>
+    <div class="sep"></div>
+    <a class="claude" href="#claude" data-nav="claude">Atelier IA <small>loisir</small></a>
+  </nav>
+
+  <main>
+    <!-- 1 AUJOURD'HUI -->
+    <section class="screen" id="s-aujourdhui" aria-labelledby="h-auj">
+      <h1 id="h-auj">Aujourd'hui</h1>
+      <p class="lead">Mardi 1er décembre · environ 45 minutes de travail prévues</p>
+      <div class="grid g2">
+        <div class="panel">
+          <h2>À faire</h2>
+          <div class="next">
+            <div><h3>Révision du jour</h3><p>6 exercices · environ 15 min · notions mélangées</p></div>
+            <a class="btn go" href="#revision">Commencer</a>
+          </div>
+          <div class="next">
+            <div><h3>Reprendre : « Amendes non payées par conducteur »</h3><p>Saison 2 · Les données · étape 3 sur 5 · 2 tentatives</p></div>
+            <a class="btn" href="#challenge">Reprendre</a>
+          </div>
+          <div class="next">
+            <div><h3>SQL du jour : « Ventes du mois par catégorie »</h3><p>E-commerce · environ 5 min</p></div>
+            <a class="btn ghost" href="#challenge">Ouvrir</a>
+          </div>
+          <div class="next">
+            <div><h3>Gym algo : « Meilleure série de victoires »</h3><p>Sport · pattern masqué · moyen</p></div>
+            <a class="btn ghost" href="#challenge">Ouvrir</a>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <div class="row between"><h2 style="margin:0">Cette semaine</h2><span class="small muted">objectif 5 jours sur 7</span></div>
+            <div class="week" style="margin-top:14px" aria-label="4 jours actifs sur 7, aujourd'hui en cours">
+              <div><i class="d"></i>lun</div><div><i class="d"></i>mar</div><div><i class="d"></i>mer</div><div><i></i>jeu</div><div><i class="d"></i>ven</div><div><i></i>sam</div><div><i class="t"></i>auj.</div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Où tu en es</h2>
+            <div class="row" style="gap:24px">
+              <div><div class="big">25</div><div class="small muted">notions acquises</div></div>
+              <div><div class="big">9</div><div class="small muted">dont ancrées</div></div>
+              <div><div class="big">3</div><div class="small muted">à ancrer cette semaine</div></div>
+            </div>
+            <p class="small" style="margin:14px 0 0"><b>Niveau 1 sur 5</b> · Fondations · prochaine épreuve : niveau 2 · <a href="#competences">voir la progression</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <div class="row between"><h2 style="margin:0">Carte de compétences</h2>
+          <div class="legend"><span><i class="m m0"></i>non vue</span><span><i class="m m1"></i>découverte</span><span><i class="m m2"></i>pratiquée</span><span><i class="m m3"></i>acquise</span><span><i class="m m4"></i>ancrée</span></div>
+        </div>
+        <div class="map" id="miniMap" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <!-- 2 PARCOURS -->
+    <section class="screen" id="s-parcours" aria-labelledby="h-par">
+      <h1 id="h-par">Du ticket à la prod</h1>
+      <p class="lead">Le parcours principal, sur quatre applications fictives : FlottO (gestion de flotte), Vigie (gestion de caméras), Scène (billetterie) et Arène (tournois). Chaque étape est un ticket, chaque notion arrive quand elle sert. Tout se fait sans IA, sauf les moments Claude, qui s'ouvrent une fois les notions acquises.</p>
+      <div class="route" id="route"></div>
+    </section>
+
+    <!-- 3 CHALLENGE EN COURS -->
+    <section class="screen" id="s-challenge" aria-labelledby="h-ch">
+      <div class="crumb"><a href="#parcours">Parcours</a> › Saison 2 · Les données › Étape 3</div>
+      <div class="row between" style="margin-bottom:16px">
+        <h1 id="h-ch" style="margin:0">Amendes non payées par conducteur</h1>
+        <div class="row"><span class="tag noai">Sans IA</span><span class="tag">FlottO · amendes</span><span class="tag">Palier : libre</span><span class="tag mono">MySQL 5.7</span></div>
+      </div>
+      <div class="work">
+        <div class="ticket">
+          <h2>Ticket FLO-214</h2>
+          <p>Le gestionnaire de parc veut, pour chaque conducteur actif, le nombre d'amendes non payées et leur montant total, du plus endetté au moins endetté.</p>
+          <h3>Critères d'acceptation</h3>
+          <ul>
+            <li>Tous les conducteurs actifs apparaissent, même sans amende (0 et 0,00).</li>
+            <li>Une amende est non payée si <code>paid_at</code> est vide.</li>
+            <li>Tri par montant total décroissant, puis par nom.</li>
+          </ul>
+          <div class="ctx"><b>Contexte métier ·</b> quand une amende est désignée, le conducteur responsable la règle. Une amende non payée majorée passe de 135 € à 375 €.</div>
+          <p class="small"><a href="#fiche">Fiche : LEFT JOIN</a> · <a href="#fiche">Fiche : GROUP BY</a> · Schéma : <code>drivers</code>, <code>fines</code></p>
+          <div class="help">Aides d'orientation désactivées. <a href="#challenge">Réglages</a></div>
+        </div>
+        <div>
+          <div class="editor">
+            <div class="edhead"><span class="mono">requete.sql</span><span class="muted">Tentative 3 · 18 min</span></div>
+<pre class="code" aria-label="Éditeur SQL"><span class="l"><span class="k">SELECT</span> d.id, d.last_name,</span><span class="l">       <span class="k">COUNT</span>(f.id) <span class="k">AS</span> unpaid_count,</span><span class="l">       <span class="k">COALESCE</span>(<span class="k">SUM</span>(f.amount), 0) <span class="k">AS</span> unpaid_total</span><span class="l"><span class="k">FROM</span> drivers d</span><span class="l"><span class="k">LEFT JOIN</span> fines f <span class="k">ON</span> f.driver_id = d.id</span><span class="l"><span class="k">WHERE</span> d.active = 1</span><span class="l">  <span class="k">AND</span> f.paid_at <span class="k">IS NULL</span></span><span class="l"><span class="k">GROUP BY</span> d.id, d.last_name</span><span class="l"><span class="k">ORDER BY</span> unpaid_total <span class="k">DESC</span>, d.last_name;</span></pre>
+            <div class="edfoot">
+              <a class="btn ghost" href="#challenge">Mettre de côté</a>
+              <div class="row"><a class="btn" href="#challenge">Exécuter</a><a class="btn go" href="#reussi">Soumettre</a></div>
+            </div>
+          </div>
+          <div class="tests" role="status">
+            <h2>Résultat : 2 tests sur 3 réussis</h2>
+            <div class="t ok"><span class="ico">✓</span><div><b>Les montants sont corrects</b><p>Pour les conducteurs présents, nombre et total sont justes.</p></div></div>
+            <div class="t ok"><span class="ico">✓</span><div><b>Le tri est respecté</b></div></div>
+            <div class="t ko"><span class="ico">✕</span><div><b>Tous les conducteurs actifs apparaissent</b><p>Ta requête renvoie 7 lignes, on en attend 9. Les 2 conducteurs manquants ont des amendes, mais toutes payées.</p>
+              <div class="scroll" style="margin-top:10px"><table><thead><tr><th>id</th><th>last_name</th><th>unpaid_count</th><th>unpaid_total</th></tr></thead><tbody><tr><td>12</td><td>Morel</td><td>4</td><td>540.00</td></tr><tr class="miss"><td>17</td><td>Benali</td><td>0</td><td>0.00</td></tr><tr class="miss"><td>21</td><td>Garnier</td><td>0</td><td>0.00</td></tr></tbody></table></div>
+              <p class="small muted">Lignes surlignées : attendues mais absentes de ton résultat. Extrait de 3 lignes sur 9.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 REUSSI -->
+    <section class="screen" id="s-reussi" aria-labelledby="h-ok">
+      <div class="crumb"><a href="#parcours">Parcours</a> › Saison 2 · Les données › Étape 3</div>
+      <h1 id="h-ok">Amendes non payées par conducteur</h1>
+      <div class="win" role="status">
+        <span class="check" aria-hidden="true">✓</span>
+        <div><b>Challenge réussi en 4 tentatives, 26 min, sans aide.</b>
+          <div class="change" style="margin-top:6px"><span>LEFT JOIN</span><i class="m m2"></i><span>→</span><i class="m m3"></i><span><b>acquise</b> · révision prévue dans 3 jours</span></div>
+        </div>
+      </div>
+      <div class="grid g2">
+        <div class="panel">
+          <h2>Solution commentée</h2>
+          <p>Le piège : le <code>WHERE</code> s'applique <em>après</em> la jointure. Un conducteur dont toutes les amendes sont payées n'a que des lignes où <code>paid_at</code> est rempli : le filtre les élimine toutes, et le conducteur disparaît. Placé dans le <code>ON</code>, le filtre choisit quelles amendes joindre sans jamais retirer de conducteur.</p>
+<pre class="code"><span class="l"><span class="k">LEFT JOIN</span> fines f</span><span class="l">  <span class="k">ON</span> f.driver_id = d.id</span><span class="l"> <span class="k">AND</span> f.paid_at <span class="k">IS NULL</span>  <span class="c">-- le filtre va dans le ON</span></span><span class="l"><span class="k">WHERE</span> d.active = 1</span></pre>
+          <div class="approach"><h3>Autre approche : sous-requête corrélée</h3><p class="small">Plus lisible pour certains, mais une sous-requête par conducteur. Sur MySQL 5.7, mesure avec <code>EXPLAIN</code> avant de choisir. Index utile : <code>fines(driver_id, paid_at)</code>.</p></div>
+          <div class="approach"><h3>Ta tentative 3, comparée</h3><p class="small">Même logique, filtre dans le <code>WHERE</code> : c'est exactement le piège. 2 tentatives sur 4 l'avaient.</p></div>
+        </div>
+        <div class="grid" style="align-content:start">
+          <div class="panel plane">
+            <label for="why">Pourquoi le filtre doit-il aller dans le ON ?</label>
+            <textarea id="why">Parce que le WHERE filtre après la jointure : un conducteur qui n'a que des amendes payées perd toutes ses lignes…</textarea>
+            <div class="row between" style="margin-top:10px"><span class="small muted">Comparée ensuite à l'explication de référence</span><a class="btn" href="#reussi">Enregistrer</a></div>
+          </div>
+          <div class="panel">
+            <h2>Moment Claude</h2>
+            <p class="small">Ouvert : les notions de l'étape sont acquises sans IA. Demande à Claude d'écrire la même requête avec MySQL 8.0 (CTE), puis trouve ce qu'elle a d'incorrect ou d'inutile.</p>
+            <a class="btn ghost" href="#claude">Voir la consigne</a>
+          </div>
+          <a class="btn go" href="#parcours" style="justify-content:center">Étape suivante : « Coût mensuel par véhicule »</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 REVISION -->
+    <section class="screen" id="s-revision" aria-labelledby="h-rev">
+      <div class="rhead">
+        <div><h1 id="h-rev">Révision du jour</h1><div class="dots" aria-label="Exercice 3 sur 6"><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i><i></i></div></div>
+        <div class="small muted">Exercice 3 sur 6 · environ 9 min restantes</div>
+      </div>
+      <div class="card">
+        <div class="row between" style="margin-bottom:12px"><div class="row"><span class="tag">Prédire la sortie</span><span class="tag">Musique</span></div><span class="tag noai">Sans IA</span></div>
+        <h2>Qu'affiche ce code ?</h2>
+<pre class="code"><span class="l">$playlist = [<span class="s">'Intro'</span>, <span class="s">'Nuit'</span>, <span class="s">'Intro'</span>];</span><span class="l">$seen = [];</span><span class="l"><span class="k">foreach</span> ($playlist <span class="k">as</span> $t) {</span><span class="l">    $seen[$t] = ($seen[$t] ?? 0) + 1;</span><span class="l">}</span><span class="l"><span class="k">echo</span> count($seen) . <span class="s">' '</span> . max($seen);</span></pre>
+        <div style="margin-top:16px"><label for="pred">Ta réponse</label><input type="text" id="pred" class="mono" value="2 2"></div>
+        <div class="row between" style="margin-top:16px"><a class="btn ghost" href="#revision">Mettre de côté</a><a class="btn go" href="#revision">Valider</a></div>
+        <p class="small muted" style="margin:14px 0 0">La notion est révélée après ta réponse : savoir laquelle s'applique fait partie de l'exercice.</p>
+      </div>
+    </section>
+
+    <!-- 6 COMPETENCES -->
+    <section class="screen" id="s-competences" aria-labelledby="h-comp">
+      <div class="row between" style="align-items:end;margin-bottom:20px">
+        <div><h1 id="h-comp">Compétences</h1><p class="lead" style="margin:0">Une notion n'est acquise que réussie sans aide, et ancrée que réussie de nouveau après au moins 7 jours.</p></div>
+        <div class="legend"><span><i class="m m0"></i>non vue</span><span><i class="m m1"></i>découverte</span><span><i class="m m2"></i>pratiquée</span><span><i class="m m3"></i>acquise</span><span><i class="m m4"></i>ancrée</span></div>
+      </div>
+      <div class="panel" style="margin-bottom:16px">
+        <div class="row between"><h2 style="margin:0">Niveau 1 sur 5 · Fondations</h2><a class="btn ghost" href="#competences">Voir le référentiel</a></div>
+        <div class="ladder" aria-label="Niveau actuel : 1. Prochaine épreuve : niveau 2">
+          <div class="rung done"><b>1 · Fondations</b><span>ton niveau actuel</span></div>
+          <div class="rung now"><b>2 · Débutant avancé</b><span>prochaine épreuve</span></div>
+          <div class="rung"><b>3 · Autonome</b><span>ticket seul de bout en bout</span></div>
+          <div class="rung"><b>4 · Confirmé</b><span>rapide, anticipe</span></div>
+          <div class="rung"><b>5 · Crack</b><span>épreuve finale et preuves terrain</span></div>
+        </div>
+        <h3 style="margin-top:16px">Pour passer l'épreuve du niveau 2 : 2 conditions sur 4</h3>
+        <ul class="crit">
+          <li class="y">Saison 1 terminée</li>
+          <li class="y">Problèmes faciles d'algorithmique : 15 réussis sur 15 visés</li>
+          <li>Saison 2 terminée (étape 3 sur 5)</li>
+          <li>Notions du niveau 1 toutes acquises (il en reste 4)</li>
+        </ul>
+        <p class="small muted" style="margin:10px 0 0">Épreuve d'environ 2 h, sans IA, sur des sujets inédits : 1 ticket guidé, 6 requêtes SQL, 3 problèmes faciles, 1 lecture de code legacy.</p>
+      </div>
+      <div class="panel"><div class="map" id="bigMap"></div></div>
+      <div class="grid g3" style="margin-top:16px">
+        <div class="panel"><h3>À consolider</h3><p class="small muted" style="margin:0 0 8px">Échouées en révision récemment</p><p class="small" style="margin:0">Sous-requêtes corrélées · Transactions et isolation · <code>array_walk</code> par référence</p></div>
+        <div class="panel"><h3>Bientôt ancrées</h3><p class="small muted" style="margin:0 0 8px">Révision prévue cette semaine</p><p class="small" style="margin:0">LEFT JOIN · Hachage · Tests de caractérisation</p></div>
+        <div class="panel"><h3>Mises de côté</h3><p class="small muted" style="margin:0 0 8px">Challenges à reprendre</p><p class="small" style="margin:0">« Fenêtre glissante : kilométrage anormal »</p></div>
+      </div>
+    </section>
+
+    <!-- 7 FICHE -->
+    <section class="screen" id="s-fiche" aria-labelledby="h-fi">
+      <div class="crumb"><a href="#fiche">Référentiel</a> › SQL › Jointures</div>
+      <div class="row between" style="margin-bottom:18px"><h1 id="h-fi" style="margin:0">LEFT JOIN</h1><span class="row small muted"><i class="m m3"></i>acquise · 4 min de lecture</span></div>
+      <div class="sheet">
+        <div class="prose">
+          <svg class="venn" viewBox="0 0 340 120" role="img" aria-label="Deux ensembles : drivers à gauche, entièrement conservé, fines à droite, seule l'intersection est gardée">
+            <circle cx="125" cy="60" r="52" fill="var(--ink)"/>
+            <circle cx="215" cy="60" r="52" fill="none" stroke="var(--ink)" stroke-width="2"/>
+            <text x="92" y="64" fill="var(--bg)" font-size="14" font-family="Hanken Grotesk">drivers</text>
+            <text x="232" y="64" fill="var(--ink)" font-size="14" font-family="Hanken Grotesk">fines</text>
+          </svg>
+          <p><b>Ce que ça fait.</b> Garde <em>toutes</em> les lignes de la table de gauche. Quand aucune ligne de droite ne correspond, les colonnes de droite valent NULL.</p>
+          <p><b>Quand t'en servir.</b> Dès que l'énoncé dit « même ceux qui n'ont pas de… » : salles sans concert, joueurs sans match, véhicules sans contrat, clients sans commande.</p>
+          <p><b>Le piège n°1.</b> Une condition sur la table de droite placée dans le <code>WHERE</code> s'applique après la jointure : elle peut retirer des lignes de gauche que tu voulais garder. Pour filtrer ce qu'on joint, place-la dans le <code>ON</code>.</p>
+<pre class="code"><span class="l"><span class="k">SELECT</span> v.name</span><span class="l"><span class="k">FROM</span> venues v</span><span class="l"><span class="k">LEFT JOIN</span> concerts c <span class="k">ON</span> c.venue_id = v.id</span><span class="l"><span class="k">WHERE</span> c.id <span class="k">IS NULL</span>;  <span class="c">-- salles sans concert</span></span></pre>
+        </div>
+        <aside>
+          <div class="note"><h3>MySQL 5.7 et 8.0</h3><p style="margin:0">Même comportement. En 8.0, une CTE (<code>WITH</code>) peut rendre une requête complexe plus lisible : elle n'existe pas en 5.7.</p></div>
+          <div class="note"><h3>Pratiquée dans</h3><p style="margin:0" class="small">FlottO · Saison 2, étape 3 (réussi)<br>E-commerce · SQL du jour du 24 nov. (réussi)<br>Musique · Révision du 27 nov. (échoué)<br>Arène · Saison 6, N+1 (à venir)</p></div>
+          <div class="note"><h3>Voir aussi</h3><p style="margin:0" class="small">INNER JOIN · Anti-jointure · COALESCE</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 8 CLAUDE -->
+    <section class="screen" id="s-claude" aria-labelledby="h-cl">
+      <div class="crumb">Atelier IA · Partie A, Claude à 200 % · projet 5 sur 21</div>
+      <div class="row between" style="margin-bottom:6px"><h1 id="h-cl" style="margin:0">Un veilleur automatique</h1><span class="tag">Loisir · non noté</span></div>
+      <p class="lead">Un script qui surveille les nouveautés de Claude Code et t'envoie un résumé chaque matin. Vérifié le 1er décembre 2026.</p>
+      <div class="duo">
+        <div><h3>Le geste</h3><p class="small" style="margin:0"><code>claude -p</code> avec sortie JSON, un script shell, une tâche planifiée, et <code>/loop</code> pour tester en direct.</p></div>
+        <div><h3>Ce qui reste</h3><p class="small" style="margin:0">Rendre déterministe tout ce qui peut l'être (récupérer, filtrer, envoyer), et ne laisser au modèle que le jugement (résumer, trier).</p></div>
+      </div>
+      <div class="grid g2">
+        <div class="panel">
+          <h2>Vérificateurs</h2>
+          <div class="t ok"><span class="ico">✓</span><div><b>settings.json valide</b><p>Permissions : lecture de <code>.env</code> refusée.</p></div></div>
+          <div class="t ok"><span class="ico">✓</span><div><b>Le script lit la sortie JSON</b><p>Testé avec un faux <code>claude</code> qui renvoie un résumé fixe.</p></div></div>
+          <div class="t ko"><span class="ico">✕</span><div><b>Le script gère une réponse invalide</b><p>Avec un JSON tronqué, ton script s'arrête sans message et renvoie le code de sortie 0.</p></div></div>
+          <div class="row" style="margin-top:10px"><a class="btn" href="#claude">Déposer de nouveaux fichiers</a></div>
+        </div>
+        <div class="panel">
+          <h2>Checklist de démonstration</h2>
+          <ul class="check-l">
+            <li><input type="checkbox" id="c1" checked><label for="c1" style="font-weight:400">Le résumé arrive chaque matin à 8 h</label></li>
+            <li><input type="checkbox" id="c2" checked><label for="c2" style="font-weight:400">Il ne contient que les nouveautés depuis la veille</label></li>
+            <li><input type="checkbox" id="c3"><label for="c3" style="font-weight:400">J'ai relu le code généré et trouvé au moins un point à corriger</label></li>
+            <li><input type="checkbox" id="c4"><label for="c4" style="font-weight:400">Aucun secret dans le dépôt ni dans les prompts</label></li>
+          </ul>
+          <a class="btn go" href="#claude" style="margin-top:16px">Ajouter à la galerie</a>
+        </div>
+      </div>
+      <h2 style="margin-top:28px">Ta galerie</h2>
+      <div class="gallery">
+        <div class="shot"><svg viewBox="0 0 160 96" aria-hidden="true"><rect x="16" y="14" width="128" height="68" rx="4" fill="var(--ink)"/><text x="26" y="40" fill="var(--yel)" font-family="JetBrains Mono" font-size="11">@ . . # .</text><text x="26" y="58" fill="var(--bg)" font-family="JetBrains Mono" font-size="11">. # . . $</text></svg><div><b>Donjon en terminal</b><br><span class="muted">projets 1 et 2</span></div></div>
+        <div class="shot"><svg viewBox="0 0 160 96" aria-hidden="true"><rect x="22" y="16" width="116" height="10" rx="2" fill="var(--ink)"/><rect x="22" y="34" width="86" height="8" rx="2" fill="var(--soft)"/><rect x="22" y="48" width="100" height="8" rx="2" fill="var(--soft)"/><rect x="22" y="62" width="64" height="8" rx="2" fill="var(--soft)"/></svg><div><b>Mon CLAUDE.md</b><br><span class="muted">projet 3</span></div></div>
+        <div class="shot"><svg viewBox="0 0 160 96" aria-hidden="true"><rect x="40" y="14" width="80" height="68" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="52" y="46" fill="var(--ink)" font-family="Hanken Grotesk" font-size="12">Q. 3 / 10</text><rect x="52" y="56" width="56" height="12" rx="3" fill="var(--yel)"/></svg><div><b>Générateur de quiz</b><br><span class="muted">projet 4</span></div></div>
+        <div class="shot"><svg viewBox="0 0 160 96" aria-hidden="true"><circle cx="80" cy="48" r="26" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/><text x="58" y="53" fill="var(--soft)" font-family="Hanken Grotesk" font-size="12">en cours</text></svg><div><b>Veilleur</b><br><span class="muted">projet 5</span></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+{
+const D=[
+ ["PHP",[4,4,4,3,3,3,3,2,2,1,0,0,0,0]],
+ ["SQL",[4,4,3,3,3,2,2,1,0,0,0,0]],
+ ["Algorithmique",[4,3,3,2,1,1,0,0,0,0,0,0,0]],
+ ["Conception",[3,2,1,1,0,0,0,0,0,0,0,0]],
+ ["Legacy",[3,2,2,1,0,0,0,0,0]],
+ ["Tests",[4,3,2,1,0,0,0,0,0,0]],
+ ["Sécurité",[2,1,0,0,0,0,0,0,0,0]],
+ ["Outillage",[4,4,3,3,2,1,0,0,0,0,0]],
+ ["Front",[1,0,0,0,0,0,0,0,0]],
+ ["Écosystème",[0,0,0,0,0,0,0,0]],
+ ["Métier flotte et télésurveillance",[3,3,2,1,0,0,0,0,0,0]]
+];
+const names=["non vue","découverte","pratiquée","acquise","ancrée"];
+const map=(el,cut)=>{el.innerHTML=D.slice(0,cut).map(([n,c])=>{const ok=c.filter(x=>x>=3).length;return `<div class="dom"><b>${n}</b><div class="cells">${c.map(x=>`<i class="m m${x}" title="${names[x]}"></i>`).join('')}</div><span class="small muted" style="text-align:right">${ok}/${c.length}</span></div>`}).join('')};
+map(document.getElementById('miniMap'),6);
+map(document.getElementById('bigMap'),D.length);
+
+const S=[
+ ["done","Premiers pas","5 étapes terminées",[]],
+ ["now","Les données","Étape 3 sur 5",[
+   ["done","Scène · Concerts à venir d'une salle","SELECT, WHERE, ORDER BY",[["SELECT",4],["Filtrer",3]]],
+   ["done","Arène · Score moyen par équipe","GROUP BY, agrégats",[["GROUP BY",3],["Agrégats",3]]],
+   ["cur","FlottO · Amendes non payées par conducteur","2 tentatives · en cours",[["LEFT JOIN",2],["COALESCE",1]]],
+   ["","Vigie · Recherche sûre d'événements caméra","PDO, requêtes préparées, injection SQL",[["PDO",0],["Injection SQL",0]]],
+   ["","FlottO · Ticket complet : export des lignes télécom","Tout, sans IA, puis moment Claude",[]]
+ ]],
+ ["later","Algorithmes","Complexité, hachage, intervalles · règles horaires qui se chevauchent (Vigie)",[]],
+ ["later","Le legacy","Style ZF1, tests de caractérisation, refactoring",[]],
+ ["later","Objets et conception","SOLID, patterns, DI Symfony câblée à la main",[]],
+ ["later","Performance des données","Puis 6 saisons jusqu'au projet final : architecture, sécurité, écosystème, front, livraison",[]]
+];
+document.getElementById('route').innerHTML=S.map(([st,t,sub,steps],i)=>`<div class="season ${st}"><div class="rail"><b>${st==='done'?'✓':i+1}</b>${i<S.length-1?'<i></i>':''}</div><div class="body"><h2 style="margin:6px 0 2px">Saison ${i+1} · ${t}</h2><p class="small muted" style="margin:0">${sub}</p>${steps.length?`<div class="steps">${steps.map(([s,n,d,c])=>`<div class="step ${s==='cur'?'cur':''}"><div><b>${n}</b><p>${d}</p>${c.length?`<div class="concepts">${c.map(([cn,m])=>`<span><i class="m m${m}"></i>${cn}</span>`).join('')}</div>`:''}</div>${s==='cur'?'<a class="btn go" href="#challenge">Reprendre</a>':s==='done'?'<span class="small muted">terminé</span>':'<span class="lock">à venir</span>'}</div>`).join('')}</div>`:''}</div></div>`).join('');
+
+const ids=["aujourdhui","parcours","challenge","reussi","revision","competences","fiche","claude"];
+const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:"aujourdhui";ids.forEach(x=>document.getElementById('s-'+x).classList.toggle('on',x===id));document.querySelectorAll('.proto a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('.side a').forEach(a=>(a.dataset.nav||'').split(' ').includes(id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));window.scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+}
+</script>

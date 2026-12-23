@@ -1,0 +1,188 @@
+# Les lignes de la matrice de compétences (docs/referentiel-competences.md, section 3).
+# Chaque fiche de notion vit dans notions/<id du domaine>/<notion>.md.
+domains:
+  - id: php
+    label: PHP
+    levels:
+      - Syntaxe moderne, types, tableaux, fonctions
+      - POO, typage strict vérifié par PHPStan, enums et objets immuables, générateurs, SPL, Composer et PSR, ce que fait le moteur
+      - Une application Web PHP sécurisée, sa base de données vue depuis PHP et sa chaîne de livraison
+      - "Appliquer à ton PHP ce que t'apprennent Java, le C et la machine : contrats, mémoire, performance, concurrence"
+      - Tu sais pourquoi un code PHP est lent ou faux, et tu le prouves sur des sujets inédits en temps limité
+  - id: sql
+    label: SQL
+    levels:
+      - SELECT, WHERE, ORDER BY, NULL, jointures, GROUP BY, requêtes préparées
+      - Les requêtes du palier 1 lues et corrigées dans du code PHP existant, et pratiquées au SQL du jour
+      - Index B-tree, EXPLAIN, transactions et ACID, isolation, verrous, N+1, fonctions de fenêtrage, modélisation
+      - Moteurs de stockage (arbres B, journaux structurés en fusion), partitionnement, transactions distribuées
+      - Optimisation sur gros volumes, MySQL 5.7 contre 8.0 et plan de migration, requêtes inédites en temps limité
+  - id: algo
+    label: Algorithmique
+    levels:
+      - Boucles, tableaux, trier avec les fonctions du langage
+      - Complexité, hachage, deux pointeurs, recherche binaire, intervalles, invariants, sommes cumulées ; pile, file, liste chaînée, arbre binaire de recherche, tas
+      - Récursion, diviser pour régner, backtracking, BFS et DFS, plus courts chemins, union-find, programmation dynamique, glouton, structures et techniques avancées
+      - Glouton prouvé, plus courts chemins entre toutes les paires, flots et couplages, programmation linéaire, hachage universel, problèmes de concours
+      - Problème moyen inédit en moins de 25 min, problème difficile en moins de 60 min, preuve de complexité
+  - id: maths
+    label: Mathématiques pour l'informatique
+    levels:
+      - Calculs et divisions entières, fractions et pourcentages, puissances, logarithmes, équations, fonctions, sommes
+      - "Raisonner sur une boucle : invariant, terminaison et coût d'un algorithme"
+      - Logique et démonstrations, récurrence, ensembles et relations, dénombrement, arithmétique modulaire, graphes, probabilités discrètes
+      - Preuves évaluées, automates, grammaires, calculabilité, réductions et NP-complétude ; espérance, variance et inégalités de probabilités ; l'arithmétique de la cryptographie
+      - Algèbre linéaire, gradient, variables aléatoires, estimation et tests ; modéliser un problème en probabilités
+  - id: conception
+    label: Conception
+    levels:
+      - Nommer, découper en fonctions
+      - Classes qui protègent leurs règles, interfaces, exceptions, composition, SOLID, injection de dépendances
+      - Patterns usuels, HTTP en détail, concevoir une API REST
+      - Contrats et types algébriques, valeurs immuables ; architecture à grande échelle et document de conception
+      - Monolithe modulaire, ADR, arbitrages argumentés, conception de système en entretien
+  - id: legacy
+    label: Legacy
+    levels:
+      - Lire et tracer du code ancien
+      - Comprendre un contrôleur ZF1, tests de caractérisation, refactorings sûrs
+      - Refactorer un module legacy sous tests, au travail (Doctrine 1 compris)
+      - Seams, sprout et wrap, méthode Mikado
+      - Plan de migration d'un sous-système legacy, mené par étapes sans régression
+  - id: tests
+    label: Tests
+    levels:
+      - Premier test PHPUnit
+      - Assertions, cas limites, fixtures, un test qui empêche un bug de revenir
+      - Mocks et doubles, TDD sur un bug, tests en Python
+      - JUnit, tests par propriétés, tests fonctionnels, Behat, tests de mutation
+      - Stratégie de test d'un module, non-régression visuelle, tests fiables et rapides
+  - id: debogage
+    label: Débogage
+    levels:
+      - Lire ce que dit un test qui échoue
+      - Lire un message d'erreur, reproduire par un test, isoler par dichotomie, tracer l'état, reconnaître les bugs classiques
+      - Diagnostiquer avec les journaux, les métriques et EXPLAIN, sur une application Web et sa chaîne de livraison
+      - Profileur, débogueur sur du C, bugs de concurrence et d'état partagé
+      - Diagnostic d'incident en production sous pression, post-mortem sans reproche
+  - id: securite
+    label: Sécurité
+    levels:
+      - Ne jamais faire confiance aux entrées, requêtes préparées contre l'injection SQL
+      - Les réflexes du palier 1 appliqués au code objet et au code legacy
+      - Failles OWASP (XSS, CSRF, SSRF), mots de passe et sessions, jetons et OAuth2, modélisation des menaces
+      - Hachage, chiffrement, clés publiques, signatures, TLS, mémoire non sûre du C, canaux auxiliaires ; OIDC avec Keycloak, Vault, CSP
+      - Revue de sécurité d'une fonctionnalité, sécurité en production
+  - id: outillage
+    label: Outillage
+    levels:
+      - Git de base, lancer un projet avec Docker Compose
+      - Branches, rebase et conflits, git bisect
+      - Xdebug, logs, terminal efficace
+      - Compilateur et éditeur de liens, débogueur et profileur, Linux avancé
+      - Diagnostic d'incident rapide, pipeline CI conçu de zéro
+  - id: front
+    label: Front
+    levels:
+      - HTML et CSS de base
+      - JavaScript moderne, DOM
+      - SASS, Webpack, lecture de MooTools
+      - Highcharts, accessibilité, CSP sans inline
+      - Interface accessible et performante, migration de code legacy front
+  - id: ecosysteme
+    label: Écosystème
+    levels:
+      - Savoir ce que fait chaque brique
+      - Cache, logs Monolog
+      - RabbitMQ, Elasticsearch
+      - Feature flags (Unleash), observabilité avec ELK
+      - Architecture orientée événements, gestion des pannes
+  - id: metier
+    label: Métier
+    levels:
+      - Vocabulaire de la flotte et des caméras
+      - Contrats, kilométrage, amendes, coût total de possession (TCO), statuts de caméras
+      - Fiscalité, baux, conservation des enregistrements
+      - Multi-tenant, règles métier complexes
+      - Traduire un besoin métier flou en ticket précis
+  - id: pratiques
+    label: Pratiques pro
+    levels:
+      - Lire un ticket
+      - Découper un ticket, message de commit
+      - Estimer en fourchette, description de MR, demander de l'aide
+      - Revue de code utile, documentation (Diátaxis)
+      - Estimations calibrées, mentorat, communication claire en cas de crise
+  - id: python
+    label: Python
+    levels:
+      - "Pas encore au programme : Python arrive à la saison 13"
+      - "Pas encore au programme : Python arrive à la saison 13"
+      - Bases, collections et compréhensions, fonctions, classes et dataclasses, itérateurs et générateurs, décorateurs, tests et typage ; mathématiques et algorithmique en Python
+      - Algorithmique de pointe et cryptographie en Python
+      - Calcul numérique et apprentissage automatique sans bibliothèque ; tu sais pourquoi un code Python est lent
+  - id: java
+    label: Java
+    levels:
+      - "Pas encore au programme : Java arrive à la saison 18"
+      - "Pas encore au programme : Java arrive à la saison 18"
+      - "Pas encore au programme : Java arrive à la saison 18"
+      - Classes et records, collections et génériques, exceptions, streams, JUnit ; types algébriques, mémoire de la JVM, concurrence et modèle mémoire
+      - "Java en production et en entretien : tu sais pourquoi un code Java est lent ou faux, sur un sujet inédit"
+  - id: systemes
+    label: Machine et concurrence
+    levels:
+      - "Pas encore au programme : la machine arrive à la saison 20"
+      - "Pas encore au programme : la machine arrive à la saison 20"
+      - Processus, fichiers et conteneurs vus depuis le terminal
+      - Portes logiques et processeur, entiers et flottants, C et assembleur, pile et tas, caches ; processus, mémoire virtuelle, fichiers ; threads, verrous, interblocages, atomicité
+      - Raisonner sur la performance et la justesse d'un programme concurrent réel, jusqu'au calcul parallèle sur GPU
+  - id: distribue
+    label: Systèmes distribués et conception
+    levels:
+      - "Pas encore au programme : le Web arrive à la saison 10"
+      - "Pas encore au programme : le Web arrive à la saison 10"
+      - HTTP, API REST, ce que coûte un aller-retour réseau
+      - Couches réseau, TCP, DNS ; réessais et idempotence, horloges logiques, réplication, consensus, partitionnement, cache, files de messages ; document de conception
+      - Concevoir et défendre un système à grande échelle sur un sujet inédit, en entretien
+  - id: ml
+    label: Apprentissage automatique
+    levels:
+      - "Pas encore au programme : l'apprentissage automatique arrive à la saison 32"
+      - "Pas encore au programme : l'apprentissage automatique arrive à la saison 32"
+      - "Pas encore au programme : l'apprentissage automatique arrive à la saison 32"
+      - "Pas encore au programme : l'apprentissage automatique arrive à la saison 32"
+      - Évaluer honnêtement, régression, descente de gradient, classification, dérivation automatique, réseaux de neurones, attention et transformers, écrits de zéro
+  - id: calcul
+    label: Performance et GPU
+    levels:
+      - "Pas encore au programme : le coût d'un code arrive à la saison 4"
+      - Estimer le coût d'un algorithme avant de l'exécuter
+      - Repérer une requête lente avec EXPLAIN, et un N+1 depuis PHP
+      - Mesurer avant d'optimiser, profiler, constantes cachées, caches et localité, mémoire de la JVM, benchmark honnête
+      - Modèle d'exécution d'un GPU, produit matriciel par tuiles, Amdahl et roofline, calcul sur plusieurs GPU
+  - id: devops
+    label: DevOps et observabilité
+    levels:
+      - Savoir ce que font un conteneur, un pipeline et un déploiement
+      - Lire le Dockerfile et le Docker Compose de ton projet
+      - Terminal efficace, conteneurs, services composés, intégration continue, déploiement, logs structurés, métriques et alertes
+      - "Ce qu'il y a sous un conteneur : processus, mémoire virtuelle, réseau"
+      - Traces corrélées, objectifs de fiabilité et budget d'erreur, déploiement progressif, diagnostic d'incident, postmortem
+  - id: ia-code
+    label: IA appliquée au code
+    levels:
+      - "Pas encore au programme : saison 35 (l'Atelier IA reste ouvert en loisir)"
+      - "Pas encore au programme : saison 35 (l'Atelier IA reste ouvert en loisir)"
+      - "Pas encore au programme : saison 35 (l'Atelier IA reste ouvert en loisir)"
+      - "Pas encore au programme : saison 35 (l'Atelier IA reste ouvert en loisir)"
+      - Relire du code généré, spécifier, écrire les tests qui encadrent l'IA, construire un agent de code et l'évaluer
+  - id: ia
+    label: IA
+    leisure: true
+    levels:
+      - Claude Code au quotidien, prompts clairs
+      - CLAUDE.md, skills, plan mode
+      - Hooks, MCP, sous-agents, automatisation
+      - Boucles d'agents, evals, modèles locaux, RAG
+      - Agent maison complet, mesuré, sûr

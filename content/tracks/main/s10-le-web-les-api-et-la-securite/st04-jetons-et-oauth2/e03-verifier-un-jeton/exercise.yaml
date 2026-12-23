@@ -1,0 +1,16 @@
+slug: verifier-un-jeton
+title: Vérifier un jeton
+type: php
+context: Scène · API
+scaffold: free
+aiPolicy: no-ai
+concepts: [securite.jetons-oauth2]
+estimatedMinutes: 40
+hints:
+  - "Quelle partie peux-tu écrire et tester seule, avant la signature ?"
+  - "Pour chaque contrôle, demande-toi : qui a écrit cette valeur ? Si c'est le porteur du jeton, peux-tu lui faire confiance avant d'avoir vérifié la signature ?"
+  - "Le décodage base64 de PHP est tolérant par défaut. Comment refuser un caractère hors de l'alphabet ?"
+why: Pourquoi l'algorithme vient-il du serveur et pas de l'en-tête du jeton ?
+php:
+  entry: src/Jwt.php
+  bootstrap: bootstrap.php

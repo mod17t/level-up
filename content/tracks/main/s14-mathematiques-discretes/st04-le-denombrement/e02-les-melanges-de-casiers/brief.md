@@ -1,0 +1,3 @@
+- Étoiles et barres : k objets parmi n types avec répétition, C(n + k − 1, k).
+- Inclusion-exclusion : pour compter les objets sans aucun défaut, on alterne les signes sur les défauts forcés.
+- Avec m défauts symétriques, la somme devient Σ (−1)ⁱ C(m, i) × (nombre d'objets où i défauts choisis sont forcés).

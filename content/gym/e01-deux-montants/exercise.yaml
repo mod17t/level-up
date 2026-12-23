@@ -1,0 +1,14 @@
+slug: deux-montants
+title: Deux montants pour un total
+type: php
+context: FlottO · notes de frais
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.hashing]
+difficulty: facile
+pattern: Hachage du complément
+estimatedMinutes: 15
+timeoutMs: 6000
+php:
+  entry: src/Pair.php
+  bootstrap: bootstrap.php

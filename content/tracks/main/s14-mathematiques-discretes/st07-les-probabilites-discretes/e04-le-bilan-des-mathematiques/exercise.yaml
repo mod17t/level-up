@@ -1,0 +1,66 @@
+slug: le-bilan-des-mathematiques
+title: Le bilan de la saison 14
+type: quiz
+context: Volta · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.logique, maths.recurrence, maths.ensembles, maths.denombrement, maths.arithmetique-modulaire, maths.graphes, maths.probabilites-discretes, algo.preuve]
+estimatedMinutes: 15
+quiz:
+  questions:
+    - prompt: "Un collègue démontre « si le cache est plein, la requête est lente » en montrant que toutes les requêtes lentes observées avaient un cache plein. Qu'a-t-il montré ?"
+      choices:
+        - { text: "Rien sur l'énoncé : il a observé des cas de sa réciproque", correct: true }
+        - { text: "L'énoncé, puisque les observations concordent toutes" }
+        - { text: "La contraposée de l'énoncé, qui lui est équivalente" }
+    - prompt: "Une boucle conserve un invariant à chaque tour (saison 4). Quel raisonnement établit qu'il est vrai à la sortie ?"
+      choices:
+        - { text: "Une récurrence sur le nombre de tours", correct: true }
+        - { text: "Une démonstration par l'absurde sur la sortie" }
+        - { text: "Un contre-exemple sur le dernier tour de boucle" }
+    - prompt: "Une « preuve » par récurrence forte recule de 2 à chaque pas et n'a qu'une base, P(1). Pour quels n établit-elle P(n) ?"
+      choices:
+        - { text: "Pour les n impairs seulement", correct: true }
+        - { text: "Pour tous les entiers n supérieurs ou égaux à 1" }
+        - { text: "Pour aucun n : une seule base ne suffit jamais" }
+    - prompt: "Deux identifiants de colis sont « équivalents » s'ils ne diffèrent que par la casse. Comment regrouper un million d'identifiants ?"
+      choices:
+        - { text: "Grouper dans un dict par identifiant mis en minuscules", correct: true }
+        - { text: "Comparer chaque identifiant à tous les autres sans casse" }
+        - { text: "Trier les identifiants, puis comparer chacun au suivant" }
+    - prompt: "Combien de façons de répartir 10 colis identiques sur 4 quais, sans limite ?"
+      choices:
+        - { text: "C(13, 3) = 286", correct: true }
+        - { text: "4¹⁰ = 1 048 576" }
+        - { text: "C(10, 4) = 210" }
+        - { text: "10! / 4! = 151 200" }
+    - prompt: "Un code calcule `(a * b) % m` avec a et b de 18 chiffres en PHP, et les résultats sont parfois faux. Pourquoi ?"
+      choices:
+        - { text: "Le produit dépasse 64 bits et devient un flottant arrondi", correct: true }
+        - { text: "L'opérateur % de PHP est faux pour les grands nombres" }
+        - { text: "Le résultat de % est négatif quand m est grand" }
+    - prompt: "Que vaut 2^(10¹⁸) mod 1 000 000 007, et comment le calcule-t-on ?"
+      choices:
+        - { text: "Par exponentiation rapide : environ 60 carrés et multiplications", correct: true }
+        - { text: "C'est impossible : le nombre a trop de chiffres pour être calculé" }
+        - { text: "En multipliant 10¹⁸ fois par 2 et en réduisant modulo à la fin" }
+    - prompt: "Un plan de rues d'un seul tenant a 6 carrefours de degré impair. Combien de passages, au minimum, faut-il à la balayeuse pour couvrir chaque rue une fois ?"
+      choices:
+        - { text: "3 chemins : chaque chemin couvre au plus deux carrefours impairs", correct: true }
+        - { text: "1 chemin suffit, en partant de l'un des six carrefours de degré impair pour finir sur un autre" }
+        - { text: "6 chemins, un pour chacun des carrefours de degré impair" }
+    - prompt: "Un outil affirme que des modules dépendent les uns des autres en boucle (A a besoin de B, qui a besoin de C, qui a besoin de A), si bien qu'aucun ne peut être compilé le premier. Comme pour le cycle impair des équipes, que doit-il renvoyer pour que l'équipe le vérifie ?"
+      choices:
+        - { text: "Un cycle de dépendances, vérifiable arête par arête", correct: true }
+        - { text: "La liste des modules qui n'ont pas pu être compilés" }
+        - { text: "Le nombre de dépendances du graphe, comparé à n − 1" }
+    - prompt: "Un détecteur de fraude signale 1 % des paiements honnêtes et 95 % des fraudes ; 1 paiement sur 10 000 est frauduleux. Un paiement est signalé. Qu'en conclure ?"
+      choices:
+        - { text: "Il est honnête dans plus de 99 % des cas", correct: true }
+        - { text: "Il est frauduleux dans 95 % des cas" }
+        - { text: "Il est frauduleux dans 99 % des cas" }
+    - prompt: "Des clés de cache de 40 bits sont tirées au hasard. Vers combien de clés une collision devient-elle probable ?"
+      choices:
+        - { text: "Vers un million (2²⁰)", correct: true }
+        - { text: "Vers mille milliards (2⁴⁰)" }
+        - { text: "Vers vingt millions (2⁴⁰ / 2¹⁶)" }

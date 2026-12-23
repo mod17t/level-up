@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Read|Edit|Write|Bash|Grep", "hooks": [{ "type": "command", "command": ".claude/hooks/protege-secrets.sh" }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Edit|Write", "hooks": [{ "type": "command", "command": "vendor/bin/phpunit --no-progress", "timeout": 120 }] }
+    ]
+  }
+}

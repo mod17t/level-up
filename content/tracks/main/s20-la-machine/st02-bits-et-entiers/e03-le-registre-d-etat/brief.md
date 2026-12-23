@@ -1,0 +1,5 @@
+- Les bits sont numérotés à partir de 0, à droite. Un champ de largeur k qui commence au bit d occupe les bits d à d + k − 1.
+- `&` garde les bits du masque, `|` pose des bits, `~` les inverse tous, `<<` et `>>` décalent.
+- Décaler un entier de 32 bits de 32 rangs ou plus est un comportement indéfini, même en non signé.
+- En complément à deux sur k bits, le bit k − 1 compte pour −2ᵏ⁻¹.
+- `(int32_t) n` relit les mêmes 32 bits en signé, avec gcc.

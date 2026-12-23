@@ -1,0 +1,3 @@
+- Liste les conditions de `total()` : chacune mérite un test de chaque côté.
+- `===` compare les chaînes exactement, majuscules comprises.
+- Le seuil exact, et une somme non « ronde » en binaire, tuent les mutants les plus discrets.

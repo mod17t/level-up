@@ -1,0 +1,3 @@
+- Les cinq repères SOLID et leurs symptômes sont dans le cours de l'étape.
+- Une sous-classe doit pouvoir remplacer sa mère partout ; une interface ne doit pas imposer de méthodes inutiles.
+- Une revue utile est concrète, argumentée et proportionnée.

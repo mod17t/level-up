@@ -1,0 +1,3 @@
+- NP : une réponse « oui » se vérifie en temps polynomial à l'aide d'un certificat.
+- Une réduction de A vers B rend B au moins aussi difficile que A.
+- Une couverture contient au moins une extrémité de chaque arête ; un ensemble indépendant n'en contient jamais deux.

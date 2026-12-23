@@ -1,0 +1,3 @@
+- `match` teste ses branches **dans l'ordre** ; la première qui correspond gagne.
+- Avec `match (true)`, chaque branche est une condition.
+- Lis le code ligne par ligne et note la valeur de chaque variable.

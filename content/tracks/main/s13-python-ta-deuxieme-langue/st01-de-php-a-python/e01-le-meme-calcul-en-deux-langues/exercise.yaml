@@ -1,0 +1,30 @@
+slug: le-meme-calcul-en-deux-langues
+title: Le même calcul en deux langues
+type: quiz
+context: Volta · batteries
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [python.bases]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Pourquoi if not releves: suffit-il pour traiter la liste vide ?"
+      choices:
+        - { text: "Une liste vide est fausse en Python : not [] vaut True", correct: true }
+        - { text: "not compare la liste à None, et une liste vide vaut None" }
+        - { text: "Python lève une exception sur une liste vide, attrapée par le if" }
+    - prompt: "Que renverrait la fonction si on avait écrit total // len(releves) ?"
+      choices:
+        - { text: "Une moyenne arrondie vers le bas à l'entier, donc fausse pour 47.5", correct: true }
+        - { text: "Exactement la même chose : // et / divisent de la même façon en Python 3" }
+        - { text: "Une erreur de type, car // n'accepte que des nombres entiers" }
+    - prompt: "Pourquoi sorted(faibles) et pas faibles.sort() dans le return ?"
+      choices:
+        - { text: "sort() trie sur place et renvoie None : le dict contiendrait None", correct: true }
+        - { text: "sort() ne sait pas trier des chaînes, seulement des nombres" }
+        - { text: "sorted est plus rapide sur un ensemble, c'est la seule raison" }
+    - prompt: "Un relevé arrive avec \"charge\": \"82\" (une chaîne). Que se passe-t-il à total += r[\"charge\"] ?"
+      choices:
+        - { text: "TypeError : Python n'additionne pas un nombre et une chaîne", correct: true }
+        - { text: "La chaîne est convertie en 82, comme PHP le ferait" }
+        - { text: "Le relevé est ignoré, et le total continue sans lui" }

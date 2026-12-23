@@ -1,0 +1,3 @@
+- Les feuilles sont en `arbre[n:]`, la racine en `arbre[1]`, les enfants du nœud `i` en `2i` et `2i + 1`.
+- Une requête démarre avec l'élément neutre de l'opération.
+- Les couples Python se comparent élément par élément.

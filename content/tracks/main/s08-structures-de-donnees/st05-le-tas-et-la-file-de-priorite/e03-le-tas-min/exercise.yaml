@@ -1,0 +1,15 @@
+slug: le-tas-min
+title: Le tas min
+type: php
+context: Vigie · rapports
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.tas]
+estimatedMinutes: 20
+hints:
+  - "Que doit-il se passer quand le tas n'a qu'un seul élément ?"
+  - "En descendant, avec lequel des deux enfants faut-il échanger, et pourquoi ?"
+why: Pourquoi échange-t-on avec le plus petit des deux enfants, et pas avec n'importe lequel ?
+php:
+  entry: src/MinHeap.php
+  bootstrap: bootstrap.php

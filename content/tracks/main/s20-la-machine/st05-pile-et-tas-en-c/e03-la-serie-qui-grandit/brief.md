@@ -1,0 +1,5 @@
+- `realloc(p, octets)` garde le contenu et peut changer d'adresse ; `realloc(NULL, octets)` agit comme `malloc`.
+- Quand `realloc` échoue, elle rend `NULL` et l'ancien bloc est toujours valable, et toujours à rendre.
+- `malloc` et `realloc` comptent en octets, un tableau compte en cases : `sizeof *t` est la taille d'une case.
+- `SIZE_MAX` est le plus grand `size_t` ; un produit qui le dépasse reboucle sans prévenir.
+- `free(NULL)` ne fait rien ; `free(p)` ne change pas la variable p.

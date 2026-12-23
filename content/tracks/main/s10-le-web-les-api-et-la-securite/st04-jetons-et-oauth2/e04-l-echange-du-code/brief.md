@@ -1,0 +1,3 @@
+- PKCE : le code_challenge part au début, le code_verifier seulement à l'échange.
+- Un code d'autorisation sert une fois, peu de temps (la RFC recommande 10 minutes au plus ; Scène, une minute), pour la redirect_uri exacte.
+- S256 : `code_challenge = base64url(sha256(code_verifier))`.

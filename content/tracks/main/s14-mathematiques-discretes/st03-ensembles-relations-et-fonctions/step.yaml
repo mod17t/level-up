@@ -1,0 +1,31 @@
+title: "Ensembles, relations et fonctions"
+summary: >
+  Le vocabulaire de toutes les mathématiques de l'informatique : ensembles et opérations, relations et leurs
+  propriétés, relations d'équivalence et classes, ordres, fermeture transitive, fonctions injectives, surjectives
+  et bijectives. Puis regrouper des objets « égaux à une transformation près » grâce à une forme canonique.
+ticket:
+  id: VOL-1121
+  text: >
+    Le registre des tournées compare chaque tournée à toutes les autres pour repérer les doublons : une boucle de
+    trottoirs parcourue depuis un autre point de départ, ou dans l'autre sens, est la même tournée. Avec des
+    milliers de tournées, le contrôle du matin ne termine plus. L'équipe données veut aussi savoir quelles
+    relations de son schéma sont des équivalences et lesquelles sont des ordres.
+introduces: [maths.ensembles]
+objectives:
+  - "Calculer avec les ensembles (union, intersection, différence, produit cartésien, parties) en Python."
+  - "Tester si une relation est réflexive, symétrique, antisymétrique, transitive, et reconnaître une équivalence ou un ordre."
+  - "Construire les classes d'une relation d'équivalence, et la fermeture transitive d'une relation."
+  - "Regrouper des objets équivalents par un représentant canonique, en temps quasi linéaire."
+recap:
+  - "Une relation d'équivalence est réflexive, symétrique et transitive ; elle découpe l'ensemble en classes disjointes."
+  - "Un ordre est réflexif, antisymétrique et transitif ; il peut être partiel."
+  - "La fermeture transitive ajoute (x, z) chaque fois que (x, y) et (y, z) sont présents, jusqu'à stabilité : c'est l'accessibilité."
+  - "Injective : pas deux éléments de même image ; surjective : tout est atteint ; bijective : les deux, et une réciproque existe."
+  - "Pour grouper par équivalence, on calcule un représentant canonique de chaque classe, et on groupe par représentant dans un dict."
+checks:
+  - question: "La relation « avoir travaillé le même jour » entre robots est-elle une relation d'équivalence ?"
+    answer: "Non en général : elle est réflexive et symétrique, mais pas transitive (A et B ont travaillé lundi, B et C mardi, A et C jamais ensemble)."
+  - question: "Pourquoi une fonction de hachage de chaînes vers des entiers de 64 bits ne peut-elle pas être injective ?"
+    answer: "Il y a plus de chaînes possibles que d'entiers de 64 bits : par le principe des tiroirs, deux chaînes ont forcément la même image."
+  - question: "Pourquoi comparer chaque tournée à toutes les autres est-il plus lent que grouper par forme canonique ?"
+    answer: "Les comparaisons deux à deux font O(n²) tests ; une forme canonique se calcule une fois par tournée, et un dict regroupe les formes égales en O(n) accès."

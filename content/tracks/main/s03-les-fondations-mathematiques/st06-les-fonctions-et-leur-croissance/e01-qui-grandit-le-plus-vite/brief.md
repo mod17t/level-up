@@ -1,0 +1,3 @@
+- Un tableau de valeurs fait comprendre une fonction.
+- Pour de petites valeurs, les constantes décident ; pour de grandes, la famille.
+- Une fonction par morceaux change de formule à une frontière.

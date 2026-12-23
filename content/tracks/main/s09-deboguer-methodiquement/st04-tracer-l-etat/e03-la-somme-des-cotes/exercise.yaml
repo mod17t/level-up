@@ -1,0 +1,15 @@
+slug: la-somme-des-cotes
+title: La somme des cotes
+type: php
+context: Arène · cotes Elo
+scaffold: free
+aiPolicy: no-ai
+concepts: [debogage.tracer-l-etat, debogage.reproduire]
+estimatedMinutes: 25
+hints:
+  - "Commence par le plus petit cas qui casse l'invariant, et affiche les deux cotes avant et après."
+  - "Le test visible passe, mais un match entre deux cotes différentes donne-t-il le bon sens de variation ? Qui doit gagner le plus de points : le favori ou l'outsider qui gagne ?"
+why: Comment as-tu trouvé chacun des deux bugs ?
+php:
+  entry: src/EloTable.php
+  bootstrap: bootstrap.php

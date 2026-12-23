@@ -1,0 +1,16 @@
+slug: les-identifiants-courts
+title: Les identifiants courts
+type: python
+context: Volta · colis
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.probabilites-discretes, maths.denombrement]
+estimatedMinutes: 50
+timeoutMs: 8000
+why: Pourquoi le nombre moyen de collisions dépasse-t-il 1 bien avant que la probabilité d'au moins une collision approche de 1 ? Appuie-toi sur tes deux formules.
+hints:
+  - "Le nombre de paires égales est une somme : de quoi, et quelle est l'espérance de chaque terme ?"
+  - "« Au moins une collision » est le contraire de quel événement, et combien d'affectations le réalisent ?"
+  - "Pour atteindre le seuil, faut-il recalculer tout le produit à chaque nouveau colis, ou peut-on le prolonger d'un facteur ?"
+python:
+  entry: collisions.py

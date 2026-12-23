@@ -1,0 +1,35 @@
+slug: les-trottoirs-qui-rouvrent
+title: Les trottoirs qui rouvrent
+type: quiz
+context: Volta · fin des travaux
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.union-find]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Que renvoie apres_chaque_reouverture(CARREFOURS, REOUVERTURES) ?"
+      choices:
+        - { text: "[4, 3, 3, 2]", correct: true }
+        - { text: "[4, 3, 2, 1]" }
+        - { text: "[5, 4, 3, 2]" }
+    - prompt: "Pourquoi la troisième réouverture ne change-t-elle pas le nombre de secteurs ?"
+      choices:
+        - { text: "Gare et parc sont déjà reliés par le dépôt : unir renvoie False", correct: true }
+        - { text: "Parce que le parc n'existe pas" }
+        - { text: "Parce qu'unir n'accepte pas deux fois le même carrefour" }
+    - prompt: "Après unir(\"depot\", \"gare\") sur deux groupes d'un carrefour chacun, qui est la racine ?"
+      choices:
+        - { text: "depot : à taille égale, b est accroché sous a", correct: true }
+        - { text: "gare : le dernier carrefour passé à unir devient toujours la racine" }
+        - { text: "Aucun : il faut appeler trouver d'abord" }
+    - prompt: "Que fait la seconde boucle while de trouver ?"
+      choices:
+        - { text: "Elle fait pointer chaque nœud du chemin directement vers la racine (compression)", correct: true }
+        - { text: "Elle vérifie qu'aucun cycle n'est apparu dans la structure" }
+        - { text: "Elle recherche la racine une seconde fois, pour s'assurer du résultat" }
+    - prompt: "Un trottoir se ferme à nouveau. Comment mettre à jour les secteurs ?"
+      choices:
+        - { text: "Union-find ne sait pas séparer : il faut reconstruire la structure ou relancer un parcours", correct: true }
+        - { text: "Appeler unir dans l'autre sens, ce qui annule la fusion et rend à chaque carrefour son ancien représentant" }
+        - { text: "Remettre parent[b] = b, ce qui détache b de son groupe" }

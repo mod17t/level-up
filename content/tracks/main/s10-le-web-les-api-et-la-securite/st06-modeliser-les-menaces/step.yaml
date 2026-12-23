@@ -1,0 +1,24 @@
+title: Modéliser les menaces
+summary: >
+  Chercher les failles avant l'attaquant : dessiner les flux d'une fonctionnalité, les passer au crible de
+  STRIDE, et transformer chaque menace en protection testée. Puis le ticket de la saison : le contrôleur des billets.
+ticket:
+  id: SCN-900
+  text: >
+    Un client peut voir les billets d'un autre, et le rapport d'intrusion soupçonne pire. Avant de corriger, l'équipe
+    modélise les menaces du contrôleur des billets, puis corrige toutes celles qu'elle a trouvées, chacune avec son test.
+introduces: [securite.modelisation-menaces]
+objectives:
+  - "Dessiner les flux d'une fonctionnalité et ses frontières de confiance."
+  - "Passer chaque flux au crible de STRIDE et classer les menaces."
+  - "Corriger un contrôleur réel en refermant chaque menace du modèle, dans le bon ordre de contrôles."
+recap:
+  - "Quatre questions : sur quoi travaille-t-on, que peut-il mal tourner, que fait-on, a-t-on bien travaillé ?"
+  - "STRIDE : usurpation, altération, répudiation, fuite, déni de service, élévation de privilège."
+  - "Chaque menace devient une protection et un test, ou un risque accepté et écrit."
+  - "L'ordre des contrôles compte : qui es-tu, as-tu le droit, la requête est-elle authentique, les données sont-elles valides, l'état le permet-il."
+checks:
+  - question: "Quelle menace STRIDE correspond à « je n'ai jamais transféré ce billet » ?"
+    answer: "La répudiation : sans journal d'audit qui dit qui a fait quoi et quand, on ne peut rien prouver. La protection est une trace de chaque opération sensible."
+  - question: "Pourquoi modéliser les menaces avant d'écrire le code plutôt qu'après un test d'intrusion ?"
+    answer: "Parce qu'une menace trouvée sur le papier coûte une ligne de conception ou un test ; trouvée en production, elle coûte un incident. Et le test d'intrusion ne trouve que ce qu'il cherche."

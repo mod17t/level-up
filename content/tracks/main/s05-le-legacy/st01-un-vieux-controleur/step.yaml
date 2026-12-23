@@ -1,0 +1,24 @@
+title: Un vieux contrôleur
+summary: >
+  Lire un contrôleur à la Zend Framework 1 : d'où viennent les paramètres, où part le résultat, et ce que calcule
+  vraiment le code du TCO.
+ticket:
+  id: FLO-338
+  text: >
+    Le TCO affiché sur la fiche d'un véhicule paraît faux à plusieurs gestionnaires. Avant toute correction,
+    comprendre ce que calcule l'écran actuel.
+introduces: [legacy.controleur-zf1, metier.tco]
+objectives:
+  - "Retrouver l'action appelée par une adresse ZF1, ses entrées, ses données et sa vue."
+  - "Repérer les calculs de dates fragiles, les divisions non protégées et les injections."
+  - "Expliquer ce que mesure le TCO d'un véhicule."
+recap:
+  - "`/module/contrôleur/action/clé/valeur` : l'adresse désigne la méthode."
+  - "Entrées, données, sortie, erreurs : à repérer avant toute modification."
+  - "Un mois n'est pas 30 jours : `DateTimeImmutable::diff` compte le calendrier."
+  - "TCO = achat − revente + carburant + entretien + assurance."
+checks:
+  - question: "Quelle méthode appelle l'adresse `/billing/invoice/print/id/9` ?"
+    answer: "`Billing_InvoiceController::printAction()`, avec le paramètre `id` = 9."
+  - question: "Que vaut `(int) 2.99` en PHP ?"
+    answer: "`2` : `(int)` tronque, il n'arrondit pas."

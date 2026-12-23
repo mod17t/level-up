@@ -1,0 +1,15 @@
+slug: un-canal-sans-toucher-au-code
+title: Un canal sans toucher au code
+type: php
+context: Scène · frais
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.solid]
+estimatedMinutes: 15
+hints:
+  - Que doit vérifier le constructeur pour que la table reçue soit toujours utilisable ?
+  - "Où se trouve désormais la liste des canaux : dans le code de la classe, ou dans ce qu'elle reçoit ?"
+why: Quel principe SOLID permet d'ajouter le canal « borne » sans modifier `FeeCalculator`, et pourquoi est-ce plus sûr ?
+php:
+  entry: src/FeeCalculator.php
+  bootstrap: bootstrap.php

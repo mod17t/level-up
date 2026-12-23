@@ -1,0 +1,2 @@
+- git bisect a besoin d'un commit bon et d'un commit mauvais pour borner l'intervalle.
+- git bisect run interprète le code de sortie de la commande à chaque étape.

@@ -1,0 +1,15 @@
+slug: vehicules-sans-conducteur
+title: Les véhicules de pool
+type: sql
+context: FlottO · réservations
+scaffold: completion
+aiPolicy: no-ai
+concepts: [sql.null, sql.select-where]
+estimatedMinutes: 6
+hints:
+  - Pour une ligne où driver_id est vide, que vaut exactement la condition actuelle ?
+  - Un véhicule vendu sans conducteur est-il réservable ?
+why: Pourquoi la requête d'origine ne provoquait-elle aucune erreur alors qu'elle était fausse ?
+sql:
+  engine: '5.7'
+  ordered: true

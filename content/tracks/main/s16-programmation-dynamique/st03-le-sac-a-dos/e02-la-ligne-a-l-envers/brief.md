@@ -1,0 +1,3 @@
+- Une seule ligne mise à jour sur place : chaque case lit des cases de la même ligne.
+- Le sens de parcours décide si la case lue contient l'ancienne valeur ou la nouvelle.
+- Chaque colis ne peut être chargé qu'une fois.

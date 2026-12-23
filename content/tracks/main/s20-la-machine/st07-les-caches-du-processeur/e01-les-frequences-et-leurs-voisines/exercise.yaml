@@ -1,0 +1,31 @@
+slug: les-frequences-et-leurs-voisines
+title: Les fréquences et leurs voisines
+type: quiz
+context: Silice · banc de mesure
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [systemes.caches]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Dans la version A, pourquoi charge-t-on 16 octets pour en utiliser 4 ?"
+      choices:
+        - { text: "Le compilateur lit toute la structure, même quand on ne demande qu'un seul de ses champs" }
+        - { text: "Le cache copie des lignes entières : les champs voisins viennent avec la fréquence", correct: true }
+        - { text: "Un `int` occupe 16 octets quand il est rangé dans une structure, à cause de l'alignement" }
+    - prompt: "On calcule maintenant, pour chaque puce, `id + mhz + mv + degres`, avec les mêmes données. Que devient l'avantage de la version B ?"
+      choices:
+        - { text: "Il disparaît : les quatre champs servent, et les deux versions chargent autant de lignes", correct: true }
+        - { text: "Il quadruple : la version B lit maintenant quatre tableaux au lieu d'un seul, donc quatre fois mieux" }
+        - { text: "Il reste le même : la version A continue de charger quatre fois trop d'octets" }
+    - prompt: "La version B tourne avec des lignes de 128 octets au lieu de 64. Combien de défauts pour les 1 000 fréquences ?"
+      choices:
+        - { text: "32", correct: true }
+        - { text: "63" }
+        - { text: "125" }
+        - { text: "1 000" }
+    - prompt: "Un collègue veut réduire les défauts de la version A en lisant les puces de la dernière à la première. Qu'en penses-tu ?"
+      choices:
+        - { text: "Bonne idée : le cache charge la ligne d'avant plutôt que la ligne d'après" }
+        - { text: "Mauvaise idée : aucune lecture ne sera plus une touche, le cache ne sachant qu'avancer" }
+        - { text: "Sans effet : les mêmes 250 lignes sont chargées, dans l'autre sens", correct: true }

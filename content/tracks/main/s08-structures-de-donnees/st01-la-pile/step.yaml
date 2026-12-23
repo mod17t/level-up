@@ -1,0 +1,23 @@
+title: La pile
+summary: >
+  Dernier entré, premier sorti : la structure des annulations, des expressions imbriquées et des appels de fonctions.
+ticket:
+  id: VIG-701
+  text: >
+    L'éditeur de règles de Vigie accepte des expressions mal parenthésées, qui plantent ensuite le moteur de
+    détection. Il faut les refuser à la saisie, en montrant où est l'erreur.
+introduces: [algo.pile]
+objectives:
+  - "Reconnaître un problème de pile : le plus récent d'abord, l'imbrication."
+  - "Implémenter une pile sur un tableau PHP, en O(1) par opération."
+  - "Suivre la pile d'appels d'une fonction récursive."
+recap:
+  - "Une pile offre empiler, dépiler et regarder le sommet, en O(1)."
+  - "En PHP, `$s[] = $x` et `array_pop($s)` travaillent à la fin du tableau, sans renumérotation."
+  - "Ce qui s'ouvre doit se fermer dans l'ordre inverse : c'est une pile."
+  - "Chaque appel de fonction empile un contexte ; chaque `return` le dépile."
+checks:
+  - question: "Pourquoi utiliser `array_pop` et pas `array_shift` pour une pile en PHP ?"
+    answer: "`array_pop` retire à la fin, en O(1). `array_shift` retire au début et renumérote tout le tableau, en O(n)."
+  - question: "Dans `( [ ) ]`, quelle est la première erreur, et pourquoi une pile la trouve-t-elle ?"
+    answer: "Le `)` en position 4 : le sommet de la pile est `[`, ouvert en dernier, qui doit être fermé avant `(`."

@@ -1,0 +1,23 @@
+title: Les valeurs absentes
+summary: >
+  Comprendre NULL, la valeur « inconnue », et corriger la requête qui ne trouvait jamais les véhicules de pool.
+ticket:
+  id: FLO-207
+  text: >
+    La liste des véhicules de pool (sans conducteur attitré) est toujours vide, alors que le parc en compte
+    plusieurs. Corriger la requête.
+introduces: [sql.null]
+objectives:
+  - "Expliquer pourquoi `= NULL` ne trouve jamais rien."
+  - "Écrire `IS NULL` et `IS NOT NULL` au bon endroit."
+  - "Prédire le résultat d'une condition sur une colonne vide, avec `AND`, `OR` et `NOT`."
+recap:
+  - "`NULL` veut dire « inconnu » : toute comparaison avec lui est inconnue."
+  - "`WHERE` ne garde que les lignes où la condition est vraie."
+  - "On teste l'absence avec `IS NULL`, jamais avec `= NULL`."
+  - "`<>` exclut aussi les lignes à `NULL` : ajoute `OR … IS NULL` si elles comptent."
+checks:
+  - question: "Que renvoie `SELECT * FROM t WHERE x = NULL` ?"
+    answer: "Aucune ligne, et aucune erreur : la condition est toujours inconnue."
+  - question: "`WHERE score <> 10` garde-t-il une ligne où `score` vaut `NULL` ?"
+    answer: "Non : `NULL <> 10` est inconnu, donc la ligne est écartée."

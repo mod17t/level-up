@@ -1,0 +1,4 @@
+- `__post_init__` est appelée juste après le `__init__` généré par `@dataclass`.
+- `dataclasses.replace(objet, champ=valeur)` crée une copie modifiée, et repasse par `__post_init__`.
+- `@property` transforme une méthode en attribut calculé.
+- `re.fullmatch(motif, texte)` vérifie qu'un texte entier correspond à un motif.

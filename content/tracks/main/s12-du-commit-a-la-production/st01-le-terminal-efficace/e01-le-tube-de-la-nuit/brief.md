@@ -1,0 +1,1 @@
+- Le tube | branche la sortie d'une commande sur l'entrée de la suivante ; uniq -c ne compte que des lignes consécutives.

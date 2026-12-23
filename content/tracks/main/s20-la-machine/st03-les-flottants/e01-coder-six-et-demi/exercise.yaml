@@ -1,0 +1,41 @@
+slug: coder-six-et-demi
+title: Coder 6,5 à la main
+type: quiz
+context: Silice · banc de mesure
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [systemes.flottants]
+estimatedMinutes: 15
+quiz:
+  questions:
+    - prompt: "Quels sont les bits de −6,5 ?"
+      choices:
+        - { text: "Les mêmes, sauf le premier, qui passe à 1 : `0xC0D00000`", correct: true }
+        - { text: "Tous les bits inversés, plus 1, comme pour un entier : `0xBF300000`" }
+        - { text: "Les mêmes, avec un exposant rangé négatif : −129 au lieu de 129" }
+    - prompt: "13, c'est 6,5 × 2. Qu'est-ce qui change entre les deux ?"
+      choices:
+        - { text: "La fraction seulement : elle est décalée d'un rang vers la gauche" }
+        - { text: "L'exposant seulement : 130 au lieu de 129", correct: true }
+        - { text: "L'exposant et la fraction : 13 a besoin d'un bit de plus que 6,5" }
+    - prompt: "Pourquoi le 1 d'avant la virgule n'est-il écrit nulle part ?"
+      choices:
+        - { text: "Il est caché dans le biais : c'est pour lui que l'on ajoute 127 et non 128" }
+        - { text: "Il est perdu : c'est la première erreur d'arrondi de tout flottant" }
+        - { text: "Un nombre normal commence toujours par ce 1 : le ranger ne dirait rien", correct: true }
+    - prompt: "Que vaut le `float` dont les bits sont `0 01111111 10000000000000000000000` ?"
+      choices:
+        - { text: "1,5", correct: true }
+        - { text: "0,5" }
+        - { text: "3" }
+        - { text: "127,5" }
+    - prompt: "Le `float` rangé pour 0,1 vaut en réalité 0,100000001490116… Pourquoi ?"
+      choices:
+        - { text: "Un `float` ne garde que 7 chiffres après la virgule, donc les suivants sont tirés au hasard" }
+        - { text: "0,1 a une écriture binaire sans fin : on garde le `float` le plus proche", correct: true }
+        - { text: "L'exposant de 0,1 est négatif, et le biais de 127 ajoute une petite erreur" }
+    - prompt: "Entre 4 et 8, deux `float` voisins sont séparés d'un écart e. Quel est l'écart entre 8 et 16 ?"
+      choices:
+        - { text: "Le même, e : les `float` sont régulièrement espacés, c'est leur nombre de bits qui fixe l'écart" }
+        - { text: "e / 2 : il y a deux fois plus de nombres à ranger dans un intervalle plus grand" }
+        - { text: "2 × e : l'intervalle est deux fois plus long, avec autant de fractions possibles", correct: true }

@@ -1,0 +1,15 @@
+slug: les-tables-de-verite
+title: Les tables de vérité
+type: python
+context: Volta · moteur de règles
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.logique]
+estimatedMinutes: 30
+why: Pourquoi contre_exemple suffit-il à réfuter une équivalence, alors que tautologie doit parcourir toute la table pour la démontrer ?
+hints:
+  - "Combien de lignes une formule de n variables a-t-elle, et laquelle des fonctions données les énumère déjà ?"
+  - "Deux formules équivalentes ont la même valeur sur chaque ligne : quelle formule unique serait alors une tautologie ?"
+  - "Dans quel ordre product énumère-t-il les lignes, et laquelle faut-il renvoyer quand plusieurs sont fausses ?"
+python:
+  entry: logique.py

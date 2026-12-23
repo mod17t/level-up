@@ -1,0 +1,25 @@
+slug: la-bonne-observation
+title: La bonne observation
+type: quiz
+context: Arène · cotes Elo
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [debogage.tracer-l-etat]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Pourquoi la trace est-elle faite sur deux matchs, et pas sur la saison entière ?"
+      choices:
+        - { text: "Le plus petit exemple qui reproduit le bug donne une trace qu'on peut lire ligne par ligne", correct: true }
+        - { text: "Parce que error_log n'accepte que quelques lignes par exécution, au-delà les messages sont perdus" }
+        - { text: "Parce que le bug n'apparaît qu'au deuxième match de la saison" }
+    - prompt: "La trace montre que la cote de B est calculée avec 1516 au lieu de 1500. Que vient-on de faire ?"
+      choices:
+        - { text: "Confirmer l'hypothèse : B utilise la cote de A déjà mise à jour", correct: true }
+        - { text: "Corriger le bug : la cote de B est maintenant calculée avec la bonne valeur" }
+        - { text: "Prouver que la formule Elo est fausse pour deux matchs consécutifs" }
+    - prompt: "Que gagne-t-on à vérifier l'invariant après chaque match ?"
+      choices:
+        - { text: "Le programme signale le premier match où la somme change, au lieu d'un total faux en fin de saison", correct: true }
+        - { text: "Le calcul devient plus rapide : la somme est tenue à jour au fil des matchs au lieu d'être recalculée à la fin" }
+        - { text: "L'invariant remet la somme d'aplomb tout seul quand un match la fait dériver" }

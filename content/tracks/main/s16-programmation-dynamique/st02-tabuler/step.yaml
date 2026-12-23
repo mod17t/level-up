@@ -1,0 +1,26 @@
+title: Tabuler
+summary: >
+  Remplacer la récursion mémoïsée par une table remplie avec des boucles, dans un ordre où chaque case ne
+  dépend que de cases déjà calculées, puis remonter la table pour retrouver les choix qui mènent à l'optimum.
+ticket:
+  id: VOL-1420
+  text: >
+    Les quartiers de la nouvelle ville font plusieurs centaines de carrefours de côté, et les routes de
+    livraison longue distance comptent des milliers de bornes. La version mémoïsée s'arrête faute de pile.
+    L'équipe veut les mêmes réponses sans récursion, et le détail du trajet, pas seulement sa valeur.
+introduces: [algo.tabulation]
+objectives:
+  - "Transformer une récurrence en table remplie par des boucles, dans un ordre de remplissage valide."
+  - "Reconstruire la solution optimale en remontant la table, avec une règle de préférence explicite."
+  - "Réduire la mémoire en ne gardant que les lignes utiles."
+recap:
+  - "Tabuler = mêmes états, même récurrence, mais remplis du plus petit au plus grand avec des boucles."
+  - "L'ordre de remplissage se déduit des dépendances : une case ne lit que des cases déjà remplies."
+  - "La table donne la valeur ; on retrouve les choix en la remontant, ou en retenant le choix de chaque case."
+  - "Quand une ligne ne dépend que de la précédente, deux lignes suffisent."
+  - "Plus de limite de profondeur : la tabulation tient des millions de cases."
+checks:
+  - question: "La case (i, j) dépend de (i + 1, j), (i, j + 1) et (i + 1, j + 1). Dans quel ordre remplir la table ?"
+    answer: "Lignes de la dernière à la première, et dans chaque ligne, colonnes de la dernière à la première : les trois cases lues sont alors déjà remplies."
+  - question: "Pourquoi une table remplie depuis l'arrivée permet-elle de reconstruire le trajet en partant du départ ?"
+    answer: "Chaque case contient la meilleure valeur depuis cette position jusqu'à l'arrivée : depuis le départ, on suit à chaque pas une voisine dont la valeur explique celle de la case."

@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "learners_singleton_uq" ON "learners" USING btree ((true));

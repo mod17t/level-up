@@ -1,0 +1,17 @@
+slug: le-bilan-des-passages
+title: Le bilan des passages
+type: php
+context: Vigie · comptage des passages
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.sommes-cumulees, algo.hashing]
+estimatedMinutes: 35
+timeoutMs: 10000
+hints:
+  - "Une plage de minutes, c'est la différence de deux sommes cumulées : laquelle, exactement ?"
+  - "En arrivant à une minute, quelle valeur aurait dû avoir un préfixe plus ancien pour former une plage qui convient ?"
+  - "Comment savoir en O(1) combien de préfixes plus anciens ont une valeur donnée ?"
+why: "Pourquoi faut-il compter le préfixe vide une fois avant de commencer le parcours ?"
+php:
+  entry: src/Passages.php
+  bootstrap: bootstrap.php

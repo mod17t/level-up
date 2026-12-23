@@ -1,0 +1,24 @@
+title: La SPL
+summary: >
+  Les structures de données livrées avec PHP : pile, file, tas, file de priorité, ensemble d'objets. Quand elles
+  battent un tableau, et le piège de la file de priorité à priorité égale.
+ticket:
+  id: FLO-630
+  text: >
+    L'atelier traite les réparations dans l'ordre d'un tableau trié à chaque ajout, et deux réparations également
+    urgentes passent parfois dans le désordre. Il faut une vraie file de priorité, juste et rapide.
+introduces: [php.spl]
+objectives:
+  - "Choisir entre tableau, `SplQueue`, `SplStack`, tas et `SplPriorityQueue` selon les opérations nécessaires."
+  - "Prédire l'ordre de sortie de chaque structure."
+  - "Garantir l'ordre d'arrivée à priorité égale dans une `SplPriorityQueue`."
+recap:
+  - "`SplStack` : dernier entré, premier sorti. `SplQueue` : premier entré, premier sorti, retrait en O(1)."
+  - "`array_shift` renumérote tout le tableau : O(n) par retrait."
+  - "Un tas donne le plus petit (ou le plus grand) en O(log n) par opération, sans trier toute la liste."
+  - "`SplPriorityQueue` ne garantit pas l'ordre d'arrivée à priorité égale : on ajoute un numéro d'arrivée à la priorité."
+checks:
+  - question: "Pourquoi retirer 100 000 éléments d'un tableau avec `array_shift` est-il lent ?"
+    answer: "Chaque `array_shift` renumérote toutes les clés restantes : O(n) par retrait, donc O(n²) au total. `SplQueue::dequeue` est en O(1)."
+  - question: "Deux réparations ont la même urgence. Dans quel ordre `SplPriorityQueue` les rend-elle ?"
+    answer: "Dans un ordre non garanti. Pour imposer l'ordre d'arrivée, la priorité devient `[urgence, -numéro d'arrivée]`."

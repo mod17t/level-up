@@ -1,0 +1,35 @@
+"""Outils du chantier des bornes et des équipes de robots."""
+
+
+def plus_grande_equipe(n, conflits):
+    """Un plus grand ensemble de robots sans conflit deux à deux, en liste triée. Ne pas modifier."""
+    voisins = [set() for _ in range(n)]
+    for u, v in conflits:
+        voisins[u].add(v)
+        voisins[v].add(u)
+    meilleure = []
+
+    def chercher(restants, equipe):
+        nonlocal meilleure
+        if len(equipe) + len(restants) <= len(meilleure):
+            return
+        if not restants:
+            meilleure = sorted(equipe)
+            return
+        r = max(restants, key=lambda x: len(voisins[x] & restants))
+        chercher(restants - voisins[r] - {r}, equipe + [r])   # r dans l'équipe : ses voisins sortent
+        if voisins[r] & restants:
+            chercher(restants - {r}, equipe)                  # r hors de l'équipe
+
+    chercher(set(range(n)), [])
+    return meilleure
+
+
+def verifier_couverture(n, rues, bornes, k):
+    """True si bornes est un placement valable d'au plus k bornes."""
+    raise NotImplementedError
+
+
+def plus_grand_groupe(n, affinites):
+    """Un plus grand groupe de robots liés deux à deux, en liste triée, via plus_grande_equipe."""
+    raise NotImplementedError

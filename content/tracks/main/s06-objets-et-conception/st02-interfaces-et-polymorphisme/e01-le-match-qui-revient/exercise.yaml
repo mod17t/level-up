@@ -1,0 +1,30 @@
+slug: le-match-qui-revient
+title: Le match qui revient
+type: quiz
+context: Scène · remises
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [conception.interfaces]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Avec la version à interface, que faut-il écrire pour ajouter une remise « senior » de 20 % ?"
+      choices:
+        - { text: "Rien de nouveau : `new PercentDiscount(20)` suffit", correct: true }
+        - { text: "Une nouvelle branche dans `finalPrice`, à côté des autres remises" }
+        - { text: "Une sous-classe de `NoDiscount` qui redéfinit le calcul" }
+    - prompt: "Pourquoi `NoDiscount` existe-t-il, alors qu'il ne fait rien ?"
+      choices:
+        - { text: "Pour que le cas « pas de remise » soit une règle comme les autres, sans `if` spécial chez l'appelant", correct: true }
+        - { text: "Pour accélérer le calcul : sans remise, aucun pourcentage n'a besoin d'être appliqué, et `apply` rend le prix tel quel" }
+        - { text: "Pour que `finalPrice` puisse tester `instanceof NoDiscount` et sauter le calcul" }
+    - prompt: "Une classe déclare `implements PricingRule` mais oublie la méthode `apply`. Que se passe-t-il ?"
+      choices:
+        - { text: "Une erreur fatale dès le chargement de la classe", correct: true }
+        - { text: "Une erreur seulement quand `apply` est appelée" }
+        - { text: "Rien : `apply` renvoie `null`" }
+    - prompt: "Dans `finalPrice(Price $base, PricingRule $rule)`, que sait la fonction de la classe réelle de `$rule` ?"
+      choices:
+        - { text: "Rien, et c'est voulu : elle ne connaît que le contrat", correct: true }
+        - { text: "Elle doit la tester avec `instanceof` avant d'appeler `apply`" }
+        - { text: "Elle la lit dans une constante de classe" }

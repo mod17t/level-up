@@ -1,0 +1,3 @@
+- Un test par règle de la docblock, avec un nom qui la décrit.
+- Vise les **frontières** et les **valeurs spéciales** : ce sont elles que les mutants cassent.
+- Pour un total, teste plusieurs éléments : un seul ne révèle pas une erreur de cumul.

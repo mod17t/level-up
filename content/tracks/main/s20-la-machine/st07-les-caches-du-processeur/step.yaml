@@ -1,0 +1,26 @@
+title: Les caches du processeur
+summary: >
+  Comprendre pourquoi l'ordre des accès à la mémoire change la vitesse d'un programme : lignes, ensembles, défauts
+  de cache, et des boucles réécrites pour en faire moins.
+ticket:
+  id: SIL-1870
+  text: >
+    Deux versions du même calcul sur la carte d'une plaquette : l'une lit ligne par ligne, l'autre colonne par colonne.
+    Même résultat, même nombre d'additions, et un grand écart de temps. L'équipe veut savoir pourquoi, et le prévoir.
+introduces: [systemes.caches]
+objectives:
+  - "Découper une adresse en étiquette, ensemble et décalage, et dire si un accès est trouvé dans le cache."
+  - "Compter les défauts de cache d'une boucle selon l'ordre de parcours."
+  - "Simuler un cache associatif avec remplacement du bloc le moins récemment utilisé."
+  - "Réécrire une boucle, ou la découper en blocs, pour réduire ses défauts."
+recap:
+  - "Le cache copie des lignes entières (souvent 64 octets) : lire une case rend ses voisines gratuites."
+  - "Localité temporelle : relire bientôt la même donnée. Localité spatiale : lire bientôt sa voisine."
+  - "Une adresse se découpe en étiquette, numéro d'ensemble et décalage dans la ligne."
+  - "Un défaut est obligatoire (première lecture), de capacité (trop de données) ou de conflit (même ensemble)."
+  - "Traiter par blocs qui tiennent dans le cache évite de recharger les mêmes lignes."
+checks:
+  - question: "On lit 1 000 int voisins avec des lignes de 64 octets, cache vide au départ. Combien de défauts au moins ?"
+    answer: "63 : une ligne contient 16 int, et 1 000 / 16 = 62,5, donc 63 lignes au moins."
+  - question: "Pourquoi une liste chaînée peut-elle être plus lente à parcourir qu'un tableau, pour le même nombre d'éléments ?"
+    answer: "Ses maillons sont dispersés dans la mémoire : presque chaque maillon peut coûter un défaut, alors que le tableau sert plusieurs cases par ligne."

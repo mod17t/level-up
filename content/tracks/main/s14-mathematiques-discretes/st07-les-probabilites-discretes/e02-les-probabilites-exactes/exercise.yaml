@@ -1,0 +1,15 @@
+slug: les-probabilites-exactes
+title: Les probabilités exactes
+type: python
+context: Volta · maintenance
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.probabilites-discretes]
+estimatedMinutes: 35
+why: Pourquoi esperance et la somme pondérée par loi donnent-elles toujours le même résultat ?
+hints:
+  - "Sachant B, quelles issues restent possibles, et sont-elles toujours équiprobables entre elles ?"
+  - "Que doit renvoyer conditionnelle quand B n'arrive jamais, et comment independants doit-elle traiter ce cas ?"
+  - "Pour la loi, combien d'issues donnent chaque valeur de X, et sur combien d'issues en tout ?"
+python:
+  entry: probas.py

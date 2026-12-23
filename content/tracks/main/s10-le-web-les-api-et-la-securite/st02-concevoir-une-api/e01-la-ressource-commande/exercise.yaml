@@ -1,0 +1,25 @@
+slug: la-ressource-commande
+title: La ressource commande
+type: quiz
+context: Scène · API revendeurs
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [conception.api-rest]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Pourquoi le remboursement devient-il POST /orders/{id}/refunds plutôt que POST /refundOrder ?"
+      choices:
+        - { text: "Le remboursement est une ressource à part entière, rattachée à la commande, qu'on crée avec POST", correct: true }
+        - { text: "Parce que HTTP interdit les verbes dans les URL : un serveur conforme rejette ce genre de route avec un 400" }
+        - { text: "Pour que l'URL soit plus courte et plus facile à taper pour les clients" }
+    - prompt: "Que gagne le client avec l'erreur au format Problem Details ?"
+      choices:
+        - { text: "Il peut lire le statut et le détail par champ dans un format connu, pour toutes les erreurs", correct: true }
+        - { text: "Il obtient la trace complète de l'exception côté serveur, pratique pour déboguer de son côté sans écrire au support" }
+        - { text: "Rien de concret : c'est une question de style, le contenu reste le même" }
+    - prompt: "Pourquoi l'ancien message SQLSTATE a-t-il été retiré de la réponse 500 ?"
+      choices:
+        - { text: "Il dévoilait la structure de la base à n'importe quel client ; il va dans le journal", correct: true }
+        - { text: "Parce qu'il était trop long et ralentissait l'envoi de la réponse" }
+        - { text: "Parce que le JSON n'accepte pas les caractères de ce message" }

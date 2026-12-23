@@ -1,0 +1,15 @@
+slug: le-colis-et-ses-invariants
+title: Le colis et ses invariants
+type: python
+context: Volta · modèle des colis
+scaffold: completion
+aiPolicy: no-ai
+concepts: [python.classes, conception.invariants]
+estimatedMinutes: 35
+hints:
+  - "Toutes les vérifications ont leur place au même endroit : lequel, dans une dataclass ?"
+  - "Comment obtenir une copie d'un objet figé avec un seul champ changé ?"
+  - "Pour l'ordre de chargement, quels critères faut-il inverser ?"
+why: "Pourquoi regrouper toutes les vérifications dans `__post_init__` ?"
+python:
+  entry: colis.py

@@ -1,0 +1,26 @@
+title: Le parcours en largeur
+summary: >
+  Représenter un réseau par un graphe, l'explorer couche par couche avec une file, et en tirer les plus courts
+  chemins en nombre d'étapes, depuis un ou plusieurs départs, dans un graphe ou une grille.
+ticket:
+  id: VOL-1330
+  text: >
+    Les robots se déplacent de carrefour en carrefour, et dans les zones piétonnes sur un plan quadrillé. Les
+    opérateurs veulent savoir en combien d'étapes un robot rejoint un point, par quel chemin, et à quelle
+    distance chaque case est de la borne de recharge la plus proche.
+introduces: [algo.bfs]
+objectives:
+  - "Représenter un graphe par des listes d'adjacence, et une grille comme un graphe implicite."
+  - "Calculer des distances en nombre d'étapes avec un parcours en largeur, et reconstruire un plus court chemin."
+  - "Lancer un parcours depuis plusieurs départs à la fois."
+recap:
+  - "Une file (deque) : popleft pour sortir, append pour entrer ; les sommets sortent couche par couche."
+  - "Marquer un sommet dès qu'il entre dans la file, pas quand il en sort."
+  - "parent[voisin] = sommet à la découverte ; remonter de l'arrivée au départ, puis inverser."
+  - "Plusieurs départs : tous dans la file au début, à distance 0."
+  - "Le parcours en largeur ne vaut que si toutes les arêtes se valent ; sinon, Dijkstra."
+checks:
+  - question: "Pourquoi la première fois qu'un parcours en largeur atteint un sommet, est-ce par un plus court chemin ?"
+    answer: "La file sort tous les sommets à distance d avant ceux à distance d + 1 : un sommet est découvert depuis la couche la plus proche possible."
+  - question: "Que se passe-t-il si on marque un sommet comme vu seulement quand il sort de la file ?"
+    answer: "Il peut entrer plusieurs fois dans la file, découvert par plusieurs voisins : travail en double, parfois explosif."

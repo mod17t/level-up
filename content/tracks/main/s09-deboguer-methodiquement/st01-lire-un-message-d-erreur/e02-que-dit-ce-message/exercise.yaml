@@ -1,0 +1,30 @@
+slug: que-dit-ce-message
+title: Que dit ce message ?
+type: quiz
+context: Arène · journaux
+scaffold: completion
+aiPolicy: no-ai
+concepts: [debogage.messages-d-erreur]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "`Call to a member function getName() on null in /app/src/Bracket.php:54` : quelle est la question à se poser ?"
+      choices:
+        - { text: "Pourquoi la variable sur laquelle on appelle `getName()` vaut-elle `null`, et d'où vient-elle ?", correct: true }
+        - { text: "Pourquoi la méthode `getName()` n'existe-t-elle pas dans la classe de l'objet, et faut-il l'ajouter ?" }
+        - { text: "Pourquoi le fichier Bracket.php n'est-il pas chargé à la ligne 54 ?" }
+    - prompt: "`Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes)` dans un import : que soupçonnes-tu d'abord ?"
+      choices:
+        - { text: "Que l'import charge tout le fichier ou tous les résultats en mémoire", correct: true }
+        - { text: "Que l'allocation de 20 Ko demandée à ce moment-là est trop grosse" }
+        - { text: "Un manque de place sur le disque, qui empêche d'écrire le fichier" }
+    - prompt: "`Maximum execution time of 30 seconds exceeded in /app/src/Schedule.php on line 77` : que regardes-tu ?"
+      choices:
+        - { text: "La boucle autour de la ligne 77 : boucle infinie, ou algorithme trop lent pour le volume", correct: true }
+        - { text: "Uniquement la ligne 77, qui est forcément fautive à elle seule" }
+        - { text: "La configuration du serveur : passer la limite à 300 secondes règle le problème, l'import étant simplement long" }
+    - prompt: "`Warning: Undefined array key 5` suivi, plus loin, d'un score affiché vide. Quel lien ?"
+      choices:
+        - { text: "L'accès à une clé absente a produit `null`, qui s'affiche vide : l'avertissement est la cause", correct: true }
+        - { text: "Aucun : un avertissement n'a pas de conséquence sur ce qui s'affiche, le score vide vient d'ailleurs" }
+        - { text: "Le score vide a provoqué l'avertissement, au moment de l'affichage" }

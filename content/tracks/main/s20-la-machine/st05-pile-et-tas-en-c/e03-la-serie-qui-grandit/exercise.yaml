@@ -1,0 +1,14 @@
+slug: la-serie-qui-grandit
+title: La série qui grandit
+type: c
+context: Silice · enregistreur du banc
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.pile-et-tas, algo.analyse-amortie]
+estimatedMinutes: 45
+why: Pourquoi doubler la capacité, au lieu d'ajouter toujours quatre cases ?
+hints:
+  - "Quelles sont les deux raisons pour lesquelles serie_reserver peut échouer, et à quel moment chacune se voit-elle ?"
+  - "Si la demande de mémoire échoue, où se trouve encore l'adresse de l'ancien bloc ?"
+  - "Quelle fonction déjà écrite peut agrandir le bloc à la place de serie_ajouter ?"
+c: { entry: serie.c }

@@ -1,0 +1,12 @@
+slug: la-date-qui-bouge
+title: 'La date qui bouge'
+type: php
+context: FlottO · planning des révisions
+scaffold: free
+aiPolicy: no-ai
+concepts: [debogage.bugs-classiques, php.immuabilite]
+estimatedMinutes: 20
+timeoutMs: 8000
+php:
+  entry: src/ServicePlan.php
+  bootstrap: bootstrap.php

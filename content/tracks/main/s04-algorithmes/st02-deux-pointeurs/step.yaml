@@ -1,0 +1,24 @@
+title: Deux pointeurs
+summary: >
+  Fusionner deux flux déjà triés en un seul passage, en avançant à chaque pas le flux qui a l'événement le plus
+  ancien.
+ticket:
+  id: VIG-19
+  text: >
+    Chaque caméra a deux enregistreurs (principal et secours) qui produisent chacun leur journal, trié par heure.
+    Afficher un journal unique, trié, sans perdre d'événement.
+introduces: [algo.two-pointers]
+objectives:
+  - "Tracer une fusion à deux pointeurs, indice par indice."
+  - "Écrire une fusion complète, sans oublier les restes."
+  - "Choisir `<` ou `<=` selon la priorité demandée à égalité."
+recap:
+  - "Deux listes triées se fusionnent en un seul passage : O(n)."
+  - "On n'avance que l'indice de la liste où l'on a pris l'élément."
+  - "Après la boucle principale, il reste toujours des éléments dans une des deux listes."
+  - "`<=` ou `<` décide qui passe d'abord à égalité."
+checks:
+  - question: "Fusionner `[1, 4]` et `[2, 3, 7]` : combien de tours fait la boucle principale ?"
+    answer: "Quatre : 1, 2, 3, puis 4 ; A est alors épuisée, et 7 est ajouté par la boucle des restes."
+  - question: "Pourquoi ne pas simplement concaténer puis trier ?"
+    answer: "Ça marche, mais coûte O(n log n) au lieu de O(n), et il faut écrire une comparaison qui départage les égalités selon la priorité choisie ; la fusion respecte cette priorité d'elle-même."

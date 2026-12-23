@@ -1,0 +1,30 @@
+slug: le-meme-calcul-en-java
+title: Le même calcul en Java
+type: quiz
+context: Silice · consommation
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [java.bases]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Pourquoi la méthode renvoie-t-elle Double et pas double ?"
+      choices:
+        - { text: "Un double est un primitif et ne peut pas valoir null ; Double est sa version objet, qui le peut", correct: true }
+        - { text: "Double est plus précis que double : il garde plus de chiffres après la virgule, utile pour une moyenne" }
+        - { text: "double n'existe pas comme type de retour, seulement pour les variables locales" }
+    - prompt: "Que renverrait la méthode avec return total / releves.length (sans 10.0 ni Math.round) pour les relevés 3 et 4 ?"
+      choices:
+        - { text: "3.0 : la division entre deux entiers est entière, la conversion en Double vient après", correct: true }
+        - { text: "3.5, comme en PHP : Java passe en double dès que le résultat n'est pas entier" }
+        - { text: "Une erreur de compilation : un long ne se divise pas par un int" }
+    - prompt: "Pourquoi total est-il un long alors que chaque relevé est un int ?"
+      choices:
+        - { text: "La somme de nombreux int peut dépasser la limite d'un int, qui déborderait sans erreur", correct: true }
+        - { text: "Parce qu'un int ne peut pas recevoir le résultat d'un += dans une boucle for : Java l'interdit à la compilation" }
+        - { text: "Parce que Math.round n'accepte que des long en paramètre" }
+    - prompt: "Un collègue appelle consommationMoyenne(null). Que se passe-t-il ?"
+      choices:
+        - { text: "NullPointerException en lisant releves.length", correct: true }
+        - { text: "La méthode renvoie null, comme pour un tableau vide" }
+        - { text: "Le compilateur refuse l'appel" }

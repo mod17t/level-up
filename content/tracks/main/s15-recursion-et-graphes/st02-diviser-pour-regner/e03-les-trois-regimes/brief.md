@@ -1,0 +1,3 @@
+- T(n) = a T(n/b) + O(nᵈ) : a appels sur des parts de taille n/b, et un travail O(nᵈ) pour découper et combiner.
+- Au niveau i de l'arbre des appels, le travail vaut nᵈ × (a/bᵈ)ⁱ.
+- Une somme géométrique 1 + r + r² + … reste sous 1 / (1 − r) quand r < 1.

@@ -1,0 +1,15 @@
+slug: le-journal-d-erreurs-de-la-nuit
+title: Le journal d'erreurs de la nuit
+type: php
+context: Arène · statistiques
+scaffold: free
+aiPolicy: no-ai
+concepts: [debogage.messages-d-erreur]
+estimatedMinutes: 20
+hints:
+  - "Pour chaque trace, quelle valeur d'entrée a pu y mener ? Écris un test avec cette entrée avant de corriger."
+  - "Les trois erreurs ont-elles la même cause ? Faut-il les corriger au même endroit ?"
+why: Dans la deuxième trace, pourquoi la ligne 13 n'est-elle pas celle à corriger ?
+php:
+  entry: src/TeamStats.php
+  bootstrap: bootstrap.php

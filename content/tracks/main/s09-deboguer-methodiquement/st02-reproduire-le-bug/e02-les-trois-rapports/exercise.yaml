@@ -1,0 +1,17 @@
+slug: les-trois-rapports
+title: Les trois rapports
+type: php
+context: Arène · classement
+scaffold: completion
+aiPolicy: no-ai
+concepts: [debogage.reproduire, tests.premier-test-phpunit]
+estimatedMinutes: 25
+hints:
+  - "Pour chaque rapport : quelles sont les plus petites données qui mettent la règle en jeu, et elle seule ?"
+  - "Ton test échouerait-il si la règle du rapport était fausse ? Sinon, il ne la reproduit pas."
+why: Comment sais-tu que chacun de tes tests reproduit bien le bug de son rapport ?
+php:
+  entry: tests/RankingTest.php
+  bootstrap: bootstrap.php
+  mode: write-tests
+  subject: src/Ranking.php

@@ -1,0 +1,35 @@
+slug: les-secteurs-isoles
+title: Les secteurs isolés
+type: quiz
+context: Volta · réseau après travaux
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.dfs]
+estimatedMinutes: 9
+quiz:
+  questions:
+    - prompt: "Que renvoie secteurs(RESEAU) ?"
+      choices:
+        - { text: "[['depot', 'gare', 'parc'], ['ile', 'phare'], ['quai']]", correct: true }
+        - { text: "[['depot', 'gare', 'parc', 'ile', 'phare', 'quai']]" }
+        - { text: "[['depot', 'gare', 'parc'], ['ile', 'phare']]" }
+    - prompt: "Pourquoi la boucle for teste-t-elle if depart not in vus ?"
+      choices:
+        - { text: "Pour ne lancer qu'un parcours par secteur : un carrefour déjà vu appartient à un secteur déjà trouvé", correct: true }
+        - { text: "Pour éviter une boucle infinie à l'intérieur du parcours d'un secteur, quand deux carrefours se relient" }
+        - { text: "Pour trier les secteurs dans l'ordre de leur premier carrefour" }
+    - prompt: "On remplace pile.pop() par pile.pop(0). Que devient le résultat de secteurs ?"
+      choices:
+        - { text: "Le même : seul l'ordre de visite change, pas l'ensemble des carrefours atteints", correct: true }
+        - { text: "Faux : certains carrefours sont oubliés, car la pile se vide avant que leurs voisins aient été empilés" }
+        - { text: "Une erreur : une liste Python n'accepte pas d'indice dans pop" }
+    - prompt: "Pourquoi cette version n'utilise-t-elle pas la récursion ?"
+      choices:
+        - { text: "Un réseau de milliers de carrefours en enfilade dépasserait la limite de profondeur de Python", correct: true }
+        - { text: "Parce qu'un parcours en profondeur ne peut pas s'écrire en récursif quand le graphe contient des cycles" }
+        - { text: "Parce que la récursion donne un ordre de secteurs différent" }
+    - prompt: "Quel est le coût de secteurs pour S carrefours et A trottoirs ?"
+      choices:
+        - { text: "O(S + A) : chaque carrefour est visité une fois, chaque trottoir regardé une fois par extrémité", correct: true }
+        - { text: "O(S × (S + A)) : un parcours complet est lancé depuis chaque carrefour, et chacun visite tout le réseau" }
+        - { text: "O(S²) : chaque carrefour est comparé à tous les autres" }

@@ -1,0 +1,17 @@
+slug: la-certification-des-outils
+title: La certification des outils
+type: python
+context: Volta · certification
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [maths.logique, maths.arithmetique-modulaire, maths.graphes, maths.denombrement, maths.probabilites-discretes]
+estimatedMinutes: 90
+difficulty: moyen
+timeoutMs: 10000
+why: Pourquoi une boucle de longueur impaire prouve-t-elle qu'aucune répartition n'existe, même quand elle repasse par le même robot ?
+hints:
+  - "Si une répartition valide existait, dans quel camp serait un robot après un pas le long de la boucle ? Après deux pas ? Après un nombre impair de pas ?"
+  - "Tu vérifies jusqu'à cent mille pas, chacun dans une liste de cent mille paires : combien d'opérations cela fait-il, et comment rendre chaque vérification instantanée ?"
+  - "Dans un morceau d'un seul tenant qui se partage en deux camps, une fois choisi le camp d'un robot, reste-t-il un choix pour les autres ? Et pour un robot qui n'a aucune incompatibilité ?"
+python:
+  entry: certification.py

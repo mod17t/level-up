@@ -1,0 +1,17 @@
+title: PHP 8.3 moderne
+summary: >
+  Lire et écrire le PHP d'aujourd'hui : types stricts, match, enums, fonctions de tableaux et leurs pièges.
+introduces: [php.syntaxe-moderne, php.arrays]
+objectives:
+  - "Expliquer ce que change `declare(strict_types=1)`."
+  - "Écrire un `match` (sur une valeur, un enum ou `true`) et prédire sa valeur."
+  - "Prédire le résultat des fonctions de tableaux courantes, clés comprises."
+recap:
+  - "`match` compare avec `===`, dans l'ordre, et lève une erreur sans `default`."
+  - "Un cas d'enum est un objet unique : on le compare avec `===` ou dans un `match`."
+  - "Filtrer garde les clés : `array_values` pour obtenir une vraie liste."
+checks:
+  - question: "Que vaut `match ('1') { 1 => 'a', default => 'b' }` ?"
+    answer: "`'b'` : `match` compare avec `===`, et la chaîne `'1'` n'est pas l'entier `1`."
+  - question: "Que renvoie `array_values(array_filter([0, 5, 0, 7]))` ?"
+    answer: "`[5, 7]` avec les clés 0 et 1. Sans `array_values`, les clés seraient 1 et 3."

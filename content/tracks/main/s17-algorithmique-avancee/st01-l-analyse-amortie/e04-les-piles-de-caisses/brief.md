@@ -1,0 +1,3 @@
+- Une boucle imbriquée reste linéaire si chaque élément ne peut être traité qu'un nombre constant de fois au total.
+- Une pile monotone garde les éléments encore utiles, dans un ordre où chaque sommet est le plus proche candidat.
+- Sur de grandes entrées monotones, une solution O(n²) ne finit pas.

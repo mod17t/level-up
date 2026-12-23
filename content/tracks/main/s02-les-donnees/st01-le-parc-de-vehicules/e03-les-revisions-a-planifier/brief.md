@@ -1,0 +1,3 @@
+- `ORDER BY` sur une date : croissant = de la plus ancienne à la plus récente.
+- `LIMIT n` garde les n premières lignes **après** le tri.
+- Pense au départage pour les dates égales.

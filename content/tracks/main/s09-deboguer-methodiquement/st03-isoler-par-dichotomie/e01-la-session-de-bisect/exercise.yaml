@@ -1,0 +1,25 @@
+slug: la-session-de-bisect
+title: La session de bisect
+type: quiz
+context: Arène · bonus
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [debogage.dichotomie]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Il y a 300 commits entre v2.3.0 et HEAD. Combien d'étapes git bisect fera-t-il au plus ?"
+      choices:
+        - { text: "9, car 2 puissance 9 vaut 512", correct: true }
+        - { text: "150, la moitié des commits" }
+        - { text: "300, un par commit" }
+    - prompt: "Que signifie le code de sortie 125 pour git bisect run ?"
+      choices:
+        - { text: "Ce commit ne peut pas être testé : il est ignoré", correct: true }
+        - { text: "Ce commit est bon : le test passe, la recherche continue plus loin" }
+        - { text: "Arrêter la session : bisect s'interrompt et rend la main" }
+    - prompt: "Le test de bonus échoue parfois, au hasard. Que risque-t-on en lançant git bisect run tel quel ?"
+      choices:
+        - { text: "Qu'un commit, sain ou fautif, reçoive le mauvais verdict, et que bisect désigne un innocent", correct: true }
+        - { text: "Rien : bisect run relance chaque test plusieurs fois et ne retient que le verdict qui revient le plus souvent" }
+        - { text: "Que bisect refuse de démarrer tant que le test n'est pas stable" }

@@ -1,0 +1,25 @@
+slug: le-tuyau-des-releves
+title: Le tuyau des relevés
+type: quiz
+context: FlottO · télématique
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [php.generateurs]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Combien de lignes du fichier sont lues pour afficher les 3 premiers excès de vitesse ?"
+      choices:
+        - { text: "Juste assez pour trouver 3 excès : la lecture s'arrête avec le `break`", correct: true }
+        - { text: "Tout le fichier : `speeding` doit tout filtrer avant de rendre la main" }
+        - { text: "3 lignes exactement, quelles qu'elles soient" }
+    - prompt: "Que se passe-t-il pour le fichier au moment du `break` ?"
+      choices:
+        - { text: "Quand le générateur est détruit, son `finally` s'exécute et ferme le fichier", correct: true }
+        - { text: "Le fichier reste ouvert jusqu'à la fin du script : un générateur interrompu n'exécute plus aucune de ses lignes" }
+        - { text: "PHP lit quand même le reste du fichier" }
+    - prompt: "Pourquoi `speeding` accepte-t-il un `iterable` plutôt qu'un `Generator` ?"
+      choices:
+        - { text: "Pour accepter aussi un simple tableau, par exemple dans un test", correct: true }
+        - { text: "Parce qu'un `Generator` ne peut pas être passé en paramètre" }
+        - { text: "Pour que le code soit plus rapide" }

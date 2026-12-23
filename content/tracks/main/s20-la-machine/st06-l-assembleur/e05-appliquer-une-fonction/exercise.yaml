@@ -1,0 +1,16 @@
+slug: appliquer-une-fonction
+title: Appliquer une fonction à chaque case
+type: c
+context: Silice · banc de test
+scaffold: free
+aiPolicy: no-ai
+concepts: [systemes.assembleur, systemes.pile-et-tas]
+estimatedMinutes: 50
+difficulty: difficile
+hints:
+  - "Quelles valeurs as-tu encore besoin de connaître après le call ? Où sont-elles pendant ce temps ?"
+  - "Combien d'octets as-tu empilés entre l'entrée de ta fonction et le call ?"
+  - "Si tu dépiles dans le mauvais ordre, quel registre de l'appelant reçoit quelle valeur ?"
+why: Pourquoi la convention partage-t-elle les registres en deux groupes, au lieu de demander à chaque fonction de tous les rendre intacts ?
+c:
+  entry: appliquer.s

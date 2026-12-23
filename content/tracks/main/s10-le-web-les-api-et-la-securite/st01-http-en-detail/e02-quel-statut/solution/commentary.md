@@ -1,0 +1,5 @@
+- 401 et 403 se distinguent par la question : « qui es-tu ? » contre « je sais, et c'est non ».
+- 400 concerne la forme (JSON illisible, en-tête mal formé) ; 422 les données d'une requête bien formée.
+- 405 s'accompagne de `Allow`, la liste des méthodes permises sur ce chemin.
+- 409 dit que l'état du serveur empêche l'opération (place déjà vendue, version modifiée entre-temps).
+- 429 dit au client de ralentir, et `Retry-After` quand revenir. 503 parle du serveur, pas du client.

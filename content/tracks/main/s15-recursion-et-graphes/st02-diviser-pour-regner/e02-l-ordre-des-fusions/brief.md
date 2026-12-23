@@ -1,0 +1,3 @@
+- Une liste de 0 ou 1 élément est renvoyée telle quelle, sans affichage.
+- Le code écrit après les appels récursifs s'exécute à la remontée (étape 1).
+- `len(v) // 2` arrondit vers le bas : la moitié gauche est la plus courte quand la taille est impaire.

@@ -1,0 +1,4 @@
+- Une pile explicite (une liste, `append` et `pop`) remplace la pile d'appels, sans limite de profondeur.
+- Chaque élément empilé peut porter des informations : `(zone, profondeur)`, `(zone, chemin)`.
+- `pop` sort le dernier élément ajouté : l'ordre d'empilement décide de l'ordre de visite.
+- `reversed(liste)` parcourt une liste à l'envers sans la copier ni la modifier.

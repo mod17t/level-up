@@ -1,0 +1,45 @@
+slug: le-bilan-de-la-saison-10
+title: Le bilan de la saison 10
+type: quiz
+context: Scène · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.http, conception.api-rest, securite.mots-de-passe, securite.jetons-oauth2, securite.failles-web, securite.modelisation-menaces, securite.injection-sql, debogage.reproduire, conception.injection]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Un revendeur réclame : « mon POST /orders a expiré, je l'ai renvoyé, j'ai deux commandes ». Quelle correction ?"
+      choices:
+        - { text: "Accepter une Idempotency-Key et renvoyer la réponse gardée quand la même clé revient", correct: true }
+        - { text: "Refuser deux commandes identiques passées par le même revendeur le même jour, en renvoyant un 409 à la seconde" }
+        - { text: "Passer la création en GET, pour qu'un renvoi ne crée rien de plus" }
+    - prompt: "La recherche de spectacles concatène le terme saisi dans la requête SQL. Que faire ?"
+      choices:
+        - { text: "Une requête préparée, avec le terme en paramètre", correct: true }
+        - { text: "Échapper le terme avec htmlspecialchars" }
+        - { text: "Retirer les apostrophes du terme" }
+    - prompt: "Le même nom de spectacle s'affiche dans une page HTML et dans un script JavaScript de la page. Comment l'échapper ?"
+      choices:
+        - { text: "htmlspecialchars dans le HTML, json_encode avec les options JSON_HEX_* dans le script", correct: true }
+        - { text: "htmlspecialchars partout : il protège aussi bien le HTML que le JavaScript, puisqu'il neutralise les guillemets" }
+        - { text: "Une seule fois, à l'enregistrement en base, pour couvrir tous les usages" }
+    - prompt: "Un jeton dont l'en-tête annonce HS512 arrive sur une API qui signe en HS256. Que faire ?"
+      choices:
+        - { text: "Le refuser : l'algorithme est celui du serveur", correct: true }
+        - { text: "Le vérifier en HS512, puisqu'il le demande" }
+        - { text: "L'accepter si l'audience est bonne" }
+    - prompt: "Une faille de contrôle d'accès vient d'être corrigée. Que livre-t-on avec le correctif ?"
+      choices:
+        - { text: "Le test qui reproduit l'accès interdit et vérifie la réponse 404", correct: true }
+        - { text: "Rien de plus : la faille est corrigée, le code suffit à le montrer" }
+        - { text: "Une note dans le wiki qui décrit la faille et la façon de l'éviter" }
+    - prompt: "Ta vérification de JWT compare la signature recalculée avec !== au lieu de hash_equals, et tous les tests passent. Que reste-t-il à craindre ?"
+      choices:
+        - { text: "La durée de !== dépend du premier octet qui diffère : elle renseigne un attaquant", correct: true }
+        - { text: "!== convertit une signature faite de chiffres en nombre avant de comparer" }
+        - { text: "Rien : !== compare le type et la valeur, aussi sûrement que hash_equals" }
+    - prompt: "Un nouveau besoin : les clients pourront revendre leurs billets entre eux. Par quoi commencer, côté sécurité ?"
+      choices:
+        - { text: "Un schéma des flux et une passe STRIDE, avant d'écrire le code", correct: true }
+        - { text: "Un test d'intrusion complet une fois la fonctionnalité en production, sur les vraies données" }
+        - { text: "Ajouter une CSP" }

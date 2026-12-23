@@ -1,0 +1,17 @@
+slug: fusionner-deux-flux
+title: Fusionner deux journaux
+type: php
+context: Vigie · journaux
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.two-pointers]
+estimatedMinutes: 15
+timeoutMs: 6000
+hints:
+  - À chaque tour, lequel des deux événements en tête doit sortir en premier ?
+  - Quand l'un des journaux est épuisé, que reste-t-il à faire ?
+  - À heure égale, lequel des deux enregistreurs passe en premier d'après le ticket ?
+why: Pourquoi la fusion est-elle en O(n) alors que trier la concaténation des deux journaux coûte O(n log n) ?
+php:
+  entry: src/Logs.php
+  bootstrap: bootstrap.php

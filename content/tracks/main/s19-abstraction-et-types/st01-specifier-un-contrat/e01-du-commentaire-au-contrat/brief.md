@@ -1,0 +1,4 @@
+- La précondition est la part de l'appelant ; la postcondition est la part de la méthode.
+- Hors de la précondition, rien n'est promis : ni une réponse juste, ni une exception.
+- Les exceptions et les effets (ce qui est modifié) font partie du contrat ; l'algorithme, non.
+- Un test ne vérifie que ce que le contrat promet.

@@ -1,0 +1,25 @@
+slug: du-rapport-au-test
+title: Du rapport au test
+type: quiz
+context: Arène · classement
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [debogage.reproduire]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Pourquoi le test n'utilise-t-il que trois équipes et quatre matchs, et pas les données réelles de la saison ?"
+      choices:
+        - { text: "Un exemple minimal se comprend d'un coup d'œil et ne contient que ce qui provoque le bug", correct: true }
+        - { text: "Parce que PHPUnit limite la taille des tableaux passés à une assertion" }
+        - { text: "Pour que le test soit plus rapide : c'est la seule raison" }
+    - prompt: "Le test est lancé sur le code actuel et passe. Que fais-tu ?"
+      choices:
+        - { text: "Je revois les données ou l'assertion : il ne reproduit pas le bug", correct: true }
+        - { text: "Je ferme le rapport : si le test passe, le bug n'existe pas" }
+        - { text: "Je corrige quand même le code, en me fiant à la description du rapport" }
+    - prompt: "Que devient ce test une fois le bug corrigé ?"
+      choices:
+        - { text: "Il reste dans la suite, comme test de non-régression", correct: true }
+        - { text: "On le supprime : il a servi à trouver le bug, il ne sert plus à rien" }
+        - { text: "On le marque comme ignoré, pour ne pas ralentir la suite" }

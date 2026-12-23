@@ -1,0 +1,4 @@
+- Une récurrence structurelle a deux parties : la base (la liste vide) et l'hérédité (un élément suivi d'un reste quelconque).
+- L'hypothèse de récurrence est ce que l'on suppose vrai pour la structure plus petite.
+- `(g∘f)(x) = g(f(x))` est la définition de la composée ; elle se lit dans les deux sens.
+- Dans une suite d'égalités, chaque ligne est justifiée par une définition ou par l'hypothèse.

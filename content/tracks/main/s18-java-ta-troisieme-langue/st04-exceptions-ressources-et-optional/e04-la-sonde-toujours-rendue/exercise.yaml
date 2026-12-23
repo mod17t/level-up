@@ -1,0 +1,14 @@
+slug: la-sonde-toujours-rendue
+title: La sonde toujours rendue
+type: java
+context: Silice · sondes
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.exceptions]
+estimatedMinutes: 35
+why: Pourquoi ne faut-il pas attraper toutes les exceptions dans la boucle de mesures, alors que le but est de continuer malgré les échecs ?
+hints:
+  - "Quels échecs l'énoncé demande-t-il de traiter ? Que doit devenir une autre exception ?"
+  - "Si l'ouverture de la sonde échoue, y a-t-il quelque chose à rendre ?"
+java:
+  entry: src/silice/Campagne.java

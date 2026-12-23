@@ -1,0 +1,35 @@
+slug: le-decorateur-qui-chronometre
+title: Le décorateur qui chronomètre
+type: quiz
+context: Volta · passerelle des ordres
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [python.decorateurs]
+estimatedMinutes: 9
+quiz:
+  questions:
+    - prompt: "Quand la ligne @chronometre(seuil=0.5) est-elle exécutée ?"
+      choices:
+        - { text: "Une seule fois, quand Python lit la définition de envoyer_ordre", correct: true }
+        - { text: "À chaque appel de envoyer_ordre, avant d'exécuter son corps" }
+        - { text: "Jamais : c'est une indication pour les outils, comme un commentaire" }
+    - prompt: "Pourquoi le return est-il dans le try, et la mesure dans le finally ?"
+      choices:
+        - { text: "Pour mesurer aussi les appels qui lèvent une exception, sans avaler cette exception", correct: true }
+        - { text: "Pour que l'exception soit transformée en None" }
+        - { text: "Parce qu'un return est interdit hors d'un try dans une enveloppe" }
+    - prompt: "Sans @functools.wraps(fonction), que vaudrait envoyer_ordre.__name__ ?"
+      choices:
+        - { text: "\"enveloppe\"", correct: true }
+        - { text: "\"envoyer_ordre\"" }
+        - { text: "\"chronometre\"" }
+    - prompt: "Que se passe-t-il si on écrit @chronometre sans parenthèses ?"
+      choices:
+        - { text: "chronometre reçoit la fonction comme seuil : envoyer_ordre devient le décorateur, plus la fonction", correct: true }
+        - { text: "Le seuil prend sa valeur par défaut, et le décorateur fonctionne pareil : les parenthèses sont facultatives" }
+        - { text: "Python lève une SyntaxError : un décorateur exige des parenthèses" }
+    - prompt: "Pourquoi l'enveloppe prend-elle *args et **kwargs ?"
+      choices:
+        - { text: "Pour accepter les arguments de n'importe quelle fonction décorée et les transmettre tels quels", correct: true }
+        - { text: "Pour rendre tous les paramètres de la fonction décorée facultatifs, quelle que soit leur déclaration" }
+        - { text: "Pour que la fonction décorée ne reçoive que des arguments nommés" }

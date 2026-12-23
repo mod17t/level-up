@@ -1,0 +1,4 @@
+- Les opérations intermédiaires ne s'exécutent qu'au moment de l'opération terminale.
+- Les éléments traversent la chaîne un par un ; `limit(n)` arrête le parcours dès le n-ième.
+- `average()` d'un `IntStream` renvoie un `OptionalDouble`.
+- `joining(séparateur, préfixe, suffixe)` assemble des chaînes.

@@ -1,0 +1,4 @@
+- Chaque groupe est un arbre ; sa racine le représente.
+- Union par taille : la racine du petit groupe passe sous celle du grand.
+- Compression : après une recherche, chaque nœud du chemin pointe directement vers la racine.
+- Écrire `trouver` en boucle : un arbre pas encore compressé peut être très profond.

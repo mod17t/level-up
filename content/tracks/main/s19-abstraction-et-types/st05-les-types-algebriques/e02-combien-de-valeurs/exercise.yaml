@@ -1,0 +1,87 @@
+slug: combien-de-valeurs
+title: Combien de valeurs ?
+type: quiz
+context: Silice · réglages du banc
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.types-algebriques, maths.denombrement, maths.recurrence]
+estimatedMinutes: 12
+hints:
+  - "Pour un « et », combien de choix pour le second composant une fois le premier choisi ?"
+  - "Parmi les valeurs que le type permet, lesquelles n'arrivent jamais dans l'usine ?"
+quiz:
+  questions:
+    - prompt: "Categorie a quatre constantes. Combien de valeurs différentes ce record a-t-il ?"
+      code:
+        language: java
+        source: |
+          record Reglage(boolean turbo, boolean economie, Categorie cible) {}
+      choices:
+        - { text: "16", correct: true }
+        - { text: "8" }
+        - { text: "12" }
+        - { text: "64" }
+    - prompt: "Et ce type scellé, combien de valeurs différentes a-t-il ?"
+      code:
+        language: java
+        source: |
+          sealed interface Panne {
+              record Aucune() implements Panne {}
+              record Surchauffe(boolean arret) implements Panne {}
+              record Capteur(Categorie derniere) implements Panne {}
+          }
+      choices:
+        - { text: "7", correct: true }
+        - { text: "8" }
+        - { text: "3" }
+        - { text: "6" }
+    - prompt: "Le banc ne peut pas être en turbo et en économie à la fois. Parmi les valeurs de Reglage, combien sont absurdes ?"
+      choices:
+        - { text: "4", correct: true }
+        - { text: "1" }
+        - { text: "2" }
+        - { text: "8" }
+    - prompt: "Le banc a trois modes : normal, turbo, économie. Quel modèle rend l'état absurde impossible à écrire, sans en perdre un utile ?"
+      choices:
+        - { text: "record Reglage(Mode mode, Categorie cible), avec enum Mode { NORMAL, TURBO, ECONOMIE }", correct: true }
+        - { text: "Le même record Reglage, avec un constructeur compact qui lève une exception si turbo et economie sont vrais" }
+        - { text: "Une interface scellée à deux cas : Turbo(Categorie cible) et Economie(Categorie cible)" }
+    - prompt: "Ce switch compile-t-il ?"
+      code:
+        language: java
+        source: |
+          static String couleur(Panne panne) {
+              return switch (panne) {
+                  case Panne.Aucune a -> "vert";
+                  case Panne.Surchauffe(boolean arret) when arret -> "rouge";
+                  case Panne.Capteur c -> "orange";
+              };
+          }
+      choices:
+        - { text: "Non : une surchauffe sans arrêt n'a pas de branche", correct: true }
+        - { text: "Oui : chacun des trois cas du type a sa branche" }
+        - { text: "Non : la branche Aucune doit ouvrir le record avec des parenthèses" }
+        - { text: "Oui, mais il lève une exception pour une surchauffe sans arrêt" }
+    - prompt: "Que renvoie decrire(new Non(new Constante(false))) ?"
+      code:
+        language: java
+        source: |
+          static String decrire(Regle regle) {
+              return switch (regle) {
+                  case Non(Non(Regle r)) -> "double négation";
+                  case Non(Constante(boolean valeur)) when valeur -> "jamais vraie";
+                  case Non(Regle r) -> "négation";
+                  default -> "autre";
+              };
+          }
+      choices:
+        - { text: "négation", correct: true }
+        - { text: "double négation" }
+        - { text: "jamais vraie" }
+        - { text: "autre" }
+    - prompt: "On démontre une propriété pour toutes les règles, par récurrence sur leur forme. Dans le cas Et(g, d), que suppose-t-on ?"
+      choices:
+        - { text: "Que la propriété est vraie pour g et pour d", correct: true }
+        - { text: "Que la propriété est vraie pour Et(g, d), puis on vérifie que rien ne la contredit" }
+        - { text: "Que la propriété est vraie pour toutes les feuilles, ce qui suffit à conclure" }
+        - { text: "Rien : on la vérifie pour chaque Et que l'usine utilise" }

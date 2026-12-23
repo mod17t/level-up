@@ -1,0 +1,5 @@
+- De gauche à droite, un `float` : bit 31 pour le signe, bits 30 à 23 pour l'exposant, bits 22 à 0 pour la fraction.
+- L'exposant rangé est l'exposant vrai plus 127 ; tout à 0 et tout à 1 (255) sont réservés.
+- Un sous-normal vaut 0,fraction × 2⁻¹²⁶ ; un normal vaut 1,fraction × 2^(exposant − 127).
+- 2²³ = 8 388 608 ; entre deux entiers, `/` coupe, et avec un `double` d'un côté la division est décimale.
+- Entre un `int` et un `unsigned`, tout se fait en non signé.

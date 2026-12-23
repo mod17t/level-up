@@ -1,0 +1,3 @@
+- Un test suit le plan **préparer, agir, vérifier**.
+- L'étape **agir** est l'appel unique au code testé.
+- `assertSame(attendu, obtenu)` compare la valeur et le type.

@@ -1,0 +1,4 @@
+- `ligne.split(";")` découpe une chaîne ; `trim()` retire les espaces autour, `isBlank()` teste une chaîne vide ou faite d'espaces.
+- `Integer.parseInt` lève `NumberFormatException` si le texte n'est pas un entier.
+- On compare deux chaînes avec `equals`.
+- `String.format(Locale.ROOT, "%.1f", x)` affiche un nombre avec un chiffre après le point.

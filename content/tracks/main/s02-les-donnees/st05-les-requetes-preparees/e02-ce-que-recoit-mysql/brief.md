@@ -1,0 +1,2 @@
+- Remplace la variable par sa valeur exacte, caractère par caractère.
+- Une apostrophe ouvre ou ferme une chaîne SQL ; `-- ` commente la fin de la ligne.

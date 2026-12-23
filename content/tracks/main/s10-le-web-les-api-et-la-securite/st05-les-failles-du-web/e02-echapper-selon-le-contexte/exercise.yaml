@@ -1,0 +1,27 @@
+slug: echapper-selon-le-contexte
+title: Échapper selon le contexte
+type: predict
+context: Scène · pages des spectacles
+scaffold: completion
+aiPolicy: no-ai
+concepts: [securite.failles-web]
+estimatedMinutes: 8
+hints:
+  - "Depuis PHP 8.1, quelles options htmlspecialchars utilise-t-il par défaut ?"
+  - "Que fait json_encode des barres obliques, des lettres accentuées, et des chevrons avec JSON_HEX_TAG ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $name = '<b>Rock & "Roll"</b> l\'été';
+      echo htmlspecialchars($name), "\n";
+      echo htmlspecialchars($name, ENT_NOQUOTES), "\n";
+      echo json_encode($name), "\n";
+      echo json_encode('</script><script>alert(1)</script>', JSON_HEX_TAG | JSON_UNESCAPED_SLASHES), "\n";
+      echo rawurlencode('Rock & Roll/2027'), "\n";
+      echo strip_tags('<img src=x onerror=alert(1)>Concert <3 amis'), "|\n";
+      $url = 'javascript:alert(1)';
+      echo htmlspecialchars($url), ' ', parse_url($url, PHP_URL_SCHEME), "\n";
+  answers:
+    - "&lt;b&gt;Rock &amp; &quot;Roll&quot;&lt;/b&gt; l&#039;été\n&lt;b&gt;Rock &amp; \"Roll\"&lt;/b&gt; l'été\n\"<b>Rock & \\\"Roll\\\"<\\/b> l'\\u00e9t\\u00e9\"\n\"\\u003C/script\\u003E\\u003Cscript\\u003Ealert(1)\\u003C/script\\u003E\"\nRock%20%26%20Roll%2F2027\nConcert |\njavascript:alert(1) javascript"

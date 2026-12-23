@@ -1,0 +1,23 @@
+number: 3
+title: Les fondations mathématiques
+app: Arène
+ticket: Le tableau de bord des organisateurs de tournois
+level: 1
+summary: >
+  Arène prépare un tableau de bord pour les organisateurs de tournois : poules, frais d'inscription, cagnottes,
+  taux de victoire, nombre de tours d'un tableau à élimination, calendrier d'un championnat. Chaque chiffre
+  repose sur une notion de mathématiques de base. Tu les reprends toutes depuis le début, avec des nombres
+  concrets avant les symboles, et tu les programmes en PHP. Rien n'est supposé connu au-delà des quatre
+  opérations.
+claudeMoment: >
+  Demande à Claude d'expliquer la notion de cette saison qui te résiste encore, avec un exemple différent de ceux
+  du cours. Puis invente toi-même un petit exercice sur cette notion et résous-le sans aide : si tu bloques,
+  c'est elle qu'il faut revoir.
+objectives:
+  - "Calculer juste en PHP : ordre des opérations, division entière et reste, arrondis, pièges des nombres à virgule."
+  - "Manipuler fractions, proportions et pourcentages, y compris des remises successives et des partages au centime près."
+  - "Calculer avec des puissances et des racines, et estimer un ordre de grandeur de tête."
+  - "Comprendre le logarithme comme un nombre de divisions par 2 et l'utiliser pour compter des tours ou des chiffres."
+  - "Mettre un problème en équation ou en inégalité pour trouver un seuil entier, et vérifier la réponse."
+  - "Comparer la croissance de fonctions, lire une somme Σ et compter les tours d'une boucle sans l'exécuter."
+prerequisites: "Les saisons 1 et 2 : variables, conditions, boucles, fonctions et tableaux en PHP. Côté mathématiques, aucun prérequis : on repart des quatre opérations."

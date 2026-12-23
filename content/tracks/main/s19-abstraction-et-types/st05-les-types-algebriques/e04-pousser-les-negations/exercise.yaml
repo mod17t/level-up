@@ -1,0 +1,28 @@
+slug: pousser-les-negations
+title: Pousser les négations
+type: parsons
+context: Silice · règles de tri
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.types-algebriques, maths.recurrence, maths.logique]
+estimatedMinutes: 20
+hints:
+  - "Que suppose-t-on dans l'hérédité : la phrase pour r, ou pour ses parties ?"
+  - "Une puce que « g et d » refuse est-elle refusée par les deux côtés, ou par un seul au moins ?"
+why: "Cette preuve n'examine aucune règle précise. Pourquoi vaut-elle pourtant pour une règle de mille nœuds ?"
+parsons:
+  language: text
+  lines:
+    - "Soit P(r) la phrase : pour toute puce p, contraire(r) accepte p exactement quand r refuse p. On la démontre par récurrence sur la forme de r."
+    - "On commence par la base. Si r est une feuille, contraire(r) est Non(r), qui accepte p exactement quand r refuse p : P(r) est vraie."
+    - "On passe ensuite à l'hérédité, dans le cas r = Et(g, d) : on suppose P(g) et P(d), les phrases des deux parties."
+    - "Par définition, contraire(r) est alors Ou(contraire(g), contraire(d))."
+    - "Ce Ou accepte p exactement quand contraire(g) accepte p ou contraire(d) accepte p."
+    - "D'après P(g) et P(d), cela arrive exactement quand g refuse p ou d refuse p."
+    - "Or Et(g, d) refuse p dès qu'un de ses deux côtés refuse p : on a donc bien P(r) dans ce cas."
+    - "Restent r = Ou(g, d), qui se traite de même en échangeant « et » et « ou », et r = Non(s), où contraire(r) est s : tous les cas sont couverts, P(r) est vraie pour toute règle."
+  distractors:
+    - "On passe ensuite à l'hérédité, dans le cas r = Et(g, d) : on suppose P(r), et on en déduit P(g) et P(d)."
+    - "Par définition, contraire(r) est alors Et(contraire(g), contraire(d))."
+    - "D'après P(g) et P(d), cela arrive exactement quand g refuse p et d refuse p."
+    - "On commence par la base. Si r est une feuille, contraire(r) est r, puisqu'il n'y a aucune négation à pousser : P(r) est vraie."

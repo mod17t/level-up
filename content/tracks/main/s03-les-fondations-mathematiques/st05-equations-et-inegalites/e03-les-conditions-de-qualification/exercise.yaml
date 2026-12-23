@@ -1,0 +1,53 @@
+slug: les-conditions-de-qualification
+title: Les conditions de qualification
+type: quiz
+context: Arène · règlement
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.logique-de-base]
+estimatedMinutes: 8
+why: Pourquoi un seul contre-exemple suffit-il à réfuter un « pour tout », alors que mille exemples ne suffisent pas à le démontrer ?
+quiz:
+  questions:
+    - prompt: "Une équipe a 60 points. Que vaut la condition PHP suivante ?"
+      code:
+        language: php
+        source: "$points >= 11 && $points <= 50"
+      choices:
+        - { text: 'true' }
+        - { text: 'false', correct: true }
+    - prompt: "Comment écrire en PHP « le nombre de joueurs n'est pas entre 11 et 50 », bornes comprises ?"
+      choices:
+        - { text: '`$n < 11 || $n > 50`', correct: true }
+        - { text: '`$n < 11 && $n > 50`' }
+        - { text: '`$n <= 11 || $n >= 50`' }
+    - prompt: "Règle d'Arène : « si une équipe a au moins 30 points, alors elle est qualifiée ». Quelle équipe contredit la règle ?"
+      choices:
+        - { text: '32 points, non qualifiée', correct: true }
+        - { text: '25 points, qualifiée' }
+        - { text: '25 points, non qualifiée' }
+    - prompt: "La règle « si A alors B » est respectée, et B est vraie. Que sait-on de A ?"
+      choices:
+        - { text: 'A est vraie' }
+        - { text: 'A est fausse' }
+        - { text: 'Rien du tout', correct: true }
+    - prompt: "Avec deux booléens `$a` et `$b`, quelle expression PHP est vraie exactement quand « A si et seulement si B » est vraie ?"
+      choices:
+        - { text: '`$a === $b`', correct: true }
+        - { text: '`$a && $b`' }
+        - { text: '`!$a || $b`' }
+    - prompt: "L'affirmation « pour tout entier n ≥ 1, n² > n » est-elle vraie ?"
+      choices:
+        - { text: 'Non : pour n = 1, 1 > 1 est faux', correct: true }
+        - { text: 'Oui : 4 > 2, 9 > 3, 16 > 4…' }
+        - { text: 'Oui, n² grandit plus vite que n' }
+    - prompt: "Quel est le contraire de « toutes les équipes ont joué » ?"
+      choices:
+        - { text: "Au moins une équipe n'a pas joué", correct: true }
+        - { text: "Aucune équipe n'a joué" }
+        - { text: "Une seule équipe n'a pas joué" }
+    - prompt: "Une fonction vérifie « il existe un score nul dans la liste », comme dans le cours. Que renvoie-t-elle pour une liste vide ?"
+      choices:
+        - { text: 'false', correct: true }
+        - { text: 'true' }
+        - { text: 'Une erreur' }

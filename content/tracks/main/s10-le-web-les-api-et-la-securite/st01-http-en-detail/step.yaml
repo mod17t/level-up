@@ -1,0 +1,25 @@
+title: HTTP en détail
+summary: >
+  Ce qui circule vraiment entre le navigateur et le serveur : la forme exacte d'une requête et d'une réponse, le
+  sens des méthodes et des statuts, et le cache qui évite de renvoyer ce que le client a déjà.
+ticket:
+  id: SCN-910
+  text: >
+    Scène ouvre une API aux revendeurs. Avant d'écrire la moindre route, l'équipe veut que chacun sache lire un
+    échange HTTP brut et choisir le bon statut, et la passerelle maison doit lire les requêtes sans se faire piéger.
+introduces: [conception.http]
+objectives:
+  - "Décomposer une requête et une réponse HTTP : ligne de départ, en-têtes, ligne vide, corps."
+  - "Choisir la méthode et le statut qui disent exactement ce qui s'est passé."
+  - "Lire une requête brute en refusant ce qui est ambigu, et répondre 304 quand le client a déjà la bonne version."
+recap:
+  - "Une requête : ligne de requête, en-têtes, ligne vide, corps de Content-Length octets."
+  - "GET est sûre, PUT et DELETE idempotentes, POST ni l'une ni l'autre."
+  - "401 : qui es-tu ? 403 : je sais qui tu es, et c'est non. 404 : rien ici. 422 : je comprends, mais c'est invalide."
+  - "Une requête ambiguë (deux longueurs différentes, espace avant les deux-points) se refuse : c'est la porte du request smuggling."
+  - "ETag et If-None-Match : 304 sans corps si la version n'a pas changé."
+checks:
+  - question: "Pourquoi un serveur doit-il refuser une requête qui porte deux Content-Length différents ?"
+    answer: "Parce que deux machines sur le chemin (un proxy et le serveur) peuvent en choisir chacune un différent et ne pas couper la requête au même endroit : l'attaquant glisse une seconde requête cachée dans le corps."
+  - question: "Un client envoie If-None-Match avec l'ETag de sa copie. Que répond le serveur si rien n'a changé ?"
+    answer: "304 Not Modified, sans corps, avec l'ETag : le client réutilise sa copie."

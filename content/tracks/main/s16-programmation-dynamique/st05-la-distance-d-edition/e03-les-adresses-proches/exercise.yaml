@@ -1,0 +1,15 @@
+slug: les-adresses-proches
+title: Les adresses proches
+type: python
+context: Volta · correction d'adresses
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.distance-edition]
+estimatedMinutes: 35
+hints:
+  - "Avant de remplir quoi que ce soit, qu'est-ce que la longueur des deux chaînes dit déjà de leur distance ?"
+  - "Pendant le remplissage, à quel moment sais-tu que la dernière case dépassera forcément la limite ?"
+  - "Pour trier par distance puis dans l'ordre du carnet, que peux-tu ranger avec chaque adresse trouvée ?"
+why: "Pourquoi peut-on arrêter le calcul dès qu'une ligne entière dépasse la limite ?"
+python:
+  entry: adresses.py

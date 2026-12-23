@@ -1,0 +1,15 @@
+slug: les-trois-erreurs-du-rapport
+title: Les trois erreurs du rapport
+type: php
+context: FlottO · rapports
+scaffold: free
+aiPolicy: no-ai
+concepts: [php.analyse-statique]
+estimatedMinutes: 15
+hints:
+  - "Pour chaque ligne signalée : quelle entrée de la flotte rend la valeur `null` ou `false` ?"
+  - "Quel test ferait tomber chaque méthode, avant que tu la corriges ?"
+why: Pourquoi le rapport de la nuit affichait-il parfois le kilométrage d'un autre véhicule ?
+php:
+  entry: src/FleetReport.php
+  bootstrap: bootstrap.php

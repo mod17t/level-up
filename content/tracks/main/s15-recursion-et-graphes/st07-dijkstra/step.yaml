@@ -1,0 +1,26 @@
+title: Dijkstra
+summary: >
+  Le plus court chemin quand les trottoirs ont des longueurs : sortir toujours le carrefour le plus proche d'un
+  tas, ignorer les entrées périmées, reconstruire l'itinéraire, et savoir quand l'algorithme ne s'applique pas.
+ticket:
+  id: VOL-1360
+  text: >
+    Les robots suivent aujourd'hui l'itinéraire avec le moins de carrefours, qui n'est pas le plus court en
+    mètres : une ligne droite de 900 m bat parfois trois petits trottoirs de 100 m. Volta veut des itinéraires
+    au mètre près, qui tiennent compte des trottoirs fermés.
+introduces: [algo.dijkstra]
+objectives:
+  - "Calculer les plus courtes distances avec Dijkstra et un tas, en ignorant les entrées périmées."
+  - "Reconstruire un itinéraire et départager les égalités de façon déterministe."
+  - "Savoir pourquoi Dijkstra exige des longueurs positives, et quand le parcours en largeur suffit."
+recap:
+  - "Un tas de paires (distance, sommet) : heappop sort toujours le sommet le plus proche connu."
+  - "Une entrée dont la distance dépasse la meilleure connue est périmée : on la saute."
+  - "Un sommet sorti avec sa distance à jour est définitif, parce que les longueurs ne sont jamais négatives."
+  - "parent[voisin] = sommet à chaque amélioration ; remonter depuis l'arrivée."
+  - "Toutes les arêtes de même longueur : le parcours en largeur suffit."
+checks:
+  - question: "Pourquoi une longueur négative casse-t-elle Dijkstra ?"
+    answer: "Un sommet déjà sorti du tas pourrait encore être amélioré par un chemin passant par l'arête négative : sa distance n'était pas définitive."
+  - question: "Pourquoi le tas contient-il parfois plusieurs entrées pour un même sommet ?"
+    answer: "On pousse une nouvelle entrée à chaque amélioration au lieu de modifier l'ancienne ; les anciennes deviennent périmées et sont sautées à la sortie."

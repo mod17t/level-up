@@ -1,0 +1,3 @@
+- C'est une recherche de **borne**, pas d'égalité : revois la partie « Chercher une borne » du cours.
+- Le volume interdit de parcourir tous les segments pour chaque instant.
+- Teste : aucune donnée, avant le premier, pile au début d'un segment, après le dernier.

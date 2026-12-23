@@ -1,0 +1,5 @@
+- Un JWT se lit sans clé : la signature prouve l'intégrité, pas la confidentialité.
+- L'algorithme est imposé par le serveur, jamais lu dans le jeton ; « none » est refusé.
+- exp, nbf et aud se vérifient à chaque fois, avec une petite tolérance d'horloge.
+- base64url diffère de base64 par deux caractères (`-` et `_` au lieu de `+` et `/`) et par l'absence de `=` final.
+- `json_decode($s, true)` renvoie un tableau ; `json_decode($s)` renvoie un `stdClass` pour un objet JSON.

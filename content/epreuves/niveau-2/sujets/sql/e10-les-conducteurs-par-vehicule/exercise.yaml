@@ -1,0 +1,11 @@
+slug: les-conducteurs-par-vehicule
+title: 'Les conducteurs par véhicule'
+type: sql
+context: FlottO · trajets
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.group-by, sql.null]
+estimatedMinutes: 8
+sql:
+  engine: '8.4'
+  ordered: true

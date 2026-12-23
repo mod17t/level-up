@@ -1,0 +1,13 @@
+{
+  "name": "level-up/phpunit-bundle",
+  "description": "PHPUnit 10.5, empaqueté en PHAR pour php-wasm. Regénérer ou vérifier avec build-phar.sh.",
+  "require": {
+    "phpunit/phpunit": "10.5.67"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "platform": {
+      "php": "8.3.0"
+    }
+  }
+}

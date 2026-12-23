@@ -1,0 +1,25 @@
+slug: le-flux-par-code
+title: Le flux par code
+type: quiz
+context: Scène · application mobile
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [securite.jetons-oauth2]
+estimatedMinutes: 7
+quiz:
+  questions:
+    - prompt: "Une autre application installée sur le téléphone intercepte la redirection et récupère le code. Que peut-elle en faire ?"
+      choices:
+        - { text: "Rien : sans le code_verifier, le serveur refuse l'échange", correct: true }
+        - { text: "Obtenir les jetons de l'utilisateur en échangeant le code à sa place" }
+        - { text: "Lire le mot de passe de l'utilisateur, contenu dans le code" }
+    - prompt: "À quoi sert le state vérifié à l'étape 5 ?"
+      choices:
+        - { text: "À s'assurer que la réponse correspond à une demande lancée par l'application elle-même (contre la CSRF)", correct: true }
+        - { text: "À chiffrer le code pendant la redirection, pour qu'il ne soit pas lisible dans la barre d'adresse du navigateur" }
+        - { text: "À indiquer l'état du compte de l'utilisateur (actif, bloqué) à l'application" }
+    - prompt: "Pourquoi le serveur exige-t-il une redirect_uri identique, caractère pour caractère ?"
+      choices:
+        - { text: "Une comparaison souple (préfixe, sous-domaine) permet de rediriger le code vers une adresse de l'attaquant", correct: true }
+        - { text: "Pour accélérer la comparaison : une égalité stricte est la plus rapide à calculer pour le serveur d'autorisation" }
+        - { text: "Parce que les URL sont toujours sensibles à la casse en HTTP" }

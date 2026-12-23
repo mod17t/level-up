@@ -1,0 +1,11 @@
+slug: les-interventions-par-garage
+title: 'Les interventions par garage'
+type: sql
+context: FlottO · entretien
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.left-join, sql.group-by]
+estimatedMinutes: 10
+sql:
+  engine: '8.4'
+  ordered: true

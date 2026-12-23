@@ -1,0 +1,16 @@
+slug: les-tarifs-par-palier
+title: Les tarifs par palier
+type: php
+context: Arène · tarifs
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.fonctions, maths.equations]
+estimatedMinutes: 30
+hints:
+  - "Que vaut le prix pour 10 joueurs, puis pour 11 ? Et pour 50, puis 51 ? Tes formules donnent-elles les mêmes valeurs aux frontières ?"
+  - "Avec un budget d'un million de milliards de centimes, combien de tours ferait une boucle qui essaie 0, 1, 2… joueurs ?"
+  - "Dans quel palier tombe un budget donné ? Une fois le palier connu, quelle inégalité reste-t-il à résoudre ?"
+why: "Pourquoi peut-on retrouver le nombre de joueurs à partir du budget sans essayer tous les nombres un par un ?"
+php:
+  entry: src/Tarif.php
+  bootstrap: bootstrap.php

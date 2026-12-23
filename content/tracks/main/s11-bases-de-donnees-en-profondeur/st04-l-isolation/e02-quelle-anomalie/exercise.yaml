@@ -1,0 +1,45 @@
+slug: quelle-anomalie
+title: Quelle anomalie ?
+type: quiz
+context: FlottO · revue des incidents
+scaffold: completion
+aiPolicy: no-ai
+concepts: [sql.isolation]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Le rapport compte 412 L de carburant ; une minute plus tard, 372 L. Le plein de 40 L avait été annulé par sa transaction. Quelle anomalie ?"
+      choices:
+        - { text: "Lecture sale", correct: true }
+        - { text: "Ligne fantôme" }
+        - { text: "Mise à jour perdue" }
+    - prompt: "Dans une même transaction, deux COUNT(*) des véhicules disponibles donnent 12 puis 13. Quelle anomalie ?"
+      choices:
+        - { text: "Ligne fantôme", correct: true }
+        - { text: "Lecture sale" }
+        - { text: "Mise à jour perdue" }
+    - prompt: "Deux réservations lisent « 1 place restante » et écrivent toutes deux « 0 ». Quelle écriture évite le problème sans verrou ?"
+      choices:
+        - { text: "UPDATE slots SET free = free - 1 WHERE id = ? AND free > 0, puis vérifier la ligne touchée", correct: true }
+        - { text: "SELECT free, puis UPDATE slots SET free = 0 si le SELECT a lu 1, le tout dans la même requête HTTP" }
+        - { text: "Passer la session en READ UNCOMMITTED pour voir l'écriture de l'autre" }
+    - prompt: "Deux transactions verrouillent avec FOR UPDATE : l'une le véhicule 4 puis 9, l'autre le 9 puis 4. Que risque-t-on ?"
+      choices:
+        - { text: "Un interblocage : chacune attend l'autre ; MySQL en annule une", correct: true }
+        - { text: "Une lecture sale : l'une lit les modifications non validées de l'autre" }
+        - { text: "Rien : FOR UPDATE attend toujours son tour, sans jamais bloquer personne" }
+    - prompt: "En REPEATABLE READ, Camille lit le relevé du véhicule 4 par un SELECT ordinaire pendant que Sacha le modifie, sans avoir encore validé. Que lit Camille ?"
+      choices:
+        - { text: "L'ancienne version de la ligne, sans attendre : InnoDB la garde pour elle", correct: true }
+        - { text: "Rien tant que Sacha n'a pas validé : sa lecture attend la fin de son verrou" }
+        - { text: "La nouvelle valeur de Sacha, puisque la ligne a déjà été modifiée en base" }
+    - prompt: "En REPEATABLE READ, deux inscriptions simultanées font SELECT … WHERE email = ? FOR UPDATE (index unique sur email) ; l'adresse est libre, et chacune l'insère ensuite. Que se passe-t-il ?"
+      choices:
+        - { text: "Un interblocage : chacune a verrouillé l'intervalle où l'autre veut insérer", correct: true }
+        - { text: "Aucune attente : aucune ligne n'existe, donc FOR UPDATE n'a rien verrouillé" }
+        - { text: "La seconde attend la fin de la première, puis reçoit une erreur de doublon" }
+    - prompt: "Quel est le niveau d'isolation par défaut d'InnoDB ?"
+      choices:
+        - { text: "REPEATABLE READ", correct: true }
+        - { text: "READ COMMITTED" }
+        - { text: "SERIALIZABLE" }

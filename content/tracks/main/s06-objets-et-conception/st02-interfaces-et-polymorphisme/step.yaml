@@ -1,0 +1,24 @@
+title: Interfaces et polymorphisme
+summary: >
+  Remplacer un `match` sur un type, recopié à plusieurs endroits, par des classes qui partagent un contrat : un
+  nouveau cas devient une nouvelle classe, et le code existant ne bouge plus.
+ticket:
+  id: SCN-110
+  text: >
+    Chaque nouvelle remise oblige à modifier le même `match` dans trois fichiers, et la dernière fois l'un des trois
+    a été oublié. Les remises doivent devenir des objets interchangeables.
+introduces: [conception.interfaces]
+objectives:
+  - "Déclarer une interface et l'implémenter dans plusieurs classes."
+  - "Remplacer un `match` sur un type par un appel polymorphe."
+  - "Savoir quand une interface vaut la peine, et quand elle n'apporte rien."
+recap:
+  - "Une interface est un contrat : des signatures de méthodes, sans corps."
+  - "Le code qui reçoit l'interface appelle la méthode sans savoir quelle classe est derrière : c'est le polymorphisme."
+  - "Un `match` sur un type recopié à plusieurs endroits devient une interface et une classe par cas."
+  - "Une interface vaut la peine s'il y a plusieurs implémentations, ou une dépendance à remplacer en test."
+checks:
+  - question: "Une remise « 2 achetés, le 3ᵉ offert » arrive. Avec un `match ($type)` dans trois fichiers, que faut-il modifier ? Et avec une interface ?"
+    answer: "Avec le `match` : les trois fichiers, sans en oublier un. Avec une interface : on écrit une nouvelle classe qui l'implémente, et le code existant ne change pas."
+  - question: "Une interface `PriceFormatter` avec une seule implémentation, qui ne changera jamais : utile ?"
+    answer: "Pas vraiment : un fichier et une indirection de plus, sans bénéfice. Une interface se justifie par plusieurs implémentations ou par le besoin de remplacer la dépendance en test."

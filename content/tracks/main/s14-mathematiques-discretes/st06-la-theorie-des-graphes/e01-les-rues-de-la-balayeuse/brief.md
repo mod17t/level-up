@@ -1,0 +1,3 @@
+- La somme des degrés vaut deux fois le nombre d'arêtes.
+- Biparti si et seulement si aucun cycle impair ; cycle eulérien si et seulement si arêtes connexes et degrés tous pairs.
+- Passer par chaque arête une fois est facile ; passer par chaque sommet une fois est NP-complet.

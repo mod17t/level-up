@@ -1,0 +1,4 @@
+- Une méthode `test_…` par règle, avec une docstring qui la décrit.
+- `assertTrue`, `assertFalse`, `assertEqual(obtenu, attendu)`, `with self.assertRaises(…)`, `subTest`.
+- Les bogues se cachent aux frontières : pile dessus, juste au-delà, en dessous.
+- Calcule tes valeurs attendues à la main à partir des docstrings, pas en relançant le code.

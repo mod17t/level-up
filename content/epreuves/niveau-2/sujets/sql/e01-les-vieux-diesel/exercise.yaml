@@ -1,0 +1,11 @@
+slug: les-vieux-diesel
+title: 'Les vieux diesel'
+type: sql
+context: FlottO · renouvellement du parc
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.select-where, sql.order-by-limit]
+estimatedMinutes: 8
+sql:
+  engine: '5.7'
+  ordered: true

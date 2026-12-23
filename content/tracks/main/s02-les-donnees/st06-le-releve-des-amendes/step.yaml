@@ -1,0 +1,23 @@
+title: Le relevé des amendes
+summary: >
+  Le bilan de la saison, puis le ticket final : le relevé des amendes non payées par conducteur, servi par PHP à
+  partir d'une saisie de l'utilisateur, sans rien oublier ni laisser passer d'injection.
+ticket:
+  id: FLO-240
+  text: >
+    L'écran « Amendes » doit afficher, pour l'agence choisie, chaque conducteur actif avec le nombre et le montant
+    de ses amendes non payées, filtré par un montant minimal et trié au choix par montant ou par nom.
+objectives:
+  - "Rappeler sans aide les notions de la saison : filtre, tri, NULL, jointures, regroupement, requêtes préparées."
+  - "Livrer un ticket qui assemble jointure externe, regroupement et requête préparée dans du code PHP."
+  - "Distinguer ce qui peut être un paramètre (une valeur) de ce qui doit venir d'une liste blanche (une colonne, un sens de tri)."
+recap:
+  - "Un rapport « pour chaque X » part de X et garde tout le monde avec un `LEFT JOIN`, filtre de droite dans `ON`."
+  - "`COUNT(colonne)` et `COALESCE(SUM(…), 0)` donnent 0 à ceux qui n'ont rien."
+  - "Les valeurs saisies passent par `execute` ; un tri choisi par l'utilisateur passe par une liste blanche."
+  - "Un tri déterministe se termine par un critère unique."
+checks:
+  - question: "Pourquoi le filtre « amende non payée » va-t-il dans le `ON` et pas dans le `WHERE` ?"
+    answer: "Dans le `WHERE`, il écarterait les lignes où l'amende est `NULL`, donc les conducteurs sans amende impayée disparaîtraient du rapport."
+  - question: "Le montant minimal se filtre-t-il avec `WHERE` ou avec `HAVING` ?"
+    answer: "Avec `HAVING` : c'est une condition sur le total d'un groupe, qui n'existe qu'après le regroupement."

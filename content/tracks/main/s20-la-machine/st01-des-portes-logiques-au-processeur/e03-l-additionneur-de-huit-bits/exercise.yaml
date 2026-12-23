@@ -1,0 +1,15 @@
+slug: l-additionneur-de-huit-bits
+title: L'additionneur de huit bits
+type: java
+context: Silice · modèle du P8
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.portes-logiques]
+estimatedMinutes: 35
+why: "Pour soustraire, on fait entrer une retenue de 1 dans la première colonne. Que calculerait le circuit si on l'oubliait ?"
+hints:
+  - "Quand trois bits arrivent dans une colonne, quels totaux sont possibles, et comment s'écrit chacun en binaire ?"
+  - "Dans quel ordre faut-il visiter les colonnes pour que la retenue soit connue à temps ?"
+  - "Pour 9 − 5, quels huit bits et quelle retenue donnes-tu à l'additionneur ?"
+java:
+  entry: src/silice/Additionneur.java

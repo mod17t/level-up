@@ -1,0 +1,3 @@
+- Une valeur est « fausse » en PHP quand elle se convertit en `false` : revois la liste dans le cours.
+- Demande-toi ce que deviennent les **clés** après un filtre : c'est le cœur de ce challenge.
+- Pour répondre, écris le tableau avec ses clés à chaque étape, comme le ferait `print_r`.

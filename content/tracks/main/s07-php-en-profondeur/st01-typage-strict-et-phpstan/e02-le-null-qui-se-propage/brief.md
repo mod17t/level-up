@@ -1,0 +1,3 @@
+- `?->` s'arrête et donne `null` si la valeur à gauche est `null`.
+- `??` remplace une valeur `null` (ou absente) ; `?:` remplace toute valeur considérée comme fausse.
+- `array_search` renvoie la clé trouvée, ou `false`.

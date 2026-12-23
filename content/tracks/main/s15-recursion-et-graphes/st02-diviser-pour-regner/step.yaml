@@ -1,0 +1,31 @@
+title: Diviser pour régner
+summary: >
+  Couper un problème en moitiés, les résoudre récursivement, combiner les réponses. Le tri fusion, le coût lu sur
+  l'arbre des appels puis donné par le théorème maître, la borne qu'aucun tri par comparaison ne peut battre, et un comptage qui serait quadratique
+  sans cette idée.
+ticket:
+  id: VOL-1315
+  text: >
+    Le centre de Volta reçoit chaque soir les colis dans l'ordre des scans, et les robots doivent les livrer dans
+    l'ordre des adresses. L'équipe veut mesurer le désordre d'une soirée (combien de paires de colis sont
+    inversées) sur des dizaines de milliers de colis, et comprendre pourquoi ses tris maison s'effondrent sur
+    certains jours.
+introduces: [algo.diviser-pour-regner]
+objectives:
+  - "Écrire un algorithme « diviser pour régner » : cas de base, découpage, appels récursifs, combinaison."
+  - "Lire le coût d'une récurrence sur l'arbre des appels, et le donner par le théorème maître dans les cas simples."
+  - "Expliquer pourquoi aucun tri par comparaison ne fait mieux que O(n log n) dans le pire cas."
+  - "Compter une propriété de toutes les paires en O(n log n) en la calculant pendant la fusion."
+recap:
+  - "Diviser, régner (récursivement), combiner. Le cas de base : 0 ou 1 élément."
+  - "T(n) = 2T(n/2) + O(n) : log₂ n niveaux, O(n) de travail par niveau, O(n log n) au total."
+  - "T(n) = a T(n/b) + O(nᵈ) : comparer a et bᵈ. Plus petit : O(nᵈ) ; égal : O(nᵈ log n) ; plus grand : O(n^(log_b a))."
+  - "Trier en comparant exige au moins log₂(n!) ≈ n log₂ n comparaisons dans le pire cas : le tri fusion est optimal parmi ces tris."
+  - "Pendant la fusion, quand un élément de droite passe devant, il passe devant tous les éléments restants à gauche."
+checks:
+  - question: "Un tri coupe la liste en un élément et le reste, trie le reste récursivement, puis insère l'élément. Quel est son coût, et pourquoi ?"
+    answer: "O(n²) : n niveaux d'appels (un seul élément retiré par niveau), chacun avec une insertion en O(n). Couper en deux moitiés égales donne log n niveaux."
+  - question: "Pourquoi un tri par comparaison ne peut-il pas garantir moins de n log n comparaisons ?"
+    answer: "Il doit distinguer les n! ordres possibles, et chaque comparaison n'a que deux issues : il faut au moins log₂(n!) comparaisons, environ n log₂ n."
+  - question: "Comment prouver que le tri fusion est juste ?"
+    answer: "Par récurrence : une liste de 0 ou 1 élément est triée ; si les deux moitiés sont bien triées par les appels, la fusion (dont l'invariant a été prouvé en saison 4) produit une liste triée."

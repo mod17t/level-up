@@ -1,0 +1,1 @@
+- password_hash : bcrypt ou Argon2id, sel inclus, coût réglable ; password_verify compare en temps constant.

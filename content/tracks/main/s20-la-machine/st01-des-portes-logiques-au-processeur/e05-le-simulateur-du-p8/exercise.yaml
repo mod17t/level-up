@@ -1,0 +1,15 @@
+slug: le-simulateur-du-p8
+title: Le simulateur du P8
+type: java
+context: Silice · simulateur du P8
+scaffold: free
+aiPolicy: no-ai
+concepts: [systemes.processeur, algo.bits, java.classes]
+estimatedMinutes: 75
+why: "Pourquoi faut-il relire les octets de l'instruction en mémoire à chaque tour, au lieu de décoder tout le programme une seule fois au chargement ?"
+hints:
+  - "Quels champs suffisent à décrire tout l'état de la machine entre deux tours ?"
+  - "Que reste-t-il de commun à toutes les instructions, et qu'est-ce qui change de l'une à l'autre ?"
+  - "Après chaque écriture dans un registre, en mémoire ou dans pc, la valeur est-elle encore entre 0 et 255 ?"
+java:
+  entry: src/silice/P8.java

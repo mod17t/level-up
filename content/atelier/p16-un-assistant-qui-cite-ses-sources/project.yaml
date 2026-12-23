@@ -1,0 +1,17 @@
+title: "Un assistant qui cite ses sources"
+part: B
+build: "Un assistant qui répond aux questions sur une documentation fictive (l'API d'un logiciel de flotte), en citant les passages utilisés."
+gesture: "RAG : recherche (embeddings de p15, ou recherche hybride), puis génération avec un modèle local à partir des seuls passages retrouvés ; citations ; évaluation de la recherche (rappel@k, MRR) séparée de celle des réponses."
+lasting: "Ancrer une réponse dans des sources vérifiables plutôt que dans la mémoire du modèle."
+verifiedOn: '2026-12-03'
+minutes: 240
+files:
+  - path: evals/recherche.yaml
+    check: retrieval-eval
+    purpose: "Tes questions de test, les passages attendus et ceux que ta recherche a renvoyés : rappel et MRR calculés ici."
+checklist:
+  - "La documentation est fictive (écrite par moi ou générée), jamais celle de l'entreprise."
+  - "Chaque réponse cite ses passages, et je peux ouvrir chaque citation pour vérifier."
+  - "Quand la documentation ne contient pas la réponse, l'assistant le dit au lieu d'inventer ; j'ai testé trois questions hors sujet."
+  - "J'ai mesuré la recherche à part (rappel, MRR), puis amélioré au moins une question ratée."
+  - "J'ai noté une réponse fausse malgré de bons passages : le modèle a mal lu, et je sais pourquoi."

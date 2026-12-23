@@ -1,0 +1,32 @@
+slug: null-n-est-pas-une-valeur
+title: NULL n'est pas une valeur
+type: quiz
+context: FlottO · parc
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [sql.null]
+estimatedMinutes: 5
+why: Pourquoi MySQL ne considère-t-il pas que NULL = NULL est vrai ?
+quiz:
+  questions:
+    - prompt: Que vaut `driver_id = NULL` quand `driver_id` est vide ?
+      code: { language: sql, source: "SELECT plate FROM vehicles WHERE driver_id = NULL;" }
+      choices:
+        - { text: "Vrai : deux valeurs vides sont égales, la ligne est gardée." }
+        - { text: "Faux : NULL vaut 0 ici, la ligne est écartée." }
+        - { text: 'NULL : ni vrai ni faux, la ligne est écartée.', correct: true }
+    - prompt: Comment écrire « sans conducteur attitré » ?
+      choices:
+        - { text: 'WHERE driver_id IS NULL', correct: true }
+        - { text: 'WHERE driver_id = 0' }
+        - { text: 'WHERE driver_id = ''''' }
+    - prompt: La table compte 5 véhicules, dont 2 sans conducteur. Que renvoient COUNT(*) et COUNT(driver_id) ?
+      choices:
+        - { text: '5 et 5' }
+        - { text: '5 et 3', correct: true }
+        - { text: '3 et 3' }
+    - prompt: Quelles affirmations sont vraies ? (plusieurs réponses)
+      choices:
+        - { text: 'SUM(amount) ignore les valeurs NULL.', correct: true }
+        - { text: 'La somme de zéro ligne vaut 0, comme en PHP avec array_sum.' }
+        - { text: 'fuel <> ''diesel'' écarte aussi les lignes où fuel est NULL.', correct: true }

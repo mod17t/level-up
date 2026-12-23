@@ -1,0 +1,3 @@
+- Sortie (1) pour les résultats, erreurs (2) pour les messages.
+- 0 = succès, autre chose = échec (1 = erreur pendant le travail, 2 = mauvais usage).
+- `fwrite($stream, "texte\n")` écrit dans un flux.

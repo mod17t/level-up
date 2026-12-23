@@ -1,0 +1,4 @@
+- `defaultdict(list)` crée la liste d'une clé au premier accès.
+- `sorted(xs, key=lambda x: (…, …))` trie sur plusieurs critères ; le signe moins inverse l'ordre d'un nombre.
+- Les compréhensions construisent des listes et des dicts à partir d'autres collections.
+- `sum(x["poids"] for x in groupe)` additionne sans liste intermédiaire.

@@ -1,0 +1,3 @@
+- Une case d'intervalle se calcule à partir d'intervalles plus courts contenus dans le sien.
+- On regarde la décision qui sépare le morceau en deux parties indépendantes.
+- Les sommes préfixes donnent la somme d'un morceau en O(1).

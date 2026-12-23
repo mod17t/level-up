@@ -1,0 +1,3 @@
+- Kruskal accepte les liaisons par longueur croissante, sauf celles dont les deux bouts sont déjà reliés.
+- Chaque liaison acceptée fusionne deux groupes : `n - 1` acceptations relient tout.
+- Les sommets qui ont la même racine dans l'union-find forment un même groupe.

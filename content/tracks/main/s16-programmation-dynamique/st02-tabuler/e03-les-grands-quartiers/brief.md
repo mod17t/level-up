@@ -1,0 +1,4 @@
+- Tabuler : les mêmes états et la même récurrence, remplis par des boucles dans un ordre où chaque case ne lit que des cases prêtes.
+- Une bordure de valeurs neutres évite les tests de bord.
+- Une table remplie depuis l'arrivée se remonte en partant du départ.
+- Une règle de préférence s'applique en essayant les choix dans l'ordre et en gardant le premier qui convient.

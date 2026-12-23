@@ -1,0 +1,5 @@
+- Entre deux `int`, `/` est une division entière tronquée vers zéro ; un `double` rend le calcul décimal.
+- `(int)` tronque un nombre à virgule ; `Math.round` arrondit à l'entier le plus proche.
+- Un `int` qui dépasse sa limite repart des négatifs, sans erreur.
+- `+` se lit de gauche à droite : dès qu'une chaîne apparaît, la suite est concaténée.
+- `==` compare l'identité de deux objets, `equals` leur contenu.

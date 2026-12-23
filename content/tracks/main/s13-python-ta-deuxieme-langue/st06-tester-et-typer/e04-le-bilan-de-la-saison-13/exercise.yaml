@@ -1,0 +1,50 @@
+slug: le-bilan-de-la-saison-13
+title: Le bilan de la saison 13
+type: quiz
+context: Volta · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [python.bases, python.collections, python.fonctions, python.decorateurs, python.classes, python.iterateurs, python.tests, python.typage]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Un rapport affiche « Robot R4 : 7 colis » avec print(\"Robot \" + ident + \" : \" + nb + \" colis\") et plante. Pourquoi ?"
+      choices:
+        - { text: "Python ne convertit pas nb (un int) en chaîne : + entre str et int lève TypeError ; une f-string règle le problème", correct: true }
+        - { text: "Il faut un point pour concaténer des chaînes, comme en PHP : le + est réservé aux nombres en Python aussi" }
+        - { text: "print n'accepte qu'un seul argument, et pas d'espaces autour des +" }
+    - prompt: "tournees = [[]] * 3, puis tournees[0].append(\"C1\"). Que contient tournees ?"
+      choices:
+        - { text: "[['C1'], ['C1'], ['C1']] : trois références vers la même liste", correct: true }
+        - { text: "[['C1'], [], []] : seule la première tournée reçoit le colis" }
+        - { text: "Une erreur : on ne peut pas multiplier une liste par un entier" }
+    - prompt: "def ajouter(colis, tournee=[]) accumule des colis d'un appel à l'autre. Que changer ?"
+      choices:
+        - { text: "tournee=None, puis créer la liste dans le corps si tournee is None", correct: true }
+        - { text: "tournee=list(), qui crée une nouvelle liste à chaque appel" }
+        - { text: "Appeler tournee.clear() à la fin de la fonction, avant de rendre la main" }
+    - prompt: "Un décorateur @journaliser rend toutes les fonctions décorées sans nom (wrapper) dans les traces. Que manque-t-il ?"
+      choices:
+        - { text: "@functools.wraps(f) sur la fonction interne", correct: true }
+        - { text: "Un return f à la fin du décorateur, au lieu de l'enveloppe" }
+        - { text: "Le nom de la fonction en argument du décorateur" }
+    - prompt: "Une dataclass Colis(frozen=True) doit refuser un poids négatif. Où mettre la vérification ?"
+      choices:
+        - { text: "Dans __post_init__, qui lève ValueError", correct: true }
+        - { text: "Dans __init__, qu'il faut réécrire en entier" }
+        - { text: "Nulle part : frozen=True l'interdit déjà" }
+    - prompt: "trames = lire_trames(f) est un générateur. Le code calcule len(list(trames)) puis boucle sur trames : la boucle ne fait rien. Pourquoi ?"
+      choices:
+        - { text: "Le générateur a été épuisé par list() : un générateur ne se parcourt qu'une fois", correct: true }
+        - { text: "len() remet le générateur à zéro : la boucle relit tout depuis le début" }
+        - { text: "Les générateurs ne se parcourent pas avec for, seulement avec next() : la boucle s'arrête sans rien lire" }
+    - prompt: "Les tests de peut_livrer passent tous, mais une version avec < au lieu de <= aussi. Que faut-il ajouter ?"
+      choices:
+        - { text: "Un test où le robot revient avec exactement sa réserve", correct: true }
+        - { text: "Plus de tests avec des distances aléatoires" }
+        - { text: "Des annotations de type sur peut_livrer" }
+    - prompt: "Le planificateur annoté def planifier(robots: list[Robot]) -> Plan reçoit un générateur et tout marche. Que dirait mypy ?"
+      choices:
+        - { text: "Il signalerait l'appel : un générateur n'est pas une list ; Iterable[Robot] conviendrait", correct: true }
+        - { text: "Rien : puisque Python a accepté l'appel à l'exécution, l'annotation est forcément respectée" }
+        - { text: "Il réécrirait l'annotation en Iterable[Robot] dans le fichier" }

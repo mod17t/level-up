@@ -1,0 +1,26 @@
+title: Les failles du Web
+summary: >
+  Les failles qui reviennent dans chaque audit : le contrôle d'accès cassé, la XSS, la CSRF et la SSRF. Chacune
+  vient d'une donnée ou d'une requête à laquelle le serveur fait confiance sans vérifier.
+ticket:
+  id: SCN-950
+  text: >
+    Le rapport du test d'intrusion de Scène liste quatre failles : un nom de spectacle qui exécute du JavaScript,
+    un formulaire de transfert de billet utilisable depuis un autre site, une affiche téléchargée depuis le réseau
+    interne, et des commandes visibles en changeant un nombre dans l'URL.
+introduces: [securite.failles-web]
+objectives:
+  - "Reconnaître le contrôle d'accès cassé et le corriger à chaque accès, côté serveur."
+  - "Échapper une donnée selon le contexte où elle s'affiche : HTML, attribut, JavaScript, URL."
+  - "Bloquer la SSRF en vérifiant le schéma, l'hôte et toutes les adresses résolues."
+  - "Protéger un formulaire contre la CSRF : jeton lié à la session et vérification de l'origine."
+recap:
+  - "Chaque accès à une ressource vérifie que cet utilisateur y a droit ; 404 plutôt que 403 pour ne rien confirmer."
+  - "On échappe à la sortie, selon le contexte : htmlspecialchars pour le HTML, json_encode pour le JavaScript."
+  - "SSRF : https seulement, et chaque adresse résolue doit être publique ; on se connecte à l'adresse vérifiée."
+  - "CSRF : un jeton lié à la session pour toute méthode qui modifie, comparé avec hash_equals, plus Origin et SameSite."
+checks:
+  - question: "Pourquoi filtrer les noms de spectacles à l'entrée ne suffit-il pas contre la XSS ?"
+    answer: "Parce que le danger dépend du contexte d'affichage (HTML, attribut, JavaScript, URL), inconnu à l'entrée, et qu'une donnée arrive aussi par d'autres chemins (import, API). On échappe à la sortie, au moment où l'on connaît le contexte."
+  - question: "Pourquoi vérifier toutes les adresses renvoyées par la résolution DNS, et pas seulement la première ?"
+    answer: "Parce qu'un attaquant contrôle son DNS : il peut renvoyer une adresse publique et une adresse interne, et la connexion peut partir vers n'importe laquelle. Et l'on se connecte ensuite à l'adresse vérifiée, pas en résolvant de nouveau."

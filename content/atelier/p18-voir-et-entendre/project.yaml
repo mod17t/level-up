@@ -1,0 +1,13 @@
+title: "Voir et entendre"
+part: B
+build: "Trois petits outils locaux : transcrire tes notes vocales, décrire une capture d'écran, détecter des objets sur une vidéo, comme le ferait Vigie avec ses caméras."
+gesture: "Multimodal en local : reconnaissance vocale (famille Whisper), modèle de vision qui décrit une image, détection d'objets avec un modèle au format ONNX (ONNX Runtime)."
+lasting: "Des modèles spécialisés valent souvent mieux qu'un modèle généraliste."
+verifiedOn: '2026-12-03'
+minutes: 240
+checklist:
+  - "Une note vocale de deux minutes est transcrite sur ma machine ; j'ai compté les erreurs sur un passage."
+  - "Un modèle de vision local décrit une capture d'écran de Level Up ; j'ai noté une erreur ou une invention."
+  - "Un détecteur d'objets ONNX encadre les véhicules sur une vidéo libre de droits, avec un seuil de confiance que j'ai choisi."
+  - "J'ai comparé, pour la détection, un modèle spécialisé et un modèle de vision généraliste : vitesse et précision."
+  - "Les images et sons utilisés sont à moi ou libres de droits, sans personne reconnaissable sans son accord."

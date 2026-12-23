@@ -1,0 +1,25 @@
+title: Spécifier un contrat
+summary: >
+  Dire ce qu'une méthode exige et ce qu'elle garantit, sans dire comment elle s'y prend : préconditions,
+  postconditions, cas laissés libres, et comparer deux contrats.
+ticket:
+  id: SIL-1710
+  text: >
+    L'atelier de découpe appelle `position(puces, id)` et lit la première puce trouvée ; le service qualité
+    appelle la même méthode et croit recevoir la dernière. Personne n'a tort : rien n'est écrit. L'équipe veut
+    des contrats que l'on peut lire à la place du code.
+introduces: [conception.contrats]
+objectives:
+  - "Écrire la précondition et la postcondition d'une méthode, exceptions et effets compris."
+  - "Reconnaître ce qu'un contrat laisse libre, et ne pas s'appuyer dessus."
+  - "Dire si un contrat est plus fort qu'un autre, et si on peut remplacer l'un par l'autre sans casser les appelants."
+recap:
+  - "La précondition est la part de l'appelant, la postcondition celle de la méthode ; hors de la précondition, rien n'est promis."
+  - "Un contrat dit quoi, jamais comment : il ne parle ni des champs privés ni de l'algorithme."
+  - "Un contrat plus fort exige moins ou garantit plus : on peut le mettre à la place de l'ancien sans prévenir personne."
+  - "Un test ne vérifie que ce que le contrat promet, pas ce que le code fait par hasard."
+checks:
+  - question: "Une méthode exige une liste triée. On lui passe une liste non triée et elle renvoie n'importe quoi. Qui est en faute ?"
+    answer: "L'appelant : il n'a pas respecté la précondition, et la méthode ne promettait rien dans ce cas."
+  - question: "On remplace « renvoie une position de l'élément » par « renvoie la première position ». Les appelants existants risquent-ils quelque chose ?"
+    answer: "Non : la première position est une position. Le nouveau contrat garantit plus, donc tout ce qui était promis l'est encore."

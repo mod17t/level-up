@@ -1,0 +1,35 @@
+slug: la-courbe-et-ses-deux-blocs
+title: La courbe et ses deux blocs
+type: quiz
+context: Silice · enregistreur du banc
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [systemes.pile-et-tas]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Dans main, c est une variable locale. Que devient-elle quand main se termine, si l'on oublie courbe_detruire ?"
+      choices:
+        - { text: "Elle disparaît, et les deux blocs du tas restent réservés", correct: true }
+        - { text: "Elle disparaît, et les deux blocs du tas sont rendus avec elle au même moment" }
+        - { text: "Elle reste sur la pile tant que les deux blocs ne sont pas rendus" }
+    - prompt: "Pourquoi courbe_creer appelle-t-elle free(c) quand calloc échoue ?"
+      choices:
+        - { text: "Personne d'autre ne connaît l'adresse de ce bloc : il fuirait", correct: true }
+        - { text: "calloc refuse de travailler tant qu'un autre bloc est réservé par la fonction" }
+        - { text: "free(c) rend aussi c->points, que calloc a réservé à moitié" }
+    - prompt: "On inverse les deux lignes free de courbe_detruire. Que se passe-t-il ?"
+      choices:
+        - { text: "c->points est lu dans un bloc déjà rendu : la faute est réelle", correct: true }
+        - { text: "Rien de particulier : l'ordre des free ne compte pas" }
+        - { text: "Le second free ne fait rien, car c vaut NULL après le premier" }
+    - prompt: "courbe_creer écrit plutôt : struct courbe c; … return &c; Quel est le problème ?"
+      choices:
+        - { text: "c vit dans le cadre de courbe_creer, qui disparaît au retour", correct: true }
+        - { text: "Une struct est trop grande pour la pile : elle doit toujours vivre sur le tas" }
+        - { text: "&c est l'adresse d'une copie de c que main devra rendre avec free" }
+    - prompt: "Que garantit calloc de plus que malloc, dans cet exemple ?"
+      choices:
+        - { text: "Les trois points valent 0 dès le départ", correct: true }
+        - { text: "Le bloc est rendu tout seul à la fin de la fonction" }
+        - { text: "La demande réussit toujours, même sans mémoire libre" }

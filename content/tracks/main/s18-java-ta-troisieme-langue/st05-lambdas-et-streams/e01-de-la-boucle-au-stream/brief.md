@@ -1,0 +1,4 @@
+- `filter` garde les éléments qui passent un prédicat ; `collect` déclenche le parcours.
+- `groupingBy(clé, fabrique, collecteur)` regroupe, choisit la map produite et agrège chaque groupe.
+- `averagingInt` calcule une moyenne en `double`.
+- Un stream ne se parcourt qu'une fois.

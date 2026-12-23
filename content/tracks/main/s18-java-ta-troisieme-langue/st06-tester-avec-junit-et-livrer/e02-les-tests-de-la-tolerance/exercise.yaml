@@ -1,0 +1,19 @@
+slug: les-tests-de-la-tolerance
+title: Les tests de la tolérance
+type: java
+context: Silice · tests
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.tests]
+estimatedMinutes: 35
+# Délai par exécution (la classe juste, puis chacun des 7 mutants), hors démarrage de la JVM et compilation.
+timeoutMs: 5000
+why: Pourquoi un test pile sur la borne de tolérance détecte-t-il des bogues qu'aucun test « bien à l'intérieur » ou « bien à l'extérieur » ne voit ?
+hints:
+  - "Relis chaque phrase des commentaires : pour chacune, quel test échouerait si elle était fausse ?"
+  - "La tolérance se calcule sur la cible : quelle mesure, sous la cible, est pile sur la borne ?"
+  - "Combien de mesures hors tolérance séparent « à recalibrer » de « hors service » ?"
+java:
+  entry: tests/silice/ToleranceTest.java
+  mode: write-tests
+  subject: silice/Tolerance.java

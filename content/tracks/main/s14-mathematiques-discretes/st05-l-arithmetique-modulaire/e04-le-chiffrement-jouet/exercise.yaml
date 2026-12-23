@@ -1,0 +1,16 @@
+slug: le-chiffrement-jouet
+title: Le chiffrement jouet
+type: python
+context: Volta · sécurité
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.arithmetique-modulaire]
+estimatedMinutes: 50
+timeoutMs: 10000
+why: Pourquoi casser fonctionne-t-il en un instant ici, et combien de temps faudrait-il, avec la même méthode, pour un n de 600 chiffres ?
+hints:
+  - "Que faut-il calculer à partir de p et q avant de pouvoir chercher d, et à quelle condition sur e cette recherche aboutit-elle ?"
+  - "Pour casser, quelle information secrète suffit-il de retrouver à partir de n, et jusqu'où faut-il chercher un diviseur de n ?"
+  - "Si n a un petit facteur premier p, l'autre facteur vaut n // p : comment vérifier que c'est bien la factorisation attendue ?"
+python:
+  entry: rsa.py

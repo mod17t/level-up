@@ -1,0 +1,3 @@
+- Une file sort les éléments dans l'ordre où ils sont entrés ; une pile, le dernier entré d'abord.
+- Un sommet est marqué dès qu'il entre dans la structure : il n'y entre qu'une fois.
+- La distance d'un sommet découvert vaut celle du sommet qui le découvre, plus un.

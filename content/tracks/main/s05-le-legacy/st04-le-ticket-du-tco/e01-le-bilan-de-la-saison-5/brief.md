@@ -1,0 +1,3 @@
+- Ce bilan reprend toute la saison, avec des notions des saisons 2 et 4.
+- Réponds de mémoire d'abord ; les erreurs te disent quoi réviser.
+- Pour les dates, compte sur le calendrier, pas en jours.

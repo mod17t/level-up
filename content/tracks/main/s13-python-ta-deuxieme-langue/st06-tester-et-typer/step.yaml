@@ -1,0 +1,26 @@
+title: Tester et typer
+summary: >
+  Écrire des tests unittest en partant de PHPUnit, viser les cas limites qui distinguent un code juste d'un code
+  presque juste, et annoter le code pour qu'il se lise et se vérifie, puis livrer le planificateur de tournées.
+ticket:
+  id: VOL-1200
+  text: >
+    Chaque matin, un opérateur répartit à la main les colis entre les robots disponibles, avec un tableur. Volta
+    veut un planificateur : il affecte chaque colis au bon robot selon la zone, la capacité restante et la
+    charge, et dit pourquoi un colis reste à quai. Le code doit être typé et couvert par des tests, car
+    l'équipe s'en servira tous les jours.
+introduces: [python.tests, python.typage]
+objectives:
+  - "Écrire des tests unittest qui couvrent les cas limites, et vérifier qu'ils détectent les versions boguées."
+  - "Annoter fonctions et classes, et savoir ce que le typage vérifie et ce qu'il ne vérifie pas."
+  - "Assembler les outils de la saison (dataclasses, tris, dicts, générateurs) dans un programme complet."
+recap:
+  - "unittest : une classe TestCase, des méthodes test_…, assertEqual(obtenu, attendu), assertRaises, subTest pour plusieurs cas."
+  - "Un bon test vise une frontière (0, la réserve, l'égalité pile) : c'est là que les versions boguées se trahissent."
+  - "Les annotations ne sont pas vérifiées à l'exécution ; mypy ou pyright les vérifient avant."
+  - "En entrée, un type large (Iterable, Sequence) ; en sortie, un type précis (list, dict)."
+checks:
+  - question: "Un test passe sur le code juste et sur une version où < remplace <=. Que lui manque-t-il ?"
+    answer: "Le cas d'égalité pile : la seule valeur où < et <= donnent des résultats différents."
+  - question: "def autonomie(charge: float) -> float, appelée avec la chaîne « 80 » : que se passe-t-il ?"
+    answer: "Python l'exécute sans contrôle ; l'erreur éventuelle vient du calcul. Seul un vérificateur statique signale l'appel."

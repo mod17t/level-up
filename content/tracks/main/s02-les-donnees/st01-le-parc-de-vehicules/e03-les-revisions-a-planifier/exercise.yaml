@@ -1,0 +1,15 @@
+slug: les-revisions-a-planifier
+title: Les cinq révisions à planifier
+type: sql
+context: FlottO · atelier
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.select-where, sql.order-by-limit]
+estimatedMinutes: 8
+hints:
+  - Dans quel ordre faut-il trier pour que « les cinq premières » soient les plus urgentes ?
+  - Que se passe-t-il si deux révisions tombent le même jour, juste à la limite des cinq ?
+why: "Pourquoi ajouter un second critère de tri alors que la consigne ne parle que de la date ?"
+sql:
+  engine: '8.4'
+  ordered: true

@@ -1,0 +1,30 @@
+slug: reperer-l-injection
+title: Repérer l'injection
+type: quiz
+context: FlottO · sécurité
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [securite.injection-sql]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Lequel de ces extraits est vulnérable à l'injection SQL ?"
+      choices:
+        - { text: "$db->query(\"SELECT * FROM drivers WHERE id = \" . $_GET['id'])", correct: true }
+        - { text: "$s = $db->prepare('SELECT * FROM drivers WHERE id = ?'); $s->execute([$_GET['id']]);" }
+        - { text: "$db->query('SELECT COUNT(*) FROM drivers')" }
+    - prompt: "Avec une requête préparée, que reçoit MySQL quand l'utilisateur tape `' OR 1=1 -- ` ?"
+      choices:
+        - { text: "Une chaîne de caractères à comparer, rien de plus : elle ne peut pas changer la requête", correct: true }
+        - { text: "Une requête modifiée, où OR 1=1 rend la condition toujours vraie" }
+        - { text: "Une erreur de syntaxe, à cause de l'apostrophe qui n'est pas fermée" }
+    - prompt: "Peut-on passer le **nom d'une colonne** de tri (`ORDER BY ?`) comme paramètre de requête préparée ?"
+      choices:
+        - { text: "Non : un paramètre est toujours une valeur ; on choisit la colonne dans une liste blanche", correct: true }
+        - { text: "Oui : un paramètre préparé accepte n'importe quelle partie de la requête, nom de colonne compris" }
+        - { text: "Oui, à condition d'échapper le nom de colonne avec addslashes avant" }
+    - prompt: "Dans `plate LIKE ?`, l'utilisateur tape `%`. Que se passe-t-il si on passe sa saisie telle quelle, suivie de `%` ?"
+      choices:
+        - { text: "Le motif devient %% : toutes les immatriculations correspondent", correct: true }
+        - { text: "Rien : la requête préparée protège aussi des jokers" }
+        - { text: "Une erreur de syntaxe" }

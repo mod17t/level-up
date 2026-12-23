@@ -1,0 +1,27 @@
+title: Fonctions, closures et décorateurs
+summary: >
+  Paramètres nommés et par défaut, fonctions passées comme des valeurs, fermetures qui gardent un état, et
+  décorateurs qui ajoutent un comportement (mesure, nouvelle tentative) sans toucher au code décoré.
+ticket:
+  id: VOL-1230
+  text: >
+    La passerelle qui envoie les ordres de mission aux robots perd parfois la connexion pendant une seconde.
+    Chaque appel du code est entouré du même bloc copié-collé de nouvelles tentatives, et les règles de
+    validation des colis sont un long if/elif. L'équipe veut des règles qu'on assemble comme des briques et un
+    seul décorateur pour les nouvelles tentatives.
+introduces: [python.fonctions, python.decorateurs]
+objectives:
+  - "Passer des fonctions en argument, en renvoyer, et les ranger dans des collections."
+  - "Écrire des fermetures qui capturent une valeur ou un état, en évitant les pièges du défaut modifiable et de la liaison tardive."
+  - "Écrire un décorateur, avec ou sans paramètres, qui préserve la fonction décorée."
+recap:
+  - "Une valeur par défaut est évaluée une fois, à la définition : jamais de liste ou de dict par défaut, on écrit None."
+  - "Une fermeture garde l'accès aux variables de la fonction qui l'a créée ; nonlocal pour les réaffecter."
+  - "Une lambda dans une boucle lit la variable au moment de l'appel : on fige la valeur par un paramètre (i=i)."
+  - "@deco sur f équivaut à f = deco(f) ; avec des paramètres, @deco(x) appelle d'abord deco(x)."
+  - "Une enveloppe prend *args, **kwargs, renvoie le résultat et porte @functools.wraps."
+checks:
+  - question: "Que vaut f.__name__ si le décorateur a oublié functools.wraps ?"
+    answer: "Le nom de l'enveloppe (par exemple « enveloppe ») : les journaux et les messages d'erreur perdent le vrai nom."
+  - question: "Pourquoi def ajouter(c, lot=[]) est-il un bogue ?"
+    answer: "La liste par défaut est créée une seule fois : tous les appels sans lot partagent et remplissent la même liste."

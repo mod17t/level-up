@@ -1,0 +1,48 @@
+slug: l-ordre-de-decouverte
+title: L'ordre de découverte
+type: predict
+context: Volta · réseau de carrefours
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.bfs]
+estimatedMinutes: 9
+hints:
+  - "Tiens à jour, sur papier, le contenu de la file après chaque sortie."
+  - "Dans la seconde boucle, quel élément pop fait-il sortir : le premier ajouté ou le dernier ?"
+predict:
+  code:
+    language: python
+    source: |
+      from collections import deque
+
+      reseau = {
+          "depot": ["parc", "gare"],
+          "gare": ["depot", "port"],
+          "parc": ["depot", "port", "ecole"],
+          "port": ["gare", "parc", "quai"],
+          "ecole": ["parc"],
+          "quai": ["port"],
+      }
+
+      dist = {"depot": 0}
+      file = deque(["depot"])
+      while file:
+          s = file.popleft()
+          print(s, dist[s])
+          for v in reseau[s]:
+              if v not in dist:
+                  dist[v] = dist[s] + 1
+                  file.append(v)
+      print(len(dist))
+
+      ordre, vus, pile = [], {"depot"}, ["depot"]
+      while pile:
+          s = pile.pop()
+          ordre.append(s)
+          for v in reseau[s]:
+              if v not in vus:
+                  vus.add(v)
+                  pile.append(v)
+      print(" ".join(ordre))
+  answers:
+    - "depot 0\nparc 1\ngare 1\nport 2\necole 2\nquai 3\n6\ndepot gare port quai parc ecole"

@@ -1,0 +1,26 @@
+level: 3
+title: Épreuve du niveau 3
+minutes: 180
+passPercent: 80
+retakeDays: 7
+sections:
+  - id: ticket
+    title: Ticket complet
+    count: 1
+    about: Un ticket PHP de bout en bout, sans découpage en étapes, vérifié par des tests visibles et cachés.
+  - id: algo
+    title: Algorithmique
+    count: 2
+    about: Deux problèmes moyens en PHP, avec un test de volume ; compte une quarantaine de minutes pour chacun.
+  - id: refactoring
+    title: Refactoring sous tests
+    count: 1
+    about: Un vieux code à restructurer selon une consigne précise, sans changer son comportement.
+  - id: bug
+    title: Bug à corriger
+    count: 1
+    about: Un rapport de bug à reproduire et à corriger, sans casser le reste.
+  - id: tests
+    title: Tests qui attrapent les bugs
+    count: 1
+    about: Des tests PHPUnit à écrire, qui passent sur le bon code et échouent sur chacune de ses versions boguées.

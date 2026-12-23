@@ -1,0 +1,13 @@
+title: "Un mini-modèle de langage"
+part: B
+build: "Un tout petit modèle qui invente des noms de groupes de musique, entraîné sur une liste de noms, sans bibliothèque d'IA."
+gesture: "Tokenisation (par caractère), comptage des successions, probabilités du prochain token, température, échantillonnage ; puis le transformer et l'attention, en schémas (« Let's build GPT » d'Andrej Karpathy, « The Illustrated Transformer »)."
+lasting: "Un LLM prédit le prochain token. Tout le reste en découle : hallucinations, sensibilité au prompt, non-déterminisme."
+verifiedOn: '2026-12-03'
+minutes: 180
+checklist:
+  - "Mon modèle (par caractère, à partir des successions observées) génère des noms nouveaux, absents de la liste d'entraînement."
+  - "Je fais varier la température et je sais expliquer ce qui change : à 0, toujours le même nom ; très haute, du bruit."
+  - "Je sais calculer à la main la probabilité du prochain caractère à partir de mes comptages."
+  - "Je sais expliquer avec un schéma ce que l'attention ajoute à mon modèle, qui ne voit que le caractère précédent."
+  - "J'ai écrit, avec mes mots, pourquoi un modèle qui prédit le prochain token peut affirmer une chose fausse avec aplomb."

@@ -1,0 +1,16 @@
+slug: la-tournee-de-la-balayeuse
+title: La tournée de la balayeuse
+type: python
+context: Volta · voirie
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.graphes]
+estimatedMinutes: 50
+timeoutMs: 12000
+why: Pourquoi ta fonction circuit n'utilise-t-elle chaque rue qu'une fois, et pourquoi en utilise-t-elle toutes quand eulerien a répondu oui ?
+hints:
+  - "Que disent le lemme des poignées de main et le cours sur le nombre de carrefours de degré impair, et d'où la balayeuse doit-elle partir ?"
+  - "Quand la balayeuse est bloquée à un carrefour, que faire du carrefour où elle se trouve, et où reprendre ?"
+  - "Deux rues peuvent relier les mêmes carrefours : comment marquer une rue comme utilisée sans marquer sa jumelle, et sans relire les rues déjà essayées ?"
+python:
+  entry: euler.py

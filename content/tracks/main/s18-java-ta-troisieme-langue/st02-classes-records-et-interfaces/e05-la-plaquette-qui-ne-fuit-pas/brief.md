@@ -1,0 +1,4 @@
+- Un champ `private final` ne peut pas être réaffecté, mais l'objet qu'il désigne peut changer.
+- `List.copyOf(liste)` renvoie une copie non modifiable ; `add` y lève `UnsupportedOperationException`.
+- Un `Set<String>` répond à `contains` sans parcourir tous ses éléments.
+- `IllegalArgumentException` signale un argument impossible, `IllegalStateException` une opération impossible dans l'état actuel de l'objet.

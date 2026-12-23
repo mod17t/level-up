@@ -1,0 +1,13 @@
+slug: le-tableau-de-bord-en-direct
+title: Le tableau de bord en direct
+type: php
+context: Vigie · tableau de bord
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [algo.file, algo.tas, algo.hashing, algo.complexite]
+estimatedMinutes: 45
+difficulty: moyen
+why: Quelle structure répond à chacune des trois questions que pose le tableau de bord, et pourquoi elle ?
+php:
+  entry: src/LiveBoard.php
+  bootstrap: bootstrap.php

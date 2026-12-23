@@ -1,0 +1,3 @@
+- `LEFT JOIN` complète par des `NULL` les lignes sans correspondance.
+- `COUNT(*)` compte des lignes ; `COUNT(colonne)` ignore les `NULL`.
+- Une condition sur la table de droite dans `WHERE` agit après la jointure.

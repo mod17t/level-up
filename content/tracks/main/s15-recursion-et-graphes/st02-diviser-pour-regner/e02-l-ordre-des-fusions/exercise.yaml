@@ -1,0 +1,42 @@
+slug: l-ordre-des-fusions
+title: L'ordre des fusions
+type: predict
+context: Volta · ordre de livraison
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.diviser-pour-regner, algo.recursion]
+estimatedMinutes: 10
+hints:
+  - "Dessine l'arbre des appels : quelles listes reçoit chaque appel, et lequel affiche en premier ?"
+  - "Un appel n'affiche sa ligne qu'après le retour de ses deux appels : dans quel ordre les appels se terminent-ils ?"
+why: "Pourquoi la ligne du niveau 0 s'affiche-t-elle en dernier, alors que c'est le premier appel lancé ?"
+predict:
+  code:
+    language: python
+    source: |
+      def fusionner(g, d):
+          r, i, j = [], 0, 0
+          while i < len(g) and j < len(d):
+              if g[i] <= d[j]:
+                  r.append(g[i])
+                  i += 1
+              else:
+                  r.append(d[j])
+                  j += 1
+          return r + g[i:] + d[j:]
+
+
+      def trier(v, niveau=0):
+          if len(v) <= 1:
+              return v
+          m = len(v) // 2
+          g = trier(v[:m], niveau + 1)
+          d = trier(v[m:], niveau + 1)
+          r = fusionner(g, d)
+          print(niveau, g, d, "->", r)
+          return r
+
+
+      trier([4, 1, 3, 9, 2])
+  answers:
+    - "1 [4] [1] -> [1, 4]\n2 [9] [2] -> [2, 9]\n1 [3] [2, 9] -> [2, 3, 9]\n0 [1, 4] [2, 3, 9] -> [1, 2, 3, 4, 9]"

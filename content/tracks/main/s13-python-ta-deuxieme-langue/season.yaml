@@ -1,0 +1,24 @@
+number: 13
+title: Python, ta deuxième langue
+app: Volta
+ticket: Le planificateur de tournées
+level: 3
+summary: >
+  Volta fait rouler des robots de livraison autonomes sur les trottoirs d'une ville ; ses outils internes sont
+  écrits en Python. Tu y arrives avec tout ce que tu sais en PHP : tu commences par retraduire des problèmes
+  connus, puis tu apprends ce qui est propre à Python, les compréhensions, les fermetures et les décorateurs,
+  les dataclasses, les générateurs, les tests avec unittest et le typage. À la fin, tu écris le planificateur
+  qui répartit les colis du matin entre les robots.
+claudeMoment: >
+  Prends une fonction PHP que tu connais bien (de FlottO ou de ton travail, sans code réel de l'entreprise) et
+  demande à Claude de la traduire en Python idiomatique. Compare avec ta propre traduction : où a-t-il utilisé
+  une compréhension, un dict.get, une dataclass ? Pour chaque différence, vérifie dans les fiches de la saison
+  que c'est bien le comportement attendu (division, vérité des valeurs, copies), et garde seulement ce que tu
+  sais expliquer.
+objectives:
+  - "Lire et écrire du Python en reliant chaque construction à son équivalent PHP, sans tomber dans les pièges de la traduction."
+  - "Choisir la bonne collection, trier par clé et écrire des compréhensions lisibles."
+  - "Utiliser fonctions de première classe, fermetures et décorateurs pour ajouter un comportement sans toucher au code."
+  - "Modéliser avec des classes et des dataclasses qui protègent leurs invariants."
+  - "Traiter des flux avec des générateurs paresseux, et tester et typer du code Python."
+prerequisites: "Les saisons 1 (tests PHPUnit), 2 (tableaux), 6 (classes et interfaces) et 7 (générateurs PHP)."

@@ -1,0 +1,35 @@
+slug: le-cablage-de-prim
+title: Le câblage de Prim
+type: quiz
+context: Volta · câblage des bornes
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.arbre-couvrant, algo.tas]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Pourquoi la ligne « if borne in relie: continue » est-elle indispensable ?"
+      choices:
+        - { text: "Le tas peut garder plusieurs liaisons vers une même borne ; une fois reliée, les autres fermeraient un cycle", correct: true }
+        - { text: "Elle ne sert qu'à aller plus vite : le résultat serait le même sans elle, avec seulement plus de tours de boucle" }
+        - { text: "Elle empêche une KeyError quand la borne n'a aucun voisin dans le plan" }
+    - prompt: "Quel argument garantit que la liaison sortie du tas fait partie d'un câblage minimal ?"
+      choices:
+        - { text: "La propriété de coupe : c'est la moins chère des liaisons entre les bornes reliées et les autres", correct: true }
+        - { text: "Le tas trie toutes les liaisons du graphe une fois pour toutes" }
+        - { text: "Aucune : Prim est une heuristique qui donne un bon câblage, pas forcément minimal, comme la plupart des gloutons" }
+    - prompt: "Que renvoie la fonction si le plan contient deux groupes de bornes sans aucune liaison entre eux ?"
+      choices:
+        - { text: "None : le tas se vide avant que toutes les bornes soient reliées", correct: true }
+        - { text: "Le coût du câblage du premier groupe, le seul atteignable" }
+        - { text: "Une KeyError, levée quand le tas lit une borne inconnue" }
+    - prompt: "Kruskal et Prim donnent-ils toujours les mêmes liaisons ?"
+      choices:
+        - { text: "Le même coût total, mais pas forcément les mêmes liaisons quand plusieurs ont le même coût", correct: true }
+        - { text: "Oui, exactement les mêmes liaisons dans tous les cas, puisque les deux donnent un câblage de coût minimal" }
+        - { text: "Non : Prim peut trouver un câblage plus cher que Kruskal" }
+    - prompt: "Quel est le coût de cette fonction pour V bornes et E liaisons ?"
+      choices:
+        - { text: "O(E log E) : chaque liaison entre au plus deux fois dans le tas", correct: true }
+        - { text: "O(V²) : chaque borne regarde toutes les autres bornes à chaque tour de boucle" }
+        - { text: "O(V + E) : comme un parcours en largeur, chaque liaison n'étant lue qu'une fois" }

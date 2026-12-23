@@ -1,0 +1,17 @@
+title: Un veilleur automatique
+part: A
+build: "Un script qui, chaque matin, rassemble les nouveautés d'un sujet qui te plaît (IA, jeux vidéo, une bonne affaire) et t'en fait un résumé."
+gesture: "Le mode non interactif claude -p, la sortie JSON (--output-format json), les outils autorisés (--allowedTools), les tâches planifiées et /loop."
+lasting: "Rendre déterministe tout ce qui peut l'être, et ne laisser au modèle que le jugement."
+verifiedOn: '2026-12-03'
+minutes: 120
+files:
+  - path: veille.sh
+    check: headless-script
+    purpose: Le script lancé chaque matin, sans personne devant l'écran.
+checklist:
+  - Le script tourne seul, sans question, et produit un fichier de résumé daté.
+  - "La collecte (télécharger, filtrer, dédoublonner) est faite par du code ; Claude ne fait que trier et résumer."
+  - "Si une source est injoignable, le script le signale et continue avec les autres."
+  - "Le script est planifié (cron, tâche planifiée ou /loop) et a tourné au moins deux jours de suite."
+  - J'ai vérifié un résumé contre ses sources et noté une erreur ou une omission éventuelle.

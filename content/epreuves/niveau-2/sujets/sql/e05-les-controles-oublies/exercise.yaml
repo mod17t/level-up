@@ -1,0 +1,11 @@
+slug: les-controles-oublies
+title: 'Les contrôles oubliés'
+type: sql
+context: FlottO · contrôle technique
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.null, sql.select-where]
+estimatedMinutes: 7
+sql:
+  engine: '5.7'
+  ordered: true

@@ -1,0 +1,38 @@
+slug: les-petits-pas
+title: Les petits pas
+type: quiz
+context: FlottO · TCO
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [legacy.refactoring]
+estimatedMinutes: 5
+quiz:
+  questions:
+    - prompt: "Tu dois refactorer une fonction legacy sans aucun test. Par quoi commencer ?"
+      choices:
+        - { text: "Écrire des tests de caractérisation", correct: true }
+        - { text: "Renommer les variables, c'est sans risque" }
+        - { text: "Réécrire la fonction proprement d'un coup" }
+    - prompt: "Quel refactoring remplace ce bloc commenté par un appel à une fonction au nom parlant ?"
+      code:
+        language: php
+        source: |
+          // assurance
+          $start = new DateTimeImmutable($vehicle['bought_on']);
+          $end = new DateTimeImmutable($vehicle['sold_on'] ?? $today);
+          $d = $start->diff($end);
+          $insurance = ($d->y * 12 + $d->m) * $vehicle['insurance_monthly'];
+      choices:
+        - { text: "Extraire une méthode (Extract Function)", correct: true }
+        - { text: "Renommer une variable" }
+        - { text: "Intégrer une fonction (Inline Function)" }
+    - prompt: "Entre deux petits pas de refactoring, que fais-tu ?"
+      choices:
+        - { text: "Je relance les tests ; s'ils échouent, j'annule le dernier pas", correct: true }
+        - { text: "Rien : on lance les tests une seule fois, à la fin du refactoring" }
+        - { text: "Je pousse sur le serveur pour que la CI vérifie à ma place" }
+    - prompt: "Un refactoring change-t-il le comportement du code ?"
+      choices:
+        - { text: "Non : c'est la définition même d'un refactoring", correct: true }
+        - { text: "Oui : il corrige au passage les bugs qu'il rencontre" }
+        - { text: "Parfois : il peut changer un résultat si le code devient plus lisible" }

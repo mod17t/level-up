@@ -1,0 +1,30 @@
+slug: les-evenements-par-minute
+title: Les événements par minute
+type: quiz
+context: Vigie · tableau de bord
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.sommes-cumulees]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Avec `$events = [3, 0, 5, 2, 4]`, que vaut `$prefix` ?"
+      choices:
+        - { text: "`[0, 3, 3, 8, 10, 14]`", correct: true }
+        - { text: "`[3, 3, 8, 10, 14]`" }
+        - { text: "`[0, 3, 0, 5, 2, 4]`" }
+    - prompt: "Combien d'événements entre les minutes 2 et 4 incluses ?"
+      choices:
+        - { text: "11 : `$prefix[5] - $prefix[2]` = 14 - 3", correct: true }
+        - { text: "14 : `$prefix[5] - $prefix[0]` = 14 - 0, en partant du début" }
+        - { text: "7 : `$prefix[4] - $prefix[1]` = 10 - 3, pour inclure les bornes" }
+    - prompt: "Pourquoi `between(0, $b)` n'a-t-elle besoin d'aucun cas particulier ?"
+      choices:
+        - { text: "`$prefix[0]` vaut 0 : la formule soustrait le préfixe vide, ce qui ne change rien", correct: true }
+        - { text: "Parce que PHP renvoie 0 pour un indice négatif comme `$prefix[-1]`, sans avertissement" }
+        - { text: "Elle en a besoin : il faut tester `$a === 0` et renvoyer `$prefix[$b]` directement" }
+    - prompt: "Le constructeur coûte O(n). Combien coûtent 100 000 appels à `between` ?"
+      choices:
+        - { text: "O(100 000) en tout : chaque appel fait deux lectures et une soustraction", correct: true }
+        - { text: "O(100 000 × n) : chaque appel relit en réalité la plage demandée dans le tableau" }
+        - { text: "O(n log n) : les préfixes sont triés, la lecture passe par une recherche binaire" }

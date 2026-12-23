@@ -1,0 +1,34 @@
+{
+  "hash": "704602142b7fd925",
+  "results": {
+    "1-base": {
+      "columns": [
+        "plate"
+      ],
+      "rows": [
+        [
+          "GH-220-JK"
+        ],
+        [
+          "ZX-901-WV"
+        ]
+      ]
+    },
+    "2-jamais": {
+      "columns": [
+        "plate"
+      ],
+      "rows": [
+        [
+          "AE-999-PO"
+        ],
+        [
+          "CF-246-SD"
+        ],
+        [
+          "TR-131-QA"
+        ]
+      ]
+    }
+  }
+}

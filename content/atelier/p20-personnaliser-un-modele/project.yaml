@@ -1,0 +1,18 @@
+title: "Personnaliser un modèle"
+part: B
+build: "Un petit modèle local affiné (LoRA) pour expliquer les erreurs PHP en deux phrases, comparé honnêtement à un simple prompt et au RAG."
+gesture: "Fine-tuning léger (LoRA, QLoRA) sur un petit modèle ouvert, jeu d'entraînement au format chat (JSONL), séparation entraînement et test ; outils du moment (selon ton matériel : carte graphique, Mac à puce Apple, ou location ponctuelle)."
+lasting: "On essaie toujours la solution la plus simple d'abord : prompt, puis RAG, puis fine-tuning."
+verifiedOn: '2026-12-03'
+minutes: 300
+optional: true
+files:
+  - path: donnees/entrainement.jsonl
+    check: jsonl-dataset
+    purpose: "Un extrait de ton jeu d'entraînement : un exemple par ligne, au format messages."
+checklist:
+  - "J'ai d'abord essayé un bon prompt, puis le RAG, et noté pourquoi ils ne suffisaient pas (ou qu'ils suffisaient)."
+  - "Mon jeu d'entraînement est fictif ou à moi, sans donnée personnelle, et séparé d'un jeu de test jamais vu à l'entraînement."
+  - "J'ai comparé le modèle de base et le modèle affiné sur le jeu de test, avec les critères de mon banc d'essai (p14)."
+  - "J'ai cherché une régression : une chose que le modèle savait faire avant et qu'il fait moins bien après."
+  - "Je sais dire, en une phrase, dans quel cas je referais un fine-tuning."

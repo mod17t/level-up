@@ -1,0 +1,13 @@
+slug: les-periodes-equilibrees
+title: "Les périodes équilibrées"
+type: php
+context: Vigie · niveau des cuves
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.sommes-cumulees, algo.hashing, algo.complexite]
+difficulty: moyen
+estimatedMinutes: 40
+timeoutMs: 8000
+php:
+  entry: src/Tank.php
+  bootstrap: bootstrap.php

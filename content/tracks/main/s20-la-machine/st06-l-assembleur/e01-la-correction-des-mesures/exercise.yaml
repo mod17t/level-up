@@ -1,0 +1,30 @@
+slug: la-correction-des-mesures
+title: La correction des mesures
+type: quiz
+context: Silice · banc de test
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [systemes.assembleur]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Que lit `lea eax, [rdi + rdi*2]` dans la mémoire ?"
+      choices:
+        - { text: "Rien : lea calcule l'adresse et la range, ici pour obtenir mesure × 3", correct: true }
+        - { text: "La case numéro mesure × 2 du tableau bornes, dont l'adresse est dans rdi" }
+        - { text: "Les 4 octets rangés à l'adresse mesure × 3, puis il les copie dans eax" }
+    - prompt: "Pourquoi `[rdx + 4]`, alors que le C écrit `bornes[1]` ?"
+      choices:
+        - { text: "Un int32_t occupe 4 octets, et l'adresse se compte en octets", correct: true }
+        - { text: "bornes[1] est le quatrième argument de la fonction" }
+        - { text: "Les 4 premiers octets d'un tableau contiennent sa longueur" }
+    - prompt: "On remplace `cmovg` par `cmova`, sa version non signée. Que rend `corriger(-2, 1, bornes)` si `bornes[1]` vaut 10 ?"
+      choices:
+        - { text: "10 : lu sans signe, −5 est un très grand nombre", correct: true }
+        - { text: "−5 : cmp a déjà tenu compte du signe des deux nombres" }
+        - { text: "5 : la version non signée enlève le signe de la valeur avant de comparer" }
+    - prompt: "La fonction écrase `edx`, donc l'adresse `bornes` de l'appelant. Est-ce permis ?"
+      choices:
+        - { text: "Oui : rdx fait partie des registres qu'un appel peut changer", correct: true }
+        - { text: "Non : il fallait empiler rdx au début, puis le dépiler avant ret" }
+        - { text: "Oui, car edx n'est que la moitié basse de rdx" }

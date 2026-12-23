@@ -1,0 +1,4 @@
+- Débit, taux d'erreur, durée : les trois signaux d'une API (RED).
+- La moyenne cache les lenteurs ; le p95 est la durée sous laquelle passent 95 % des requêtes.
+- Une alerte porte sur un symptôme, sur une fenêtre de quelques minutes, avec un minimum de requêtes.
+- `json_decode($ligne, true)` renvoie un tableau, ou `null` si le JSON est invalide.

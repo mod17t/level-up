@@ -1,0 +1,5 @@
+- Octet 1 : code sur les 4 bits hauts, a sur les bits 3 et 2, b sur les bits 1 et 0. Octet 2 : n.
+- `x & 255` garde les 8 bits bas de `x`, même si `x` est négatif ou dépasse 255.
+- Un `switch` avec des flèches n'exécute que la branche choisie ; `default` prend tous les autres cas.
+- Un tableau reçu en argument reste partagé avec l'appelant tant qu'on ne le copie pas.
+- Le code et les données partagent la même mémoire.

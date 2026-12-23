@@ -1,0 +1,36 @@
+slug: qui-grandit-le-plus-vite
+title: Qui grandit le plus vite
+type: quiz
+context: Arène · tarifs
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.fonctions]
+estimatedMinutes: 6
+why: Pourquoi 100n finit-il toujours par être dépassé par n², malgré son coefficient de 100 ?
+quiz:
+  questions:
+    - prompt: f(n) = 2n + 3. Que vaut f(10) ?
+      choices:
+        - { text: '23', correct: true }
+        - { text: '50' }
+        - { text: '15' }
+    - prompt: Pour 5 équipes, quel tarif est le moins cher ?
+      choices:
+        - { text: 'A : 100 × n €' }
+        - { text: 'B : n² €', correct: true }
+        - { text: 'C : 2ⁿ €' }
+    - prompt: Pour 1 000 équipes, quel tarif est le plus cher ?
+      choices:
+        - { text: 'A : 100 × n €' }
+        - { text: 'B : n² €' }
+        - { text: 'C : 2ⁿ €', correct: true }
+    - prompt: Le nombre d'équipes double. Par combien est multiplié un coût en n² ?
+      choices:
+        - { text: '2' }
+        - { text: '4', correct: true }
+        - { text: 'n' }
+    - prompt: "Tarif : 5 € par joueur jusqu'à 10, puis 50 € + 4 € par joueur au-delà de 10. Prix pour 11 joueurs ?"
+      choices:
+        - { text: '55 €' }
+        - { text: '54 €', correct: true }
+        - { text: '44 €' }

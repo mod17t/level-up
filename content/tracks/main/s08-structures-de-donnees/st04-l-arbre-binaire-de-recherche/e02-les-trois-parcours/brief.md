@@ -1,0 +1,2 @@
+- Infixe : gauche, nœud, droite. Préfixe : nœud, gauche, droite. Postfixe : gauche, droite, nœud.
+- La hauteur est le nombre de nœuds du plus long chemin de la racine à une feuille.

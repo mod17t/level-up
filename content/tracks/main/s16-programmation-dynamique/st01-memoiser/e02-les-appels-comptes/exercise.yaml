@@ -1,0 +1,61 @@
+slug: les-appels-comptes
+title: Les appels comptés
+type: predict
+context: Volta · trajets en quartier
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.memoisation]
+estimatedMinutes: 10
+hints:
+  - "Pour la version naïve, combien d'appels pour 0, 1, 2… ? Combien d'appels chacun lance-t-il ?"
+  - "Quand une valeur est déjà dans le cache, le corps de la fonction s'exécute-t-il ?"
+predict:
+  code:
+    language: python
+    source: |
+      from functools import cache
+
+      appels = 0
+
+
+      def sauts(n):
+          global appels
+          appels += 1
+          if n <= 1:
+              return 1
+          return sauts(n - 1) + sauts(n - 2)
+
+
+      print(sauts(6), appels)
+
+      appels = 0
+
+
+      @cache
+      def sauts_memo(n):
+          global appels
+          appels += 1
+          if n <= 1:
+              return 1
+          return sauts_memo(n - 1) + sauts_memo(n - 2)
+
+
+      print(sauts_memo(6), appels)
+      print(sauts_memo(8), appels)
+
+      memo = {}
+
+
+      def etapes(n):
+          if n in memo:
+              print("lu", n)
+              return memo[n]
+          print("calcule", n)
+          resultat = 1 if n <= 1 else etapes(n - 1) + etapes(n - 2)
+          memo[n] = resultat
+          return resultat
+
+
+      print(etapes(4))
+  answers:
+    - "13 25\n13 7\n34 9\ncalcule 4\ncalcule 3\ncalcule 2\ncalcule 1\ncalcule 0\nlu 1\nlu 2\n5"

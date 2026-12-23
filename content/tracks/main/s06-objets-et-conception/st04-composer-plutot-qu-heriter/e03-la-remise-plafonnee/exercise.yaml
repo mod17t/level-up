@@ -1,0 +1,16 @@
+slug: la-remise-plafonnee
+title: La remise plafonnée
+type: php
+context: Scène · remises
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.composition]
+estimatedMinutes: 20
+hints:
+  - Qu'est-ce que la règle enveloppée te donne, et comment en déduire la remise qu'elle a accordée ?
+  - "Que faire si la règle enveloppée ne fait baisser le prix que d'un montant inférieur au plafond ?"
+  - Et si elle ne fait pas baisser le prix du tout ?
+why: Pourquoi `Capped` est-il plus réutilisable qu'une option « plafond » ajoutée dans `PercentDiscount` ?
+php:
+  entry: src/Capped.php
+  bootstrap: bootstrap.php

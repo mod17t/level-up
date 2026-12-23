@@ -1,0 +1,27 @@
+title: Les nombres et les opérations
+summary: >
+  Calculer juste : l'ordre des opérations, les négatifs, la division entière et son reste, les arrondis et les
+  pièges des nombres à virgule.
+ticket:
+  id: ARE-40
+  text: >
+    Répartir les équipes inscrites en poules d'une taille maximale donnée, et attribuer à chaque match un terrain,
+    à tour de rôle.
+introduces: [maths.nombres]
+objectives:
+  - "Appliquer l'ordre des opérations et les règles des signes sans hésiter."
+  - "Utiliser la division entière et le reste pour répartir, regrouper et faire tourner."
+  - "Choisir le bon arrondi selon la question posée."
+  - "Éviter les pièges des nombres à virgule, en particulier avec de l'argent."
+recap:
+  - "Parenthèses, puissances, puis × et ÷, puis + et − ; à égalité, de gauche à droite."
+  - "`a = b × q + r` avec `0 ≤ r < b` : `intdiv(a, b)` donne q, `a % b` donne r."
+  - "L'arrondi est une décision : vers le haut pour « combien de minibus », vers le bas pour « combien de groupes complets »."
+  - "L'argent se compte en centimes entiers ; deux nombres à virgule ne se comparent pas avec `==`."
+checks:
+  - question: "Que vaut `10 - 2 * 3` ?"
+    answer: "4 : la multiplication passe avant la soustraction, 10 − 6."
+  - question: "Que valent `intdiv(29, 6)` et `29 % 6` ?"
+    answer: "4 et 5, car 29 = 6 × 4 + 5."
+  - question: "30 joueurs, des tables de 8 : combien de tables faut-il ?"
+    answer: "4 : 3 tables ne suffisent pas (24 places), on arrondit vers le haut."

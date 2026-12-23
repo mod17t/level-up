@@ -1,0 +1,16 @@
+slug: le-desordre-d-une-soiree
+title: Le désordre d'une soirée
+type: python
+context: Volta · ordre de livraison
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.diviser-pour-regner]
+estimatedMinutes: 45
+timeoutMs: 10000
+why: Pourquoi une seule comparaison pendant la fusion suffit-elle à compter plusieurs paires d'un coup, et pourquoi n'en oublie-t-elle aucune ?
+hints:
+  - "Une paire inversée a ses deux colis dans la même moitié, ou un dans chaque moitié : lesquelles les appels récursifs comptent-ils déjà ?"
+  - "Quand le colis de tête à droite passe devant celui de gauche, combien de colis de gauche dépasse-t-il en même temps ?"
+  - "Deux colis de même code forment-ils une paire inversée ? Que doit faire ta fusion quand les deux têtes sont égales ?"
+python:
+  entry: desordre.py

@@ -1,0 +1,35 @@
+slug: de-phpunit-a-unittest
+title: De PHPUnit à unittest
+type: quiz
+context: Volta · tests
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [python.tests]
+estimatedMinutes: 9
+quiz:
+  questions:
+    - prompt: "Pourquoi test_frontiere_de_la_reserve teste-t-il 10 et 11, et pas seulement 50 ?"
+      choices:
+        - { text: "Parce qu'un bogue sur la réserve (oubli, ou < au lieu de <=) ne se voit qu'autour de la frontière", correct: true }
+        - { text: "Parce que unittest exige au moins deux valeurs testées par méthode, sinon le test est ignoré au lancement" }
+        - { text: "Pour que le test soit plus rapide qu'avec une distance de 50 km" }
+    - prompt: "Que se passe-t-il si le deuxième cas de test_terrains échoue ?"
+      choices:
+        - { text: "Il est rapporté avec ses paramètres, et le troisième cas est quand même exécuté", correct: true }
+        - { text: "Le test s'arrête au premier échec : les cas suivants sont ignorés, comme après une assertion ratée en PHPUnit" }
+        - { text: "Le test entier est marqué comme ignoré, sans détail sur le cas" }
+    - prompt: "Quel est l'équivalent unittest de $this->expectException(ValueError::class) ?"
+      choices:
+        - { text: "with self.assertRaises(ValueError):", correct: true }
+        - { text: "self.expectException(ValueError)" }
+        - { text: "try: … except ValueError: pass" }
+    - prompt: "Pourquoi assertAlmostEqual pour l'autonomie en côte ?"
+      choices:
+        - { text: "Le calcul en flottants peut donner 35.99999999 au lieu de 36 : on compare à une précision donnée", correct: true }
+        - { text: "Pour accepter une erreur d'un kilomètre sur l'autonomie calculée, la mesure réelle étant de toute façon imprécise" }
+        - { text: "Parce qu'assertEqual refuse de comparer deux flottants et lève une TypeError" }
+    - prompt: "Un test écrit try: autonomie_km(120) except ValueError: pass. Que vérifie-t-il ?"
+      choices:
+        - { text: "Rien : il passe aussi si aucune exception n'est levée", correct: true }
+        - { text: "Que l'exception ValueError est bien levée pour 120 km" }
+        - { text: "Que l'exception n'est pas levée, puisque except la fait disparaître" }

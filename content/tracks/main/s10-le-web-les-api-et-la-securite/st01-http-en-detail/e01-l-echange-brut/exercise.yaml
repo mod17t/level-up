@@ -1,0 +1,25 @@
+slug: l-echange-brut
+title: L'échange brut
+type: quiz
+context: Scène · API revendeurs
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [conception.http]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Comment le serveur sait-il où s'arrête le corps de la requête ?"
+      choices:
+        - { text: "Grâce à Content-Length : il lit exactement ce nombre d'octets après la ligne vide", correct: true }
+        - { text: "Il lit jusqu'à ce que le client ferme la connexion, ce qui marque la fin du corps" }
+        - { text: "Il s'arrête à la première ligne vide rencontrée dans le corps" }
+    - prompt: "Pourquoi la réponse est-elle 201 et non 200 ?"
+      choices:
+        - { text: "Une ressource a été créée ; Location indique son adresse", correct: true }
+        - { text: "Parce que la requête envoyait du JSON, et 201 signale un corps JSON" }
+        - { text: "201 et 200 sont interchangeables : les deux veulent dire « réussi »" }
+    - prompt: "La connexion coupe avant la réponse. Le client peut-il renvoyer ce POST sans risque ?"
+      choices:
+        - { text: "Non : POST n'est pas idempotente, la commande pourrait être créée deux fois", correct: true }
+        - { text: "Oui : HTTP garantit qu'une requête n'est jamais traitée deux fois" }
+        - { text: "Oui, si le corps est identique" }

@@ -1,0 +1,30 @@
+slug: de-la-classe-php-au-record
+title: De la classe PHP au record
+type: quiz
+context: Silice · modèle
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [java.classes]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Pourquoi le constructeur compact n'écrit-il pas this.frequence = frequence ?"
+      choices:
+        - { text: "Java affecte lui-même les champs à la fin du constructeur compact, avec les paramètres éventuellement modifiés", correct: true }
+        - { text: "Les champs d'un record sont publics et modifiables après la construction : on les remplit plus tard, dans les accesseurs" }
+        - { text: "Un record n'a pas de champs : il ne garde que des méthodes d'accès" }
+    - prompt: "Que vaut new Mesure(\" W12 \", 3000).equals(new Mesure(\"W12\", 3000)) ?"
+      choices:
+        - { text: "true : le constructeur compact retire les espaces, puis equals compare les composants", correct: true }
+        - { text: "false : ce sont deux objets différents, créés par deux new distincts" }
+        - { text: "false : les espaces font partie de l'identifiant, qui n'est pas modifié" }
+    - prompt: "Comment lit-on la fréquence d'une Mesure m ?"
+      choices:
+        - { text: "m.frequence()", correct: true }
+        - { text: "m.getFrequence()" }
+        - { text: "m.frequence, le champ est public" }
+    - prompt: "Le PHP déclarait readonly. Quel est l'équivalent pour les champs d'un record ?"
+      choices:
+        - { text: "Ils sont toujours final : il n'y a aucun moyen de les réaffecter", correct: true }
+        - { text: "Il faut écrire final devant chaque composant dans l'en-tête du record" }
+        - { text: "Il n'y en a pas : les champs d'un record restent modifiables par des setters" }

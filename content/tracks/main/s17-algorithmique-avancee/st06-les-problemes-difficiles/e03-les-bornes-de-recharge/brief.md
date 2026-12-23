@@ -1,0 +1,4 @@
+- La couverture par sommets est NP-difficile : aucun algorithme polynomial exact n'est connu.
+- Un exact exponentiel peut l'être en la taille de la réponse plutôt qu'en le nombre de sommets.
+- Une approximation garantie se prouve : on minore l'optimum, puis on majore sa propre réponse.
+- 40 carrefours : 2⁴⁰ ensembles, plus de mille milliards.

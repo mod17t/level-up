@@ -1,0 +1,14 @@
+slug: la-fiche-d-une-puce
+title: La fiche d'une puce
+type: java
+context: Silice · modèle
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.classes, conception.invariants]
+estimatedMinutes: 25
+hints:
+  - "À quel endroit d'un record peut-on modifier un paramètre avant qu'il ne devienne un champ ?"
+  - "La consommation compte-t-elle avant ou après la fréquence pour décider de la catégorie ?"
+why: "Pourquoi faut-il vérifier l'identifiant avant de le normaliser ?"
+java:
+  entry: src/silice/Puce.java

@@ -1,0 +1,26 @@
+title: Classes, records et interfaces
+summary: >
+  Retrouver en Java les classes de la saison 6 : champs privés et finals, constructeurs qui protègent les
+  invariants, records qui écrivent l'égalité pour toi, enums qui portent des données et interfaces avec
+  leurs méthodes par défaut.
+ticket:
+  id: SIL-1620
+  text: >
+    Le banc décrit encore les puces avec des tableaux de chaînes, et une faute de frappe dans un identifiant
+    crée une puce fantôme. L'équipe veut un vrai modèle : une puce qui refuse les mesures impossibles, une
+    plaquette dont personne ne peut modifier la liste dans son dos, et des critères de tri qui se combinent.
+introduces: [java.classes]
+objectives:
+  - "Écrire une classe encapsulée dont le constructeur protège les invariants, et ne pas laisser fuir son état interne."
+  - "Choisir un record pour une donnée immuable, et prévoir son égalité et son affichage."
+  - "Utiliser un enum qui porte des données, et une interface avec des méthodes par défaut et statiques."
+recap:
+  - "Un champ est private, et final s'il ne doit plus changer après le constructeur."
+  - "Un record écrit le constructeur, les accesseurs, equals, hashCode et toString ; son constructeur compact valide et normalise."
+  - "Sans equals redéfini, deux objets ne sont égaux que s'ils sont le même objet ; les constantes d'un enum se comparent avec ==."
+  - "Renvoyer la liste interne d'un objet permet à l'appelant de la modifier : on renvoie une copie non modifiable."
+checks:
+  - question: "Deux records Puce(\"W1\", 3000, 900) créés séparément : equals et == répondent-ils pareil ?"
+    answer: "Non : equals compare les composants et répond true, == compare les objets et répond false."
+  - question: "Pourquoi un getter qui renvoie directement la List interne casse-t-il l'encapsulation, même si le champ est private et final ?"
+    answer: "final empêche de réaffecter le champ, pas de modifier la liste : l'appelant peut y ajouter ou retirer des éléments sans passer par les vérifications de la classe."

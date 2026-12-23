@@ -1,0 +1,62 @@
+slug: l-ordre-des-sorties
+title: L'ordre des sorties
+type: predict
+context: Silice · sondes
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.exceptions]
+estimatedMinutes: 12
+hints:
+  - "Quand un return est exécuté dans un try, à quel moment finally s'exécute-t-il, et la valeur est-elle déjà calculée ?"
+  - "Dans quel ordre deux ressources ouvertes l'une après l'autre sont-elles fermées ?"
+predict:
+  code:
+    language: java
+    source: |
+      import java.util.Optional;
+
+      public class Main {
+          static int mesurer(int v) {
+              try {
+                  System.out.println("mesure " + v);
+                  if (v < 0) {
+                      throw new IllegalArgumentException("négatif");
+                  }
+                  return v * 2;
+              } catch (IllegalArgumentException e) {
+                  System.out.println("erreur " + e.getMessage());
+                  return -1;
+              } finally {
+                  System.out.println("fin " + v);
+              }
+          }
+
+          static final class Sonde implements AutoCloseable {
+              private final String nom;
+
+              Sonde(String nom) {
+                  this.nom = nom;
+                  System.out.println("ouvre " + nom);
+              }
+
+              @Override
+              public void close() {
+                  System.out.println("ferme " + nom);
+              }
+          }
+
+          public static void main(String[] args) {
+              System.out.println(mesurer(5));
+              System.out.println(mesurer(-1));
+              try (Sonde a = new Sonde("A"); Sonde b = new Sonde("B")) {
+                  System.out.println("mesure");
+                  throw new IllegalStateException("panne");
+              } catch (IllegalStateException e) {
+                  System.out.println("attrapée " + e.getMessage());
+              }
+              Optional<String> rien = Optional.empty();
+              System.out.println(rien.map(String::length).orElse(0) + " " + Optional.of("W12").map(String::length).orElse(0));
+          }
+      }
+  answers:
+    - "mesure 5\nfin 5\n10\nmesure -1\nerreur négatif\nfin -1\n-1\nouvre A\nouvre B\nmesure\nferme B\nferme A\nattrapée panne\n0 3"

@@ -1,0 +1,3 @@
+- Une condition de course : le résultat dépendait de qui démarrait le plus vite.
+- La sonde transforme « lancé » en « prêt » ; `start_period` évite de déclarer malsain un service qui s'initialise.
+- On n'attend que ce qui est indispensable au démarrage.

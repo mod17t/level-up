@@ -1,0 +1,16 @@
+slug: la-connexion
+title: La connexion
+type: php
+context: Scène · comptes clients
+scaffold: free
+aiPolicy: no-ai
+concepts: [securite.mots-de-passe, conception.injection]
+estimatedMinutes: 40
+hints:
+  - "Écris d'abord le chemin heureux, puis traite chaque point de l'audit l'un après l'autre, avec son test."
+  - "Pour qu'un compte inconnu coûte autant qu'un compte existant, que faut-il appeler quand même ?"
+  - "Pour compter les échecs des quinze dernières minutes, que faut-il garder par adresse ?"
+why: Pourquoi la connexion vérifie-t-elle un mot de passe même quand le compte n'existe pas ?
+php:
+  entry: src/Authenticator.php
+  bootstrap: bootstrap.php

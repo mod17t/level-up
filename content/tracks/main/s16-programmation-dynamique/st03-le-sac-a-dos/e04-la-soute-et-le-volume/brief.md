@@ -1,0 +1,4 @@
+- Une contrainte de plus, c'est une dimension de plus dans l'état.
+- Le coût d'une table est le nombre de ses cases multiplié par le travail de chacune.
+- Avec des exemplaires illimités, une capacité peut réutiliser une solution qui contient déjà le même modèle.
+- Reconstruire demande de garder la table entière, ou la trace des choix.

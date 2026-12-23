@@ -1,0 +1,5 @@
+- Un éditeur de liens place les modules, réunit les symboles exportés, puis applique les relocations.
+- `realloc` peut rendre `NULL` : son résultat se range d'abord dans une autre variable. `realloc(NULL, n)` agit comme `malloc(n)`.
+- `free(NULL)` ne fait rien.
+- `memset(p, 0, n)` met n octets à zéro ; `strcpy(vers, depuis)` copie une chaîne, zéro final compris.
+- Un bloc a un propriétaire, et chaque chemin de sortie d'une fonction doit rendre ce qu'elle garde pour elle.

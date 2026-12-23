@@ -1,0 +1,15 @@
+slug: le-carnet-du-compteur
+title: Le carnet du compteur
+type: php
+context: FlottO · parc
+scaffold: free
+aiPolicy: no-ai
+concepts: [php.immuabilite, conception.invariants]
+estimatedMinutes: 20
+hints:
+  - "Quelles règles doivent être vraies pour tout carnet, à tout moment ? Où les vérifier une seule fois ?"
+  - "Si `record` ne peut pas modifier l'objet, que peut-il renvoyer ?"
+why: Que garantit l'immuabilité du carnet au code qui en garde une référence ?
+php:
+  entry: src/OdometerLog.php
+  bootstrap: bootstrap.php

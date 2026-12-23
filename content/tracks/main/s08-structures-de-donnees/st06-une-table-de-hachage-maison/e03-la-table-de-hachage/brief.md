@@ -1,0 +1,3 @@
+- Une clé va dans la case `hash(clé) % capacité` ; les clés d'une même case y sont chaînées.
+- Au-delà d'un facteur de charge de 0,75, on double la capacité et on range de nouveau chaque clé.
+- `^` est le « ou exclusif » bit à bit, `& 0xFFFFFFFF` garde les 32 bits de poids faible.

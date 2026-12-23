@@ -1,0 +1,15 @@
+slug: les-colis-deja-vus
+title: Les colis déjà vus
+type: python
+context: Volta · colis déjà scannés
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.probabilistes, algo.bits]
+estimatedMinutes: 40
+hints:
+  - "La case p du filtre est un bit : dans quel octet de self.bits se trouve-t-elle, et à quelle position dans cet octet ?"
+  - "Que suffit-il de trouver pour répondre « absent » avec certitude ?"
+  - "Les deux formules de l'énoncé donnent des nombres à virgule : dans quel sens arrondir chacun ?"
+why: "Pourquoi un filtre de Bloom peut-il se tromper en disant « peut-être », mais jamais en disant « non » ?"
+python:
+  entry: filtre.py

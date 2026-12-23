@@ -1,0 +1,29 @@
+slug: match-et-types-stricts
+title: match et types stricts
+type: predict
+context: Arène · classement
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [php.syntaxe-moderne]
+estimatedMinutes: 3
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      declare(strict_types=1);
+
+      function label(int $points): string
+      {
+          return match (true) {
+              $points >= 9 => 'en tête',
+              $points >= 3 => 'dans la course',
+              default => 'en difficulté',
+          };
+      }
+
+      echo label(3), PHP_EOL;
+      echo label(10), PHP_EOL;
+      echo label(0);
+  answers:
+    - "dans la course\nen tête\nen difficulté"

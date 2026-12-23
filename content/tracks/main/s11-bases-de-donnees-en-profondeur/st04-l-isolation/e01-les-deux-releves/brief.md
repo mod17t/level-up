@@ -1,0 +1,1 @@
+- Verrou optimiste : UPDATE … WHERE id = ? AND version = ? ; zéro ligne touchée veut dire conflit.

@@ -1,0 +1,41 @@
+{
+  "hash": "474406c62593e2f1",
+  "results": {
+    "1-base": {
+      "columns": [
+        "last_name",
+        "unpaid_count"
+      ],
+      "rows": [
+        [
+          "Morel",
+          "3"
+        ],
+        [
+          "Garnier",
+          "2"
+        ]
+      ]
+    },
+    "2-egalites-et-homonymes": {
+      "columns": [
+        "last_name",
+        "unpaid_count"
+      ],
+      "rows": [
+        [
+          "Arnaud",
+          "2"
+        ],
+        [
+          "Petit",
+          "2"
+        ],
+        [
+          "Zidane",
+          "2"
+        ]
+      ]
+    }
+  }
+}

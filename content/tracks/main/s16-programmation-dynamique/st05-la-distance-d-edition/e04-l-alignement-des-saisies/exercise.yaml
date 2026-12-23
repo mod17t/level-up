@@ -1,0 +1,15 @@
+slug: l-alignement-des-saisies
+title: L'alignement des saisies
+type: python
+context: Volta · correction d'adresses
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.distance-edition, algo.tabulation]
+estimatedMinutes: 45
+why: Que changent des coûts différents aux bords et aux cases de la table, et comment la remontée reconnaît-elle l'opération qui a produit chaque case ?
+hints:
+  - "Avec des coûts, que vaut la première colonne de la table ? Et la première ligne ?"
+  - "Pendant la remontée, comment savoir quelle voisine explique la valeur d'une case ?"
+  - "Dans quel ordre la remontée produit-elle les caractères des deux lignes ?"
+python:
+  entry: alignement.py

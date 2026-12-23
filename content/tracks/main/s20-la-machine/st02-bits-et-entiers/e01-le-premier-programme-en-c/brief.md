@@ -1,0 +1,4 @@
+- `#include` recopie un en-tête, qui annonce des fonctions et des types.
+- gcc lit un fichier de haut en bas : une fonction est annoncée ou définie avant son premier appel.
+- Un avertissement n'empêche pas de compiler ; il montre du C permis mais suspect.
+- En complément à deux sur 8 bits, le bit le plus haut compte pour −128, les autres pour 64, 32, 16, 8, 4, 2 et 1.

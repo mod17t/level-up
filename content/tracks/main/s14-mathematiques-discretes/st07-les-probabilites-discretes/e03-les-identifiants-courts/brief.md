@@ -1,0 +1,3 @@
+- La linéarité de l'espérance vaut même pour des variables dépendantes ; une indicatrice a pour espérance sa probabilité.
+- « Au moins un » se calcule par complément : 1 − P(aucun).
+- Pour voir q valeurs, la i-ème nouvelle valeur arrive en moyenne après q / (q − i) tirages.

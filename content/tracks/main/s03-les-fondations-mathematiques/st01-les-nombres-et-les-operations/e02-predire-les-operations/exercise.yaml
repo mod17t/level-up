@@ -1,0 +1,26 @@
+slug: predire-les-operations
+title: Prédire les opérations
+type: predict
+context: Arène · poules
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.nombres]
+estimatedMinutes: 5
+hints:
+  - "Pour chaque ligne, écris la division sous la forme dividende = diviseur × quotient + reste."
+  - "Quel signe garde le reste en PHP quand le dividende est négatif ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $equipes = 17;
+      $taille = 4;
+      echo intdiv($equipes, $taille), PHP_EOL;
+      echo $equipes % $taille, PHP_EOL;
+      echo intdiv($equipes + $taille - 1, $taille), PHP_EOL;
+      echo -7 % 3, PHP_EOL;
+      echo round(7 / 2), PHP_EOL;
+      echo abs(2 - 9), PHP_EOL;
+  answers:
+    - "4\n1\n5\n-1\n4\n7"

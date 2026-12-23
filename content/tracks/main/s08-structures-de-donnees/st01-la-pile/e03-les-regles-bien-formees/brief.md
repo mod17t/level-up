@@ -1,0 +1,3 @@
+- Ce qui s'ouvre doit se fermer dans l'ordre inverse : c'est une pile.
+- `$pile[] = $x` empile, `array_pop($pile)` dépile, en O(1).
+- `$texte[$i]` lit un caractère ; `strlen` donne la longueur d'une chaîne ASCII.

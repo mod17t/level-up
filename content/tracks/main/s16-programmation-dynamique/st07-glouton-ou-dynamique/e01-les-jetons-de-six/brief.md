@@ -1,0 +1,3 @@
+- Un glouton choisit le meilleur coup immédiat et ne revient jamais dessus.
+- Il est juste si l'on peut toujours échanger le premier choix d'une solution optimale contre le sien sans rien perdre.
+- Un seul contre-exemple suffit à l'écarter.

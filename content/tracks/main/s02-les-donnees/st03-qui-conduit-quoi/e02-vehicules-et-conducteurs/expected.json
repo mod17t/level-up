@@ -1,0 +1,89 @@
+{
+  "hash": "49bd196be89e87f8",
+  "results": {
+    "1-base": {
+      "columns": [
+        "plate",
+        "model",
+        "last_name",
+        "first_name"
+      ],
+      "rows": [
+        [
+          "AB-123-CD",
+          "308",
+          "Benali",
+          "Karim"
+        ],
+        [
+          "CD-902-EF",
+          "Partner",
+          "Morel",
+          "Inès"
+        ],
+        [
+          "FG-482-KL",
+          "Clio",
+          "Morel",
+          "Inès"
+        ]
+      ]
+    },
+    "2-statuts-croises": {
+      "columns": [
+        "plate",
+        "model",
+        "last_name",
+        "first_name"
+      ],
+      "rows": [
+        [
+          "TT-200-DD",
+          "Clio",
+          "Garnier",
+          "Paul"
+        ],
+        [
+          "ZX-100-AA",
+          "Zoé",
+          "Roux",
+          "Léa"
+        ]
+      ]
+    },
+    "3-homonymes": {
+      "columns": [
+        "plate",
+        "model",
+        "last_name",
+        "first_name"
+      ],
+      "rows": [
+        [
+          "AA-004-AA",
+          "Kangoo",
+          "Durand",
+          "Lou"
+        ],
+        [
+          "AA-002-AA",
+          "Master",
+          "Martin",
+          "Alex"
+        ],
+        [
+          "AA-001-AA",
+          "Clio",
+          "Martin",
+          "Zoé"
+        ],
+        [
+          "AA-003-AA",
+          "Zoé",
+          "Martin",
+          "Zoé"
+        ]
+      ]
+    }
+  }
+}

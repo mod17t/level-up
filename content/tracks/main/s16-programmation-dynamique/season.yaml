@@ -1,0 +1,23 @@
+number: 16
+title: Programmation dynamique
+app: Volta
+ticket: L'optimiseur de la nuit
+level: 3
+summary: >
+  Chaque nuit, Volta doit choisir quelles missions garder, quels colis charger et quelles adresses corriger.
+  Essayer toutes les possibilités est trop lent ; choisir au jugé donne de mauvais résultats. Tu apprends à
+  reconnaître un problème à sous-problèmes qui se recouvrent, à le mémoïser puis à le tabuler, et à traiter
+  les grands classiques : sac à dos, sous-séquences, distance d'édition, puis les tables sur intervalles et
+  sur arbres des problèmes les plus difficiles. Tu termines en apprenant à
+  distinguer un problème qu'un glouton résout d'un problème qui exige la programmation dynamique.
+claudeMoment: >
+  Choisis un problème de la saison que tu as résolu seul (le sac à dos à deux contraintes, par exemple).
+  Demande à Claude une solution, puis écris un petit programme qui compare sa version à la tienne et à une
+  recherche exhaustive sur des milliers de cas aléatoires minuscules. Si une version se trompe, trouve le plus
+  petit cas qui le montre et explique l'erreur.
+objectives:
+  - "Reconnaître des sous-problèmes qui se recouvrent, définir un état et écrire une récurrence."
+  - "Passer d'une récursion mémoïsée à une table remplie par des boucles, et reconstruire la solution."
+  - "Résoudre le sac à dos et ses variantes, les sous-séquences, la distance d'édition, puis des problèmes difficiles sur intervalles et sur arbres."
+  - "Savoir quand un algorithme glouton suffit, le prouver ou trouver un contre-exemple."
+prerequisites: "La saison 15 (récursion, backtracking) et la saison 13 (Python)."

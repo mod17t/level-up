@@ -1,0 +1,33 @@
+slug: cache-ou-artefact
+title: Cache ou artefact ?
+type: quiz
+context: FlottO · intégration continue
+scaffold: completion
+aiPolicy: no-ai
+concepts: [devops.integration-continue]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Le rapport de couverture de phpunit doit être lu par un job suivant. Cache ou artefact ?"
+      choices:
+        - { text: "Artefact", correct: true }
+        - { text: "Cache" }
+    - prompt: "Les paquets téléchargés par Composer, pour accélérer les prochains pipelines. Cache ou artefact ?"
+      choices:
+        - { text: "Cache, avec composer.lock dans la clé", correct: true }
+        - { text: "Artefact, sans date d'expiration" }
+    - prompt: "Un job a needs: []. Quand démarre-t-il ?"
+      choices:
+        - { text: "Dès le début du pipeline, quel que soit son stage", correct: true }
+        - { text: "Après tous les stages précédents, comme n'importe quel job" }
+        - { text: "Jamais : sans dépendance déclarée, il n'est pas planifié" }
+    - prompt: "Un test échoue sur le commit a1f3, puis passe sur a1f3 relancé. Que conclure ?"
+      choices:
+        - { text: "Il est clignotant : le code n'a pas changé, le résultat si", correct: true }
+        - { text: "Le commit a1f3 l'a cassé, puis la relance a masqué le problème" }
+        - { text: "Il est réparé : la relance prouve que le code est correct" }
+    - prompt: "Quel ordre pour les jobs de vérification ?"
+      choices:
+        - { text: "Les plus rapides et les plus souvent en échec d'abord : le retour arrive vite", correct: true }
+        - { text: "Les plus longs d'abord, pour qu'ils aient déjà fini quand les jobs plus rapides arrivent à leur tour" }
+        - { text: "L'ordre alphabétique, pour que chacun retrouve facilement son job" }

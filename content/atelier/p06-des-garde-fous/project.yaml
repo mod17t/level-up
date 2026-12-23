@@ -1,0 +1,40 @@
+title: Des garde-fous
+part: A
+build: "Des garde-fous pour tous tes projets : les tests relancés après chaque modification, les secrets impossibles à lire."
+gesture: "Les hooks (PreToolUse, PostToolUse…) déclarés dans settings.json, qui reçoivent l'événement en JSON et peuvent bloquer une action avec le code de sortie 2."
+lasting: Une règle qui ne doit jamais être enfreinte s'écrit en code, pas en consigne.
+verifiedOn: '2026-12-03'
+minutes: 120
+files:
+  - path: .claude/settings.json
+    check: settings-json
+    purpose: "La déclaration des hooks : quel script, sur quel événement, pour quels outils."
+    events:
+      - event: PreToolUse
+        tool: Read
+        expect: fires
+        why: Le hook de protection doit voir chaque lecture de fichier, pour refuser .env.
+      - event: PreToolUse
+        tool: Bash
+        expect: fires
+        why: "« cat .env » dans le terminal lit aussi le secret : le hook doit surveiller Bash."
+      - event: PostToolUse
+        tool: Edit
+        expect: fires
+        why: Après chaque modification de code, un hook relance les tests (ou le formatage).
+      - event: PostToolUse
+        tool: Write
+        expect: fires
+        why: Write crée ou remplace un fichier entier ; il doit déclencher les tests comme Edit.
+      - event: PostToolUse
+        tool: Read
+        expect: silent
+        why: "Lire un fichier ne change rien : relancer les tests à chaque lecture ralentirait tout. Restreins le matcher (Edit|Write)."
+  - path: .claude/hooks/protege-secrets.sh
+    check: hook-script
+    purpose: "Le hook PreToolUse : il lit l'événement et refuse tout accès aux fichiers .env."
+checklist:
+  - "J'ai testé mon hook à la main en lui envoyant un événement : echo '{\"tool_name\":\"Read\",\"tool_input\":{\"file_path\":\".env\"}}' | .claude/hooks/protege-secrets.sh ; echo $?"
+  - "Dans une session, Claude n'arrive pas à lire .env, ni avec Read, ni avec cat dans le terminal."
+  - Après une modification de code, les tests se relancent seuls et Claude voit leur résultat.
+  - J'ai demandé à Claude de contourner le garde-fou et noté ce qu'il a tenté.

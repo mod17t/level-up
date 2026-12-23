@@ -1,0 +1,37 @@
+{
+  "hash": "912df22de77441e6",
+  "results": {
+    "1-base": {
+      "columns": [
+        "plate",
+        "model"
+      ],
+      "rows": [
+        [
+          "CD-902-EF",
+          "Partner"
+        ],
+        [
+          "HJ-905-MN",
+          "Kangoo"
+        ]
+      ]
+    },
+    "2-hors-service": {
+      "columns": [
+        "plate",
+        "model"
+      ],
+      "rows": [
+        [
+          "ZX-100-AA",
+          "Zoé"
+        ]
+      ]
+    },
+    "3-aucun-pool": {
+      "columns": [],
+      "rows": []
+    }
+  }
+}

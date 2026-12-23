@@ -1,0 +1,16 @@
+slug: la-bascule-et-le-retour
+title: La bascule et le retour
+type: php
+context: FlottO · déploiement
+scaffold: free
+aiPolicy: no-ai
+concepts: [devops.deploiement]
+estimatedMinutes: 45
+hints:
+  - "Le chemin sans problème fonctionne-t-il déjà, avant d'ajouter les échecs ?"
+  - "Dans quel ordre un tri alphabétique range-t-il des noms de dossiers qui commencent par une date ?"
+  - "Que doit-il rester sur le serveur si la sonde échoue juste après la bascule ?"
+why: Pourquoi ne supprime-t-on les anciennes versions qu'après la vérification de la sonde ?
+php:
+  entry: src/ReleaseManager.php
+  bootstrap: bootstrap.php

@@ -1,0 +1,3 @@
+- Une interface déclare des méthodes ; chaque classe qui l'implémente les écrit.
+- Le code qui reçoit l'interface appelle la méthode sans connaître la classe réelle.
+- Une classe paramétrée par son constructeur évite d'écrire une classe par valeur.

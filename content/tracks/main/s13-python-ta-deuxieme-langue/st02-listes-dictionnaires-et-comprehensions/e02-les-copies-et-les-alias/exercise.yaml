@@ -1,0 +1,30 @@
+slug: les-copies-et-les-alias
+title: Les copies et les alias
+type: predict
+context: Volta · tournées
+scaffold: completion
+aiPolicy: no-ai
+concepts: [python.collections]
+estimatedMinutes: 8
+hints:
+  - "Pour chaque affectation, demande-toi : un nouvel objet est-il créé, ou une seconde étiquette sur le même ?"
+  - "dict(...) copie le dict, mais copie-t-il aussi les listes qu'il contient ?"
+predict:
+  code:
+    language: python
+    source: |
+      grille = [[0] * 3] * 2
+      grille[0][1] = 5
+      print(grille)
+      lot = ["A", "B"]
+      tournee = {"R-07": lot}
+      lot.append("C")
+      copie = dict(tournee)
+      copie["R-07"].append("D")
+      print(tournee["R-07"], len(lot))
+      noms = ["b", "C", "a"]
+      print(sorted(noms), sorted(noms, key=str.lower), noms)
+      print(noms.sort(), noms)
+      print({c: len(c) for c in ["R-07", "R-7", "R-07"]})
+  answers:
+    - "[[0, 5, 0], [0, 5, 0]]\n['A', 'B', 'C', 'D'] 4\n['C', 'a', 'b'] ['a', 'b', 'C'] ['b', 'C', 'a']\nNone ['C', 'a', 'b']\n{'R-07': 4, 'R-7': 3}"

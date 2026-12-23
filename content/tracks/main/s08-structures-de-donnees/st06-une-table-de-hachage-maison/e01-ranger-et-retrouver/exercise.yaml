@@ -1,0 +1,25 @@
+slug: ranger-et-retrouver
+title: Ranger et retrouver
+type: quiz
+context: Vigie · index
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.table-de-hachage]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Que coûte `get` si toutes les clés tombent dans la même case ?"
+      choices:
+        - { text: "O(n) : on parcourt la liste de cette case, qui contient toutes les clés", correct: true }
+        - { text: "O(1) : le calcul de la case est immédiat, quelle que soit la clé" }
+        - { text: "O(log n) : les clés d'une même case sont gardées triées" }
+    - prompt: "Pourquoi `get` compare-t-il les clés dans la liste, au lieu de prendre la première paire de la case ?"
+      choices:
+        - { text: "Plusieurs clés différentes peuvent partager la même case", correct: true }
+        - { text: "Pour vérifier que la valeur n'est pas `null`" }
+        - { text: "Ce n'est pas nécessaire avec une bonne fonction de hachage" }
+    - prompt: "Avec une capacité de 8, dans quelle case va une clé dont le hachage vaut 1 672 551 046 ?"
+      choices:
+        - { text: "La case 6 (1 672 551 046 % 8)", correct: true }
+        - { text: "La case 1 672 551 046 : le tableau s'agrandit pour la recevoir" }
+        - { text: "La case 0 : un hachage trop grand pour la capacité revient au début" }

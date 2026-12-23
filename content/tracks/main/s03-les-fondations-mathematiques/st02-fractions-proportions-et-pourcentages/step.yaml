@@ -1,0 +1,28 @@
+title: Fractions, proportions et pourcentages
+summary: >
+  Simplifier une fraction, raisonner par proportionnalité, calculer des pourcentages et des remises successives,
+  et partager une somme au centime près.
+ticket:
+  id: ARE-41
+  text: >
+    Afficher le taux de victoire de chaque équipe, appliquer les remises d'inscription cumulées et partager la
+    cagnotte entre les trois premières équipes sans perdre un centime.
+introduces: [maths.fractions-pourcentages]
+objectives:
+  - "Simplifier une fraction avec le PGCD et raisonner par règle de trois."
+  - "Calculer un pourcentage, une part en pourcentage, une hausse ou une baisse."
+  - "Enchaîner des pourcentages en multipliant, jamais en additionnant."
+  - "Partager une somme en centimes sans en perdre ni en créer."
+recap:
+  - "p % de x : `x × p / 100` ; une hausse de p % multiplie par `1 + p/100`, une baisse par `1 − p/100`."
+  - "Des pourcentages successifs se multiplient : −20 % puis −10 % font −28 %, pas −30 %."
+  - "Simplifier, c'est diviser le haut et le bas par le PGCD : PGCD(a, b) = PGCD(b, a mod b)."
+  - "Moyenne pondérée : somme des valeurs × poids, divisée par la somme des poids."
+  - "Avec de l'argent : centimes entiers, un seul arrondi à la fin, et les centimes restants attribués à quelqu'un."
+checks:
+  - question: "Un billet à 40 € augmente de 10 %, puis baisse de 10 %. Quel est son prix ?"
+    answer: "39,60 € : 40 × 1,10 × 0,90 = 40 × 0,99. On ne revient pas au départ."
+  - question: "Simplifie 24/36."
+    answer: "2/3 : le PGCD de 24 et 36 est 12."
+  - question: "Une équipe a gagné 9 matchs sur 12. Quel est son taux de victoire ?"
+    answer: "75 % : 9 / 12 = 0,75."

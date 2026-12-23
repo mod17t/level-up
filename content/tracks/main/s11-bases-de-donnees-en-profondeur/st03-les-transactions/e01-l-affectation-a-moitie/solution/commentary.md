@@ -1,0 +1,3 @@
+- Le `rollBack` s'exécute dans le `catch`, puis l'exception repart : l'appelant voit l'échec, la base est intacte.
+- La vérification relue dans la transaction réduit l'écart entre « je vérifie » et « j'écris ».
+- `Throwable` couvre l'erreur métier comme l'erreur SQL : dans les deux cas, rien ne doit rester à moitié.

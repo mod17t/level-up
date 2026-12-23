@@ -1,0 +1,25 @@
+slug: la-base-qui-a-fuite
+title: La base qui a fuité
+type: quiz
+context: Scène · comptes clients
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [securite.mots-de-passe]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Pourquoi Ada et Lin ont-elles des hachages bcrypt différents alors qu'elles ont le même mot de passe ?"
+      choices:
+        - { text: "Chaque hachage a son propre sel aléatoire, rangé dans la chaîne", correct: true }
+        - { text: "Parce que bcrypt mélange l'e-mail au mot de passe" }
+        - { text: "Parce que le coût est différent pour chacune" }
+    - prompt: "Comment migrer les vieux hachages MD5 sans forcer les clients à changer de mot de passe ?"
+      choices:
+        - { text: "À la prochaine connexion réussie, vérifier avec MD5 puis remplacer par un hachage bcrypt", correct: true }
+        - { text: "Convertir tous les MD5 en bcrypt cette nuit, avec un script sur toute la table" }
+        - { text: "Garder MD5 pour les comptes existants et réserver bcrypt aux nouveaux : la base n'a fuité qu'une fois, le risque est passé" }
+    - prompt: "Pourquoi la vérification utilise-t-elle hash_equals et non == ?"
+      choices:
+        - { text: "== peut juger égales deux empreintes différentes, et sa durée dépend du contenu", correct: true }
+        - { text: "Parce que == ne fonctionne pas sur des chaînes de plus de 32 caractères, comme les empreintes bcrypt de 60" }
+        - { text: "hash_equals est plus rapide, car il s'arrête à la première différence" }

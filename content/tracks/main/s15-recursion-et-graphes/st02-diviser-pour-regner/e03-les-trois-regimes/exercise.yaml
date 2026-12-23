@@ -1,0 +1,40 @@
+slug: les-trois-regimes
+title: Les trois régimes
+type: quiz
+context: Volta · coût des algorithmes
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.diviser-pour-regner, algo.complexite]
+estimatedMinutes: 15
+quiz:
+  questions:
+    - prompt: "Un tri coupe les adresses en quatre quarts, trie chaque quart par un appel récursif, puis fusionne le tout en O(n). Quel est son coût ?"
+      choices:
+        - { text: "O(n log n) : a = 4 et bᵈ = 4¹ sont égaux", correct: true }
+        - { text: "O(n) : le travail de fusion l'emporte sur les appels" }
+        - { text: "O(n²) : quatre appels font quatre fois plus de travail" }
+    - prompt: "T(n) = 2T(n/2) + O(n²). Quel est le coût total ?"
+      choices:
+        - { text: "O(n² log n) : chaque niveau coûte n², sur log n niveaux" }
+        - { text: "O(n²) : a = 2 est plus petit que bᵈ = 4, la racine pèse le plus", correct: true }
+        - { text: "O(n log n) : deux moitiés, comme pour le tri fusion" }
+    - prompt: "Multiplier deux tableaux de nombres n × n par blocs fait 8 produits de blocs n/2 × n/2, plus des additions en O(n²). Quel est le coût ?"
+      choices:
+        - { text: "O(n² log n) : n² par niveau, sur log₂ n niveaux" }
+        - { text: "O(n²) : le travail de la racine l'emporte toujours" }
+        - { text: "O(n³) : a = 8 dépasse bᵈ = 4, et log₂ 8 = 3", correct: true }
+    - prompt: "Un algorithme fait un seul appel sur la moitié des données, après un travail en O(n). T(n) = T(n/2) + O(n). Quel est son coût ?"
+      choices:
+        - { text: "O(n) : n + n/2 + n/4 + … reste sous 2n", correct: true }
+        - { text: "O(n log n) : log n niveaux d'un travail en O(n)" }
+        - { text: "O(log n) : un seul appel, comme la recherche binaire" }
+    - prompt: "Une astuce ramène les 8 produits de blocs de la question précédente à 7. L'exposant du coût change-t-il ?"
+      choices:
+        - { text: "Non : 7 et 8 dépassent tous deux bᵈ = 4, le coût reste n³" }
+        - { text: "Oui : O(n^(log₂ 7)), soit environ n^2,81 au lieu de n³", correct: true }
+        - { text: "Non : seul le travail de combinaison, en O(n²), fixe le coût" }
+    - prompt: "Le théorème maître donne-t-il le coût de T(n) = 2T(n − 1) + O(1) ?"
+      choices:
+        - { text: "Oui, avec a = 2, b = 2 et d = 0 : le coût est O(n)" }
+        - { text: "Oui, avec a = 2 et b = 1 : le coût est O(n log n)" }
+        - { text: "Non : les parts ne sont pas de taille n/b ; l'arbre donne O(2ⁿ)", correct: true }

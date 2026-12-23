@@ -1,0 +1,35 @@
+slug: le-motif-du-journal
+title: Le motif du journal
+type: quiz
+context: Volta · journaux de scan
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.chaines]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Quelle est la fonction préfixe de aabaa ?"
+      choices:
+        - { text: "[0, 1, 0, 1, 2]", correct: true }
+        - { text: "[0, 1, 2, 3, 4]" }
+        - { text: "[1, 2, 0, 1, 2]" }
+    - prompt: "Après une occurrence complète (k == m), pourquoi faire k = pi[k - 1] plutôt que k = 0 ?"
+      choices:
+        - { text: "Pour trouver les occurrences qui chevauchent celle-ci : le plus long bord du motif est déjà reconnu", correct: true }
+        - { text: "Pour éviter une IndexError au tour suivant, quand k dépasserait la longueur du motif, sans autre effet" }
+        - { text: "Pour sauter les m caractères suivants du journal, déjà lus" }
+    - prompt: "Combien de fois, au plus, le while de occurrences peut-il tourner sur tout un journal de n caractères ?"
+      choices:
+        - { text: "n fois : k gagne au plus 1 par caractère et chaque tour du while le fait baisser", correct: true }
+        - { text: "n × m fois : un tour par caractère du motif pour chaque caractère du journal" }
+        - { text: "m fois : une seule fois par caractère du motif" }
+    - prompt: "Pourquoi occurrences accepte-t-elle un journal qui n'est pas une chaîne, mais un itérable de caractères ?"
+      choices:
+        - { text: "Elle ne relit jamais un caractère déjà vu : elle peut lire un flux trop gros pour la mémoire, au fil de l'eau", correct: true }
+        - { text: "Parce qu'une chaîne Python ne peut pas dépasser un million de caractères, alors qu'un itérable n'a pas de limite" }
+        - { text: "Pour pouvoir trier les caractères du journal avant la recherche" }
+    - prompt: "Sans le refus explicite du début, que se passerait-il avec un motif vide et un journal non vide ?"
+      choices:
+        - { text: "motif[0] n'existe pas : IndexError dès le premier caractère lu, d'où le refus explicite", correct: true }
+        - { text: "La fonction renvoie toutes les positions du journal, de 0 à n, puisque le motif vide est partout" }
+        - { text: "La fonction renvoie une liste vide, sans erreur" }

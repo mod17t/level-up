@@ -1,0 +1,45 @@
+{
+  "hash": "3a71facd45e4c066",
+  "results": {
+    "1-base": {
+      "columns": [
+        "pseudo",
+        "wins"
+      ],
+      "rows": [
+        [
+          "kraken",
+          "3"
+        ],
+        [
+          "pixel",
+          "2"
+        ],
+        [
+          "ardoise",
+          "1"
+        ]
+      ]
+    },
+    "2-un-seul-gagnant": {
+      "columns": [
+        "pseudo",
+        "wins"
+      ],
+      "rows": [
+        [
+          "cobalt",
+          "2"
+        ],
+        [
+          "azur",
+          "0"
+        ],
+        [
+          "bulle",
+          "0"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+- La puissance passe avant la multiplication.
+- Des puissances enchaînées se calculent de droite à gauche.
+- Au-delà de `PHP_INT_MAX` (2⁶³ − 1), PHP passe à un nombre à virgule.
+- `echo` affiche `9.0` sous la forme `9`.

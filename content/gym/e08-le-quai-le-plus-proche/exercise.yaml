@@ -1,0 +1,17 @@
+slug: le-quai-le-plus-proche
+title: Le quai le plus proche
+type: python
+context: Volta · entrepôt
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.bfs]
+difficulty: moyen
+pattern: Parcours en largeur sur une grille
+estimatedMinutes: 30
+timeoutMs: 12000
+hints:
+  - "Toutes les cases se valent : quel parcours atteint chaque case par le moins de pas possible ?"
+  - "Que se passe-t-il si une case peut être ajoutée plusieurs fois à ta file ? Quand faut-il la marquer ?"
+  - "Que doit regarder ton parcours avant de quitter la grille par un bord ?"
+python:
+  entry: entrepot.py

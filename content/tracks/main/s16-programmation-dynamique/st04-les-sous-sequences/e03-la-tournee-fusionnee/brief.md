@@ -1,0 +1,3 @@
+- Une portion est contiguë : une case qui décrit une portion qui « se termine ici » repart de zéro dès que la suite est interrompue.
+- La plus longue sous-séquence commune est ce que deux tournées peuvent partager ; tout le reste doit apparaître une fois dans une fusion.
+- Une remontée de table peut construire autre chose que la sous-séquence elle-même.

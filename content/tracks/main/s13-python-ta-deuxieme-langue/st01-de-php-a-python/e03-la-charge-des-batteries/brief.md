@@ -1,0 +1,4 @@
+- Une liste vide est fausse : `if not releves:` traite le cas « aucun relevé ».
+- `raise ValueError(f"…")` lève une exception avec un message construit par une f-string.
+- `sorted(…)` renvoie une nouvelle liste triée ; un `set` retire les doublons.
+- `/` donne toujours un flottant ; `round(x, 1)` arrondit au dixième.

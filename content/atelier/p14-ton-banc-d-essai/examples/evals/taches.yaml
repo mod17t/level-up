@@ -1,0 +1,84 @@
+# Banc d’essai : les mêmes 20 tâches pour chaque modèle, critères décidés avant de lancer.
+models: [claude-code, local-8b-q4, local-14b-q4]
+repeat: 3
+tasks:
+  - id: php-strict-types
+    category: php
+    prompt: "Écris une fonction PHP 8.3 sumOdd(array $n): int qui renvoie la somme des nombres impairs, avec declare(strict_types=1)."
+    check: { type: "tests", command: "vendor/bin/phpunit tests/SumOddTest.php" }
+  - id: php-match
+    category: php
+    prompt: "Réécris ce switch PHP avec une expression match, sans changer son comportement : switch ($s) { case 'a': return 1; default: return 0; }"
+    check: { type: "tests", command: "vendor/bin/phpunit tests/MatchTest.php" }
+  - id: php-array-filter
+    category: php
+    prompt: "Pourquoi array_filter conserve-t-il les clés du tableau, et comment obtenir une liste renumérotée ? Donne la fonction à appeler."
+    check: { type: "contains", value: "array_values" }
+  - id: php-readonly
+    category: php
+    prompt: "Écris une classe PHP Plate immuable (readonly) qui refuse une immatriculation vide avec une InvalidArgumentException."
+    check: { type: "tests", command: "vendor/bin/phpunit tests/PlateTest.php" }
+  - id: php-null-safe
+    category: php
+    prompt: "Quel opérateur PHP évite l'erreur quand $vehicle->driver vaut null dans $vehicle->driver->name ? Donne seulement l'opérateur."
+    check: { type: "equals", value: "?->" }
+  - id: sql-left-join
+    category: sql
+    prompt: "Écris une requête MySQL qui liste tous les conducteurs avec leur nombre de véhicules, 0 compris. Tables drivers(id, name) et vehicles(id, driver_id)."
+    check: { type: "tests", command: "php bin/check-sql.php sql-left-join" }
+  - id: sql-not-in-null
+    category: sql
+    prompt: "Pourquoi WHERE id NOT IN (SELECT driver_id FROM vehicles) peut-il ne renvoyer aucune ligne ? Réponds en une phrase."
+    check: { type: "regex", pattern: "(?i)null" }
+  - id: sql-having
+    category: sql
+    prompt: "Écris la requête des modèles qui comptent au moins 3 véhicules, table vehicles(id, model)."
+    check: { type: "regex", pattern: "(?i)having\\s+count\\(\\*\\)\\s*>=\\s*3" }
+  - id: sql-index
+    category: sql
+    prompt: "Quel index composite accélère WHERE driver_id = ? AND issued_on >= ? sur la table fines ? Donne la commande CREATE INDEX."
+    check: { type: "regex", pattern: "(?i)\\(\\s*driver_id\\s*,\\s*issued_on\\s*\\)" }
+  - id: sql-explain
+    category: sql
+    prompt: "Dans un EXPLAIN MySQL, que signifie type = ALL pour une table ? Réponds en une phrase."
+    check: { type: "judge", rubric: "Juste si la réponse dit que la table est lue en entier (parcours complet, aucun index utilisé)." }
+  - id: algo-complexite
+    category: algo
+    prompt: "Quelle est la complexité de deux boucles imbriquées sur le même tableau de taille n ? Réponds avec la notation O."
+    check: { type: "regex", pattern: "O\\(n(\\^2|²)\\)" }
+  - id: algo-two-sum
+    category: algo
+    prompt: "Écris en PHP pairSum(array $a, int $target): ?array en O(n) avec un tableau associatif."
+    check: { type: "tests", command: "vendor/bin/phpunit tests/PairSumTest.php" }
+  - id: algo-binary-search
+    category: algo
+    prompt: "Écris en PHP firstAtLeast(array $sorted, int $x): int, recherche binaire, -1 si absent."
+    check: { type: "tests", command: "vendor/bin/phpunit tests/FirstAtLeastTest.php" }
+  - id: regex-plaque
+    category: regex
+    prompt: "Écris une expression régulière PCRE qui reconnaît une immatriculation française AB-123-CD, et seulement elle."
+    check: { type: "tests", command: "vendor/bin/phpunit tests/PlateRegexTest.php" }
+  - id: regex-date
+    category: regex
+    prompt: "Écris une expression régulière qui reconnaît une date AAAA-MM-JJ (sans vérifier les jours du mois)."
+    check: { type: "tests", command: "vendor/bin/phpunit tests/DateRegexTest.php" }
+  - id: explication-git
+    category: explication
+    prompt: "Explique la différence entre git merge et git rebase à quelqu'un qui débute, en moins de 80 mots."
+    check: { type: "judge", rubric: "Juste, compréhensible pour un débutant, moins de 80 mots, mentionne la réécriture de l’historique." }
+  - id: explication-csrf
+    category: explication
+    prompt: "Qu'est-ce qu'une attaque CSRF et quelle protection l'arrête ? Deux phrases."
+    check: { type: "contains", value: "jeton" }
+  - id: refactoring-nommage
+    category: refactoring
+    prompt: "Renomme les variables de cette fonction pour la rendre lisible, sans changer son comportement : function f($a){$t=0;foreach($a as $x){$t+=$x[\"km\"];}return $t;}"
+    check: { type: "tests", command: "vendor/bin/phpunit tests/TotalKmTest.php" }
+  - id: refactoring-extraction
+    category: refactoring
+    prompt: "Extrais le calcul de la majoration dans une méthode privée, sans changer le comportement, tests de caractérisation fournis."
+    check: { type: "tests", command: "vendor/bin/phpunit tests/FineTest.php" }
+  - id: revue-de-code
+    category: refactoring
+    prompt: "Relis ce diff et signale le problème le plus grave, en une phrase."
+    check: { type: "manual", rubric: "Juste si la réponse signale la requête SQL construite par concaténation (injection)." }

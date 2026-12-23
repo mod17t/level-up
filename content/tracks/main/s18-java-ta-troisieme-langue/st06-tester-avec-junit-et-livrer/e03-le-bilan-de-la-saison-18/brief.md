@@ -1,0 +1,4 @@
+- Types et égalité : division entière, dépassement d'un `int`, `equals` contre `==`.
+- Modèle : records, encapsulation, `equals` et `hashCode`.
+- Robustesse : exceptions prévues contre bogues, ressources toujours rendues.
+- Streams paresseux, et tests aux frontières.

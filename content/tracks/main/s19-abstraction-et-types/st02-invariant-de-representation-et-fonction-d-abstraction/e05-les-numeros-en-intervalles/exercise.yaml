@@ -1,0 +1,16 @@
+slug: les-numeros-en-intervalles
+title: Les numéros en intervalles
+type: java
+context: Silice · numéros de puces
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.invariant-de-representation, algo.intervals, java.collections]
+estimatedMinutes: 60
+timeoutMs: 8000
+why: Que devrait faire equals si l'invariant permettait de garder côte à côte les intervalles 1-5 et 6-10 sans les réunir ?
+hints:
+  - "Combien de façons différentes ton état interne a-t-il de représenter les numéros de 1 à 10 ?"
+  - "Quand on ajoute une plage, quels intervalles peuvent être touchés, et comment trouver le premier ?"
+  - "Que vaut fin + 1 quand fin est le plus grand int ?"
+java:
+  entry: src/silice/Numeros.java

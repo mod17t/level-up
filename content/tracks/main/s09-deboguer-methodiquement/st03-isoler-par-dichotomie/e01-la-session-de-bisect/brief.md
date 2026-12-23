@@ -1,0 +1,2 @@
+- La dichotomie divise l'espace par deux à chaque essai : log2(n) essais.
+- git bisect run interprète le code de sortie de la commande à chaque étape.

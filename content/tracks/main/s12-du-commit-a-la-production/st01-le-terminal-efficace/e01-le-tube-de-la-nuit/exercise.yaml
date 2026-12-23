@@ -1,0 +1,25 @@
+slug: le-tube-de-la-nuit
+title: Le tube de la nuit
+type: quiz
+context: FlottO · incident de la nuit
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [devops.terminal]
+estimatedMinutes: 7
+quiz:
+  questions:
+    - prompt: "Pourquoi zcat plutôt que cat ?"
+      choices:
+        - { text: "Les journaux tournés sont compressés : zcat les décompresse à la volée", correct: true }
+        - { text: "zcat est plus rapide que cat sur tous les fichiers, compressés ou non" }
+        - { text: "cat ne sait pas lire plusieurs fichiers à la suite dans un tube" }
+    - prompt: "Que donnerait le tube sans le premier sort ?"
+      choices:
+        - { text: "Une même adresse compterait plusieurs fois, en morceaux, dès que ses lignes ne se suivent pas", correct: true }
+        - { text: "Le même résultat, plus vite : uniq -c regroupe déjà toutes les adresses identiques où qu'elles soient" }
+        - { text: "Une erreur de uniq, qui exige une entrée triée pour démarrer" }
+    - prompt: "Pourquoi le guillemet dans le motif '\" 5[0-9][0-9] ' ?"
+      choices:
+        - { text: "Le statut suit la requête entre guillemets : sans lui, un 500 dans une URL ou une taille serait compté", correct: true }
+        - { text: "grep exige un guillemet dans chaque motif qui contient une espace, sinon il coupe le motif en deux mots" }
+        - { text: "Pour ignorer les majuscules dans la ligne de journal" }

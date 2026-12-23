@@ -1,0 +1,3 @@
+- Une plage `[a, b]` se lit comme la différence de deux sommes cumulées.
+- Compter des occurrences par clé coûte O(1) par accès (étape 3).
+- Les valeurs peuvent être négatives : agrandir une plage ne fait pas forcément grandir sa somme.

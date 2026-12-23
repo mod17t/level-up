@@ -1,0 +1,2 @@
+- Une instruction qui échoue n'annule pas la transaction : c'est le code qui décide de tout annuler.
+- SAVEPOINT, ROLLBACK TO et RELEASE annulent une partie d'une transaction sans toucher au reste.

@@ -1,0 +1,45 @@
+slug: trois-regles-de-tri
+title: Trois règles de tri
+type: predict
+context: Volta · optimiseur de la nuit
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.glouton]
+estimatedMinutes: 10
+hints:
+  - "À clé égale, sorted change-t-il l'ordre des missions ?"
+  - "Quand une case de la table des jetons peut-elle se remplir ?"
+predict:
+  code:
+    language: python
+    source: |
+      missions = [(0, 6), (1, 3), (2, 4), (3, 5), (5, 8), (7, 9), (4, 6)]
+
+
+      def garder(missions, cle):
+          gardees, fin_courante = [], 0
+          for debut, fin in sorted(missions, key=cle):
+              if debut >= fin_courante:
+                  gardees.append((debut, fin))
+                  fin_courante = fin
+          return gardees
+
+
+      print(garder(missions, lambda m: m[0]))
+      print(garder(missions, lambda m: m[1] - m[0]))
+      print(garder(missions, lambda m: m[1]))
+
+
+      def jetons_minimum(montant, valeurs):
+          minimum = [0] + [None] * montant
+          for m in range(1, montant + 1):
+              for valeur in valeurs:
+                  if valeur <= m and minimum[m - valeur] is not None:
+                      if minimum[m] is None or minimum[m - valeur] + 1 < minimum[m]:
+                          minimum[m] = minimum[m - valeur] + 1
+          return minimum
+
+
+      print(jetons_minimum(9, [4, 6]))
+  answers:
+    - "[(0, 6), (7, 9)]\n[(1, 3), (3, 5), (7, 9)]\n[(1, 3), (3, 5), (5, 8)]\n[0, None, None, None, 1, None, 1, None, 2, None]"

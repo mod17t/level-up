@@ -1,0 +1,12 @@
+slug: le-dernier-du-classement
+title: 'Le dernier du classement'
+type: php
+context: Arène · export du classement
+scaffold: free
+aiPolicy: no-ai
+concepts: [debogage.bugs-classiques, debogage.reproduire, php.arrays]
+estimatedMinutes: 20
+timeoutMs: 8000
+php:
+  entry: src/Leaderboard.php
+  bootstrap: bootstrap.php

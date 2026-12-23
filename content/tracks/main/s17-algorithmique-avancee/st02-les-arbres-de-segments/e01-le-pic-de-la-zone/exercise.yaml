@@ -1,0 +1,35 @@
+slug: le-pic-de-la-zone
+title: Le pic de la zone
+type: quiz
+context: Volta · tableau de bord des quais
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.arbre-de-segments]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Pour 6 quais, quelles cases de self.arbre contiennent les charges elles-mêmes ?"
+      choices:
+        - { text: "Les cases 6 à 11", correct: true }
+        - { text: "Les cases 0 à 5" }
+        - { text: "Les cases 1 à 6" }
+    - prompt: "Pourquoi la boucle du constructeur va-t-elle de n - 1 à 1, en descendant ?"
+      choices:
+        - { text: "Un nœud i a ses enfants en 2i et 2i + 1, toujours plus grands : ils doivent être calculés avant lui", correct: true }
+        - { text: "Pour aller plus vite : Python optimise les boucles qui descendent, qui n'ont pas à recalculer la borne" }
+        - { text: "Pour ne jamais toucher aux feuilles, sans autre raison" }
+    - prompt: "Que renvoie pic(4, 4), et pourquoi ce choix ?"
+      choices:
+        - { text: "-inf, le neutre du maximum : la plage est vide et la boucle ne tourne pas", correct: true }
+        - { text: "La charge du quai 4, seul quai de la plage, puisque les deux bornes sont incluses" }
+        - { text: "Une IndexError : la plage [4, 4) sort de l'arbre, puisque sa borne droite n'est pas incluse" }
+    - prompt: "Avec un million de quais, combien de cases modifier recalcule-t-il au plus ?"
+      choices:
+        - { text: "Une vingtaine : la feuille et ses ancêtres, log₂ d'un million ≈ 20", correct: true }
+        - { text: "Un million : il faut reconstruire tout l'arbre après chaque changement" }
+        - { text: "Deux : la feuille modifiée, puis la racine, qui garde le maximum de tout l'arbre" }
+    - prompt: "On veut aussi savoir quel quai atteint le pic. Que stocker dans les nœuds ?"
+      choices:
+        - { text: "Des couples comparables, comme (charge, -indice) pour préférer le plus petit indice, avec un neutre adapté", correct: true }
+        - { text: "L'indice seul : max(arbre[2i], arbre[2i + 1]) comparera les indices et donnera directement le bon quai, sans autre donnée" }
+        - { text: "Rien de plus : on retrouve le quai en parcourant les feuilles après coup" }

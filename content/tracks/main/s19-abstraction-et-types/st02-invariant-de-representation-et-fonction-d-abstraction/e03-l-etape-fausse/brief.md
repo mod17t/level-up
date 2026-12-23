@@ -1,0 +1,5 @@
+- Base : l'invariant est vrai après le constructeur, quels que soient ses arguments permis.
+- Hérédité : supposé avant l'appel, démontré après, pour chaque méthode et chaque façon d'en sortir.
+- L'invariant peut être faux un instant à l'intérieur d'une méthode, jamais quand elle rend la main.
+- `equals` doit dire « égaux » exactement quand les deux objets représentent la même valeur.
+- Un invariant et un contrat sont deux choses : l'un parle de l'état interne, l'autre de ce que voit l'appelant.

@@ -1,0 +1,40 @@
+slug: les-flux-et-les-codes
+title: Les flux et les codes
+type: quiz
+context: FlottO · scripts
+scaffold: completion
+aiPolicy: no-ai
+concepts: [devops.terminal]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "php bin/import.php > out.txt 2>&1 : où vont les messages d'erreur ?"
+      choices:
+        - { text: "Dans out.txt, avec la sortie", correct: true }
+        - { text: "À l'écran : seule la sortie standard est redirigée vers out.txt" }
+        - { text: "Nulle part : 2>&1 fait disparaître la sortie d'erreur" }
+    - prompt: "php bin/import.php 2>&1 > out.txt : où vont les messages d'erreur ?"
+      choices:
+        - { text: "À l'écran : 2>&1 a copié la destination de la sortie avant qu'elle soit redirigée", correct: true }
+        - { text: "Dans out.txt : l'ordre des redirections n'a pas d'importance, le shell les applique toutes en même temps" }
+        - { text: "Dans un fichier nommé 1, créé dans le dossier courant" }
+    - prompt: "false | true ; echo $? affiche :"
+      choices:
+        - { text: "0, le code de la dernière commande du tube", correct: true }
+        - { text: "1, le code de la première commande du tube, qui a échoué" }
+        - { text: "2, la somme des codes des deux commandes" }
+    - prompt: "Une commande appelée avec une option inconnue devrait se terminer par :"
+      choices:
+        - { text: "2, un mauvais usage, avec l'aide sur la sortie d'erreur", correct: true }
+        - { text: "0, puisqu'elle n'a rien modifié ni rien cassé" }
+        - { text: "1, une erreur générique, avec l'aide sur la sortie standard" }
+    - prompt: "make test && git push : quand git push est-il lancé ?"
+      choices:
+        - { text: "Seulement si make test se termine par 0", correct: true }
+        - { text: "Toujours, une fois make test terminé, quel que soit son résultat" }
+        - { text: "Seulement si make test échoue, pour publier la correction" }
+    - prompt: "for f in $(ls /imports) : pourquoi est-ce fragile ?"
+      choices:
+        - { text: "Un nom de fichier avec un espace devient deux mots ; for f in /imports/* le garde entier", correct: true }
+        - { text: "Parce que ls est lent sur un dossier qui contient beaucoup de fichiers" }
+        - { text: "Ce n'est pas fragile : $(ls) renvoie exactement un mot par fichier" }

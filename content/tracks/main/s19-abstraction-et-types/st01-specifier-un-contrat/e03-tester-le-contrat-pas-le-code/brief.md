@@ -1,0 +1,5 @@
+- Un test vérifie ce que le contrat promet : ni moins (il laisse passer des bogues), ni plus (il refuse un code juste).
+- Quand plusieurs réponses sont permises, on vérifie une propriété de la réponse, pas la réponse elle-même.
+- Un test reste toujours dans la précondition.
+- Une exception promise et un effet promis se testent comme une valeur : `assertThrows`, ou une comparaison avant et après l'appel.
+- Une méthode `private static` de la classe de test peut regrouper des vérifications communes.

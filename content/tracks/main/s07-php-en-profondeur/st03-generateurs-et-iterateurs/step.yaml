@@ -1,0 +1,24 @@
+title: Générateurs et itérateurs
+summary: >
+  Traiter un flux ligne par ligne au lieu de le charger en entier : `yield`, la paresse des générateurs, et des
+  étapes qui se branchent comme des tuyaux.
+ticket:
+  id: FLO-620
+  text: >
+    L'import des relevés de télématique fait `file()` sur un fichier de 2 Go et s'arrête sur « Allowed memory size
+    exhausted ». Il faut lire, filtrer et regrouper les relevés sans jamais tout charger.
+introduces: [php.generateurs]
+objectives:
+  - "Écrire un générateur avec `yield` et prédire l'ordre d'exécution qu'il produit."
+  - "Écrire des fonctions qui prennent un `iterable` et renvoient un générateur, pour les enchaîner."
+  - "Garantir qu'une étape ne demande pas plus d'éléments que nécessaire à sa source."
+recap:
+  - "Une fonction qui contient `yield` renvoie un générateur : son corps ne s'exécute qu'au fil de l'itération."
+  - "Un générateur ne se parcourt qu'une fois ; `iterator_to_array` ramène tout en mémoire."
+  - "Une fonction qui prend un `iterable` accepte un tableau comme un générateur."
+  - "Des générateurs chaînés ne gardent en mémoire qu'un élément (ou un paquet) à la fois."
+checks:
+  - question: "On appelle `$g = readLines('huge.csv');` sans boucle. Combien de lignes ont été lues ?"
+    answer: "Aucune : le corps d'un générateur ne commence qu'à la première demande de valeur (le premier tour de `foreach`, ou `current()`)."
+  - question: "Pourquoi `foreach (lines($f) as $l)` tient-il en mémoire alors que `foreach (file($f) as $l)` non ?"
+    answer: "`file` construit un tableau de toutes les lignes avant la boucle ; le générateur ne lit et ne garde qu'une ligne à la fois."

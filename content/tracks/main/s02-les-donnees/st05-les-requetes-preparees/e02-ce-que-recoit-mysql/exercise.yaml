@@ -1,0 +1,21 @@
+slug: ce-que-recoit-mysql
+title: Ce que reçoit MySQL
+type: predict
+context: FlottO · sécurité
+scaffold: completion
+aiPolicy: no-ai
+concepts: [securite.injection-sql]
+estimatedMinutes: 4
+hints:
+  - Remplace $prefix par sa valeur, caractère par caractère, espaces compris.
+  - Où se termine la chaîne SQL ouverte par la première apostrophe ?
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $prefix = "' OR 1=1 -- ";
+      $sql = "SELECT plate FROM vehicles WHERE plate LIKE '" . $prefix . "%' AND status = 'active'";
+      echo $sql;
+  answers:
+    - "SELECT plate FROM vehicles WHERE plate LIKE '' OR 1=1 -- %' AND status = 'active'"

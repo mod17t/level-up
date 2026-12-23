@@ -1,0 +1,16 @@
+slug: l-affiche-qui-va-chercher
+title: L'affiche qui va chercher
+type: php
+context: Scène · affiches des spectacles
+scaffold: free
+aiPolicy: no-ai
+concepts: [securite.failles-web]
+estimatedMinutes: 45
+hints:
+  - "Le contrôle doit-il porter sur le nom d'hôte écrit dans l'URL, ou sur ce que ce nom devient ?"
+  - "Combien de bits de l'adresse une plage comme 172.16.0.0/12 fixe-t-elle ? Sous quelle forme comparer des bits plutôt que du texte ?"
+  - "Une adresse IPv6 de la forme ::ffff:a.b.c.d contient une adresse IPv4 : laquelle faut-il contrôler ?"
+why: Pourquoi UrlGuard renvoie-t-elle une adresse IP, et pas seulement « autorisé » ?
+php:
+  entry: src/UrlGuard.php
+  bootstrap: bootstrap.php

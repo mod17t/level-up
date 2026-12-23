@@ -1,0 +1,36 @@
+slug: les-remises-successives
+title: Les remises successives
+type: quiz
+context: Arène · inscriptions
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.fractions-pourcentages]
+estimatedMinutes: 6
+why: Pourquoi une hausse de 20 % suivie d'une baisse de 20 % ne ramène-t-elle pas au prix de départ ?
+quiz:
+  questions:
+    - prompt: L'inscription coûte 80 €. Combien font 15 % de 80 € ?
+      choices:
+        - { text: '8 €' }
+        - { text: '12 €', correct: true }
+        - { text: '15 €' }
+    - prompt: Une remise « club » de 20 %, puis une remise « en avance » de 10 %. Quelle est la remise totale ?
+      choices:
+        - { text: '30 %' }
+        - { text: '28 %', correct: true }
+        - { text: '2 %' }
+    - prompt: Le prix monte de 20 %, puis baisse de 20 %. Par rapport au départ, il…
+      choices:
+        - { text: 'ne change pas' }
+        - { text: 'baisse de 4 %', correct: true }
+        - { text: 'monte de 4 %' }
+    - prompt: Une équipe a gagné 18 matchs sur 24. Quel est son taux de victoire ?
+      choices:
+        - { text: '18 %' }
+        - { text: '66 %' }
+        - { text: '75 %', correct: true }
+    - prompt: Quelle est la forme simplifiée de 12/18 ?
+      choices:
+        - { text: '6/9' }
+        - { text: '2/3', correct: true }
+        - { text: '4/6' }

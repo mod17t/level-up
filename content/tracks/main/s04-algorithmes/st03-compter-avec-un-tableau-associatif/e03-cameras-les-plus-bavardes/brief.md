@@ -1,0 +1,3 @@
+- Compter d'abord, en un seul passage, comme dans le cours.
+- Trier ensuite selon deux critères : le cours montre comment écrire une comparaison qui en enchaîne deux.
+- Méfie-toi des fonctions qui renumérotent les clés : ici, les clés sont les identifiants.

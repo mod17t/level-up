@@ -1,0 +1,11 @@
+slug: le-kilometrage-par-modele
+title: Le kilométrage par modèle
+type: sql
+context: FlottO · reporting
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.group-by, sql.select-where]
+estimatedMinutes: 8
+sql:
+  engine: '8.4'
+  ordered: true

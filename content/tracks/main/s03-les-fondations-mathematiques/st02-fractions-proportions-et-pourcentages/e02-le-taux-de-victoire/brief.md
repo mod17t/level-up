@@ -1,0 +1,4 @@
+- Simplifier : diviser le haut et le bas par leur PGCD.
+- Une part en pourcentage : partie / total × 100.
+- Moyenne pondérée : somme des valeurs × poids, divisée par la somme des poids.
+- `round($x, 1)` garde une seule décimale, `round($x, 2)` en garde deux.

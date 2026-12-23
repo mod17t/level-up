@@ -1,0 +1,3 @@
+- Une baisse de p % multiplie par `1 − p/100`, et des pourcentages successifs se multiplient.
+- Avec de l'argent : centimes entiers et un seul arrondi, à la fin.
+- Partager une somme crée des centimes en trop ou en moins : le total distribué doit rester exact.

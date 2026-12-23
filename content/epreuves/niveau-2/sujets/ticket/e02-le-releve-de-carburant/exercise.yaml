@@ -1,0 +1,12 @@
+slug: le-releve-de-carburant
+title: 'Le relevé de carburant'
+type: php
+context: FlottO · carburant
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [pratiques.lire-un-ticket, php.arrays, algo.sorting]
+estimatedMinutes: 35
+timeoutMs: 8000
+php:
+  entry: src/FuelReport.php
+  bootstrap: bootstrap.php

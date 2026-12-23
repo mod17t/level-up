@@ -1,0 +1,16 @@
+slug: les-liaisons-des-quartiers
+title: Les liaisons des quartiers
+type: python
+context: Volta · nouveaux quartiers
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.arbre-couvrant, algo.union-find]
+estimatedMinutes: 45
+timeoutMs: 12000
+why: Quand ton programme garde une liaison, quelle coupe montre qu'elle appartient à un arbre couvrant minimal ?
+hints:
+  - "Dans quel ordre examiner les liaisons pour que chaque décision soit définitive ?"
+  - "Comment savoir, sans parcourir tout le réseau, si les deux bouts d'une liaison sont déjà reliés ?"
+  - "Une fois toutes les liaisons examinées, à quoi reconnais-tu qu'il reste des quartiers impossibles à relier ?"
+python:
+  entry: liaisons.py

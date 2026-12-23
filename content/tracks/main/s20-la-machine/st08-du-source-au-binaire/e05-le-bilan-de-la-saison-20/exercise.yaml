@@ -1,0 +1,99 @@
+slug: le-bilan-de-la-saison-20
+title: Le bilan de la saison 20
+type: quiz
+context: Silice · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts:
+  - systemes.portes-logiques
+  - systemes.processeur
+  - systemes.langage-c
+  - systemes.entiers-machine
+  - systemes.flottants
+  - systemes.pointeurs
+  - systemes.pile-et-tas
+  - systemes.assembleur
+  - systemes.caches
+  - outillage.compilation
+estimatedMinutes: 20
+quiz:
+  questions:
+    - prompt: "Sur le P8, r0 vaut 250 et r1 vaut 6. Que fait SAUTER_ZERO après AJOUTER r0, r1 ?"
+      choices:
+        - { text: "Il saute : la retenue sort de l'additionneur, les 8 bits restants sont nuls", correct: true }
+        - { text: "Il ne saute pas : le résultat est 256, et z vaut 1 seulement pour un résultat nul" }
+        - { text: "Il ne saute pas : z a été calculé avant l'addition" }
+    - prompt: "Cette boucle doit effacer les 256 octets de mémoire d'un P8 simulé. Que fait-elle ?"
+      code:
+        language: c
+        source: |
+          for (uint8_t adresse = 0; adresse < 256; adresse++) {
+              memoire[adresse] = 0;
+          }
+      choices:
+        - { text: "Elle efface tout, puis recommence sans jamais s'arrêter", correct: true }
+        - { text: "Elle efface tout, puis s'arrête sur un débordement : 255 + 1 est indéfini" }
+        - { text: "Elle efface tout sauf la dernière case, puis s'arrête" }
+    - prompt: "Deux fréquences en `float`, autour de 3 000 000 000 Hz, sont comparées avec `fabs(a - b) < 0.001`. Qu'en penser ?"
+      choices:
+        - { text: "Cela revient à == : à cette taille, deux float voisins sont séparés de 256", correct: true }
+        - { text: "C'est correct : une tolérance d'un millième convient à toutes les tailles de nombres" }
+        - { text: "C'est trop large : un float garde sept chiffres après la virgule, il faut 0.0000001" }
+    - prompt: "Après ces lignes, que vaut `*p`, et que contient `t` ?"
+      code:
+        language: c
+        source: |
+          int32_t t[4] = {10, 20, 30, 40};
+          int32_t *p = t + 1;
+          *p++ = 5;
+          *p += 1;
+      choices:
+        - { text: "*p vaut 31, et t contient {10, 5, 31, 40}", correct: true }
+        - { text: "*p vaut 6, et t contient {10, 6, 30, 40}" }
+        - { text: "*p vaut 21, et t contient {5, 21, 30, 40}" }
+    - prompt: "`dupliquer` rend une copie du texte, à libérer par l'appelant. Cette fonction marche pendant des mois, puis arrête le programme en recevant « ␣U12 », où ␣ est une espace. Pourquoi ?"
+      code:
+        language: c
+        source: |
+          size_t longueur_utile(const char *nom) {
+              char *s = dupliquer(nom);
+              if (s == NULL) return 0;
+              while (*s == ' ') s++;
+              size_t n = strlen(s);
+              free(s);
+              return n;
+          }
+      choices:
+        - { text: "free reçoit une autre adresse que celle que malloc a rendue", correct: true }
+        - { text: "strlen cherche le zéro final au-delà du bloc, car s ne part plus du début" }
+        - { text: "s est modifié, alors que nom désigne un texte constant" }
+    - prompt: "Cette fonction rend le bon résultat avec presque toutes les fonctions `mesurer`, et arrête le programme avec l'une d'elles. Que manque-t-il ?"
+      code:
+        language: asm
+        source: |
+          double_mesure:
+              push rbx
+              push r12
+              mov rbx, rdi
+              call mesurer
+              mov r12, rax
+              mov rdi, rbx
+              call mesurer
+              add rax, r12
+              pop r12
+              pop rbx
+              ret
+      choices:
+        - { text: "Un sub rsp, 8 après les push : ici, rsp n'est pas multiple de 16 au call", correct: true }
+        - { text: "Un push rdi avant chaque call, car mesurer peut changer rbx et r12" }
+        - { text: "L'ordre inverse pour les deux pop : rbx a été empilé en premier, il sort en premier" }
+    - prompt: "Une carte de 1000 × 1000 `int32_t` est rangée ligne par ligne. Le cache, pleinement associatif et LRU, garde 2048 lignes de 64 octets. On lit la carte colonne par colonne. Combien de défauts, à côté d'une lecture ligne par ligne ?"
+      choices:
+        - { text: "Presque autant : les lignes chargées pour une colonne servent encore à la suivante", correct: true }
+        - { text: "Environ 16 fois plus : deux cases voisines d'une colonne sont dans deux lignes de cache différentes" }
+        - { text: "Environ 1000 fois plus : chaque colonne recharge toute la carte" }
+    - prompt: "Deux fichiers `.c` contiennent chacun, hors de toute fonction, `int compteur = 0;`. L'édition des liens échoue : « multiple definition ». Chaque fichier veut son propre compteur. Que faire ?"
+      choices:
+        - { text: "Écrire static devant les deux définitions", correct: true }
+        - { text: "Ajouter une garde d'inclusion aux deux" }
+        - { text: "Écrire extern devant l'une des deux définitions" }

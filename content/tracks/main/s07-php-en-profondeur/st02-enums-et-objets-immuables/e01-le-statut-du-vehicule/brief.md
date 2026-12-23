@@ -1,0 +1,3 @@
+- Un enum adossé à des chaînes n'accepte que ses cas ; `from` et `tryFrom` convertissent une valeur.
+- `->value` donne la valeur stockée, `->name` le nom du cas.
+- Un `match` sans `default` lève une `UnhandledMatchError` sur un cas non prévu.

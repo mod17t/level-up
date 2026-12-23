@@ -1,0 +1,3 @@
+- Bords : le nombre de caractères à supprimer ou à insérer depuis la chaîne vide.
+- Caractères égaux : la diagonale. Différents : 1 plus la plus petite des trois voisines.
+- La remontée part de la dernière case et cherche, dans un ordre fixé, quelle voisine explique la valeur.

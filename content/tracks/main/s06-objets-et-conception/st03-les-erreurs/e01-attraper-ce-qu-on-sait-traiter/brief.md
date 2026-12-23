@@ -1,0 +1,3 @@
+- Une exception remonte la pile d'appels jusqu'au premier `catch` qui correspond à sa classe.
+- On n'attrape que ce que l'on sait traiter ; le reste remonte.
+- On fait d'abord ce qui peut échouer, ensuite ce qui modifie l'état.

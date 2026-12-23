@@ -1,0 +1,28 @@
+title: Les logarithmes
+summary: >
+  Le logarithme comme réponse à « combien de fois diviser par 2 ? », son lien avec les puissances, le nombre de
+  tours d'un tableau à élimination et le nombre de chiffres d'un entier.
+ticket:
+  id: ARE-43
+  text: >
+    Pour un tournoi à élimination directe, afficher le nombre de tours, le nombre d'équipes exemptées du premier
+    tour et le nombre d'équipes encore en lice à chaque tour.
+introduces: [maths.logarithmes]
+objectives:
+  - "Calculer log₂ n comme le nombre de divisions par 2 qui mènent à 1."
+  - "Passer d'une puissance à un logarithme et inversement : 2ᵏ = n équivaut à k = log₂ n."
+  - "Arrondir un logarithme dans le bon sens pour compter des tours ou des chiffres."
+  - "Calculer un logarithme entier exact avec des entiers, sans `log()`."
+recap:
+  - "log₂ n : combien de fois diviser n par 2 pour arriver à 1. 2ᵏ = n ⇔ k = log₂ n."
+  - "log₂ d'un million ≈ 20, d'un milliard ≈ 30 : le logarithme grandit très lentement."
+  - "Un tournoi à élimination de n équipes compte ⌈log₂ n⌉ tours."
+  - "Un entier n ≥ 1 a ⌊log₁₀ n⌋ + 1 chiffres, et ⌊log₂ n⌋ + 1 chiffres en binaire."
+  - "`log()` est approché : pour un résultat entier sûr, on divise ou on multiplie avec des entiers."
+checks:
+  - question: "Que vaut log₂ 256 ?"
+    answer: "8, car 2⁸ = 256 : on divise 8 fois par 2 pour arriver à 1."
+  - question: "Combien de tours pour un tournoi à élimination de 100 équipes ?"
+    answer: "7 : 2⁶ = 64 < 100 ≤ 128 = 2⁷."
+  - question: "Combien de chiffres a le nombre 4 096 ?"
+    answer: "4 : il est compris entre 1 000 = 10³ et 9 999."

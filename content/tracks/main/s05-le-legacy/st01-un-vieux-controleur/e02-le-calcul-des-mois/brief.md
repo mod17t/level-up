@@ -1,0 +1,3 @@
+- `strtotime` renvoie des secondes : convertis-les à la main, pas à pas.
+- `(int)` tronque sans arrondir.
+- Trace le code ligne par ligne, avec les dates exactes de l'énoncé.

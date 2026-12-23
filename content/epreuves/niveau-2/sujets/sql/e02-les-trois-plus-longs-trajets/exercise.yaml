@@ -1,0 +1,11 @@
+slug: les-trois-plus-longs-trajets
+title: 'Les trois plus longs trajets'
+type: sql
+context: FlottO · trajets
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.order-by-limit]
+estimatedMinutes: 6
+sql:
+  engine: '8.4'
+  ordered: true

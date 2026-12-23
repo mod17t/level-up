@@ -1,0 +1,30 @@
+slug: tracer-une-boucle
+title: Tracer une boucle
+type: predict
+context: Arène · séries de victoires
+scaffold: completion
+aiPolicy: no-ai
+concepts: [legacy.lire-du-code]
+estimatedMinutes: 4
+hints:
+  - Fais un tableau avec une ligne par tour de boucle et une colonne par variable.
+  - Que vaut $streak après le dernier élément de la liste ?
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $results = ['V', 'N', 'V', 'V', 'D', 'V'];
+      $streak = 0;
+      $best = 0;
+      foreach ($results as $r) {
+          if ($r === 'V') {
+              $streak++;
+              $best = max($best, $streak);
+          } else {
+              $streak = 0;
+          }
+      }
+      echo "$best $streak";
+  answers:
+    - "2 1"

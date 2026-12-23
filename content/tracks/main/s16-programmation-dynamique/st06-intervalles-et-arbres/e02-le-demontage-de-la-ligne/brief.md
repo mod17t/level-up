@@ -1,0 +1,3 @@
+- Table d'intervalles : une case par morceau, remplie par longueur croissante.
+- La bonne décision sépare le morceau en deux parties qui ne s'influencent plus.
+- Pour reconstruire une solution, on garde dans chaque case le choix qui a donné son meilleur résultat.

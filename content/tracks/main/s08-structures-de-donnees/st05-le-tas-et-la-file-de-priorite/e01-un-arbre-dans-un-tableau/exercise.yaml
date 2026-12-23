@@ -1,0 +1,25 @@
+slug: un-arbre-dans-un-tableau
+title: Un arbre dans un tableau
+type: quiz
+context: Vigie · rapports
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.tas]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Ce tableau est-il un tas min : `[2, 5, 3, 9, 6, 4]` ?"
+      choices:
+        - { text: "Oui : chaque parent est plus petit que ses enfants (2 < 5, 3 ; 5 < 9, 6 ; 3 < 4)", correct: true }
+        - { text: "Non : un tas min doit être trié dans l'ordre croissant, et ici 9 vient avant 6 puis 4" }
+        - { text: "Non : 5 est plus grand que 3, son voisin de droite" }
+    - prompt: "On ajoute 1 au tas `[2, 5, 3, 9, 6, 4]`. Par quelles cases passe-t-il en remontant ?"
+      choices:
+        - { text: "Case 6, puis 2, puis 0", correct: true }
+        - { text: "Case 6, puis 5, puis 4…, jusqu'à 0" }
+        - { text: "Il reste en case 6" }
+    - prompt: "Pourquoi un tas complet a-t-il une hauteur en O(log n) quel que soit l'ordre d'insertion ?"
+      choices:
+        - { text: "Il est rempli niveau par niveau : chaque niveau double le nombre de cases", correct: true }
+        - { text: "Parce que les valeurs y sont triées" }
+        - { text: "Ce n'est vrai que si les valeurs arrivent dans le désordre" }

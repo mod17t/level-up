@@ -1,0 +1,35 @@
+slug: trois-boucles-une-seule
+title: Trois boucles, une seule
+type: quiz
+context: Silice · étalonnage
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [java.fonctions-ordre-superieur]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Que fait exactement l'appel decaler(40) ?"
+      choices:
+        - { text: "Il fabrique une fonction ; aucune mesure n'est encore corrigée", correct: true }
+        - { text: "Il ajoute 40 à toutes les mesures, puis renvoie la liste des mesures corrigées" }
+        - { text: "Il réserve l'addition, que Java exécute dès la fin de la ligne" }
+    - prompt: "On écrit plafonner(3400).andThen(decaler(40)) pour la ligne A. Que devient la mesure 3380 ?"
+      choices:
+        - { text: "3420.0", correct: true }
+        - { text: "3400.0" }
+        - { text: "3440.0" }
+    - prompt: "Une ligne neuve n'a besoin d'aucune correction. Que donner à corriger, sans toucher à la méthode ?"
+      choices:
+        - { text: "Function.identity(), qui rend chaque mesure telle quelle", correct: true }
+        - { text: "null, que corriger comprend comme « pas de correction à faire »" }
+        - { text: "x -> 0.0, car zéro est l'élément neutre de l'addition" }
+    - prompt: "Le programme fabrique decaler(40), puis decaler(-25), et utilise les deux. Que vaut ecart dans la première ?"
+      choices:
+        - { text: "40 : chaque fonction fabriquée garde la valeur reçue à sa fabrication", correct: true }
+        - { text: "-25 : la dernière fabrication remplace la valeur précédente" }
+        - { text: "0 : le paramètre disparaît quand decaler a fini de s'exécuter" }
+    - prompt: "Pourquoi corriger n'a-t-elle pas besoin de savoir qu'une correction est composée de deux autres ?"
+      choices:
+        - { text: "Une composée est une fonction comme une autre, du même type", correct: true }
+        - { text: "andThen exécute les deux corrections avant d'appeler corriger" }
+        - { text: "Java déplie la composée en deux boucles, une par correction" }

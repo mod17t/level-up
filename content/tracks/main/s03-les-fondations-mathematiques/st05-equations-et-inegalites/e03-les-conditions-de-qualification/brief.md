@@ -1,0 +1,3 @@
+- « A et B » est vraie quand les deux le sont ; « A ou B » quand au moins l'une l'est.
+- « Si A alors B » n'est rompue que dans un seul cas.
+- « Pour tout » se réfute par un contre-exemple ; « il existe » se prouve par un exemple.

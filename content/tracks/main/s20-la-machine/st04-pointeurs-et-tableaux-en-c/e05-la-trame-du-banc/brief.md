@@ -1,0 +1,5 @@
+- Gros-boutiste : l'octet de poids fort arrive en premier ; on reconstruit un entier avec des décalages.
+- Un `uint8_t` est promu en `int` avant un calcul : pour décaler de 24 bits, convertis d'abord en `uint32_t`.
+- Les mêmes 16 bits lus en `uint16_t` ou en `int16_t` donnent deux valeurs différentes : 0xFFFB vaut 65531 ou −5.
+- Une soustraction de `size_t` qui devrait donner un nombre négatif donne un nombre énorme.
+- `octets + k` est l'adresse de l'octet d'indice k : une fonction peut recevoir le milieu d'un tampon.

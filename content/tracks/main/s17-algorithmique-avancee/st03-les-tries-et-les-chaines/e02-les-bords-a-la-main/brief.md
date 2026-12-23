@@ -1,0 +1,3 @@
+- Un bord est un préfixe propre qui est aussi suffixe ; `pi[i]` est la longueur du plus long bord de `s[:i + 1]`.
+- Le séparateur empêche tout bord de déborder du motif.
+- Un trie crée un nœud par préfixe distinct.

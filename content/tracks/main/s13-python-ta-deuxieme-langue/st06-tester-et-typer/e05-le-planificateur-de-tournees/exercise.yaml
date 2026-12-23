@@ -1,0 +1,12 @@
+slug: le-planificateur-de-tournees
+title: Le planificateur de tournées
+type: python
+context: Volta · planification
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [python.typage, python.classes, python.collections, python.tests]
+estimatedMinutes: 80
+difficulty: moyen
+why: Pourquoi planifier accepte-t-il un Iterable en entrée mais renvoie-t-il un Plan précis, et que se passerait-il si tu parcourais deux fois les robots reçus ?
+python:
+  entry: planificateur.py

@@ -1,0 +1,57 @@
+slug: remonter-et-descendre
+title: Remonter et descendre
+type: predict
+context: Vigie · rapports
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.tas]
+estimatedMinutes: 7
+hints:
+  - "Pour chaque ajout, écris le tableau, puis applique les échanges avec le parent un par un."
+  - "Pour le retrait : qui prend la place de la racine, et avec quel enfant l'échange-t-on ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $h = [];
+
+      function up(array &$h, int $i): void
+      {
+          while ($i > 0 && $h[intdiv($i - 1, 2)] > $h[$i]) {
+              $p = intdiv($i - 1, 2);
+              [$h[$p], $h[$i]] = [$h[$i], $h[$p]];
+              $i = $p;
+          }
+      }
+
+      function down(array &$h, int $i): void
+      {
+          $n = count($h);
+          while (true) {
+              $small = $i;
+              foreach ([2 * $i + 1, 2 * $i + 2] as $c) {
+                  if ($c < $n && $h[$c] < $h[$small]) {
+                      $small = $c;
+                  }
+              }
+              if ($small === $i) {
+                  return;
+              }
+              [$h[$small], $h[$i]] = [$h[$i], $h[$small]];
+              $i = $small;
+          }
+      }
+
+      foreach ([5, 3, 8, 1, 4] as $x) {
+          $h[] = $x;
+          up($h, count($h) - 1);
+          echo implode(' ', $h), "\n";
+      }
+
+      $min = $h[0];
+      $h[0] = array_pop($h);
+      down($h, 0);
+      echo "$min | ", implode(' ', $h), "\n";
+  answers:
+    - "5\n3 5\n3 5 8\n1 3 8 5\n1 3 8 5 4\n1 | 3 4 8 5"

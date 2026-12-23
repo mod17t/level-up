@@ -1,0 +1,60 @@
+slug: le-bilan-de-la-saison-3
+title: Le bilan de la saison 3
+type: quiz
+context: Arène · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.nombres, maths.fractions-pourcentages, maths.puissances, maths.logarithmes, maths.equations, maths.fonctions, maths.sommes, sql.null, php.syntaxe-moderne]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Les matchs sont numérotés à partir de 1 et tournent sur 7 terrains numérotés de 1 à 7. Sur quel terrain se joue le match 23 ?"
+      choices:
+        - { text: '2', correct: true }
+        - { text: '1' }
+        - { text: '3' }
+    - prompt: "Le fichier commence par `declare(strict_types=1);`. Que fait `intdiv(7.5, 2)` ?"
+      choices:
+        - { text: 'Il renvoie 3' }
+        - { text: 'Il renvoie 4' }
+        - { text: 'Il lève une TypeError', correct: true }
+    - prompt: Deux remises successives de 10 %. Quelle est la remise totale ?
+      choices:
+        - { text: '20 %' }
+        - { text: '19 %', correct: true }
+        - { text: '21 %' }
+    - prompt: "Une table compte 5 matchs, dont 2 avec un score NULL. Sur combien de matchs `AVG(score)` calcule-t-il la moyenne ?"
+      choices:
+        - { text: '5' }
+        - { text: '3', correct: true }
+        - { text: '2' }
+    - prompt: Environ combien vaut 2³⁰ ?
+      choices:
+        - { text: 'Un million' }
+        - { text: 'Un milliard', correct: true }
+        - { text: 'Trente mille' }
+    - prompt: On divise par 2 à chaque étape une liste triée d'un million d'éléments. Combien d'étapes, au plus, pour arriver à un seul élément ?
+      choices:
+        - { text: 'Environ 20', correct: true }
+        - { text: 'Environ 1 000' }
+        - { text: 'Environ 500 000' }
+    - prompt: Le plus petit entier n tel que 5n ≥ 42 ?
+      choices:
+        - { text: '8' }
+        - { text: '9', correct: true }
+        - { text: '8,4' }
+    - prompt: Pour un très grand n, laquelle de ces quantités est la plus grande ?
+      choices:
+        - { text: '1 000 × n' }
+        - { text: 'n × log₂ n' }
+        - { text: 'n²', correct: true }
+    - prompt: "Deux boucles imbriquées : `for ($i = 0; $i < 1000; $i++)` puis `for ($j = $i + 1; $j < 1000; $j++)`. Combien de tours fait la boucle intérieure en tout ?"
+      choices:
+        - { text: '1 000 000' }
+        - { text: '500 500' }
+        - { text: '499 500', correct: true }
+    - prompt: Un nombre entier s'écrit avec 7 chiffres. Entre quelles bornes se trouve-t-il ?
+      choices:
+        - { text: 'Entre 10⁶ et 10⁷ − 1', correct: true }
+        - { text: 'Entre 10⁷ et 10⁸ − 1' }
+        - { text: 'Entre 2⁶ et 2⁷ − 1' }

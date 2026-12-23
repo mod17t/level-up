@@ -1,0 +1,30 @@
+title: Les algorithmes probabilistes
+summary: >
+  Tirer au hasard pour être rapide quelle que soit l'entrée, ou pour répondre avec très peu de mémoire au prix
+  d'une erreur bornée ; tester ce code de façon reproductible ; puis assembler la saison dans le centre de tri.
+ticket:
+  id: VOL-1560
+  text: >
+    Chaque nuit, le centre de tri voit passer des millions de colis. L'équipe veut savoir très vite si un
+    colis a déjà été scanné sans garder tous les codes en mémoire, tirer un échantillon équitable des colis à
+    contrôler sans connaître leur nombre à l'avance, et ne plus jamais voir le tri des colis ralentir sur des
+    listes déjà triées.
+introduces: [algo.probabilistes]
+objectives:
+  - "Distinguer un algorithme Las Vegas (toujours juste, temps aléatoire) d'un Monte-Carlo (temps garanti, erreur bornée)."
+  - "Écrire un filtre de Bloom, estimer son taux de faux positifs et le vérifier par la mesure."
+  - "Tirer un échantillon uniforme d'un flux de longueur inconnue, et mélanger sans biais."
+  - "Tester du code aléatoire : générateur passé en paramètre, propriétés, tolérance statistique."
+recap:
+  - "Pivot tiré au hasard : O(n) ou O(n log n) en espérance pour toute entrée ; aucun adversaire ne peut préparer le pire cas."
+  - "Filtre de Bloom : aucun faux négatif, des faux positifs, environ (1 - e^(-kn/m))^k après n ajouts."
+  - "Réservoir : le i-ième élément (compté à partir de 1) entre avec la probabilité k / i, à la place d'un élément tiré au hasard."
+  - "Fisher-Yates : échanger t[i] avec t[j], j tiré dans [0, i], pour i décroissant. Tirer j dans tout le tableau biaise le mélange."
+  - "Tester : random.Random(graine) passé en paramètre, des propriétés, une tolérance de plusieurs écarts-types ; hashlib plutôt que hash() pour des positions stables."
+checks:
+  - question: "Pourquoi un tri rapide avec pivot tiré au hasard ne peut-il pas être piégé par une liste déjà triée ?"
+    answer: "Le pire cas dépend des tirages, pas de l'entrée : pour toute liste, le temps moyen sur les tirages est O(n log n), et un mauvais découpage à chaque niveau devient extrêmement improbable."
+  - question: "Un filtre de Bloom répond « peut-être présent ». Que peut-on en conclure ? Et s'il répond « absent » ?"
+    answer: "« Peut-être présent » : il faut vérifier ailleurs, c'est peut-être un faux positif. « Absent » est certain : un élément ajouté a tous ses bits à 1."
+  - question: "Comment tester qu'un mélange est uniforme sans que le test échoue un jour par malchance ?"
+    answer: "Graine fixée pour la reproductibilité, beaucoup de répétitions, et une tolérance de plusieurs écarts-types : assez large pour un mélange juste, assez serrée pour détecter un biais réel."

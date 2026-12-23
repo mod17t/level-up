@@ -1,0 +1,25 @@
+slug: le-tableur-a-plat
+title: Le tableur à plat
+type: quiz
+context: FlottO · reprise des données
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [sql.modelisation]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Quelle forme normale la colonne drivers (« Roux, Morel ») viole-t-elle ?"
+      choices:
+        - { text: "La 1re : une colonne contient une liste", correct: true }
+        - { text: "La 3e : la liste dépend d'une colonne qui n'est pas la clé" }
+        - { text: "Aucune : une liste de noms reste une seule valeur texte" }
+    - prompt: "Pourquoi agency_city n'est-elle pas dans vehicles ?"
+      choices:
+        - { text: "La ville dépend de l'agence : dans vehicles, elle dépendrait d'une colonne non clé (3e forme)", correct: true }
+        - { text: "Parce qu'un nom de ville est trop long pour tenir dans la table vehicles" }
+        - { text: "Parce que vehicles a déjà trop de colonnes pour en ajouter une" }
+    - prompt: "Pourquoi vehicle_drivers a-t-elle des colonnes since et until ?"
+      choices:
+        - { text: "L'association elle-même a une durée : elle porte ses propres faits", correct: true }
+        - { text: "Pour accélérer les jointures" }
+        - { text: "Parce qu'une table d'association doit avoir au moins quatre colonnes" }

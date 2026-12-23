@@ -1,0 +1,76 @@
+slug: les-deux-parcours
+title: Les deux parcours
+type: predict
+context: Volta · plan de circulation
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.arbre-couvrant, algo.composantes-fortement-connexes]
+estimatedMinutes: 14
+hints:
+  - "Pour Kruskal, dans quel ordre les liaisons sortent-elles du tri quand deux coûts sont égaux ?"
+  - "Pour l'ordre de fin, garde la pile écrite sur papier : un sommet n'est ajouté à ordre que quand son itérateur est épuisé."
+  - "D'où part le second parcours, et dans quel graphe ?"
+predict:
+  code:
+    language: python
+    source: |
+      liaisons = [(4, "A", "B"), (1, "B", "C"), (3, "A", "C"), (2, "C", "D"), (5, "B", "D"), (2, "D", "E")]
+      chef = {s: s for s in "ABCDE"}
+
+
+      def racine(x):
+          while chef[x] != x:
+              x = chef[x]
+          return x
+
+
+      total = 0
+      for poids, u, v in sorted(liaisons):
+          ru, rv = racine(u), racine(v)
+          if ru == rv:
+              print("refuse", u + v)
+          else:
+              chef[ru] = rv
+              total += poids
+              print("prend", u + v, poids)
+      print(total)
+
+      rues = {0: [1], 1: [2], 2: [0, 3], 3: [4], 4: [5], 5: [3], 6: [5]}
+      vu, ordre = set(), []
+      for depart in sorted(rues):
+          if depart in vu:
+              continue
+          vu.add(depart)
+          pile = [(depart, iter(rues[depart]))]
+          while pile:
+              sommet, suite = pile[-1]
+              for v in suite:
+                  if v not in vu:
+                      vu.add(v)
+                      pile.append((v, iter(rues[v])))
+                      break
+              else:
+                  pile.pop()
+                  ordre.append(sommet)
+      print(ordre)
+
+      inverse = {s: [] for s in rues}
+      for u in rues:
+          for v in rues[u]:
+              inverse[v].append(u)
+      vu = set()
+      for depart in reversed(ordre):
+          if depart in vu:
+              continue
+          composante, pile = [], [depart]
+          vu.add(depart)
+          while pile:
+              s = pile.pop()
+              composante.append(s)
+              for v in inverse[s]:
+                  if v not in vu:
+                      vu.add(v)
+                      pile.append(v)
+          print(sorted(composante))
+  answers:
+    - "prend BC 1\nprend CD 2\nprend DE 2\nprend AC 3\nrefuse AB\nrefuse BD\n8\n[5, 4, 3, 2, 1, 0, 6]\n[6]\n[0, 1, 2]\n[3, 4, 5]"

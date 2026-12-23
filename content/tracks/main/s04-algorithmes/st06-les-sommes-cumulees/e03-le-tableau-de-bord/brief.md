@@ -1,0 +1,3 @@
+- `prefix[0] = 0`, puis chaque case ajoute la valeur suivante : n + 1 cases, construites une fois.
+- Somme de la plage `[a, b]` : `prefix[b + 1] - prefix[a]`, en O(1).
+- Teste les bornes : première minute, dernière minute, plage d'une seule minute.

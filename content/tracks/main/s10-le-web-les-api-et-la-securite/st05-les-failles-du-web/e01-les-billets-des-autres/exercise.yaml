@@ -1,0 +1,25 @@
+slug: les-billets-des-autres
+title: Les billets des autres
+type: quiz
+context: Scène · espace client
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [securite.failles-web]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Pourquoi la vérification se fait-elle dans le code du serveur, et pas en masquant le lien dans la page ?"
+      choices:
+        - { text: "L'attaquant n'a pas besoin de la page : il tape l'URL ou appelle l'API directement", correct: true }
+        - { text: "Parce que masquer un lien est interdit par les règles d'accessibilité HTML, que l'application doit respecter" }
+        - { text: "Les deux se valent : sans lien visible, personne ne trouve l'adresse" }
+    - prompt: "Pourquoi répondre 404 plutôt que 403 pour la commande d'un autre client ?"
+      choices:
+        - { text: "403 confirmerait que la commande existe ; 404 ne dit rien", correct: true }
+        - { text: "Parce que 403 est réservé aux administrateurs" }
+        - { text: "Parce que 404 est plus rapide" }
+    - prompt: "Passer à des identifiants aléatoires (UUID) suffit-il à corriger la faille ?"
+      choices:
+        - { text: "Non : cela rend l'énumération difficile, mais un identifiant qui fuit donne toujours accès", correct: true }
+        - { text: "Oui : un UUID ne se devine pas, personne ne peut plus atteindre un autre billet en changeant un chiffre de l'URL" }
+        - { text: "Oui, si l'UUID est en version 4 : il est alors entièrement aléatoire" }

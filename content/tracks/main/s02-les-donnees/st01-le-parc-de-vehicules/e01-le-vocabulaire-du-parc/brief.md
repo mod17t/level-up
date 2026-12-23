@@ -1,0 +1,2 @@
+- La fiche « Le vocabulaire de la flotte » et le contexte métier de l'étape contiennent tout ce qu'il faut.
+- Attention aux mots proches : un statut, une date de révision, un kilométrage relevé ne sont pas la même chose.

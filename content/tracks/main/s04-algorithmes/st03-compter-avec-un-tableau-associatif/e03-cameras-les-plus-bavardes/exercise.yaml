@@ -1,0 +1,16 @@
+slug: cameras-les-plus-bavardes
+title: Les 3 caméras les plus bavardes
+type: php
+context: Vigie · événements
+scaffold: free
+aiPolicy: no-ai
+concepts: [php.arrays, algo.hashing, algo.sorting]
+timeoutMs: 4000
+estimatedMinutes: 20
+hints:
+  - "Combien de fois parcours-tu la liste des événements pour compter ?"
+  - "À nombre égal, quelle caméra doit passer devant ?"
+why: "Pourquoi trier les caméras distinctes plutôt que les événements eux-mêmes ?"
+php:
+  entry: src/TopCameras.php
+  bootstrap: bootstrap.php

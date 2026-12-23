@@ -1,0 +1,16 @@
+slug: la-jauge-de-la-salle
+title: La jauge de la salle
+type: php
+context: Scène · réservations
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.invariants]
+estimatedMinutes: 20
+hints:
+  - Quelles règles doivent être vraies à la sortie du constructeur, et à la sortie de chaque méthode ?
+  - "Si une demande est refusée, dans quel état doit rester le spectacle ?"
+  - Qu'est-ce qui empêche aujourd'hui un autre code d'écrire directement le nombre de places réservées ?
+why: Pourquoi vérifier la jauge dans `Show` plutôt que dans le contrôleur qui appelle `book()` ?
+php:
+  entry: src/Show.php
+  bootstrap: bootstrap.php

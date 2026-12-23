@@ -1,0 +1,46 @@
+slug: le-piege-du-left-join
+title: Le piège du LEFT JOIN
+type: quiz
+context: FlottO · amendes
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [sql.left-join, sql.group-by, sql.coalesce]
+estimatedMinutes: 6
+why: Pourquoi une condition sur la table de droite, placée dans WHERE, transforme-t-elle un LEFT JOIN en jointure interne ?
+quiz:
+  questions:
+    - prompt: "Le conducteur Garnier n'a **aucune** amende. Que vaut sa colonne `n` ?"
+      code:
+        language: sql
+        source: |
+          SELECT d.last_name, COUNT(*) AS n
+          FROM drivers d
+          LEFT JOIN fines f ON f.driver_id = d.id
+          GROUP BY d.id, d.last_name;
+      choices:
+        - { text: "1 : COUNT(*) compte la ligne complétée par des NULL", correct: true }
+        - { text: "0 : sans amende jointe, il n'y a aucune ligne à compter" }
+        - { text: "NULL : COUNT renvoie NULL quand le groupe n'a pas d'amende" }
+    - prompt: "Et avec `COUNT(f.id)` à la place de `COUNT(*)` ?"
+      choices:
+        - { text: "0 : COUNT(colonne) ignore les NULL", correct: true }
+        - { text: "1 : COUNT compte les lignes du groupe, quelle que soit la colonne" }
+        - { text: "NULL : la seule valeur de f.id du groupe est NULL" }
+    - prompt: "On veut aussi Garnier dans le résultat, mais ne compter que les amendes **non payées**. Où placer `f.paid_at IS NULL` ?"
+      code:
+        language: sql
+        source: |
+          SELECT d.last_name, COUNT(f.id) AS unpaid
+          FROM drivers d
+          LEFT JOIN fines f ON f.driver_id = d.id   -- (A) AND f.paid_at IS NULL
+          WHERE 1 = 1                                -- (B) AND f.paid_at IS NULL
+          GROUP BY d.id, d.last_name;
+      choices:
+        - { text: "En (A), dans le ON : la condition choisit les amendes à relier, sans écarter le conducteur", correct: true }
+        - { text: "En (B), dans le WHERE : c'est là que l'on filtre les lignes à compter, après la jointure" }
+        - { text: "Peu importe : ON et WHERE filtrent les mêmes lignes dans un LEFT JOIN" }
+    - prompt: "Pour un conducteur sans amende, que vaut `SUM(f.amount)`, et comment afficher 0 ?"
+      choices:
+        - { text: "NULL ; COALESCE(SUM(f.amount), 0) affiche 0", correct: true }
+        - { text: "0, rien à faire" }
+        - { text: "NULL ; IFNULL est interdit en MySQL 5.7" }

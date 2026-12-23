@@ -1,0 +1,15 @@
+slug: vehicules-et-conducteurs
+title: Chaque véhicule et son conducteur
+type: sql
+context: FlottO · parc
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.inner-join]
+estimatedMinutes: 8
+hints:
+  - Quelle colonne de vehicles pointe vers une ligne de drivers ?
+  - "Deux tables ont une colonne status : laquelle filtre le ticket ?"
+why: Pourquoi un conducteur qui a deux véhicules apparaît-il deux fois, et est-ce un problème ici ?
+sql:
+  engine: '5.7'
+  ordered: true

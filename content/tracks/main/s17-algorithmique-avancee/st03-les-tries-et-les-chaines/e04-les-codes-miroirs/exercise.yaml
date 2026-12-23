@@ -1,0 +1,16 @@
+slug: les-codes-miroirs
+title: Les codes miroirs
+type: python
+context: Volta · étiquettes de tri
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.chaines]
+estimatedMinutes: 50
+timeoutMs: 9000
+why: Pour completer_en_miroir, quelle chaîne passes-tu à la fonction préfixe (ou à quoi compares-tu quoi), et pourquoi la valeur obtenue est-elle la longueur du plus long suffixe palindrome ?
+hints:
+  - "Un bord du plus long bord d'une chaîne est-il un bord de la chaîne ? Et réciproquement ?"
+  - "Si une chaîne a une période p, que vaut son préfixe de longueur n - p par rapport à son suffixe de même longueur ?"
+  - "Un suffixe de code est un palindrome s'il se lit pareil à l'envers. Où retrouves-tu ce suffixe lu à l'envers, dans le code retourné ?"
+python:
+  entry: codes.py

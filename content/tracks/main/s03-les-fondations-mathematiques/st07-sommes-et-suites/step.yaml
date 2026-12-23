@@ -1,0 +1,28 @@
+title: Sommes et suites
+summary: >
+  Les suites arithmétiques et géométriques, la notation Σ, les deux sommes à connaître par cœur, et compter les
+  tours d'une boucle sans l'exécuter.
+ticket:
+  id: ARE-46
+  text: >
+    Afficher instantanément le nombre de matchs d'un championnat ou d'un tableau à élimination, pour n'importe
+    quel nombre d'équipes, et le total des primes d'une série de victoires.
+introduces: [maths.sommes]
+objectives:
+  - "Reconnaître une suite arithmétique ou géométrique et calculer n'importe lequel de ses termes."
+  - "Lire une somme écrite avec Σ comme une boucle."
+  - "Calculer 1 + 2 + … + n et 1 + 2 + 4 + … + 2ᵏ⁻¹ sans boucle, et savoir le justifier."
+  - "Compter les tours de deux boucles imbriquées."
+recap:
+  - "Arithmétique : on ajoute r, terme n = u₁ + (n − 1) r. Géométrique : on multiplie par q, terme n = u₁ × qⁿ⁻¹."
+  - "Σ se lit comme une boucle `for` qui additionne."
+  - "1 + 2 + … + n = n(n + 1)/2 ; il y a n(n − 1)/2 paires parmi n objets."
+  - "1 + 2 + 4 + … + 2ᵏ⁻¹ = 2ᵏ − 1."
+  - "Deux boucles imbriquées dont l'intérieure dépend de l'extérieure font environ n²/2 tours."
+checks:
+  - question: "Que vaut 1 + 2 + … + 50 ?"
+    answer: "1 275 : 50 × 51 / 2."
+  - question: "Combien de matchs dans un championnat de 10 équipes, chacune rencontrant une fois chaque autre ?"
+    answer: "45 : 10 × 9 / 2, car chaque match est compté une fois par équipe."
+  - question: "Que vaut 1 + 2 + 4 + … + 512 ?"
+    answer: "1 023 : 512 = 2⁹, donc la somme vaut 2¹⁰ − 1."

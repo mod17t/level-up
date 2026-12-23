@@ -1,0 +1,15 @@
+slug: extraire-les-couts
+title: Extraire les coûts
+type: php
+context: FlottO · TCO
+scaffold: free
+aiPolicy: no-ai
+concepts: [legacy.refactoring]
+estimatedMinutes: 15
+hints:
+  - "Chaque commentaire de build() annonce un bloc : quelle méthode pourrait le remplacer ?"
+  - Une fois les trois méthodes écrites, que doit-il rester dans build() ?
+why: Pourquoi extraire ces méthodes rend-il le futur ticket du TCO plus sûr à corriger ?
+php:
+  entry: src/TcoReport.php
+  bootstrap: bootstrap.php

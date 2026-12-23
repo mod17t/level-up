@@ -1,0 +1,13 @@
+slug: le-controleur-des-billets
+title: Le contrôleur des billets
+type: php
+context: Scène · billets
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [securite.modelisation-menaces, securite.failles-web, conception.api-rest, conception.http, debogage.correctif-et-test]
+estimatedMinutes: 60
+difficulty: moyen
+why: Pour chaque ligne du modèle de menaces, quelle partie de ton code la referme, et quel test le prouve ?
+php:
+  entry: src/TicketController.php
+  bootstrap: bootstrap.php

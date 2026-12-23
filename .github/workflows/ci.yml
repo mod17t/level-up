@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Moindre privilège : le jeton GitHub ne sert qu'à lire le dépôt.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    # Contenu (≈ 15 min, il grandit à chaque saison) puis tests de l'application (≈ 10 min) :
+    # 30 min ne laissaient plus de marge face aux écarts de vitesse des machines.
+    timeout-minutes: 50
+    services:
+      mysql57:
+        image: mysql:5.7.44
+        env: { MYSQL_ALLOW_EMPTY_PASSWORD: 'yes' }
+        ports: ['3357:3306']
+        options: --health-cmd="mysqladmin ping -h127.0.0.1" --health-interval=5s --health-retries=20
+      mysql84:
+        image: mysql:8.4
+        env: { MYSQL_ALLOW_EMPTY_PASSWORD: 'yes' }
+        ports: ['3384:3306']
+        options: --health-cmd="mysqladmin ping -h127.0.0.1" --health-interval=5s --health-retries=20
+    env:
+      MYSQL57_ADDR: 127.0.0.1:3357
+      MYSQL84_ADDR: 127.0.0.1:3384
+    steps:
+      # Actions épinglées par commit (un tag peut être déplacé) ; Dependabot propose les mises à jour.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --config.strict-dep-builds=true
+      - name: Client MySQL
+        run: command -v mysql || (sudo apt-get update && sudo apt-get install -y mysql-client)
+      - name: JDK 21 (préinstallé sur le runner) pour le correcteur Java
+        run: echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+      - name: gcc (préinstallé sur le runner) pour le correcteur C
+        run: gcc --version | head -1
+      - name: Mise en forme (Prettier)
+        run: pnpm format:check
+      - name: Contenu (solutions de référence exécutées sur MySQL 5.7 / 8.4 et PHP 8.3)
+        run: pnpm content:check
+      - name: Les résultats attendus commités sont à jour
+        run: git diff --exit-code -- content/
+      # Un paquet à la fois : les tests de délai des correcteurs ne doivent pas partager la machine avec les JVM.
+      - name: Tests des paquets
+        run: pnpm -r --workspace-concurrency=1 --filter "./packages/*" test
+      - name: Types (TypeScript et Svelte)
+        run: pnpm -r check
+      - name: Règles d'architecture
+        run: pnpm deps:check
+      - name: Tests de l'application
+        run: pnpm --filter @level-up/web test
+      - name: Construction pour Vercel
+        run: pnpm --filter @level-up/web build
+      - name: Aucune solution ni test caché dans les fichiers servis au navigateur
+        run: pnpm --filter @level-up/web check:leaks
+      - name: La fonction construite se charge dans les conditions de Vercel
+        run: pnpm --filter @level-up/web check:function
+
+  e2e:
+    # Parcours de bout en bout dans Chromium : application construite, base PGlite neuve, aucun service externe.
+    # Job séparé, sans les MySQL locaux : le moteur SQL y est volontairement « pas encore préparé ».
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --config.strict-dep-builds=true
+      - name: Navigateur Chromium
+        working-directory: apps/web
+        run: npx playwright install --with-deps chromium
+      - name: Tests de bout en bout
+        working-directory: apps/web
+        run: pnpm test:e2e --trace off

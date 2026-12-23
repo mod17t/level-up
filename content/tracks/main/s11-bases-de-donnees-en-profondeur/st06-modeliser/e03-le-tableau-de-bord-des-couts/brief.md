@@ -1,0 +1,4 @@
+- Joindre deux tables de faits sur la même clé multiplie les lignes : on agrège chacune d'abord, dans une CTE.
+- `SUM(x) OVER (PARTITION BY …)` sans ORDER BY donne le total du groupe sur chaque ligne.
+- RANK : ex æquo au même rang, puis un saut.
+- COALESCE remplace un NULL par une valeur.

@@ -1,0 +1,25 @@
+slug: la-sauvegarde-de-la-nuit
+title: La sauvegarde de la nuit
+type: parsons
+context: FlottO · sauvegardes
+scaffold: completion
+aiPolicy: no-ai
+concepts: [devops.terminal]
+estimatedMinutes: 6
+hints:
+  - "Que doit-il se passer si mysqldump échoue au milieu du tube ?"
+  - "Faut-il supprimer les anciennes sauvegardes avant ou après avoir vérifié la nouvelle ?"
+parsons:
+  language: shell
+  lines:
+    - "#!/usr/bin/env bash"
+    - set -euo pipefail
+    - backup_file="/backups/flotto-$(date +%F).sql.gz"
+    - mysqldump --single-transaction flotto | gzip > "$backup_file"
+    - zcat "$backup_file" | tail -n 1 | grep -q 'Dump completed'
+    - find /backups -name 'flotto-*.sql.gz' -mtime +14 -delete
+    - 'echo "sauvegarde écrite : $backup_file" >&2'
+  distractors:
+    - set -e
+    - mysqldump --single-transaction flotto | gzip > $backup_file
+    - rm -f /backups/*.sql.gz

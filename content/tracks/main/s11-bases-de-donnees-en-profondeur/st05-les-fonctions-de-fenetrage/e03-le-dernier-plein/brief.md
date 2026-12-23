@@ -1,0 +1,2 @@
+- LAG lit la ligne précédente ; ROW_NUMBER numérote : le premier par groupe, c'est le numéro 1.
+- On ne filtre pas sur une fenêtre dans le WHERE : on passe par une sous-requête ou une CTE.

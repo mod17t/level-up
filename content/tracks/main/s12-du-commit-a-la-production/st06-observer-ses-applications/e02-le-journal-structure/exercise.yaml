@@ -1,0 +1,16 @@
+slug: le-journal-structure
+title: Le journal structuré
+type: php
+context: FlottO · journaux
+scaffold: completion
+aiPolicy: no-ai
+concepts: [devops.observabilite]
+estimatedMinutes: 35
+hints:
+  - "Un champ sensible peut-il se cacher dans un tableau imbriqué ? À quelle profondeur ?"
+  - "« Password » et « password » sont-ils le même champ pour le masquage ?"
+  - "Comment ramener une date en UTC sans changer l'instant qu'elle désigne ?"
+why: Pourquoi masquer par nom de champ plutôt que chercher les secrets dans les valeurs ?
+php:
+  entry: src/JsonLogger.php
+  bootstrap: bootstrap.php

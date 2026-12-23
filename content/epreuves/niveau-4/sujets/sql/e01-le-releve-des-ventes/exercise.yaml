@@ -1,0 +1,12 @@
+slug: le-releve-des-ventes
+title: 'Le relevé des ventes'
+type: php
+context: Scène · relevé des ventes
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [sql.n-plus-un, php.arrays]
+estimatedMinutes: 40
+timeoutMs: 8000
+php:
+  entry: src/SalesReport.php
+  bootstrap: bootstrap.php

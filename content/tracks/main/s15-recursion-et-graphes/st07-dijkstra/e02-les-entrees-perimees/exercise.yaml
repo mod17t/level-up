@@ -1,0 +1,39 @@
+slug: les-entrees-perimees
+title: Les entrées périmées
+type: predict
+context: Volta · itinéraires
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.dijkstra]
+estimatedMinutes: 10
+hints:
+  - "Écris le contenu du tas après chaque sortie, trié : c'est toujours la plus petite paire qui sort."
+  - "À distance égale, comment heapq départage-t-il deux paires ?"
+predict:
+  code:
+    language: python
+    source: |
+      import heapq
+
+      reseau = {
+          "A": [("B", 4), ("C", 1)],
+          "B": [("D", 1)],
+          "C": [("B", 2), ("D", 5)],
+          "D": [],
+      }
+
+      dist = {"A": 0}
+      tas = [(0, "A")]
+      while tas:
+          d, s = heapq.heappop(tas)
+          if d > dist[s]:
+              print("périmé", s, d)
+              continue
+          print("sort", s, d)
+          for v, longueur in reseau[s]:
+              if d + longueur < dist.get(v, float("inf")):
+                  dist[v] = d + longueur
+                  heapq.heappush(tas, (d + longueur, v))
+      print(dist)
+  answers:
+    - "sort A 0\nsort C 1\nsort B 3\npérimé B 4\nsort D 4\npérimé D 6\n{'A': 0, 'B': 3, 'C': 1, 'D': 4}"

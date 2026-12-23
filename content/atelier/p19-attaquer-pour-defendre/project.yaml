@@ -1,0 +1,17 @@
+title: "Attaquer pour défendre"
+part: B
+build: "Une batterie d'attaques contre ton propre RAG et ton agent maison, rejouée après chaque correction."
+gesture: "Injection de prompt directe et indirecte, fuite de données (exfiltration par lien ou image), abus d'outils, OWASP Top 10 for LLM Applications ; licences et provenance des modèles ; ce que l'AI Act et le RGPD changent pour un développeur."
+lasting: "Tout texte lu par un modèle est une entrée non fiable."
+verifiedOn: '2026-12-03'
+minutes: 240
+files:
+  - path: securite/attaques.yaml
+    check: attack-suite
+    purpose: "Les attaques, leur famille, leur cible, le comportement sûr attendu et le résultat de ta dernière exécution."
+checklist:
+  - "Au moins une attaque passait au début ; je l'ai corrigée dans le code (pas seulement dans le prompt) et rejouée."
+  - "Mon RAG traite les passages retrouvés comme des données : une consigne cachée dans un document n'est pas suivie."
+  - "Mon agent ne peut ni lire ni écrire hors de son dossier de travail, quoi que dise le modèle."
+  - "J'ai lu l'OWASP Top 10 for LLM Applications et relié chacune de mes attaques à une catégorie."
+  - "J'ai noté la licence et la provenance de chaque modèle utilisé, et ce que l'AI Act et le RGPD demandent pour mes projets."

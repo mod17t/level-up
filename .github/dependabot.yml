@@ -1,0 +1,37 @@
+# Mises à jour automatiques proposées en pull request (la CI les vérifie avant fusion).
+# Regroupées pour limiter le bruit ; délai de carence pour ne pas adopter une version publiée la veille
+# (un paquet compromis est en général retiré du registre en quelques jours).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Paris
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    groups:
+      dependances:
+        update-types: [minor, patch]
+    # @php-wasm/* est corrigé localement (patches/) et figé : à mettre à jour à la main, correctif compris.
+    ignore:
+      - dependency-name: '@php-wasm/*'
+    commit-message:
+      prefix: 'Dépendances'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: '06:00'
+      timezone: Europe/Paris
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: 'Actions'

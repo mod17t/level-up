@@ -1,0 +1,25 @@
+slug: la-fenetre-qui-garde-les-lignes
+title: La fenêtre qui garde les lignes
+type: quiz
+context: FlottO · relevés
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [sql.fenetrage]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Combien de lignes renvoie la seconde requête ?"
+      choices:
+        - { text: "Cinq, une par relevé", correct: true }
+        - { text: "Deux, une par véhicule" }
+        - { text: "Une seule" }
+    - prompt: "Pourquoi driven vaut-il NULL sur la ligne du 1er mars du véhicule 9 ?"
+      choices:
+        - { text: "C'est la première ligne de sa partition : il n'y a pas de relevé précédent pour ce véhicule", correct: true }
+        - { text: "Parce que le relevé précédent est celui du véhicule 4, qui n'a pas de km" }
+        - { text: "Parce que km vaut NULL sur cette ligne du véhicule 9" }
+    - prompt: "Que changerait la suppression de PARTITION BY vehicle_id ?"
+      choices:
+        - { text: "Le relevé du véhicule 9 serait comparé au dernier relevé du véhicule 4 : une différence absurde", correct: true }
+        - { text: "Rien : l'ORDER BY de la fenêtre suffit à séparer les véhicules, puisque chacun a ses propres dates de relevé" }
+        - { text: "La requête serait refusée : LAG exige une partition" }

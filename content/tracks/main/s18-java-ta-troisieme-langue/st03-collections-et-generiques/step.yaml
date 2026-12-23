@@ -1,0 +1,26 @@
+title: Collections et génériques
+summary: >
+  Ranger, compter, regrouper et trier avec les collections de Java, écrire une classe générique, et respecter
+  le contrat d'equals et de hashCode qui fait marcher les HashMap et les HashSet.
+ticket:
+  id: SIL-1630
+  text: >
+    Le tableau de bord du banc doit afficher, pour chaque lot, le nombre de puces par catégorie, les puces les
+    plus rapides et l'historique des dernières mesures. Et la carte des défauts d'une plaquette perd des
+    défauts : une coordonnée ajoutée à un ensemble n'y est plus retrouvée.
+introduces: [java.collections]
+objectives:
+  - "Choisir entre List, Set et Map et leur implémentation selon l'ordre et l'accès voulus."
+  - "Compter, regrouper et trier avec merge, computeIfAbsent et Comparator, sans modifier les données reçues."
+  - "Écrire une classe et une méthode génériques."
+  - "Redéfinir equals et hashCode ensemble pour qu'un objet serve de clé."
+recap:
+  - "On déclare l'interface (List, Map) et on choisit l'implémentation à droite : ArrayList, HashMap, TreeMap, EnumMap."
+  - "List.of et List.copyOf sont non modifiables ; trier une liste reçue la modifie : on trie une copie."
+  - "Comparator.comparing(…).reversed().thenComparing(…) trie par clés successives."
+  - "Deux objets égaux doivent avoir le même hashCode, sinon un HashSet ou une HashMap ne les retrouve pas."
+checks:
+  - question: "Sur une List<Integer> qui contient 3000, 1 et 2600, que retire remove(1) ?"
+    answer: "L'élément d'indice 1, c'est-à-dire la valeur 1 ici par hasard ; pour retirer la valeur, on écrit remove(Integer.valueOf(1))."
+  - question: "Une classe redéfinit equals mais pas hashCode. Pourquoi set.contains(new Coordonnee(1, 2)) peut-il répondre false alors qu'une coordonnée égale est dans le set ?"
+    answer: "Le HashSet cherche d'abord dans la case donnée par hashCode ; deux objets égaux mais de hashCode différents sont rangés dans des cases différentes, et equals n'est jamais appelé."

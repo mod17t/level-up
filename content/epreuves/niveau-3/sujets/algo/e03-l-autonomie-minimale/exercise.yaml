@@ -1,0 +1,13 @@
+slug: l-autonomie-minimale
+title: 'L’autonomie minimale'
+type: php
+context: FlottO · véhicules électriques
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.binary-search, algo.complexite]
+difficulty: moyen
+estimatedMinutes: 40
+timeoutMs: 8000
+php:
+  entry: src/Autonomy.php
+  bootstrap: bootstrap.php

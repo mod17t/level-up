@@ -1,0 +1,3 @@
+- Les règles qui dépendent du cas vivent dans l'enum ; `match ($this)` choisit selon le cas courant.
+- Un `match` peut regrouper plusieurs cas dans une branche, séparés par des virgules.
+- Les cas d'un enum se comparent avec `===`.

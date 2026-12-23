@@ -1,0 +1,37 @@
+slug: l-ordre-du-finally
+title: L'ordre du finally
+type: predict
+context: Scène · réservations
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.exceptions]
+estimatedMinutes: 5
+hints:
+  - Note, pour chaque appel, quelles lignes du `try` s'exécutent avant l'exception éventuelle.
+  - "Un `return` dans un `try` ou un `catch` empêche-t-il le `finally` de s'exécuter ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      function reserve(int $seats): string
+      {
+          try {
+              echo "début ";
+              if ($seats > 4) {
+                  throw new DomainException('limite');
+              }
+              echo "ok ";
+              return 'réservé';
+          } catch (DomainException $e) {
+              echo "refus:" . $e->getMessage() . " ";
+              return 'refusé';
+          } finally {
+              echo "fin\n";
+          }
+      }
+
+      echo reserve(2), "\n";
+      echo reserve(6), "\n";
+  answers:
+    - "début ok fin\nréservé\ndébut refus:limite fin\nrefusé"

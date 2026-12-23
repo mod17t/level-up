@@ -1,0 +1,15 @@
+slug: la-borne-la-plus-proche
+title: La borne la plus proche
+type: python
+context: Volta · zones piétonnes
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.bfs]
+estimatedMinutes: 45
+why: Pourquoi un seul parcours lancé depuis toutes les bornes donne-t-il, pour chaque case, la distance à la borne la plus proche ?
+hints:
+  - "Quel calcul les trois fonctions ont-elles en commun ?"
+  - "Un parcours par case ou par borne serait trop lent sur un grand plan : que mettre dans la file avant de commencer ?"
+  - "Quelle autre fonction calcule déjà de quoi trouver la case la plus isolée ?"
+python:
+  entry: bornes.py

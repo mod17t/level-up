@@ -1,0 +1,1 @@
+- Chaque accès à une ressource vérifie que cet utilisateur y a droit ; 404 plutôt que 403 pour ne rien confirmer.

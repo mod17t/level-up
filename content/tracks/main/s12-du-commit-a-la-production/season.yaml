@@ -1,0 +1,22 @@
+number: 12
+title: Du commit à la production
+app: FlottO
+ticket: Le tableau de bord de l'API
+level: 3
+summary: >
+  Le code de FlottO est juste ; reste à le livrer et à savoir ce qu'il fait une fois en production. Tu prends en
+  main le terminal, tu ouvres les conteneurs pour comprendre leur cache, tu composes des services qui démarrent
+  dans le bon ordre, tu fais d'un pipeline d'intégration continue un outil rapide et fiable, tu déploies sans
+  coupure avec un retour arrière immédiat, et tu fais parler l'application par ses journaux, ses métriques et ses
+  alertes.
+claudeMoment: >
+  Donne à Claude ton Dockerfile et ton fichier compose du travail (sans secret), et demande-lui pourquoi la
+  construction est lente et ce qu'il changerait. Vérifie chaque proposition avec la règle du cache : l'ordre des
+  instructions qu'il propose réutilise-t-il vraiment les couches ? Ne garde que ce que tu sais justifier.
+objectives:
+  - "Écrire des tubes et des scripts shell fiables, et des commandes PHP qui respectent les flux et les codes de sortie."
+  - "Ordonner un Dockerfile pour profiter du cache, et composer des services avec des sondes de santé."
+  - "Lire et accélérer un pipeline d'intégration continue, et traiter les tests clignotants."
+  - "Déployer avec un retour arrière immédiat, une configuration par l'environnement et des migrations en deux temps."
+  - "Produire des journaux structurés, calculer des percentiles et définir des alertes utiles."
+prerequisites: "Les saisons 1 (Git, Docker Compose), 6 (injection de dépendances), 9 (débogage) et 11 (transactions)."

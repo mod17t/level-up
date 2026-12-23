@@ -1,0 +1,3 @@
+- En récurrence forte, si l'hérédité recule de k, k bases consécutives suffisent à couvrir tous les entiers suivants.
+- Une preuve constructive se traduit en algorithme ; sa profondeur de récursion peut dépasser la limite de Python.
+- Le reste de la division euclidienne classe les entiers en quelques familles.

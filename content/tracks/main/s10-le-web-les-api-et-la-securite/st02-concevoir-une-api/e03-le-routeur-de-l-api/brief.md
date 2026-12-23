@@ -1,0 +1,3 @@
+- 201 et Location à la création ; 404 pour un chemin inconnu, 405 et Allow pour une méthode inconnue.
+- Une erreur a toujours le même format : application/problem+json, avec type, title, status.
+- Une erreur 500 ne dit rien de l'intérieur : la trace va dans le journal, pas dans la réponse.

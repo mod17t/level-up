@@ -1,0 +1,24 @@
+title: La file
+summary: >
+  Premier entré, premier sorti, sans jamais renuméroter : la file à indice de tête, le tampon circulaire qui garde
+  les n derniers éléments, et la fenêtre glissante.
+ticket:
+  id: VIG-710
+  text: >
+    Chaque caméra doit garder ses 1 000 derniers événements pour l'écran de diagnostic, et Vigie doit alerter quand
+    une caméra dépasse un nombre d'événements sur une minute glissante, le tout sur un flux continu.
+introduces: [algo.file]
+objectives:
+  - "Écrire une file en O(1) par opération, sans `array_shift`."
+  - "Écrire un tampon circulaire qui garde les n derniers éléments dans une mémoire fixe."
+  - "Compter des événements sur une fenêtre de temps glissante en O(1) amorti."
+recap:
+  - "Une file ajoute en queue et retire en tête ; `array_shift` est en O(n), un indice de tête en O(1)."
+  - "Un tampon circulaire écrit à l'indice `(i + 1) % n` et écrase le plus ancien quand il est plein."
+  - "Une fenêtre glissante est une file : on ajoute le nouveau, on retire en tête ce qui est sorti de la fenêtre."
+  - "Chaque élément entre une fois et sort une fois : le coût total est O(n), même si un appel en retire beaucoup."
+checks:
+  - question: "Un tampon circulaire de capacité 3 reçoit a, b, c, d. Que contient-il, du plus ancien au plus récent ?"
+    answer: "b, c, d : l'écriture de d a écrasé a, le plus ancien."
+  - question: "Un appel à `record` peut retirer 10 000 horodatages de la file. Pourquoi dit-on quand même O(1) amorti ?"
+    answer: "Chaque horodatage n'est retiré qu'une fois dans toute la vie de la file. Sur n appels, il y a au plus n retraits au total : en moyenne O(1) par appel."

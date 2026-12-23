@@ -1,0 +1,26 @@
+title: Une classe qui protège ses règles
+summary: >
+  Passer de tableaux qui circulent partout, vérifiés ici et oubliés là, à des objets qui refusent d'exister dans un
+  état invalide.
+ticket:
+  id: SCN-101
+  text: >
+    Des billets à prix négatif sont apparus dans les ventes d'hier : un import a écrit `-1500` au lieu de `1500`.
+    Ne pas seulement corriger les données : rendre ce cas impossible.
+introduces: [conception.invariants]
+objectives:
+  - "Repérer les règles qu'un objet doit garantir à tout moment (ses invariants)."
+  - "Vérifier ces règles à la construction et dans chaque méthode qui modifie l'état."
+  - "Distinguer un objet-valeur immuable d'une entité dont l'état évolue."
+recap:
+  - "Un invariant est une règle toujours vraie pour l'objet : il la vérifie lui-même, à la construction et à chaque modification."
+  - "Propriétés privées ou `readonly` : sinon les vérifications se contournent."
+  - "Un objet-valeur est immuable : une « modification » renvoie un nouvel objet."
+  - "Les montants se manipulent en entiers de centimes, jamais en nombres à virgule."
+checks:
+  - question: "Dans le legacy de la saison 5, le véhicule était un tableau `$vehicle['insurance_monthly']`. Qu'est-ce qui empêchait d'y mettre `-45` ?"
+    answer: "Rien : un tableau n'a pas de règles. Chaque fonction qui le recevait devait revérifier, et il suffisait d'en oublier une. Un objet qui vérifie à sa construction rend la valeur interdite impossible à créer."
+  - question: "Pourquoi stocker 12,50 € sous la forme `1250` plutôt que `12.5` ?"
+    answer: "Les nombres à virgule ne représentent pas exactement la plupart des décimales (`0.1 + 0.2` ne vaut pas `0.3`). Les centimes entiers sont exacts ; on ne passe en euros qu'à l'affichage."
+  - question: "Une méthode doit-elle modifier l'état puis vérifier, ou vérifier puis modifier ?"
+    answer: "Vérifier d'abord. Si l'exception part après la modification, l'objet reste dans un état invalide."

@@ -1,0 +1,16 @@
+slug: le-releve-concurrent
+title: Le relevé concurrent
+type: php
+context: FlottO · relevés
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.isolation]
+estimatedMinutes: 40
+hints:
+  - "Combien d'instructions SQL ton enregistrement doit-il exécuter pour qu'aucune autre écriture ne puisse se glisser entre la vérification et l'écriture ?"
+  - "PDOStatement::rowCount() dit combien de lignes un UPDATE a touchées. Zéro peut avoir deux causes : lesquelles ?"
+  - "Quand tu réessaies, de quelle version de la ligne pars-tu ?"
+why: Pourquoi limiter le nombre d'essais au lieu de réessayer jusqu'à réussir ?
+php:
+  entry: src/VehicleStore.php
+  bootstrap: bootstrap.php

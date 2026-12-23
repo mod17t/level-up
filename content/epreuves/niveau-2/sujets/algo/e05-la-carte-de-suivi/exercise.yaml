@@ -1,0 +1,13 @@
+slug: la-carte-de-suivi
+title: 'La carte de suivi'
+type: php
+context: FlottO · carte des véhicules
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.puissances, maths.logarithmes]
+difficulty: facile
+estimatedMinutes: 15
+timeoutMs: 8000
+php:
+  entry: src/Carte.php
+  bootstrap: bootstrap.php

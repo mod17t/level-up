@@ -1,0 +1,24 @@
+title: Isoler par dichotomie
+summary: >
+  Couper l'espace de recherche en deux à chaque essai : retrouver le commit qui a introduit une régression avec
+  git bisect, et réduire une entrée qui fait planter au strict nécessaire.
+ticket:
+  id: ARE-820
+  text: >
+    Le calcul des bonus était juste en version 2.3, il est faux en 2.4. Entre les deux : 300 commits. Personne ne
+    sait lequel a cassé le calcul, et l'import qui plante contient 5 000 lignes.
+introduces: [debogage.dichotomie]
+objectives:
+  - "Expliquer pourquoi la dichotomie trouve un commit parmi 1 000 en une dizaine d'essais."
+  - "Mener une session git bisect, à la main ou automatisée par un test."
+  - "Réduire une entrée qui fait échouer le programme à une entrée minimale."
+recap:
+  - "La dichotomie divise l'espace par deux à chaque essai : log2(n) essais."
+  - "Elle suppose un critère monotone : bon avant un certain point, mauvais après."
+  - "git bisect run automatise la recherche avec un script qui renvoie 0 (bon) ou autre chose (mauvais)."
+  - "Une entrée minimale qui échoue encore rend le bug lisible."
+checks:
+  - question: "Combien d'essais au plus pour trouver le commit fautif parmi 1 000 ?"
+    answer: "Dix : 2 puissance 10 vaut 1 024, chaque essai divise l'intervalle par deux."
+  - question: "Pourquoi git bisect a-t-il besoin d'un commit bon et d'un commit mauvais ?"
+    answer: "Ils bornent l'intervalle : le commit fautif est quelque part entre les deux, et chaque essai coupe cet intervalle en deux."

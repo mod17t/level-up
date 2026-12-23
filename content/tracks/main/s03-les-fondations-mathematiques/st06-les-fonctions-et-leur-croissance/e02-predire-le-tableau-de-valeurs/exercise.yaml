@@ -1,0 +1,25 @@
+slug: predire-le-tableau-de-valeurs
+title: Prédire le tableau de valeurs
+type: predict
+context: Arène · tarifs
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.fonctions, maths.puissances]
+estimatedMinutes: 6
+hints:
+  - "Calcule une ligne à la fois : n, puis f(n), g(n), h(n)."
+  - "À partir de quelle ligne h dépasse-t-elle g ? Vérifie-le dans tes résultats."
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      function f(int $n): int { return 3 * $n + 1; }
+      function g(int $n): int { return $n * $n; }
+      function h(int $n): int { return 2 ** $n; }
+
+      foreach ([1, 2, 4, 8] as $n) {
+          echo $n, ' ', f($n), ' ', g($n), ' ', h($n), PHP_EOL;
+      }
+  answers:
+    - "1 4 1 2\n2 7 4 4\n4 13 16 16\n8 25 64 256"

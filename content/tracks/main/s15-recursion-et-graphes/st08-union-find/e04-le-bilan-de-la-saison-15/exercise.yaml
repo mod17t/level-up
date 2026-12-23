@@ -1,0 +1,50 @@
+slug: le-bilan-de-la-saison-15
+title: Le bilan de la saison 15
+type: quiz
+context: Volta · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.recursion, algo.backtracking, algo.bfs, algo.dfs, algo.tri-topologique, algo.dijkstra, algo.union-find]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Une fonction récursive marche sur les zones de test et plante sur la ville réelle avec RecursionError. Que faire ?"
+      choices:
+        - { text: "Remplacer la pile d'appels par une pile explicite (une liste, append et pop)", correct: true }
+        - { text: "Ajouter un cas de base, qui manque forcément si la récursion est trop profonde" }
+        - { text: "Mémoriser les résultats dans un dict, pour que les appels s'arrêtent plus tôt" }
+    - prompt: "Un backtracking renvoie la bonne quantité de solutions, mais toutes vides. Où est l'erreur ?"
+      choices:
+        - { text: "La liste partagée est enregistrée elle-même au lieu d'une copie", correct: true }
+        - { text: "L'appel récursif reçoit i au lieu de j + 1 et repart du même colis" }
+        - { text: "Il manque l'élagage, qui garde les solutions vides dans le résultat" }
+    - prompt: "Le nombre minimal de carrefours entre le dépôt et chaque point de livraison ?"
+      choices:
+        - { text: "Un parcours en largeur depuis le dépôt", correct: true }
+        - { text: "Un parcours en profondeur depuis le dépôt" }
+        - { text: "Dijkstra depuis chaque point de livraison" }
+    - prompt: "Dans un réseau à sens unique, comment savoir qu'un parcours en profondeur a trouvé une boucle ?"
+      choices:
+        - { text: "Un arc mène à un carrefour encore en cours, c'est-à-dire sur le chemin actuel", correct: true }
+        - { text: "Un arc mène à un carrefour déjà vu, quel que soit son état : on y revient, donc on a tourné en rond" }
+        - { text: "La pile se vide avant d'avoir visité tous les carrefours" }
+    - prompt: "L'algorithme de Kahn s'arrête avec des modules non déployés. Qu'est-ce que cela prouve ?"
+      choices:
+        - { text: "Un cycle de dépendances, que ces modules forment ou dont ils dépendent", correct: true }
+        - { text: "Que ces modules n'ont aucune dépendance et ont été oubliés" }
+        - { text: "Que l'ordre alphabétique de ces modules est impossible à respecter" }
+    - prompt: "Un Dijkstra sans le test des entrées périmées donne les bonnes distances. Qu'a-t-on perdu ?"
+      choices:
+        - { text: "Du temps : un sommet peut être retraité pour rien à chaque entrée périmée", correct: true }
+        - { text: "La justesse : les distances peuvent être fausses sur certains graphes, dès qu'un sommet est retraité" }
+        - { text: "Rien du tout : une entrée périmée n'est jamais sortie du tas" }
+    - prompt: "Les trottoirs rouvrent un par un ; après chacun, combien de secteurs ? Quelle structure ?"
+      choices:
+        - { text: "Union-find : une union par réouverture, un compteur de groupes", correct: true }
+        - { text: "Un parcours en profondeur complet après chaque réouverture, c'est plus rapide" }
+        - { text: "Un tas" }
+    - prompt: "Relier tous les secteurs au moindre coût parmi des liaisons candidates ?"
+      choices:
+        - { text: "Trier les liaisons par coût et garder celles qui unissent deux groupes différents (Kruskal, avec union-find)", correct: true }
+        - { text: "Lancer Dijkstra depuis le dépôt et garder les liaisons des plus courts chemins vers chaque secteur" }
+        - { text: "Essayer tous les sous-ensembles de liaisons et garder le moins cher" }

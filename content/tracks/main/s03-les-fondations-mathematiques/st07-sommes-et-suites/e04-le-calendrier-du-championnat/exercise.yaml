@@ -1,0 +1,16 @@
+slug: le-calendrier-du-championnat
+title: Le calendrier du championnat
+type: php
+context: Arène · calendrier
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [maths.sommes, maths.nombres, pratiques.lire-un-ticket]
+estimatedMinutes: 30
+hints:
+  - "Combien de tours ferait une boucle pour deux milliards d'équipes ? Quelles sommes de l'étape se calculent sans en faire aucun ?"
+  - "Dans un championnat simple, combien d'adversaires a chaque équipe ? Si tu additionnes ces nombres, combien de fois chaque match est-il compté ?"
+  - "Dans un tableau à élimination, que devient le perdant de chaque match ? Combien d'équipes ne perdent jamais ?"
+why: "Pourquoi la somme d'une suite arithmétique se calcule-t-elle sans boucle, quel que soit le nombre de termes ?"
+php:
+  entry: src/Calendrier.php
+  bootstrap: bootstrap.php

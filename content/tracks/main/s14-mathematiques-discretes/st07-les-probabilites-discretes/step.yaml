@@ -1,0 +1,30 @@
+title: Les probabilités discrètes
+summary: >
+  Univers, événements, probabilité conditionnelle et indépendance, formule de Bayes, variables aléatoires,
+  espérance et sa linéarité. Puis des calculs exacts de collisions et de temps d'attente, confrontés à
+  l'énumération, le bilan de la saison, puis le ticket qui la certifie.
+ticket:
+  id: VOL-1161
+  text: >
+    Le capteur de pannes déclenche trop d'alertes, et personne ne sait ce que vaut vraiment une alerte. Les
+    identifiants courts des colis entrent parfois en collision, et l'équipe veut savoir à partir de combien de
+    colis le risque devient sérieux. Elle veut des nombres exacts, vérifiés, pas des intuitions.
+introduces: [maths.probabilites-discretes]
+objectives:
+  - "Calculer une probabilité en comptant les issues d'un univers équiprobable, et par complément."
+  - "Calculer une probabilité conditionnelle, tester l'indépendance, et appliquer la formule de Bayes."
+  - "Calculer une espérance, et utiliser la linéarité avec des indicatrices sans connaître la loi."
+  - "Estimer le risque de collision (anniversaires) et le temps pour tout voir (collectionneur de coupons)."
+recap:
+  - "Univers équiprobable : P(A) = |A| / |Ω| ; P(non A) = 1 − P(A)."
+  - "P(A | B) = P(A ∩ B) / P(B) ; A et B indépendants si P(A ∩ B) = P(A) P(B)."
+  - "Bayes : P(A | B) = P(B | A) P(A) / P(B) ; un test fiable sur un défaut rare donne surtout des faux positifs."
+  - "E[X + Y] = E[X] + E[Y], même si X et Y sont dépendantes ; une indicatrice a pour espérance la probabilité de son événement."
+  - "Collisions : n valeurs parmi q donnent en moyenne C(n, 2) / q paires égales ; une collision devient probable vers √q."
+checks:
+  - question: "Une alerte de panne se déclenche sur 99 % des robots en panne et sur 2 % des robots sains ; 1 robot sur 500 est en panne. Que vaut une alerte ?"
+    answer: "Par Bayes, P(panne | alerte) = 0,99 × 0,002 / (0,99 × 0,002 + 0,02 × 0,998) ≈ 0,09 : environ 9 alertes sur 100 sont de vraies pannes."
+  - question: "Pourquoi la linéarité de l'espérance permet-elle de calculer le nombre moyen de collisions sans connaître sa loi ?"
+    answer: "Le nombre de collisions est une somme d'indicatrices, une par paire de colis ; son espérance est la somme des probabilités que chaque paire soit égale, soit C(n, 2) × 1/q, même si ces indicatrices sont dépendantes."
+  - question: "Avec des identifiants de 32 bits, à partir de combien de colis une collision devient-elle probable ?"
+    answer: "Vers √(2³²) = 65 536 colis, environ 77 000 pour une chance sur deux : bien moins que les quatre milliards de valeurs possibles."

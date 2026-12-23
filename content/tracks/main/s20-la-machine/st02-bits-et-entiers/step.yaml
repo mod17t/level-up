@@ -1,0 +1,26 @@
+title: Bits et entiers
+summary: >
+  Écrire tes premiers programmes en C, et savoir exactement ce que vaut un entier de taille fixe : bits,
+  hexadécimal, complément à deux, dépassements, conversions entre types signés et non signés.
+ticket:
+  id: SIL-1820
+  text: >
+    Le P8 range ses réglages dans des registres d'état de 32 bits, où chaque champ occupe quelques bits. Les outils qui
+    les lisent sont écrits en C. L'un d'eux affiche une température de −1 comme 255 : il faut comprendre pourquoi.
+introduces: [systemes.langage-c, systemes.entiers-machine]
+objectives:
+  - "Écrire, compiler et découper un petit programme en C : fonctions, en-tête, types de taille fixe, printf."
+  - "Passer du binaire à l'hexadécimal, et lire ou écrire un champ de bits dans un registre."
+  - "Donner la valeur d'une suite de bits selon qu'elle est lue comme signée (complément à deux) ou non signée."
+  - "Prévoir un dépassement et une conversion, et écrire un calcul qui ne déborde jamais."
+recap:
+  - "En C, un en-tête (.h) annonce les fonctions, un fichier .c les définit, et gcc traduit le tout en binaire."
+  - "Sur n bits, un entier non signé va de 0 à 2ⁿ − 1 et reboucle ; un signé va de −2ⁿ⁻¹ à 2ⁿ⁻¹ − 1."
+  - "En complément à deux, le bit le plus haut compte pour −2ⁿ⁻¹ ; l'opposé de x s'écrit ~x + 1."
+  - "Un dépassement d'entier signé est un comportement indéfini : le compilateur a le droit de supposer qu'il n'arrive jamais."
+  - "Comparer un signé et un non signé convertit le signé : −1 devient le plus grand des nombres."
+checks:
+  - question: "Que vaut l'octet 0xFF, lu comme uint8_t puis comme int8_t ?"
+    answer: "255 en non signé ; −1 en signé, car −128 + 127 = −1. Ce sont les mêmes bits."
+  - question: "Pourquoi tester un dépassement avec « a + b < a » ne marche-t-il pas sur des int ?"
+    answer: "Le dépassement signé est indéfini : gcc peut supposer qu'il n'arrive pas et supprimer le test. On compare avant de calculer."

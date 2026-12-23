@@ -1,0 +1,16 @@
+slug: le-prix-en-centimes
+title: Le prix en centimes
+type: php
+context: Scène · tarifs
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.invariants]
+estimatedMinutes: 15
+hints:
+  - Quelles valeurs de l'argument rendraient le résultat invalide ou absurde ?
+  - "À quel moment l'arrondi doit-il avoir lieu : à chaque étape du calcul, ou une seule fois ?"
+  - Comment passer de centimes à un affichage en euros sans repasser par un calcul à virgule sur le montant stocké ?
+why: Pourquoi `withDiscount` et `multiply` renvoient-elles un nouveau prix au lieu de modifier celui-ci ?
+php:
+  entry: src/Price.php
+  bootstrap: bootstrap.php

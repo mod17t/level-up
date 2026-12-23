@@ -1,0 +1,25 @@
+slug: la-trace-du-rapport
+title: La trace du rapport
+type: quiz
+context: Arène · statistiques
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [debogage.messages-d-erreur]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Quelle fonction a appelé `Standings::add()` avec la mauvaise valeur ?"
+      choices:
+        - { text: "`Import->line()`, ligne 42 de `Import.php`", correct: true }
+        - { text: "`Standings::add()` elle-même, ligne 18" }
+        - { text: "Le script `bin/import.php`" }
+    - prompt: "Où faut-il corriger, et comment ?"
+      choices:
+        - { text: "Dans `Import::line()`, en convertissant le champ lu en entier (après l'avoir validé)", correct: true }
+        - { text: "Dans `Standings::add()`, en remplaçant le type `int` par `mixed` pour accepter aussi les chaînes venues du fichier" }
+        - { text: "En retirant `declare(strict_types=1)` du fichier, pour laisser PHP convertir" }
+    - prompt: "Que montre `('Lions', '3')` dans la ligne #0 ?"
+      choices:
+        - { text: "Les arguments réellement passés : le second est une chaîne", correct: true }
+        - { text: "Le score du match : 'Lions' a marqué 3 buts" }
+        - { text: "Les noms des paramètres de la fonction, dans l'ordre où elle les déclare" }

@@ -1,0 +1,3 @@
+- Un coût amorti se compte sur toute la suite d'opérations.
+- Choisis la structure selon le mélange de requêtes et de mises à jour.
+- Avant d'optimiser, nomme ce qui recalcule ou relit inutilement.

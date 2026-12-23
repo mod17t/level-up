@@ -1,0 +1,15 @@
+slug: la-session-qui-change-de-nom
+title: La session qui change de nom
+type: php
+context: Scène · comptes clients
+scaffold: completion
+aiPolicy: no-ai
+concepts: [securite.mots-de-passe]
+estimatedMinutes: 25
+hints:
+  - "À la connexion, que doit devenir l'ancien identifiant ? Et les données du panier ?"
+  - "Il y a deux horloges dans une session : depuis quand est-elle inactive, et depuis quand existe-t-elle ?"
+why: En quoi renouveler l'identifiant à la connexion bloque-t-il la fixation de session ?
+php:
+  entry: src/SessionManager.php
+  bootstrap: bootstrap.php

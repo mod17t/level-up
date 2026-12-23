@@ -1,0 +1,14 @@
+slug: la-recette-du-matin
+title: La recette du matin
+type: java
+context: Silice · recettes
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.valeurs-immuables]
+estimatedMinutes: 30
+why: Pourquoi faut-il copier la map reçue avant de la vérifier, et non après ?
+hints:
+  - "Après la construction, qui possède encore une référence vers la map reçue ?"
+  - "Pour chaque méthode « avec… », quel objet faut-il remplir, et qui d'autre le connaît ?"
+java:
+  entry: src/silice/Recette.java

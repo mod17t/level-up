@@ -1,0 +1,16 @@
+slug: l-echange-du-code
+title: L'échange du code
+type: php
+context: Scène · serveur d'identité
+scaffold: free
+aiPolicy: no-ai
+concepts: [securite.jetons-oauth2]
+estimatedMinutes: 40
+hints:
+  - "Que faut-il garder avec chaque code pour pouvoir tout vérifier au moment de l'échange ?"
+  - "Un code ne sert qu'une fois : à quel moment le retirer, pour qu'une seconde tentative échoue même si la première a échoué ?"
+  - "Pour révoquer les jetons d'un code réutilisé, que dois-tu avoir retenu au moment de les émettre ?"
+why: Pourquoi un code réutilisé entraîne-t-il la révocation du jeton déjà émis ?
+php:
+  entry: src/AuthorizationServer.php
+  bootstrap: bootstrap.php

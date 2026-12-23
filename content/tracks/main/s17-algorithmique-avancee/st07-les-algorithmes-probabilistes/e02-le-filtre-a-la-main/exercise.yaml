@@ -1,0 +1,46 @@
+slug: le-filtre-a-la-main
+title: Le filtre à la main
+type: predict
+context: Volta · colis déjà scannés
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.probabilistes, algo.bits]
+estimatedMinutes: 12
+hints:
+  - "Calcule d'abord la somme des chiffres de chaque code, puis ses deux positions ; écris les seize bits sous forme de cases."
+  - "Un code jamais ajouté peut-il avoir toutes ses positions à 1 ?"
+  - "Pour le réservoir, que deviennent les deux premiers éléments ? Et ensuite, quand le tirage tombe hors du réservoir ?"
+predict:
+  code:
+    language: python
+    source: |
+      TAILLE = 16
+
+
+      def positions(code):
+          somme = sum(int(c) for c in code)
+          return [somme % TAILLE, (3 * somme + len(code)) % TAILLE]
+
+
+      bits = 0
+      for code in ["12", "305", "4"]:
+          for p in positions(code):
+              bits |= 1 << p
+          print(code, positions(code), bin(bits))
+
+      for code in ["12", "21", "7", "9"]:
+          present = all(bits >> p & 1 for p in positions(code))
+          print(code, "peut-être" if present else "absent")
+
+      tirages = iter([2, 0, 1])
+      garde = []
+      for i, x in enumerate("ABCDE", start=1):
+          if i <= 2:
+              garde.append(x)
+          else:
+              j = next(tirages)
+              if j < 2:
+                  garde[j] = x
+          print(i, x, garde)
+  answers:
+    - "12 [3, 11] 0b100000001000\n305 [8, 11] 0b100100001000\n4 [4, 13] 0b10100100011000\n12 peut-être\n21 peut-être\n7 absent\n9 absent\n1 A ['A']\n2 B ['A', 'B']\n3 C ['A', 'B']\n4 D ['D', 'B']\n5 E ['D', 'E']"

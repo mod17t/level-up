@@ -1,0 +1,13 @@
+slug: le-tarif-reduit-et-l-abonnement
+title: Le tarif réduit et l'abonnement
+type: php
+context: Scène · billetterie
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [conception.injection, conception.composition, conception.interfaces, conception.invariants, conception.solid]
+estimatedMinutes: 35
+difficulty: moyen
+why: Pourquoi les frais sont-ils calculés sur le prix remisé, et pas sur le prix de base ?
+php:
+  entry: src/TicketPricing.php
+  bootstrap: bootstrap.php

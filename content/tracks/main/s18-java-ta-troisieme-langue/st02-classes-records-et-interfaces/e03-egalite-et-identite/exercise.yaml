@@ -1,0 +1,50 @@
+slug: egalite-et-identite
+title: Égalité et identité
+type: predict
+context: Silice · modèle
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.classes]
+estimatedMinutes: 10
+hints:
+  - "Pour chaque type, demande-toi si quelqu'un a écrit equals : toi, Java, ou personne."
+  - "Que doit savoir un HashSet de ses éléments pour reconnaître un doublon ?"
+predict:
+  code:
+    language: java
+    source: |
+      import java.util.HashSet;
+      import java.util.List;
+      import java.util.Set;
+
+      public class Main {
+          record Position(int x, int y) {}
+
+          static final class Case {
+              final int x;
+              final int y;
+
+              Case(int x, int y) {
+                  this.x = x;
+                  this.y = y;
+              }
+          }
+
+          enum Etape { ATTENTE, TEST, FINI }
+
+          public static void main(String[] args) {
+              Position a = new Position(1, 2);
+              Position b = new Position(1, 2);
+              System.out.println(a.equals(b) + " " + (a == b) + " " + a);
+              Case c = new Case(1, 2);
+              Case d = new Case(1, 2);
+              System.out.println(c.equals(d) + " " + c.equals(c));
+              Etape e = Etape.valueOf("TEST");
+              System.out.println((e == Etape.TEST) + " " + e.ordinal() + " " + Etape.values()[2]);
+              Set<Position> positions = new HashSet<>(List.of(a, b, new Position(2, 1)));
+              Set<Case> cases = new HashSet<>(List.of(c, d));
+              System.out.println(positions.size() + " " + cases.size());
+          }
+      }
+  answers:
+    - "true false Position[x=1, y=2]\nfalse true\ntrue 1 FINI\n2 2"

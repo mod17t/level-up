@@ -1,0 +1,53 @@
+{
+  "hash": "17d964373bdacd2f",
+  "results": {
+    "1-base": {
+      "columns": [
+        "name",
+        "plate"
+      ],
+      "rows": [
+        [
+          "Inès Barbier",
+          "AZ-901-CD"
+        ],
+        [
+          "Tom Lefèvre",
+          "BC-218-GH"
+        ],
+        [
+          "Tom Lefèvre",
+          "KL-330-AB"
+        ],
+        [
+          "Zoé Marchand",
+          "MN-145-EF"
+        ]
+      ]
+    },
+    "2-libres": {
+      "columns": [
+        "name",
+        "plate"
+      ],
+      "rows": [
+        [
+          "Anaïs Robin",
+          "CD-777-YZ"
+        ],
+        [
+          "Paul Mercier",
+          "AB-100-CD"
+        ],
+        [
+          "Paul Mercier",
+          "MN-246-PQ"
+        ],
+        [
+          "Paul Mercier",
+          "QS-512-WX"
+        ]
+      ]
+    }
+  }
+}

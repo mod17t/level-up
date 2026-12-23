@@ -1,0 +1,3 @@
+- La distance d'édition : une table de préfixes, des bords qui comptent les insertions et les suppressions, trois voisines par case.
+- Des coûts différents remplacent les 1 de la récurrence, y compris sur les bords.
+- Chaque direction de la remontée correspond à une opération, et donc à une colonne de l'alignement.

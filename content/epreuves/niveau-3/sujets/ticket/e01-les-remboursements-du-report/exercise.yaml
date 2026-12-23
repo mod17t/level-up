@@ -1,0 +1,12 @@
+slug: les-remboursements-du-report
+title: 'Les remboursements du report'
+type: php
+context: Scène · billetterie
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [pratiques.lire-un-ticket, php.enums, php.arrays]
+estimatedMinutes: 50
+timeoutMs: 8000
+php:
+  entry: src/Refunds.php
+  bootstrap: bootstrap.php

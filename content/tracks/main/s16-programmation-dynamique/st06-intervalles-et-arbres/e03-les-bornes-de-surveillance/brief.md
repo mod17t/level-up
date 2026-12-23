@@ -1,0 +1,3 @@
+- Sur un arbre, chaque nœud porte un ou plusieurs états calculés à partir de ceux de ses enfants.
+- L'ordre inverse d'un parcours en largeur depuis la racine traite chaque nœud après ses enfants.
+- Quand un choix dépend d'une information que les états ne disent pas, on ajoute un état.

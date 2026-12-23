@@ -1,0 +1,17 @@
+slug: le-tas-d-un-coup
+title: Le tas d'un coup
+type: php
+context: Vigie · rapports
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.tas, algo.complexite]
+estimatedMinutes: 30
+timeoutMs: 15000
+hints:
+  - "Quelles cases n'ont aucun enfant ? Ont-elles besoin de descendre ?"
+  - "Dans quel ordre traiter les autres cases pour que, au moment où une case descend, ses deux sous-arbres soient déjà des tas ?"
+  - "Une fois le tas construit, où se trouve le plus petit élément, et comment le retirer sans casser la règle du tas ?"
+why: "Pourquoi la construction de bas en haut coûte-t-elle O(n), alors qu'elle fait descendre n/2 cases et que chaque descente peut coûter O(log n) ?"
+php:
+  entry: src/HeapTools.php
+  bootstrap: bootstrap.php

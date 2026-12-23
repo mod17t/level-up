@@ -1,0 +1,4 @@
+- Parcours en largeur : une `deque`, `popleft`, et une case marquée dès qu'elle entre dans la file.
+- Plusieurs départs : tous dans la file au début, à distance 0.
+- Dans une grille, les voisins sont les quatre cases adjacentes, dans le plan et libres.
+- `[[None] * largeur for _ in range(hauteur)]` crée une grille de listes indépendantes.

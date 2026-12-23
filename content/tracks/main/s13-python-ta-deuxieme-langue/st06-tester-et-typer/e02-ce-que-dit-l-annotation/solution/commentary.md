@@ -1,0 +1,5 @@
+- Les annotations sont un contrat lu par les outils et les personnes, pas par l'interpréteur.
+- `X | None` rend le cas « absent » explicite : le vérificateur obligera l'appelant à le traiter.
+- Un paramètre large (`Iterable`) rend la fonction utilisable dans plus de situations, sans rien perdre.
+- `Protocol` est le typage structurel : « qui sait recharger » plutôt que « qui hérite de ».
+- Les données venues de l'extérieur se valident à l'exécution, quel que soit le typage.

@@ -1,0 +1,44 @@
+slug: la-somme-de-gauss
+title: La somme de Gauss
+type: quiz
+context: Arène · championnat
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.sommes]
+estimatedMinutes: 6
+why: Pourquoi divise-t-on par 2 pour compter les matchs d'un championnat ?
+quiz:
+  questions:
+    - prompt: Que vaut 1 + 2 + … + 100 ?
+      choices:
+        - { text: '5 050', correct: true }
+        - { text: '10 100' }
+        - { text: '5 000' }
+    - prompt: Combien de matchs dans un championnat de 20 équipes où chacune rencontre une fois chaque autre ?
+      choices:
+        - { text: '380' }
+        - { text: '190', correct: true }
+        - { text: '400' }
+    - prompt: Un tableau à élimination de 64 équipes. Combien de matchs en tout, finale comprise ?
+      choices:
+        - { text: '6' }
+        - { text: '32' }
+        - { text: '63', correct: true }
+    - prompt: Une prime commence à 5 € et monte de 3 € à chaque victoire. Combien vaut la prime de la 10ᵉ victoire ?
+      choices:
+        - { text: '35 €' }
+        - { text: '32 €', correct: true }
+        - { text: '50 €' }
+    - prompt: Combien de fois s'exécute la ligne « un tour » quand $n vaut 10 ?
+      code:
+        language: php
+        source: |
+          for ($i = 0; $i < $n; $i++) {
+              for ($j = 0; $j < $i; $j++) {
+                  // un tour
+              }
+          }
+      choices:
+        - { text: '100' }
+        - { text: '55' }
+        - { text: '45', correct: true }

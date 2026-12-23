@@ -1,0 +1,4 @@
+- STRIDE : usurpation, altération, répudiation, fuite, déni de service, élévation de privilège.
+- L'ordre des contrôles compte : qui es-tu, as-tu le droit, la requête est-elle authentique, les données sont-elles valides, l'état le permet-il.
+- Chaque accès à une ressource vérifie que cet utilisateur y a droit ; 404 plutôt que 403 pour ne rien confirmer.
+- Une erreur a toujours le même format : application/problem+json, avec type, title, status.

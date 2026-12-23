@@ -1,0 +1,4 @@
+- La fonction d'abstraction donne la valeur que représente un état interne ; l'invariant dit quels états sont permis.
+- La preuve est une récurrence sur les appels : le constructeur, puis un cas par méthode.
+- Avant l'appel, on suppose l'invariant vrai ; après l'appel, on le démontre.
+- `Math.floorMod(a, n)` est toujours entre 0 et n − 1 quand n est positif ; `%` garde le signe de `a`.

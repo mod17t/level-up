@@ -1,0 +1,17 @@
+title: Brancher Claude à ton monde
+part: A
+build: "Claude branché à tes outils : un serveur MCP existant, puis le tien, qui expose par exemple ta progression Level Up (exportée, fictive)."
+gesture: "MCP : claude mcp add, le fichier .mcp.json du projet, les serveurs locaux (stdio) et distants (http), puis un serveur écrit avec un SDK MCP."
+lasting: "Un bon outil pour un agent a un nom clair, des réponses concises et des erreurs utiles."
+verifiedOn: '2026-12-03'
+minutes: 180
+files:
+  - path: .mcp.json
+    check: mcp-json
+    purpose: "Les serveurs MCP du projet, partagés avec le dépôt : jamais de secret en clair."
+checklist:
+  - "J'ai ajouté un serveur MCP existant et l'ai utilisé dans une session (/mcp montre son état)."
+  - "Mon propre serveur expose au moins deux outils, avec des noms et des descriptions clairs."
+  - "Quand un outil reçoit un paramètre invalide, il renvoie une erreur qui dit quoi corriger."
+  - "Les réponses de mes outils sont courtes : pas de JSON de 500 lignes quand trois champs suffisent."
+  - Les secrets éventuels passent par des variables d'environnement, jamais dans .mcp.json.

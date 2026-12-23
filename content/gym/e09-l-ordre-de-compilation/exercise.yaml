@@ -1,0 +1,17 @@
+slug: l-ordre-de-compilation
+title: L'ordre de compilation
+type: python
+context: Silice · chaîne de compilation
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.tri-topologique, algo.tas]
+difficulty: difficile
+pattern: Tri topologique (Kahn) avec un tas
+estimatedMinutes: 35
+timeoutMs: 10000
+hints:
+  - "Quels modules peut-on compiler en tout premier ? Et une fois l'un d'eux compilé, lesquels deviennent possibles ?"
+  - "Parmi les modules prêts, lequel prendre pour que l'ordre soit le plus petit ? Quelle structure le donne vite ?"
+  - "Comment savoir, à la fin, que certains modules n'ont jamais pu être compilés ?"
+python:
+  entry: compilation.py

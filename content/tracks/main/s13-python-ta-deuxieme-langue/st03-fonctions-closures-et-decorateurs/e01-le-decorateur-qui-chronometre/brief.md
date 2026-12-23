@@ -1,0 +1,4 @@
+- `@d` au-dessus d'une `def f` équivaut à `f = d(f)`, exécuté une seule fois, à la définition.
+- Avec des paramètres, `@d(x)` appelle d'abord `d(x)`, qui doit renvoyer le décorateur.
+- `try` / `finally` exécute le `finally` dans tous les cas, sans attraper l'exception.
+- `functools.wraps` recopie le nom et la docstring de la fonction décorée sur l'enveloppe.

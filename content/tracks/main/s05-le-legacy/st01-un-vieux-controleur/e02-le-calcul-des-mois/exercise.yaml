@@ -1,0 +1,23 @@
+slug: le-calcul-des-mois
+title: Le calcul des mois
+type: predict
+context: FlottO · TCO
+scaffold: completion
+aiPolicy: no-ai
+concepts: [legacy.controleur-zf1, metier.tco]
+estimatedMinutes: 4
+hints:
+  - Combien de jours entre le 1er janvier et le 1er mars 2026 ?
+  - "(int) tronque : que devient 1,97 ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $bought = '2026-01-01';
+      $sold = '2026-03-01';
+      $months = (int) ((strtotime($sold) - strtotime($bought)) / 2592000);
+      echo $months, PHP_EOL;
+      echo 45 * $months;
+  answers:
+    - "1\n45"

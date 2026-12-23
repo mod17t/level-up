@@ -1,0 +1,16 @@
+slug: le-quai-le-moins-charge
+title: Le quai le moins chargé
+type: python
+context: Volta · tableau de bord des quais
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.arbre-de-segments]
+estimatedMinutes: 35
+timeoutMs: 6000
+hints:
+  - "Quand la charge d'un quai change, quelles cases des deux arbres résument un segment qui le contient ?"
+  - "Que doit contenir un nœud de self.minis pour que la comparaison choisisse aussi le plus petit numéro de quai à charge égale ?"
+  - "Avec quelle valeur démarrer la requête pour que n'importe quel vrai quai la batte ?"
+why: "Pourquoi la feuille de l'arbre contient-elle le couple charge et numéro de quai, et pas seulement la charge ?"
+python:
+  entry: quais.py

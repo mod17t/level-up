@@ -1,0 +1,5 @@
+- Ce qu'un job suivant lit doit être garanti : artefact.
+- Ce qui ne fait qu'accélérer : cache, avec une clé qui change quand son contenu doit changer.
+- `needs: []` libère le job de toute attente.
+- Même commit, résultats différents : la cause n'est pas dans le code du commit.
+- Un pipeline qui échoue vite coûte moins cher qu'un pipeline qui échoue tard.

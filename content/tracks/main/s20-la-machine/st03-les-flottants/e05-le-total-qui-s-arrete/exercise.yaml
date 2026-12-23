@@ -1,0 +1,16 @@
+slug: le-total-qui-s-arrete
+title: Le total qui s'arrête
+type: c
+context: Silice · banc de mesure
+scaffold: free
+aiPolicy: no-ai
+concepts: [systemes.flottants]
+estimatedMinutes: 50
+timeoutMs: 8000
+hints:
+  - "Pour mesurer une erreur, quel calcul plus précis peux-tu prendre comme référence, et dans quel type ?"
+  - "Dans le tableau du cours, quelles valeurs faut-il garder d'un tour de boucle au suivant ?"
+  - "Pour la dispersion : à quel moment les grands nombres voisins sont-ils soustraits, et peux-tu le faire plus tôt ?"
+why: "La somme compensée d'un million de mesures en double est presque parfaite. Pourquoi ne pas l'employer partout ?"
+c:
+  entry: sommes.c

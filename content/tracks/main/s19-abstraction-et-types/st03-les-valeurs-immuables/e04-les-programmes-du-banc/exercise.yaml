@@ -1,0 +1,15 @@
+slug: les-programmes-du-banc
+title: Les programmes du banc
+type: java
+context: Silice · bancs de test
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.valeurs-immuables]
+estimatedMinutes: 45
+why: Pourquoi laisser l'historique hors de l'égalité de deux programmes ?
+hints:
+  - "Que doit contenir un programme pour pouvoir répondre à version(n), et cette donnée peut-elle être partagée sans danger ?"
+  - "Quelles vérifications se répètent d'une méthode à l'autre, et où suffirait-il de les écrire une seule fois ?"
+  - "Quels champs définissent la valeur d'un programme, au sens de equals ?"
+java:
+  entry: src/silice/Programme.java

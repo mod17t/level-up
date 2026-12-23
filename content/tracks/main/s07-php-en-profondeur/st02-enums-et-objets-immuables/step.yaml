@@ -1,0 +1,24 @@
+title: Enums et objets immuables
+summary: >
+  Remplacer les chaînes magiques par des enums qui portent leurs propres règles, et écrire des objets qui ne changent
+  jamais : « modifier », c'est en créer un nouveau.
+ticket:
+  id: FLO-610
+  text: >
+    Le statut des véhicules est une chaîne libre, et le carnet de relevés du compteur est modifié de partout. Fais-en
+    un enum avec ses transitions autorisées, et un carnet immuable qui refuse un compteur qui recule.
+introduces: [php.enums, php.immuabilite]
+objectives:
+  - "Écrire un enum adossé à des valeurs, avec ses méthodes et un `match` exhaustif."
+  - "Convertir une valeur externe en enum avec `from`, `tryFrom` ou une correspondance explicite."
+  - "Écrire une classe `readonly` dont les méthodes renvoient un nouvel objet."
+recap:
+  - "Un enum n'accepte qu'une liste fermée de cas ; `from` lève une `ValueError` sur une valeur inconnue, `tryFrom` renvoie `null`."
+  - "Les règles qui dépendent du cas (libellé, transitions) vivent dans l'enum, avec un `match` sans `default`."
+  - "Une classe `readonly` ne change plus après son constructeur ; ses méthodes « with » renvoient une nouvelle instance."
+  - "`readonly` protège la propriété, pas l'objet qu'elle contient : on y range des valeurs elles-mêmes immuables."
+checks:
+  - question: "Pourquoi un `match ($this)` sans `default` est-il préférable dans un enum ?"
+    answer: "Si on ajoute un cas et qu'on oublie la branche, PHPStan le signale, et PHP lève une `UnhandledMatchError` au lieu de renvoyer silencieusement une valeur par défaut fausse."
+  - question: "Après `$log2 = $log->record(15400);`, que contient `$log` ?"
+    answer: "Exactement ce qu'il contenait avant : un objet immuable ne change pas. Le nouveau relevé n'est que dans `$log2`."

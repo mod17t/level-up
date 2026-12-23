@@ -1,0 +1,3 @@
+- Le sac à dos : une case par nombre de colis considérés et par capacité, deux choix par case.
+- On retrouve le choix en remontant la table depuis la dernière case.
+- Remplir exactement : seule la capacité 0 est atteignable sans colis ; les autres cases de départ sont impossibles, pas nulles.

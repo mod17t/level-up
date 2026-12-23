@@ -1,0 +1,30 @@
+title: Les graphes avancés
+summary: >
+  Relier tous les sommets au moindre coût avec un arbre couvrant minimal, puis trouver dans un graphe orienté
+  les groupes de sommets qui s'atteignent mutuellement, avec deux parcours en profondeur sans récursion.
+ticket:
+  id: VOL-1540
+  text: >
+    Le centre de tri doit câbler ses bornes de recharge au moindre coût, et le plan de circulation des robots
+    est passé en sens unique. Depuis, certains robots entrent dans une zone et n'en ressortent plus. L'équipe
+    veut un câblage minimal, la liste des zones dont on ne peut pas sortir et le nombre de passages à ouvrir
+    pour que tout soit accessible depuis partout.
+introduces: [algo.composantes-fortement-connexes]
+objectives:
+  - "Construire un arbre couvrant minimal avec Kruskal et un union-find, et détecter un graphe non connexe."
+  - "Justifier Kruskal par la propriété de coupe, et l'arrêter plus tôt pour regrouper des sommets."
+  - "Trouver les composantes fortement connexes avec Kosaraju, en parcours itératifs."
+  - "Raisonner sur le graphe condensé : sources, puits, zones dont on ne sort pas."
+recap:
+  - "Arbre couvrant minimal : n - 1 arêtes, aucun cycle, coût total minimal ; moins de n - 1 arêtes choisies = graphe non connexe."
+  - "Kruskal : arêtes triées par poids, on garde celles qui relient deux groupes encore séparés (union-find) ; juste par la propriété de coupe."
+  - "Composante fortement connexe : sommets qui s'atteignent tous mutuellement ; le graphe condensé est sans cycle."
+  - "Kosaraju : ordre de fin d'un premier parcours, puis parcours du graphe inversé par fins décroissantes."
+  - "Un parcours en profondeur itératif garde, pour chaque sommet de la pile, un itérateur sur ses voisins."
+checks:
+  - question: "Pourquoi un arbre couvrant minimal n'a-t-il jamais de cycle ?"
+    answer: "Retirer une arête d'un cycle laisse tous les sommets reliés et baisse le coût (ou le garde, avec un poids nul) : un câblage avec cycle n'est jamais strictement nécessaire."
+  - question: "Kruskal examine une arête dont les deux bouts ont la même racine dans l'union-find. Que fait-il, et pourquoi ?"
+    answer: "Il la refuse : ses deux bouts sont déjà reliés par des arêtes moins chères, elle fermerait un cycle."
+  - question: "Pourquoi le graphe condensé (une composante = un sommet) n'a-t-il jamais de cycle ?"
+    answer: "Un cycle entre deux composantes permettrait d'aller de l'une à l'autre et retour : elles ne formeraient qu'une seule composante."

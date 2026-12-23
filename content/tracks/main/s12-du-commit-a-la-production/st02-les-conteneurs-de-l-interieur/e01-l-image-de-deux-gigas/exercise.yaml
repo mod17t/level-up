@@ -1,0 +1,25 @@
+slug: l-image-de-deux-gigas
+title: L'image de deux gigas
+type: quiz
+context: FlottO · image de production
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [devops.conteneurs]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Après la correction, on modifie un fichier dans src/. Quelles instructions sont rejouées ?"
+      choices:
+        - { text: "Seulement le dernier COPY . . et ce qui le suit", correct: true }
+        - { text: "Toutes" }
+        - { text: "Aucune : un fichier de code ne compte pas" }
+    - prompt: "Pourquoi l'image finale est-elle passée de 1,9 Go à 180 Mo ?"
+      choices:
+        - { text: "Elle ne contient plus les outils de construction, ni .git, ni les dépendances de développement", correct: true }
+        - { text: "Parce que Docker compresse mieux les images construites en plusieurs étapes, en fusionnant toutes leurs couches en une seule" }
+        - { text: "Parce que l'instruction USER retire les fichiers appartenant à root" }
+    - prompt: "Pourquoi .env est-il dans le .dockerignore ?"
+      choices:
+        - { text: "Il contient des secrets : copiés dans une couche, ils restent lisibles par quiconque récupère l'image", correct: true }
+        - { text: "Pour accélérer la construction, uniquement : le fichier change souvent et invaliderait le cache à chaque fois" }
+        - { text: "Parce que COPY . . échoue sur un fichier caché comme .env, qu'il faut exclure pour que la construction passe" }

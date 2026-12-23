@@ -1,0 +1,25 @@
+slug: l-affectation-a-moitie
+title: L'affectation à moitié
+type: quiz
+context: FlottO · affectations
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [sql.transactions]
+estimatedMinutes: 7
+quiz:
+  questions:
+    - prompt: "Pourquoi le rollBack est-il placé avant le throw ?"
+      choices:
+        - { text: "Après le throw, plus rien ne s'exécute dans ce bloc : la transaction resterait ouverte", correct: true }
+        - { text: "Pour que l'exception change de type et devienne une erreur de transaction" }
+        - { text: "L'ordre n'a pas d'importance : PDO annule tout seul la transaction en cours dès qu'une exception est levée" }
+    - prompt: "Pourquoi relire le véhicule après beginTransaction ?"
+      choices:
+        - { text: "Son état a pu changer depuis la page affichée ; la vérification doit précéder l'écriture au plus près", correct: true }
+        - { text: "Parce que PDO oublie les données lues avant l'ouverture de la transaction et doit tout recharger" }
+        - { text: "Pour accélérer la requête, qui profite du verrou de la transaction" }
+    - prompt: "Pourquoi attraper Throwable plutôt que PDOException ?"
+      choices:
+        - { text: "Toute erreur au milieu (refus métier, bug PHP) doit aussi annuler les écritures déjà faites", correct: true }
+        - { text: "Parce que PDOException n'existe plus depuis PHP 8 et a été remplacée" }
+        - { text: "Pour masquer les erreurs à l'utilisateur et lui afficher un message générique, sans trace technique ni détail SQL" }

@@ -1,0 +1,26 @@
+title: Les flottants
+summary: >
+  Voir les trois champs d'un nombre flottant, comprendre ce qui est arrondi et quand, et écrire des calculs dont
+  l'erreur reste petite et connue.
+ticket:
+  id: SIL-1830
+  text: >
+    Le banc additionne des millions de mesures de tension en float. Le total s'arrête de monter au milieu de la
+    journée, alors que les mesures continuent d'arriver. Personne n'a touché au code.
+introduces: [systemes.flottants]
+objectives:
+  - "Décoder un float en signe, exposant et fraction, et retrouver sa valeur."
+  - "Expliquer pourquoi 0,1 n'existe pas en binaire, et quand un calcul arrondit."
+  - "Comparer deux flottants avec une tolérance adaptée, et traiter l'infini et NaN."
+  - "Réduire l'erreur d'une longue somme, et repérer une soustraction qui détruit la précision."
+recap:
+  - "Un float normal vaut ±1,fraction × 2^(exposant − 127) : 1 bit de signe, 8 d'exposant, 23 de fraction."
+  - "Un float garde environ 7 chiffres, un double environ 16, quelle que soit la taille du nombre."
+  - "Chaque opération arrondit au flottant le plus proche ; l'addition n'est donc pas associative."
+  - "NaN n'est égal à rien, pas même à lui-même."
+  - "Soustraire deux nombres presque égaux garde l'erreur et perd les chiffres justes."
+checks:
+  - question: "Pourquoi 16 777 216 + 1 donne-t-il 16 777 216 en float ?"
+    answer: "16 777 216 vaut 2²⁴. À cette taille, deux float voisins sont séparés de 2 : le résultat exact tombe entre les deux et est arrondi."
+  - question: "Pourquoi 0.1 + 0.2 == 0.3 est-il faux en double ?"
+    answer: "Les trois nombres sont arrondis en binaire. La somme des deux premiers arrondis n'est pas l'arrondi de 0,3 : il y a un écart d'environ 5,6 × 10⁻¹⁷."

@@ -1,0 +1,51 @@
+slug: l-api-des-revendeurs
+title: L'API des revendeurs
+type: quiz
+context: Scène · conception d'API
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.api-rest, conception.http]
+estimatedMinutes: 20
+quiz:
+  questions:
+    - prompt: Quelle route pour créer une commande ?
+      choices:
+        - { text: "POST /orders", correct: true }
+        - { text: "POST /createOrder" }
+        - { text: "GET /orders/new?show=12&seats=3" }
+        - { text: "PUT /orders" }
+    - prompt: Que renvoie une création réussie ? Coche toutes les bonnes réponses.
+      choices:
+        - { text: "Le statut 201", correct: true }
+        - { text: "Un en-tête Location vers la nouvelle commande", correct: true }
+        - { text: "Le statut 200 avec {\"ok\": true}" }
+        - { text: "Le statut 204, sans corps, puisque la commande est déjà enregistrée" }
+    - prompt: "La connexion d'un revendeur coupe juste après l'envoi de POST /orders, et son logiciel réessaie. Comment éviter une commande en double ?"
+      choices:
+        - { text: "Le client envoie un en-tête Idempotency-Key, unique pour cette opération ; le serveur renvoie la réponse gardée si la même clé revient", correct: true }
+        - { text: "Le serveur refuse deux commandes identiques reçues à moins d'une minute d'intervalle, en comparant le contenu de leurs corps" }
+        - { text: "Le client relance la commande avec une nouvelle référence générée à chaque essai, pour ne jamais être refusé" }
+        - { text: "Le client attend une minute avant de réessayer, le temps que la commande soit visible" }
+    - prompt: La même clé revient, mais avec un nombre de places différent. Que répondre ?
+      choices:
+        - { text: "Une erreur du client au format problem+json, sans créer ni modifier de commande", correct: true }
+        - { text: "La réponse gardée de la première commande, sans regarder le nouveau contenu" }
+        - { text: "Créer une seconde commande avec le nouveau nombre de places demandé" }
+        - { text: "Modifier la première commande pour lui donner le nouveau nombre de places" }
+    - prompt: La séance est complète quand la commande arrive. Quel statut ?
+      choices:
+        - { text: "409 : la demande est valide, mais en conflit avec l'état actuel de la séance", correct: true }
+        - { text: "404 : la séance demandée n'existe plus pour la vente" }
+        - { text: "500 : le serveur n'a pas pu créer la commande demandée" }
+        - { text: "200, avec un champ error qui explique le refus dans le corps" }
+    - prompt: Comment paginer la liste des commandes d'un revendeur ?
+      choices:
+        - { text: "Par curseur : ?after=<dernier identifiant vu>, pour ne rien sauter ni doubler quand des commandes arrivent pendant la lecture", correct: true }
+        - { text: "Par numéro de page : ?page=3&per_page=50, simple à parcourir pour le revendeur et stable tant que l'on trie par date" }
+        - { text: "Sans pagination : la liste complète à chaque appel, filtrée côté revendeur" }
+    - prompt: Une exception inattendue survient pendant la création. Que reçoit le revendeur ?
+      choices:
+        - { text: "Un 500 au format problem+json avec un titre générique ; le détail va dans le journal", correct: true }
+        - { text: "Un 500 avec le message de l'exception, pour l'aider à comprendre le refus" }
+        - { text: "Un 500 avec la trace complète de l'exception, pour accélérer le support" }
+        - { text: "Un 400, puisque la commande n'a pas pu être créée avec ces données" }

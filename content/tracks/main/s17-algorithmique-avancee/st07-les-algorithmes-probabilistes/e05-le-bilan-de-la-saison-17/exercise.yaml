@@ -1,0 +1,70 @@
+slug: le-bilan-de-la-saison-17
+title: Le bilan de la saison 17
+type: quiz
+context: Volta · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.analyse-amortie, algo.arbre-de-segments, algo.trie, algo.chaines, algo.arbre-couvrant, algo.composantes-fortement-connexes, algo.bits, algo.np-completude, algo.probabilistes, algo.tabulation, algo.bfs]
+estimatedMinutes: 15
+quiz:
+  questions:
+    - prompt: "Une boucle for sur n relevés contient un while qui dépile une pile où chaque relevé n'entre qu'une fois. Quel est le coût total ?"
+      choices:
+        - { text: "O(n) : le while ne peut pas dépiler plus d'éléments qu'il n'en est entré, sur toute la boucle", correct: true }
+        - { text: "O(n²) : une boucle dans une boucle coûte toujours n fois n, quel que soit le nombre de tours du while" }
+        - { text: "O(n log n) : chaque relevé est comparé à log n autres" }
+    - prompt: "Cent mille quais reçoivent autant de mises à jour que de questions « total des quais g à d ». Quelle structure ?"
+      choices:
+        - { text: "Un arbre de segments : les deux opérations en O(log n)", correct: true }
+        - { text: "Les sommes préfixes : la requête est en O(1)" }
+        - { text: "Un dict des totaux de chaque plage déjà demandée" }
+    - prompt: "La recherche de motif actuelle devient très lente sur des journaux faits de longues suites du même caractère. Pourquoi, et que faire ?"
+      choices:
+        - { text: "La comparaison naïve repart de zéro à chaque position, O(n × m) ; la fonction préfixe ne relit jamais le texte, O(n + m)", correct: true }
+        - { text: "Les journaux sont trop longs pour Python : il faut les découper en morceaux et chercher le motif dans chacun, en parallèle" }
+        - { text: "Les caractères répétés provoquent des collisions dans le dict des caractères" }
+    - prompt: "Kruskal s'arrête avec 7 liaisons choisies pour 10 bornes. Que conclure ?"
+      choices:
+        - { text: "Le plan n'est pas connexe : il reste 3 groupes de bornes qu'aucune liaison ne relie", correct: true }
+        - { text: "Le câblage est terminé : 7 liaisons suffisent pour 10 bornes" }
+        - { text: "Il faut relancer Kruskal en triant les liaisons dans l'autre sens" }
+    - prompt: "Dans le graphe condensé du plan de circulation, une zone n'a aucune flèche sortante. Qu'est-ce que cela signifie pour un robot ?"
+      choices:
+        - { text: "Un robot qui y entre ne peut plus en sortir", correct: true }
+        - { text: "Aucun robot ne peut y entrer depuis le reste du plan" }
+        - { text: "La zone est isolée du reste du plan dans les deux sens" }
+    - prompt: "Une tournée de 12 arrêts essaie tous les ordres et ne finit pas. Que changer ?"
+      choices:
+        - { text: "Une table indexée par (masque des arrêts faits, arrêt actuel) : 2¹² × 12 états au lieu de 11! ordres", correct: true }
+        - { text: "Mémoïser la fonction qui calcule la longueur d'un ordre complet, pour ne jamais la recalculer deux fois" }
+        - { text: "Aller toujours à l'arrêt le plus proche, ce qui donne la tournée optimale" }
+    - prompt: "Le filtre de Bloom répond « absent » pour un colis. Faut-il quand même vérifier en base ?"
+      choices:
+        - { text: "Non : un filtre de Bloom n'a jamais de faux négatif", correct: true }
+        - { text: "Oui : le filtre se trompe dans les deux sens" }
+        - { text: "Seulement si le taux de faux positifs dépasse 1 %" }
+    - prompt: "On te demande la tournée exacte la plus courte passant par 5 000 arrêts. Que réponds-tu ?"
+      choices:
+        - { text: "Problème NP-difficile : une approximation ou une heuristique mesurée", correct: true }
+        - { text: "Une table indexée par masques : 2ⁿ × n² reste polynomial" }
+        - { text: "Dijkstra depuis chaque arrêt, puis l'ordre des plus courts chemins : un calcul polynomial et exact" }
+    - prompt: "Une fonction mémoïsée juste échoue dans le correcteur sur une route de 3000 bornes, avec une erreur de récursion. Que faire ? (saison 16)"
+      choices:
+        - { text: "Tabuler : remplir la même table avec des boucles, dans l'ordre des dépendances", correct: true }
+        - { text: "Remplacer @cache par un dict, sans rien changer d'autre" }
+        - { text: "Augmenter la taille du cache pour qu'il garde toutes les bornes, et donc moins d'appels en attente" }
+    - prompt: "Le plus court chemin en nombre de rues, toutes de même longueur, entre deux carrefours. Quel parcours ? (saison 15)"
+      choices:
+        - { text: "Un parcours en largeur : il atteint chaque carrefour par le moins de rues possible", correct: true }
+        - { text: "Un parcours en profondeur, qui va plus loin plus vite et atteint donc l'arrivée par moins de rues" }
+        - { text: "Kruskal, qui garde les rues les plus courtes du réseau" }
+    - prompt: "WHERE YEAR(cree_le) = 2026 ne profite pas de l'index sur cree_le. Pourquoi ? (saison 11)"
+      choices:
+        - { text: "L'index est trié sur la valeur brute ; une fonction appliquée à la colonne oblige à calculer YEAR ligne par ligne", correct: true }
+        - { text: "YEAR n'existe pas dans MySQL 8.4 : la requête est réécrite en une comparaison de chaînes qui lit toute la table" }
+        - { text: "Un index ne sert jamais pour une égalité, seulement pour une plage" }
+    - prompt: "En PHP, une fonction reçoit un tableau d'un million de colis qu'elle ne fait que lire. Le tableau est-il copié ? (saison 7)"
+      choices:
+        - { text: "Non : copy-on-write, la copie n'a lieu que si la fonction écrit dans le tableau", correct: true }
+        - { text: "Oui, toujours : un tableau passé à une fonction est copié en entier au moment de l'appel" }
+        - { text: "Seulement s'il contient des objets, qui doivent alors être dupliqués un par un en mémoire" }

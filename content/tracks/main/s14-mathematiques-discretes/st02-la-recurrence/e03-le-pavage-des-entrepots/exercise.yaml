@@ -1,0 +1,16 @@
+slug: le-pavage-des-entrepots
+title: Le pavage des entrepôts
+type: python
+context: Volta · entrepôts
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.recurrence]
+estimatedMinutes: 50
+timeoutMs: 8000
+why: Écris la démonstration par récurrence dont ta fonction est la traduction, en précisant la base, l'hypothèse et l'hérédité.
+hints:
+  - "Pour n = 0, que reste-t-il à paver ? Et si tu coupes une zone 2ⁿ × 2ⁿ en quatre, combien de quarts contiennent le poteau ?"
+  - "Les trois autres quarts n'ont pas de case manquante : où poser une seule dalle pour leur en donner une chacun ?"
+  - "Quelle valeur unique donner à chaque dalle posée, sans qu'un appel ait besoin de connaître les numéros des autres ?"
+python:
+  entry: pavage.py

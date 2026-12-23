@@ -1,0 +1,29 @@
+title: Les arbres de segments
+summary: >
+  Répondre à des requêtes sur une plage (somme, minimum) entremêlées de mises à jour, chacune en O(log n),
+  avec un arbre binaire rangé dans un simple tableau et parcouru sans récursion.
+ticket:
+  id: VOL-1520
+  text: >
+    Le tableau de bord du centre de tri affiche la charge de chaque quai et répond aux questions des chefs
+    d'équipe : « combien de colis sur les quais 40 à 120 ? », « quel est le quai le moins chargé de la zone
+    nord ? ». Les charges changent des milliers de fois par minute ; recalculer chaque réponse en parcourant
+    les quais fait tomber l'écran.
+introduces: [algo.arbre-de-segments]
+objectives:
+  - "Choisir entre parcours direct, sommes préfixes et arbre de segments selon le mélange de requêtes et de mises à jour."
+  - "Construire un arbre de segments itératif dans un tableau de taille 2n, le mettre à jour et l'interroger sur [g, d)."
+  - "Adapter l'opération (somme, minimum, couple valeur-indice) et son élément neutre."
+recap:
+  - "Sommes préfixes : requête O(1), mise à jour O(n). Arbre de segments : les deux en O(log n)."
+  - "Feuilles en arbre[n:], nœud i = combinaison de 2i et 2i + 1, racine en 1."
+  - "Mise à jour : écrire la feuille, puis recalculer chaque ancêtre à partir de ses deux enfants."
+  - "Requête sur [g, d) : un bord gauche impair ou un bord droit impair est pris seul, puis on monte d'un niveau."
+  - "L'opération doit être associative (et commutative pour la requête à un seul total) et avoir un neutre : 0 pour la somme, inf pour le minimum."
+checks:
+  - question: "Pourquoi les sommes préfixes ne conviennent-elles plus quand les charges changent sans arrêt ?"
+    answer: "Changer une seule charge oblige à recalculer tous les préfixes qui la suivent : O(n) par mise à jour."
+  - question: "Dans un arbre de segments de minimums, la charge d'un quai remonte. Pourquoi ne suffit-il pas d'écrire min(parent, nouvelle valeur) en remontant ?"
+    answer: "Ce min ne peut que faire baisser le parent ; si l'ancien minimum était ce quai, le parent doit remonter. Il faut le recalculer à partir de ses deux enfants."
+  - question: "Pourquoi un intervalle semi-ouvert [g, d) simplifie-t-il la requête ?"
+    answer: "Sa longueur vaut d - g, deux plages consécutives se recollent sans recouvrement, et la plage vide s'écrit g == d sans cas particulier."

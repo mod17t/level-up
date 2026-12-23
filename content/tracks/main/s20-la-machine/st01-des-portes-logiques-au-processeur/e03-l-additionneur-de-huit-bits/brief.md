@@ -1,0 +1,4 @@
+- Le total de trois bits va de 0 à 3 ; en binaire : `00`, `01`, `10`, `11`.
+- Chaque colonne attend la retenue de la colonne de poids juste inférieur.
+- Sur 8 bits, b dont on inverse tous les bits vaut 255 − b.
+- En Java, `new boolean[n]` crée un tableau de n cases à `false`, et un tableau passé à une méthode n'est pas copié.

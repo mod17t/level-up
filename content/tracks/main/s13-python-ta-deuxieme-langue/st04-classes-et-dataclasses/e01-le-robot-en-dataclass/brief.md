@@ -1,0 +1,4 @@
+- `@dataclass` génère `__init__`, `__repr__` et `__eq__` d'après les champs annotés.
+- `__post_init__` est appelée juste après le constructeur généré.
+- `frozen=True` interdit l'affectation des champs ; `dataclasses.replace` crée une copie modifiée.
+- `field(default_factory=list)` donne à chaque objet sa propre liste.

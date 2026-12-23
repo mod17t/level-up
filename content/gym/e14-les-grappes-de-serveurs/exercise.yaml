@@ -1,0 +1,17 @@
+slug: les-grappes-de-serveurs
+title: Les grappes de serveurs
+type: java
+context: Silice · réseau du banc
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.union-find]
+difficulty: moyen
+pattern: Union-find (rang et compression de chemin)
+estimatedMinutes: 30
+timeoutMs: 10000
+hints:
+  - "Pour savoir si deux serveurs sont dans la même grappe, suffit-il que chaque serveur connaisse un représentant de sa grappe ?"
+  - "Que coûte la recherche du représentant si les chaînes deviennent très longues ? Comment les garder courtes ?"
+  - "Le nombre de grappes et la taille d'une grappe peuvent-ils être tenus à jour à chaque fusion, plutôt que recalculés ?"
+java:
+  entry: src/gym/Grappes.java

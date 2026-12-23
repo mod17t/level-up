@@ -1,0 +1,5 @@
+- Une table chaînée range chaque clé dans la case `hacher(cle) % n` ; chaque case mène à une liste de maillons.
+- `strcmp(a, b)` vaut 0 quand deux textes ont le même contenu ; `strlen` ne compte pas le zéro final.
+- Quand plusieurs demandes se suivent et que l'une échoue, on rend celles qui ont déjà réussi.
+- Un maillon libéré n'est plus lisible, son champ `suivant` compris.
+- `struct maillon **cases` désigne un tableau d'adresses ; `calloc` met toutes ces adresses à `NULL`.

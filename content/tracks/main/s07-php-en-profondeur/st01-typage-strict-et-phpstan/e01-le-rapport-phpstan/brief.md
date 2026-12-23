@@ -1,0 +1,3 @@
+- PHPStan lit le code sans l'exécuter et signale ce qui pourrait casser, même dans une branche non testée.
+- `?Driver` signifie « un `Driver` ou `null` ».
+- Les PHPDoc `list<T>` et `array<K, V>` décrivent le contenu d'un tableau.

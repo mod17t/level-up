@@ -1,0 +1,17 @@
+title: "Ton banc d'essai"
+part: B
+build: "Un banc d'essai : 20 tâches de développement soumises à Claude et à deux modèles locaux, notées par des critères écrits à l'avance."
+gesture: "Evals : jeu de tâches, critères automatiques (tests, expressions régulières), mesure de la qualité, de la latence et du coût, plusieurs passages par tâche ; limites du LLM-juge."
+lasting: "Choisir un modèle se mesure. Les classements publics ne remplacent pas tes propres tests."
+verifiedOn: '2026-12-03'
+minutes: 240
+files:
+  - path: evals/taches.yaml
+    check: eval-suite
+    purpose: "Les modèles comparés et les 20 tâches, chacune avec son critère de réussite."
+checklist:
+  - "Chaque critère a été écrit avant de lancer le moindre modèle."
+  - "Chaque tâche a tourné au moins trois fois par modèle : je connais l'écart d'une exécution à l'autre."
+  - "Mon tableau final donne, par modèle : taux de réussite, latence médiane et coût (ou énergie) estimé."
+  - "J'ai relu à la main les réponses notées par un LLM-juge et noté au moins un désaccord."
+  - "J'ai écrit ma conclusion : quel modèle pour quel usage, et ce qui la ferait changer."

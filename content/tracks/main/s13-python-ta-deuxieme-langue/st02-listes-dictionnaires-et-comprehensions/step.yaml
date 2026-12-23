@@ -1,0 +1,27 @@
+title: Listes, dictionnaires et compréhensions
+summary: >
+  Choisir entre liste, tuple, dict et set ; trier par clé ; remplacer les boucles d'accumulation par des
+  compréhensions ; compter et regrouper avec Counter et defaultdict ; savoir quand on copie et quand on partage.
+ticket:
+  id: VOL-1220
+  text: >
+    Chaque matin, l'entrepôt de Volta reçoit plusieurs centaines de colis. L'exploitation veut savoir quelles
+    zones sont les plus livrées et préparer les colis par quartier, dans l'ordre où les robots doivent les
+    prendre. Les scripts actuels empilent des boucles et des tableaux temporaires : il est temps d'écrire du
+    Python idiomatique.
+introduces: [python.collections]
+objectives:
+  - "Choisir la collection adaptée et éviter les pièges du partage d'objets."
+  - "Trier sur plusieurs critères avec une clé de tri faite d'un tuple."
+  - "Écrire des compréhensions et utiliser Counter et defaultdict pour compter et regrouper."
+recap:
+  - "list (suite modifiable), tuple (enregistrement fixe), dict (clé → valeur, ordre d'insertion), set (appartenance, sans doublon)."
+  - "sorted(xs, key=lambda x: (-x.priorite, x.id)) trie sur plusieurs critères ; le tri est stable."
+  - "[f(x) for x in xs if cond] construit une liste ; {k: v for …} un dict ; sans crochets, un générateur."
+  - "Counter compte, most_common classe ; defaultdict(list) crée la liste d'une clé au premier accès."
+  - "b = a partage l'objet ; a.copy() copie le premier niveau seulement ; [[0] * 3] * 2 répète la même ligne."
+checks:
+  - question: "Pourquoi une liste ne peut-elle pas être une clé de dict, alors qu'un tuple le peut ?"
+    answer: "Une clé doit être hachable donc immuable : un tuple ne change pas, une liste si."
+  - question: "Comment trier des colis par priorité décroissante puis par poids croissant ?"
+    answer: "sorted(colis, key=lambda c: (-c[« priorite »], c[« poids »])) : un tuple comparé élément par élément, le signe moins inverse la priorité."

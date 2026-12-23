@@ -1,0 +1,3 @@
+- Le corps d'un générateur ne s'exécute qu'au fil de l'itération, jusqu'au `yield` suivant.
+- Une fonction qui prend un `iterable` accepte un tableau comme un générateur.
+- Le `finally` d'un générateur s'exécute aussi quand l'itération s'arrête avant la fin.

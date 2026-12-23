@@ -1,0 +1,1 @@
+- Des noms au pluriel dans le chemin, l'action dans la méthode, les filtres dans la chaîne de requête.

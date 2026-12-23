@@ -1,0 +1,5 @@
+- Un ensemble de N voies contient au plus N blocs ; l'étiquette dit lequel est dans chaque ligne.
+- LRU regarde la date du **dernier accès**, pas celle du chargement.
+- `calloc(nombre, taille)` rend une mémoire remplie de zéros, ou `NULL`.
+- Un tableau de tableaux de même taille peut être rangé dans un seul bloc : la case (i, j) est `t[i * largeur + j]`.
+- Un pointeur vers une structure `const` promet de ne pas la modifier.

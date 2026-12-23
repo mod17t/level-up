@@ -1,0 +1,2 @@
+- `prefix[0] = 0`, puis chaque case ajoute la valeur suivante : n + 1 cases.
+- Somme de la plage `[a, b]` : `prefix[b + 1] - prefix[a]`.

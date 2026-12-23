@@ -1,0 +1,25 @@
+slug: les-deux-releves
+title: Les deux relevés
+type: quiz
+context: FlottO · relevés
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [sql.isolation]
+estimatedMinutes: 7
+quiz:
+  questions:
+    - prompt: "Pourquoi l'UPDATE de Sacha ne touche-t-il aucune ligne ?"
+      choices:
+        - { text: "La version vaut 13 depuis l'écriture de Camille ; la condition version = 12 est fausse", correct: true }
+        - { text: "Parce que la ligne reste verrouillée par Camille jusqu'à la fin de sa session, et que l'UPDATE de Sacha est ignoré" }
+        - { text: "Parce que SQLite refuse deux UPDATE de suite sur la même ligne" }
+    - prompt: "Pourquoi la vérification et l'écriture sont-elles dans la même instruction ?"
+      choices:
+        - { text: "Un SELECT puis un UPDATE laisseraient un intervalle où l'autre peut écrire", correct: true }
+        - { text: "Pour économiser un aller-retour avec la base, sans autre raison" }
+        - { text: "Parce qu'un SELECT ne peut pas lire la colonne version sans verrou" }
+    - prompt: "Pourquoi ce remède convient-il à deux écrans de saisie ?"
+      choices:
+        - { text: "La version lue voyage avec le formulaire : aucun verrou n'est tenu pendant la saisie", correct: true }
+        - { text: "Parce qu'il garde la transaction ouverte pendant toute la saisie" }
+        - { text: "Parce qu'il désactive l'isolation pendant que le formulaire est ouvert, pour que chacun voie la saisie de l'autre" }

@@ -1,0 +1,24 @@
+title: Tracer l'état
+summary: >
+  Observer ce que fait vraiment le programme : formuler une hypothèse, afficher l'état aux bons endroits, poser
+  des points d'arrêt, et vérifier des invariants qui trahissent le bug au moment où il se produit.
+ticket:
+  id: ARE-830
+  text: >
+    Le classement Elo d'Arène dérive : après une saison, la somme des cotes a baissé de 200 points alors qu'elle
+    devrait rester constante. Personne ne voit l'erreur en relisant le code.
+introduces: [debogage.tracer-l-etat]
+objectives:
+  - "Formuler une hypothèse et choisir l'endroit où observer l'état pour la confirmer ou l'écarter."
+  - "Utiliser une trace, un débogueur pas à pas ou une assertion d'invariant, selon la situation."
+  - "Repérer l'instant où l'état devient faux, et pas seulement le résultat final."
+recap:
+  - "Déboguer, c'est vérifier des hypothèses : on observe pour décider, pas au hasard."
+  - "Une trace affiche l'état à chaque tour ; un débogueur permet de l'inspecter pas à pas."
+  - "Un invariant vérifié à chaque étape signale le bug là où il se produit, pas trois écrans plus loin."
+  - "Les traces de débogage sont retirées avant le commit ; les invariants utiles deviennent des tests."
+checks:
+  - question: "Pourquoi afficher l'état à chaque tour plutôt que seulement le résultat final ?"
+    answer: "Parce que le résultat final dit seulement que c'est faux ; la trace montre le premier tour où l'état diverge de ce qu'on attend, donc la ligne fautive."
+  - question: "Qu'est-ce qu'un invariant, dans un classement Elo ?"
+    answer: "Une propriété vraie après chaque match : par exemple, la somme des cotes ne change pas, car ce que gagne une équipe, l'autre le perd."

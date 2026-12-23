@@ -1,0 +1,27 @@
+title: Le sac à dos
+summary: >
+  Choisir parmi des objets de poids et de valeur donnés ceux qui maximisent la valeur sans dépasser une
+  capacité : la table indexée par l'objet et la capacité, la reconstruction du choix, la ligne unique
+  parcourue à l'envers, et les variantes (remplir exactement, deux contraintes, exemplaires illimités).
+ticket:
+  id: VOL-1430
+  text: >
+    Chaque soir, les robots partent avec une soute limitée et plus de colis que de place. Le répartiteur
+    actuel charge les colis les plus prioritaires d'abord et laisse souvent de la place perdue. L'équipe veut
+    le meilleur chargement possible, et savoir lequel.
+introduces: [algo.sac-a-dos]
+objectives:
+  - "Écrire la récurrence du sac à dos et remplir sa table objet par objet, capacité par capacité."
+  - "Retrouver les objets choisis en remontant la table."
+  - "Adapter la table aux variantes : remplir exactement, une seconde contrainte, des exemplaires illimités."
+recap:
+  - "meilleur[i][c] = max(sans l'objet i, avec l'objet i s'il tient) : deux choix par case."
+  - "Coût O(n × capacité) : pseudo-polynomial, les poids doivent être des entiers raisonnables."
+  - "On retrouve le choix en remontant : si la valeur n'a pas changé sans l'objet, il n'était pas nécessaire."
+  - "Une seule ligne parcourue de la plus grande capacité à la plus petite : chaque objet au plus une fois. Dans l'ordre croissant : exemplaires illimités."
+  - "Remplir exactement : les cases inatteignables valent -inf (ou None), pas 0."
+checks:
+  - question: "Pourquoi trier les colis par valeur au kilo ne donne-t-il pas toujours le meilleur chargement ?"
+    answer: "Les colis ne se coupent pas : prendre le meilleur rapport peut laisser une place perdue que deux autres colis auraient remplie avec plus de valeur."
+  - question: "Avec une seule ligne de table, que se passe-t-il si l'on parcourt les capacités dans l'ordre croissant ?"
+    answer: "La case c lit la case c - poids déjà mise à jour pour le même objet : l'objet peut être compté plusieurs fois. C'est la variante à exemplaires illimités."

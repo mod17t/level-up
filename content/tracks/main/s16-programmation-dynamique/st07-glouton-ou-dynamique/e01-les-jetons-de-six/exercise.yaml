@@ -1,0 +1,35 @@
+slug: les-jetons-de-six
+title: Les jetons de six
+type: quiz
+context: Volta · optimiseur de la nuit
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.glouton]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Avec des jetons de 1, 4 et 6, pour quel montant le glouton donne-t-il aussi le minimum ?"
+      choices:
+        - { text: "12 : deux jetons de 6", correct: true }
+        - { text: "8 : 6 + 1 + 1" }
+        - { text: "Aucun : le glouton se trompe toujours avec ces jetons" }
+    - prompt: "Avec des jetons de 4 et 6 seulement (pas de 1), que renvoie jetons_glouton(8, [4, 6]) ?"
+      choices:
+        - { text: "None : après 6, il reste 2, impayable, alors que 4 + 4 existe", correct: true }
+        - { text: "2 : deux jetons de 4, que le glouton trouve en premier" }
+        - { text: "1 : un seul jeton de 6 suffit à couvrir 8" }
+    - prompt: "Pourquoi trier les missions par heure de début serait-il une erreur ?"
+      choices:
+        - { text: "(1, 10) commence la première : la garder bloque les trois autres missions", correct: true }
+        - { text: "Le tri par début est plus lent que le tri par fin" }
+        - { text: "Ce ne serait pas une erreur : on garderait autant de missions, seulement dans un autre ordre" }
+    - prompt: "Chaque mission rapporte maintenant une valeur, et (1, 10) vaut 100 contre 10 pour chacune des autres. Le glouton par heure de fin convient-il encore ?"
+      choices:
+        - { text: "Non : il garde trois missions pour 30, alors que (1, 10) seule vaut 100", correct: true }
+        - { text: "Oui : l'argument d'échange vaut toujours, quelle que soit la valeur" }
+        - { text: "Oui, à condition de trier ensuite les missions gardées par valeur" }
+    - prompt: "Quelle est la meilleure façon de soupçonner un glouton faux avant d'en chercher une preuve ?"
+      choices:
+        - { text: "Le comparer à une version exhaustive sur de nombreux petits cas, et chercher un désaccord", correct: true }
+        - { text: "Le tester sur un seul très grand cas, qui couvre à lui seul tous les petits cas possibles" }
+        - { text: "Vérifier qu'il s'exécute vite : un glouton faux est souvent lent" }

@@ -1,0 +1,15 @@
+slug: l-arbre-des-zones
+title: L'arbre des zones
+type: python
+context: Volta · zones de livraison
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.recursion]
+estimatedMinutes: 25
+hints:
+  - "Que répond chaque fonction pour une zone sans sous-zone ? Et si l'appel sur chaque sous-zone était juste ?"
+  - "Que doit renvoyer une sous-zone qui ne contient pas la zone cherchée, et comment le parent le reconnaît-il ?"
+  - "Pour les zones vides, as-tu déjà une fonction qui calcule le poids de tout un sous-arbre ?"
+why: "Pourquoi peut-on écrire `profondeur` sans jamais suivre à la main tous les appels récursifs ?"
+python:
+  entry: zones.py

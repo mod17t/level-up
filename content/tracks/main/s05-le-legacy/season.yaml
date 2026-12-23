@@ -1,0 +1,20 @@
+number: 5
+title: Le legacy
+app: FlottO
+ticket: Corriger le calcul du TCO dans un vieux contrôleur
+level: 2
+summary: >
+  Le TCO (coût total de détention) d'un véhicule s'affiche faux dans un écran écrit il y a dix ans, sans tests. Tu
+  apprends à lire ce code sans le casser : comprendre un contrôleur à l'ancienne, figer son comportement par des
+  tests de caractérisation, le refactorer à petits pas, puis corriger le ticket.
+claudeMoment: >
+  Demande à Claude d'écrire les tests de caractérisation de LegacyMaintenance::total, sans lui montrer les tiens.
+  Fais-les tourner contre les mutants de l'étape 2 (en copiant les fichiers sur ton poste) : lesquels survivent ?
+  Qu'est-ce que Claude a supposé au lieu de l'observer dans le code ?
+objectives:
+  - "Lire un contrôleur à l'ancienne (Zend Framework 1) : adresse, entrées, données, vue."
+  - "Repérer dans du code ancien les bugs de dates, de divisions et d'injection."
+  - "Écrire des tests de caractérisation qui figent le comportement actuel et tuent les mutants."
+  - "Refactorer à petits pas, sans changer le comportement."
+  - "Corriger un calcul métier (le TCO) à partir de règles validées."
+prerequisites: "Les saisons 1 à 4 : PHP moderne, tests PHPUnit (dont les mutants de la saison 1), requêtes préparées et injection SQL (saison 2)."

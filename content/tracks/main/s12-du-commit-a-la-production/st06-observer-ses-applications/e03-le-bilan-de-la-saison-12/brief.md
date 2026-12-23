@@ -1,0 +1,5 @@
+- set -euo pipefail en tête de script.
+- Dès qu'une couche est reconstruite, toutes les suivantes le sont.
+- La durée d'un pipeline est celle de son plus long chemin.
+- Expansion puis contraction.
+- Une alerte porte sur un symptôme, sur une fenêtre, avec un minimum de requêtes.

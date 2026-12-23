@@ -1,0 +1,18 @@
+slug: caracteriser-l-entretien
+title: Caractériser le coût d'entretien
+type: php
+context: FlottO · TCO
+scaffold: completion
+aiPolicy: no-ai
+concepts: [legacy.tests-de-caracterisation, tests.premier-test-phpunit]
+estimatedMinutes: 15
+hints:
+  - Combien de conditions contient total() ? Pour chacune, quelles entrées passent juste d'un côté et juste de l'autre ?
+  - "Le type est comparé avec === à une chaîne exacte : et si la facture a été saisie autrement ?"
+  - "Le résultat est arrondi : quelle entrée donnerait un total différent sans l'arrondi ?"
+why: Pourquoi un test de caractérisation affirme-t-il le comportement actuel, même quand il paraît étrange ?
+php:
+  entry: tests/LegacyMaintenanceTest.php
+  bootstrap: bootstrap.php
+  mode: write-tests
+  subject: src/LegacyMaintenance.php

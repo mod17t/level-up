@@ -1,0 +1,4 @@
+- Dans un arbre binaire de recherche, une clé plus petite va à gauche, une clé plus grande à droite.
+- Un nœud immuable ne reçoit jamais un nouvel enfant : on crée un nœud qui le remplace.
+- `==` entre deux objets demande si c'est le même ; `equals` de deux records compare leurs composants.
+- Afficher `null` avec `+` écrit `null`.

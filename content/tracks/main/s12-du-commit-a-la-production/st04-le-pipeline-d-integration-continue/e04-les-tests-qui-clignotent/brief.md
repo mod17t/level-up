@@ -1,0 +1,1 @@
+- Un test clignotant passe et échoue sur le même code : on le répare ou on le met en quarantaine, avec un ticket.

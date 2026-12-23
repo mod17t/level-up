@@ -1,0 +1,2 @@
+- 0 + 1 + … + (n − 1) = n(n − 1)/2 ; 1 + … + n = n(n + 1)/2.
+- Une boucle qui double son compteur fait environ log₂ tours.

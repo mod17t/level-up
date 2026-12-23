@@ -1,0 +1,3 @@
+- Compte les tours de chaque boucle, puis le coût de chaque tour.
+- Imbriquées : on multiplie ; à la suite : on additionne et on garde le plus grand.
+- `in_array`, `array_search`, `array_unique` parcourent tout le tableau.

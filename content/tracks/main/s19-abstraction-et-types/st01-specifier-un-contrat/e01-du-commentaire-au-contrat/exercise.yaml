@@ -1,0 +1,36 @@
+slug: du-commentaire-au-contrat
+title: Du commentaire au contrat
+type: quiz
+context: Silice · contrats
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [conception.contrats]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Un programme appelle `moyenneDesMeilleures(puces, 0)` et reçoit `NaN` (« pas un nombre »). Qui est en faute ?"
+      choices:
+        - { text: "Le programme appelant : le contrat exige `n` au moins égal à 1, et ne promet rien sinon", correct: true }
+        - { text: "La méthode : elle doit toujours renvoyer un nombre utilisable, quels que soient ses arguments" }
+        - { text: "Personne : `NaN` est la réponse que le contrat promet pour `n` égal à 0" }
+    - prompt: "Pour la liste vide, le contrat dit « lève IllegalArgumentException ». Quelle différence avec « exige : la liste n'est pas vide » ?"
+      choices:
+        - { text: "Aucune : dans les deux cas, l'appelant n'a pas le droit de passer une liste vide" }
+        - { text: "L'exception est une promesse : on peut la tester et compter dessus, alors qu'« exige » ne promet rien", correct: true }
+        - { text: "« Exige » est plus sûr pour l'appelant, car le compilateur refuse alors la liste vide" }
+    - prompt: "Quelle phrase n'a pas sa place dans ce contrat ?"
+      choices:
+        - { text: "Si la liste a moins de n puces, la moyenne porte sur toutes ses puces" }
+        - { text: "Le résultat est juste à 0,001 MHz près" }
+        - { text: "Les fréquences sont copiées dans une ArrayList, puis triées", correct: true }
+        - { text: "La liste reçue n'est pas modifiée" }
+    - prompt: "On efface la phrase « La liste reçue n'est pas modifiée ». Qu'est-ce que cela change ?"
+      choices:
+        - { text: "Rien : une méthode ne peut pas modifier une liste reçue en paramètre" }
+        - { text: "La méthode devient fausse, car son code ne correspond plus à son commentaire" }
+        - { text: "Une future version pourrait trier la liste reçue sans violer le contrat", correct: true }
+    - prompt: "Un test vérifie `moyenneDesMeilleures(puces, 3) == 3266.6666666666665`, à l'égalité exacte. Que lui reprocher ?"
+      choices:
+        - { text: "Il exige plus que le contrat, qui promet seulement 0,001 MHz près", correct: true }
+        - { text: "Il exige moins que le contrat, qui interdit les nombres à virgule" }
+        - { text: "Il appelle la méthode en dehors de sa précondition, donc il ne vérifie rien du tout" }

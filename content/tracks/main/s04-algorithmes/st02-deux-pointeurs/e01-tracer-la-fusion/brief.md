@@ -1,0 +1,2 @@
+- Fais un tableau : `$i`, `$j`, la comparaison, l'élément pris.
+- Ce code ne contient **que** la boucle principale : que se passe-t-il pour les éléments restants ?

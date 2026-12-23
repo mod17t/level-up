@@ -1,0 +1,32 @@
+title: L'arithmétique modulaire
+summary: >
+  Division euclidienne et congruences, PGCD et algorithme d'Euclide étendu, inverse modulaire, exponentiation
+  rapide, petit théorème de Fermat, dénombrement modulo un premier, restes chinois. Puis un RSA miniature, construit, utilisé et cassé, pour
+  comprendre pourquoi la taille des clés compte.
+ticket:
+  id: VOL-1141
+  text: >
+    Les horloges des bornes de recharge tournent sur des cycles différents, et l'équipe énergie cherche le
+    prochain instant où toutes seront synchronisées. L'équipe sécurité, elle, veut comprendre le chiffrement à clé
+    publique avant l'audit de la saison 29 : construire un RSA jouet, vérifier qu'il déchiffre, puis le casser. Et le service logistique attend
+    toujours le nombre de répartitions des colis du soir entre les quais, devenu trop grand pour être calculé
+    exactement.
+introduces: [maths.arithmetique-modulaire]
+objectives:
+  - "Réduire les calculs modulo m à chaque étape, et obtenir PGCD et coefficients de Bézout par Euclide étendu."
+  - "Calculer un inverse modulaire et une puissance modulaire en O(log) opérations, et des coefficients binomiaux modulo un premier."
+  - "Résoudre un système de congruences par les restes chinois, y compris quand les modules ne sont pas premiers entre eux."
+  - "Construire, utiliser et casser un RSA miniature, et expliquer pourquoi le vrai RSA résiste."
+recap:
+  - "`a ≡ b (mod m)` : m divise a − b. Addition, soustraction et multiplication se réduisent à chaque étape."
+  - "`pgcd(a, b) = pgcd(b, a mod b)` ; Euclide étendu donne u, v avec au + bv = pgcd(a, b)."
+  - "a est inversible modulo m si et seulement si pgcd(a, m) = 1 ; Bézout donne l'inverse."
+  - "Exponentiation rapide : un carré par bit de l'exposant, une multiplication par bit à 1."
+  - "x ≡ r₁ (mod m₁) et x ≡ r₂ (mod m₂) ont une solution si et seulement si r₁ ≡ r₂ (mod pgcd(m₁, m₂)) ; elle est unique modulo ppcm(m₁, m₂)."
+checks:
+  - question: "Pourquoi 4 n'a-t-il pas d'inverse modulo 10 ?"
+    answer: "4x est toujours pair, et un nombre pair n'est jamais congru à 1 modulo 10. Plus généralement, pgcd(4, 10) = 2 divise 4x et 10, donc tout 4x mod 10."
+  - question: "Combien de multiplications l'exponentiation rapide fait-elle pour a^(10¹⁸) ?"
+    answer: "Environ 60 carrés (10¹⁸ a 60 bits) et au plus 60 multiplications : environ 120, au lieu de 10¹⁸."
+  - question: "Pourquoi casse-t-on le RSA de l'exercice en un instant, et pas celui d'un navigateur ?"
+    answer: "Son n tient sur douze chiffres : on le factorise en essayant un million de diviseurs. Un vrai n a plus de 600 chiffres, et aucun algorithme connu ne le factorise en un temps raisonnable."

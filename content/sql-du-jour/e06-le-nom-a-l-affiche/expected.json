@@ -1,0 +1,43 @@
+{
+  "hash": "6a2a398c960f3875",
+  "results": {
+    "1-base": {
+      "columns": [
+        "display_name"
+      ],
+      "rows": [
+        [
+          "Antoine Brun"
+        ],
+        [
+          "Bastien Colas"
+        ],
+        [
+          "Mira"
+        ],
+        [
+          "Ondine"
+        ]
+      ]
+    },
+    "2-tri-melange": {
+      "columns": [
+        "display_name"
+      ],
+      "rows": [
+        [
+          "Basalte"
+        ],
+        [
+          "Clara Dumas"
+        ],
+        [
+          "Zélie Marchand"
+        ],
+        [
+          "Zorro"
+        ]
+      ]
+    }
+  }
+}

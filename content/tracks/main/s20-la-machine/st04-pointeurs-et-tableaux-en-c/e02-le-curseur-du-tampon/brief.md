@@ -1,0 +1,5 @@
+- `*p++` rend la case désignée par p, puis avance p ; `(*p)++` ajoute 1 à la case.
+- `p[k]` est la case située k éléments après p ; la soustraction de deux pointeurs du même tableau compte des éléments.
+- Une affectation entre deux `struct` copie tous les champs.
+- `sizeof` d'un tableau donne sa taille en octets, `sizeof` d'un pointeur donne 8 sur x86-64.
+- `%s` écrit les caractères à partir de l'adresse reçue, jusqu'au premier zéro ; `%zu` écrit un `size_t`.

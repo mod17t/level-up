@@ -1,0 +1,36 @@
+slug: tracer-la-recherche
+title: Tracer une recherche binaire
+type: predict
+context: Vigie · enregistrements
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.binary-search]
+estimatedMinutes: 5
+hints:
+  - Note à chaque tour lo, hi, mid et la valeur $a[$mid].
+  - "intdiv arrondit vers le bas : que vaut intdiv(0 + 6, 2) ? Et intdiv(4 + 6, 2) ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $a = [3, 8, 12, 17, 25, 31, 40];
+      $x = 25;
+      $lo = 0;
+      $hi = count($a) - 1;
+      $steps = 0;
+      while ($lo <= $hi) {
+          $mid = intdiv($lo + $hi, 2);
+          $steps++;
+          if ($a[$mid] === $x) {
+              break;
+          }
+          if ($a[$mid] < $x) {
+              $lo = $mid + 1;
+          } else {
+              $hi = $mid - 1;
+          }
+      }
+      echo "$mid $steps";
+  answers:
+    - "4 3"

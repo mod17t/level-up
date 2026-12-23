@@ -1,0 +1,30 @@
+slug: le-statut-du-vehicule
+title: Le statut du véhicule
+type: quiz
+context: FlottO · parc
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [php.enums, php.immuabilite]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "La base contient une ligne avec le statut `'reparation'`. Que fait `VehicleStatus::from('reparation')` ?"
+      choices:
+        - { text: "Il lève une `ValueError` : la valeur ne correspond à aucun cas", correct: true }
+        - { text: "Il renvoie `VehicleStatus::InRepair`, le cas le plus proche" }
+        - { text: "Il renvoie `null`" }
+    - prompt: "Pourquoi `isAssignable()` est-elle une méthode de l'enum, et pas une fonction dans le contrôleur ?"
+      choices:
+        - { text: "La règle dépend du cas : elle vit avec les cas, et un nouveau cas oblige à la compléter", correct: true }
+        - { text: "Parce qu'un contrôleur n'a pas le droit d'appeler `match` sur une enum : seule l'enum elle-même peut le faire" }
+        - { text: "Pour que la méthode soit plus rapide, PHP mettant les enums en cache" }
+    - prompt: "On ajoute `case Sold = 'sold';` sans toucher à `isAssignable()`. Que se passe-t-il quand on l'appelle sur ce cas ?"
+      choices:
+        - { text: "Une `UnhandledMatchError` à l'exécution, et PHPStan le signale avant", correct: true }
+        - { text: "Elle renvoie `false` : un cas absent du `match` vaut faux par défaut" }
+        - { text: "PHP refuse de compiler l'enum tant que la méthode n'est pas complétée" }
+    - prompt: "Quelle valeur stocke-t-on dans la colonne `status` de la base ?"
+      choices:
+        - { text: "`$status->value`, par exemple `'repair'`", correct: true }
+        - { text: "`$status->name`, par exemple `'InRepair'`" }
+        - { text: "L'objet sérialisé avec `serialize`" }

@@ -1,0 +1,26 @@
+number: 20
+title: La machine
+app: Silice
+ticket: Le micrologiciel du premier processeur
+level: 4
+summary: >
+  Jusqu'ici, Silice triait des puces. Cette saison, l'équipe en dessine une : le P8, un tout petit processeur.
+  Pour l'aider, il faut savoir ce qu'il y a sous un programme. Tu pars d'une seule porte logique et tu montes
+  jusqu'à un processeur qui exécute des instructions. Puis tu apprends le C, le langage qui laisse voir la
+  machine : les entiers et leurs limites, les flottants et leurs arrondis, les adresses, la mémoire que l'on
+  demande et que l'on rend. Tu écris ensuite de l'assembleur x86-64, celui de ton ordinateur, tu découvres
+  pourquoi deux boucles qui font le même calcul n'ont pas la même vitesse, et tu suis un fichier source jusqu'au
+  binaire. À la fin, tu écris l'éditeur de liens qui assemble le micrologiciel du P8.
+claudeMoment: >
+  Donne à Claude une courte fonction en C que tu as écrite cette saison et demande-lui l'assembleur x86-64 que gcc
+  en tirerait, ligne par ligne. Compile ensuite toi-même avec `gcc -S -O1 -masm=intel` et compare. Où s'est-il
+  trompé : un registre, une taille, une optimisation oubliée ? Seul le compilateur a raison ; garde les différences
+  que tu sais expliquer.
+objectives:
+  - "Construire un additionneur, une mémoire et un petit processeur à partir de portes logiques, et suivre une instruction du chargement à l'écriture."
+  - "Prévoir le résultat exact d'un calcul sur des entiers de taille fixe ou sur des flottants, et éviter les comportements indéfinis."
+  - "Écrire du C juste avec des pointeurs, des tableaux, des chaînes et des structures, sans sortir d'un bloc."
+  - "Gérer la mémoire à la main : qui demande, qui rend, et comment un allocateur s'y prend."
+  - "Lire et écrire de l'assembleur x86-64 qui respecte la convention d'appel."
+  - "Compter les défauts de cache d'une boucle, et expliquer comment plusieurs fichiers deviennent un programme."
+prerequisites: "Les saisons 8 (structures de données), 17 (manipuler les bits) et 18 (Java, ta troisième langue)."

@@ -1,0 +1,3 @@
+- Chaque commentaire de `build()` annonce un bloc à extraire.
+- Garde les conditions, les arrondis et les cas ignorés exactement comme avant.
+- Une méthode extraite reçoit ce dont elle a besoin (des dates, des pleins), pas tout le véhicule.

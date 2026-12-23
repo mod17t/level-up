@@ -1,0 +1,4 @@
+- Diviser pour régner : couper en deux moitiés, résoudre chacune récursivement, combiner les deux réponses.
+- La fusion de deux listes triées avance d'une case à chaque comparaison : O(n) en tout.
+- `v[:m]` et `v[m:]` créent des copies : la liste reçue n'est pas modifiée.
+- Sur 30 000 colis, un double parcours de toutes les paires fait près de 450 millions de comparaisons.

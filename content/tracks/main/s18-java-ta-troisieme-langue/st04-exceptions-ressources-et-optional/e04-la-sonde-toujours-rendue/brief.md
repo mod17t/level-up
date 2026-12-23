@@ -1,0 +1,4 @@
+- `try (Ressource r = …)` ferme la ressource à la sortie du bloc, même sur une exception ; si son ouverture échoue, il n'y a rien à fermer.
+- On attrape seulement les types d'exceptions que l'on sait traiter ; un `catch` peut en nommer plusieurs : `catch (A | B e)`.
+- `getMessage()` donne le message d'une exception.
+- `LinkedHashMap` garde l'ordre d'insertion de ses clés.

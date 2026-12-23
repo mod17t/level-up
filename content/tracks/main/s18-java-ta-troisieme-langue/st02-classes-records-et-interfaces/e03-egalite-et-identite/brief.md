@@ -1,0 +1,4 @@
+- Un record compare ses composants dans `equals` et s'affiche sous la forme `Nom[composant=valeur, …]`.
+- Une classe sans `equals` redéfini n'est égale qu'à elle-même.
+- `==` compare l'identité de deux objets ; une constante d'enum est un objet unique.
+- `values()` donne les constantes d'un enum dans l'ordre de déclaration ; `ordinal()` est la position, à partir de 0.

@@ -1,0 +1,3 @@
+- Pendant une bascule, deux versions partagent la même base : le schéma doit convenir aux deux.
+- Écrire des deux côtés garde l'ancienne colonne à jour : la version précédente reste un retour arrière valide.
+- La suppression vient en dernier, quand plus rien ne peut lire l'ancienne colonne.

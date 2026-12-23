@@ -1,0 +1,17 @@
+slug: le-demontage-de-la-ligne
+title: Le démontage de la ligne
+type: python
+context: Volta · démontage des bornes
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.dp-intervalles-et-arbres, algo.tabulation]
+estimatedMinutes: 75
+difficulty: difficile
+timeoutMs: 10000
+why: Pourquoi ta récurrence fonctionne-t-elle avec la borne démontée en dernier dans un morceau, et pas avec la première ?
+hints:
+  - "Si tu fixes la première borne démontée d'un morceau, ses deux côtés deviennent-ils indépendants ? Et si tu fixes la dernière ?"
+  - "Au moment où la dernière borne d'un morceau est démontée, qui sont ses voisines ?"
+  - "Pour retrouver l'ordre, que suffit-il de retenir dans chaque case, en plus du gain ?"
+python:
+  entry: demontage.py

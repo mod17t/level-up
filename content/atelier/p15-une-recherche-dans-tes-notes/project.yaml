@@ -1,0 +1,13 @@
+title: "Une recherche dans tes notes"
+part: B
+build: "Une recherche « par le sens » dans tes notes de Level Up : tu poses une question, elle retrouve les notes qui en parlent, même sans les mêmes mots."
+gesture: "Embeddings calculés par un modèle local, similarité cosinus, découpage des documents (taille, chevauchement), base vectorielle (un simple fichier, puis SQLite ou une extension vectorielle)."
+lasting: "Un texte devient un vecteur : « proche en sens » devient « proche en distance »."
+verifiedOn: '2026-12-03'
+minutes: 180
+checklist:
+  - "Mes notes (exportées, fictives ou personnelles, jamais des données de l'entreprise) sont découpées en passages et transformées en vecteurs par un modèle local."
+  - "J'ai écrit moi-même la similarité cosinus et vérifié son résultat sur deux vecteurs calculés à la main."
+  - "Une question formulée sans les mots de la note la retrouve quand même ; j'ai noté un exemple."
+  - "J'ai comparé deux tailles de découpage et noté laquelle retrouve le mieux sur cinq questions."
+  - "Je sais expliquer pourquoi une recherche par mots-clés et une recherche par le sens se complètent."

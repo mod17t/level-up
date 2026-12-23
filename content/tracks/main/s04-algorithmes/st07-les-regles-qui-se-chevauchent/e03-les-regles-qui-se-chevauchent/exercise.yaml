@@ -1,0 +1,17 @@
+slug: les-regles-qui-se-chevauchent
+title: Les règles qui se chevauchent
+type: php
+context: Vigie · règles horaires
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [algo.intervals, algo.sorting, algo.complexite]
+estimatedMinutes: 35
+timeoutMs: 8000
+difficulty: moyen
+hints:
+  - Si les règles étaient triées par heure de début, que suffirait-il de retenir des règles déjà vues ?
+  - Une règle qui en chevauche une autre est-elle forcément signalée ? Et celle qu'elle chevauche ?
+why: Pourquoi la règle qui porte la fin la plus tardive chevauche-t-elle forcément la nouvelle règle qui commence avant cette fin ?
+php:
+  entry: src/Rules.php
+  bootstrap: bootstrap.php

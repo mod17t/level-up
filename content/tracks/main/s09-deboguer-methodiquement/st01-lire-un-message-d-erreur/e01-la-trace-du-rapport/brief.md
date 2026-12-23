@@ -1,0 +1,3 @@
+- Un message d'erreur a trois parties : le type et le message, l'endroit, la trace d'appels.
+- La trace se lit du plus récent (#0) au plus ancien, et montre les arguments passés.
+- L'erreur est levée là où la valeur pose problème, pas forcément là où elle est née.

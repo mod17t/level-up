@@ -1,0 +1,3 @@
+- Ajouter un code met à 1 toutes ses positions ; un code est « peut-être présent » si toutes ses positions sont à 1.
+- `bin` affiche les bits du plus fort au plus faible, sans zéros à gauche.
+- Dans un réservoir de `k` places, un élément entre si le tirage tombe sur une de ses places.

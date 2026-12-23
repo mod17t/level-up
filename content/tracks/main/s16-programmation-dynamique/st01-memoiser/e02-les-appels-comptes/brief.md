@@ -1,0 +1,3 @@
+- Chaque appel naïf relance tout son sous-arbre d'appels.
+- Avec un cache, le corps de la fonction ne s'exécute qu'une fois par valeur d'argument, même entre deux appels de l'extérieur.
+- L'ordre de la descente reste celui de la récursion : le premier appel récursif est entièrement traité avant le second.

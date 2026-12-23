@@ -1,0 +1,16 @@
+slug: les-tests-qui-clignotent
+title: Les tests qui clignotent
+type: php
+context: FlottO · intégration continue
+scaffold: free
+aiPolicy: no-ai
+concepts: [devops.integration-continue]
+estimatedMinutes: 35
+hints:
+  - "Les exécutions arrivent mélangées : comment les regarder test par test, sans perdre leur ordre ?"
+  - "Pour un test, une seule question décide du verdict « clignotant » : existe-t-il un commit où il a eu les deux résultats ?"
+  - "Pour « cassé », par quel bout de l'historique faut-il commencer à lire ?"
+why: Pourquoi un test clignotant est-il plus dangereux qu'un test cassé ?
+php:
+  entry: src/FlakyDetector.php
+  bootstrap: bootstrap.php

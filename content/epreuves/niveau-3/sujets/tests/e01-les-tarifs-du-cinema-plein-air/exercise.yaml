@@ -1,0 +1,14 @@
+slug: les-tarifs-du-cinema-plein-air
+title: 'Les tarifs du cinéma en plein air'
+type: php
+context: Scène · billetterie
+scaffold: free
+aiPolicy: no-ai
+concepts: [tests.premier-test-phpunit, debogage.correctif-et-test]
+estimatedMinutes: 20
+timeoutMs: 8000
+php:
+  entry: tests/PricingTest.php
+  bootstrap: bootstrap.php
+  mode: write-tests
+  subject: src/Pricing.php

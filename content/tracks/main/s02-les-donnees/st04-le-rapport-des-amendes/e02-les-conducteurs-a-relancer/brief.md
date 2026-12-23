@@ -1,0 +1,3 @@
+- `WHERE` garde les amendes non payées, **avant** le regroupement.
+- `HAVING` garde les conducteurs selon un agrégat, **après** le regroupement.
+- Ordre d'écriture : `GROUP BY`, `HAVING`, `ORDER BY`.

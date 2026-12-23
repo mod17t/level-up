@@ -1,0 +1,2 @@
+- Des noms au pluriel dans le chemin, l'action dans la méthode, les filtres dans la chaîne de requête.
+- Une erreur a toujours le même format : application/problem+json, avec type, title, status.

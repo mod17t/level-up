@@ -1,0 +1,3 @@
+- Pour chaque ligne, évalue la condition : vrai, faux ou **inconnu** ?
+- `faux AND inconnu` = faux ; `vrai OR inconnu` = vrai ; le reste avec inconnu reste inconnu.
+- Seules les lignes à **vrai** sont comptées.

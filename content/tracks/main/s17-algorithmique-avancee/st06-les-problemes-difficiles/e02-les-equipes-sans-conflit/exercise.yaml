@@ -1,0 +1,15 @@
+slug: les-equipes-sans-conflit
+title: Les équipes sans conflit
+type: python
+context: Volta · équipes de robots
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.np-completude]
+estimatedMinutes: 35
+why: Pourquoi ta fonction plus_grand_groupe n'est-elle ni plus rapide ni plus lente que plus_grande_equipe, à une transformation polynomiale près ?
+hints:
+  - "Quelles vérifications un certificat de couverture doit-il passer avant même de regarder les rues ?"
+  - "Dans un groupe, chaque paire de robots est liée. Dans une équipe, aucune ne l'est. Quel graphe rend ces deux phrases équivalentes ?"
+  - "Une même paire peut apparaître dans les deux ordres : comment éviter de la traiter comme deux paires différentes ?"
+python:
+  entry: equipes.py

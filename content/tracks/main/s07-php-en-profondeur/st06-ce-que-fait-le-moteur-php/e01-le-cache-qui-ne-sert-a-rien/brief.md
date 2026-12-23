@@ -1,0 +1,2 @@
+- En PHP-FPM, chaque requête repart d'une mémoire vide.
+- OPcache garde le code compilé ; le JIT compile en code machine une partie des opcodes.

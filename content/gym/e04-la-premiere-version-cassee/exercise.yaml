@@ -1,0 +1,13 @@
+slug: la-premiere-version-cassee
+title: La première version cassée
+type: php
+context: Vigie · firmware
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.complexite]
+difficulty: moyen
+pattern: Recherche binaire
+estimatedMinutes: 25
+php:
+  entry: src/Bisect.php
+  bootstrap: bootstrap.php

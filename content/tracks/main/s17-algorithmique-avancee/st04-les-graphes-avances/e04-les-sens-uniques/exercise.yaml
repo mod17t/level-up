@@ -1,0 +1,16 @@
+slug: les-sens-uniques
+title: Les sens uniques
+type: python
+context: Volta · plan de circulation
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.composantes-fortement-connexes, algo.dfs]
+estimatedMinutes: 55
+timeoutMs: 8000
+why: Pourquoi faut-il au moins max(sources, puits) passages, et pourquoi ce nombre ne s'applique-t-il pas quand toutes les zones n'en font qu'une ?
+hints:
+  - "Le premier parcours doit savoir quand un carrefour a épuisé tous ses voisins. Que garder dans la pile, en plus du carrefour ?"
+  - "Une fois chaque carrefour étiqueté par sa zone, que signifie une rue dont les deux bouts sont dans des zones différentes ?"
+  - "Un passage ajouté peut-il faire disparaître à la fois une zone source et une zone puits ? Plus d'une de chaque ?"
+python:
+  entry: circulation.py

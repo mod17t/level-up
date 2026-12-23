@@ -1,0 +1,3 @@
+- Une variable désigne un objet ; deux variables, ou deux nœuds, peuvent désigner le même.
+- `==` compare l'identité (le même objet), `equals` compare le contenu.
+- Les composants d'un record ne peuvent pas être réaffectés.

@@ -1,0 +1,4 @@
+- Une `Map<String, Comparator<Puce>>` associe un nom à un comparateur ; `get` renvoie `null` pour un nom absent.
+- `Comparator.comparing`, `comparingInt` et `comparingDouble` construisent un comparateur à partir d'une clé.
+- `thenComparing(autre)` départage les égalités ; `reversed()` inverse tout le comparateur sur lequel on l'appelle.
+- `split(" ")` découpe une chaîne, `trim()` retire les espaces autour.

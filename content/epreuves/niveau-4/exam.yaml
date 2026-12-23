@@ -1,0 +1,30 @@
+level: 4
+title: Épreuve du niveau 4
+minutes: 240
+passPercent: 80
+retakeDays: 7
+sections:
+  - id: ticket
+    title: Tickets
+    count: 2
+    about: Deux tickets complets, sur deux applications différentes, en PHP ou en Python, vérifiés par des tests visibles et cachés.
+  - id: sql
+    title: Optimisation SQL
+    count: 1
+    about: Une requête ou un chargement trop lent à diagnostiquer, en lisant un plan d'exécution ou en comptant les appels.
+  - id: algo
+    title: Algorithmique
+    count: 2
+    about: Deux problèmes en Python sur les graphes, la programmation dynamique ou les structures avancées, avec un test de volume.
+  - id: incident
+    title: Incident
+    count: 1
+    about: Un incident de production à diagnostiquer à partir de métriques, de journaux et d'une chronologie.
+  - id: revue
+    title: Revue de code
+    count: 1
+    about: Une merge request à relire, pour y trouver les problèmes qui bloquent la fusion et proposer les corrections.
+  - id: conception
+    title: Conception
+    count: 1
+    about: Une API ou un module à concevoir, décision par décision, avec ses compromis.

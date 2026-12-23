@@ -1,0 +1,20 @@
+number: 4
+title: Algorithmes
+app: Vigie
+ticket: Détecter les règles horaires qui se chevauchent sur une caméra
+level: 2
+summary: >
+  Vigie gère des milliers de caméras et des millions d'événements. Tu apprends à choisir la bonne structure
+  de données, à estimer le coût de ton code avant qu'il ne tourne sur un vrai volume, et à prouver qu'il est
+  juste pour tous les cas, pas seulement pour ceux que tu as testés.
+claudeMoment: >
+  Demande à Claude sa propre solution au problème des règles qui se chevauchent, puis compare : complexité,
+  cas limites oubliés, lisibilité. Laquelle garderais-tu, et pourquoi ?
+objectives:
+  - "Estimer le coût d'un code (O(1), O(n), O(n log n), O(n²)) avant de l'exécuter."
+  - "Remplacer une recherche répétée par un tableau associatif."
+  - "Fusionner deux listes triées en un seul passage avec deux pointeurs."
+  - "Chercher dans une liste triée en O(log n) par recherche binaire."
+  - "Prouver qu'une boucle est juste (invariant, terminaison), chercher la réponse par recherche binaire, et répondre en O(1) à une somme sur une plage."
+  - "Trier puis balayer pour résoudre un problème d'intervalles sur un gros volume."
+prerequisites: "Les saisons 1 à 3 : PHP moderne (tableaux, `usort`, `<=>`), tracer une boucle à la main, écrire et lire des tests PHPUnit, et les fondations mathématiques de la saison 3 (puissances, logarithmes, croissance des fonctions, sommes)."

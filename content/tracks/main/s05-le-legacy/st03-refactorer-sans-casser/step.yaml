@@ -1,0 +1,18 @@
+title: Refactorer sans casser
+summary: >
+  Transformer un long calcul en petites fonctions nommées, à petits pas, en relançant les tests à chaque pas.
+introduces: [legacy.refactoring]
+objectives:
+  - "Distinguer un refactoring d'une correction de bug."
+  - "Extraire une méthode en gardant exactement le comportement."
+  - "Avancer à petits pas, tests à chaque pas."
+recap:
+  - "Un refactoring ne change jamais le comportement."
+  - "Extraire une méthode : le nom remplace le commentaire."
+  - "Un pas, les tests ; si ça casse, on annule le dernier pas."
+  - "Conditions et arrondis voyagent avec le code déplacé."
+checks:
+  - question: "Renommer une variable et corriger une condition dans le même commit : bonne idée ?"
+    answer: "Non : le renommage est un refactoring, la correction change le comportement. Deux commits séparés, chacun facile à relire et à annuler."
+  - question: "Que deviennent les variables utilisées par un bloc qu'on extrait ?"
+    answer: "Celles dont il a besoin deviennent des paramètres ; ce qu'il produit devient la valeur de retour."

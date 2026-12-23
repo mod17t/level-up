@@ -1,0 +1,2 @@
+- Un message d'erreur dit quoi et où ; la question est toujours : quelle valeur n'aurait pas dû arriver là ?
+- Un avertissement n'arrête pas le script, mais il annonce souvent l'erreur suivante.

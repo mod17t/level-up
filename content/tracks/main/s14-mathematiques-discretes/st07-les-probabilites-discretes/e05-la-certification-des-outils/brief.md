@@ -1,0 +1,4 @@
+- Un certificat est une preuve courte : le vérifier coûte bien moins cher que refaire le calcul.
+- a est inversible modulo m si et seulement si pgcd(a, m) = 1 ; Bézout donne a u + m v = pgcd(a, m).
+- Un graphe se partage en deux camps si et seulement s'il n'a aucun cycle de longueur impaire.
+- Univers équiprobable : P(A) = |A| / |Ω| ; des choix successifs indépendants se multiplient.

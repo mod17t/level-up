@@ -1,0 +1,4 @@
+- aᵐ × aⁿ = aᵐ⁺ⁿ, et il n'existe pas de règle pour l'addition de puissances.
+- 2¹⁰ ≈ mille.
+- La puissance passe avant le signe moins.
+- √x est le nombre positif dont le carré vaut x.

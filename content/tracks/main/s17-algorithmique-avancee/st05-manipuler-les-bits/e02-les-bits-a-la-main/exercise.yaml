@@ -1,0 +1,38 @@
+slug: les-bits-a-la-main
+title: Les bits à la main
+type: predict
+context: Volta · badges des robots
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.bits]
+estimatedMinutes: 12
+hints:
+  - "Écris 44 en binaire sur six colonnes avant de commencer, et garde-le sous les yeux."
+  - "Que vaut ~x en fonction de x ? Que garde & 0xFF ?"
+  - "Que fait s - 1 aux bits de s ? Et que garde & m ?"
+predict:
+  code:
+    language: python
+    source: |
+      x = 0b101100
+      print(x, bin(x >> 2), bin(x << 1))
+      print(bin(x & -x), bin(x & (x - 1)), x.bit_count())
+      print(x & 0b1111, x | 0b11, x ^ 0b100100)
+      print(~x, ~x & 0xFF)
+      print(6 & 3 == 2, (6 & 3) == 2)
+
+      m = 0b1011
+      s = m
+      sous = []
+      while s:
+          sous.append(bin(s))
+          s = (s - 1) & m
+      print(sous)
+
+      valeurs = [7, 3, 9, 3, 7]
+      seul = 0
+      for v in valeurs:
+          seul ^= v
+      print(seul)
+  answers:
+    - "44 0b1011 0b1011000\n0b100 0b101000 3\n12 47 8\n-45 211\nTrue True\n['0b1011', '0b1010', '0b1001', '0b1000', '0b11', '0b10', '0b1']\n9"

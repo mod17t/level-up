@@ -1,0 +1,3 @@
+- Équivalence : réflexive, symétrique, transitive ; ordre : réflexif, antisymétrique, transitif.
+- La fermeture transitive ajoute les couples obtenus en enchaînant deux couples, jusqu'à stabilité.
+- Une fonction d'un ensemble vers un ensemble plus petit ne peut pas être injective.

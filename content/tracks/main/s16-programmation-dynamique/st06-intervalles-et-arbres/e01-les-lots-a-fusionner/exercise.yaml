@@ -1,0 +1,35 @@
+slug: les-lots-a-fusionner
+title: Les lots à fusionner
+type: quiz
+context: Volta · centre de tri
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.dp-intervalles-et-arbres, algo.tabulation]
+estimatedMinutes: 15
+quiz:
+  questions:
+    - prompt: "Pourquoi la récurrence regarde-t-elle la dernière fusion du morceau, et pas la première ?"
+      choices:
+        - { text: "Avant la dernière, les deux côtés ont été fusionnés séparément : ce sont deux sous-problèmes indépendants", correct: true }
+        - { text: "La première fusion est toujours celle des deux lots les plus légers, il n'y a donc rien à essayer" }
+        - { text: "Regarder la première donnerait le même résultat, mais avec une table deux fois plus grande à remplir" }
+    - prompt: "Pourquoi le poids total de i..j est-il ajouté une fois, hors du min sur k ?"
+      choices:
+        - { text: "La dernière fusion réunit tous les colis de i à j, quel que soit le point de coupe k", correct: true }
+        - { text: "Il est ajouté pour chaque k, puis le min retire ce qui a été compté en double" }
+        - { text: "C'est le coût du premier lot du morceau, qui ne dépend pas du point de coupe" }
+    - prompt: "Que se passerait-il en remplissant la table ligne par ligne (i de 0 à n − 1, puis j croissant) ?"
+      choices:
+        - { text: "Le coût deviendrait O(n²), car chaque ligne réutilise la précédente" }
+        - { text: "cout[k + 1][j] serait lu avant d'être calculé, puisque sa ligne vient après celle de i", correct: true }
+        - { text: "Rien : toutes les cases utilisées sont sur la diagonale, toujours remplie en premier" }
+    - prompt: "Combien de fois la ligne `min(...)` essaie-t-elle un point de coupe pour 150 lots, à peu près ?"
+      choices:
+        - { text: "Environ 150 × 150 = 22 500 fois, une par case de la table" }
+        - { text: "Environ 150 × log₂ 150, soit un peu plus de 1 000 fois" }
+        - { text: "Environ 150³ / 6, soit plus de 550 000 fois", correct: true }
+    - prompt: "Pourquoi un glouton qui fusionne toujours la paire voisine la plus légère ne convient-il pas ?"
+      choices:
+        - { text: "Il est juste, mais trop lent sur de grandes lignes de lots" }
+        - { text: "Un choix léger maintenant peut forcer des fusions chères ensuite ; seule la table compare toutes les suites", correct: true }
+        - { text: "Il ne respecte pas la règle des lots voisins, puisqu'il cherche partout la paire la plus légère" }

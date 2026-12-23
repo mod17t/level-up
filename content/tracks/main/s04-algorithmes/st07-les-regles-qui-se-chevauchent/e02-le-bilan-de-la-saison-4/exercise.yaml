@@ -1,0 +1,65 @@
+slug: le-bilan-de-la-saison-4
+title: Le bilan de la saison 4
+type: quiz
+context: Vigie · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.complexite, algo.hashing, algo.two-pointers, algo.binary-search, algo.preuve, algo.sommes-cumulees, algo.intervals, maths.logarithmes, maths.sommes, algo.sorting]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Deux boucles imbriquées parcourent chacune tout un tableau de n éléments. Quel est le coût ?"
+      choices:
+        - { text: 'O(n²)', correct: true }
+        - { text: 'O(n)' }
+        - { text: 'O(n log n)' }
+    - prompt: "Parmi 100 000 identifiants déjà vus, comment savoir en O(1) en moyenne si un identifiant y figure ?"
+      choices:
+        - { text: '`isset($vus[$id])` sur un tableau associatif', correct: true }
+        - { text: '`in_array($id, $vus)` sur une liste triée' }
+        - { text: '`array_search($id, $vus)` sur une liste' }
+    - prompt: "On fusionne avec deux pointeurs deux listes triées de 1 000 et 2 000 éléments. Combien de comparaisons, au plus ?"
+      choices:
+        - { text: 'Moins de 3 000', correct: true }
+        - { text: 'Environ 2 millions' }
+        - { text: 'Environ 11 000' }
+    - prompt: "Recherche binaire dans une liste triée d'un million d'éléments : combien de comparaisons, au plus, environ ?"
+      choices:
+        - { text: 'Une vingtaine', correct: true }
+        - { text: 'Un millier' }
+        - { text: 'Cinq cent mille' }
+    - prompt: "Dans quel cas la recherche binaire peut-elle répondre faux ?"
+      choices:
+        - { text: "Quand la liste n'est pas triée", correct: true }
+        - { text: 'Quand sa longueur est impaire' }
+        - { text: 'Quand elle contient des négatifs' }
+    - prompt: "Qu'est-ce qu'un invariant de boucle ?"
+      choices:
+        - { text: 'Une phrase vraie avant chaque tour', correct: true }
+        - { text: 'Une variable qui ne change jamais' }
+        - { text: 'La condition écrite dans le while' }
+    - prompt: "Avec `prefix[0] = 0` et `prefix[i + 1] = prefix[i] + a[i]`, que vaut la somme de `a[2]` à `a[5]`, bornes comprises ?"
+      choices:
+        - { text: '`prefix[6] - prefix[2]`', correct: true }
+        - { text: '`prefix[5] - prefix[2]`' }
+        - { text: '`prefix[6] - prefix[1]`' }
+    - prompt: "Fins exclues : les plages `[600, 660)` et `[659, 700)` se chevauchent-elles ?"
+      choices:
+        - { text: "Oui, d'une minute", correct: true }
+        - { text: 'Non, elles se touchent' }
+        - { text: 'Non, 660 est exclu' }
+    - prompt: "Combien de fois peut-on diviser 1 024 par 2 avant d'arriver à 1 ?"
+      choices:
+        - { text: '10', correct: true }
+        - { text: '11' }
+        - { text: '512' }
+    - prompt: "Un code compare une seule fois chaque paire d'éléments, parmi 100 éléments. Combien de comparaisons ?"
+      choices:
+        - { text: '4 950', correct: true }
+        - { text: '5 050' }
+        - { text: '10 000' }
+    - prompt: "Dans quel ordre `usort($r, fn ($a, $b) => $b['n'] <=> $a['n'])` range-t-il les lignes ?"
+      choices:
+        - { text: 'Par `n` décroissant', correct: true }
+        - { text: 'Par `n` croissant' }
+        - { text: 'Par clé croissante' }

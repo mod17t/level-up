@@ -1,0 +1,3 @@
+- Parcours en profondeur : une pile, `append` et `pop` ; un sommet est marqué dès qu'il y entre.
+- Composantes connexes : un parcours depuis chaque sommet pas encore vu.
+- La version récursive bute sur la limite de profondeur de Python ; la pile explicite, non.

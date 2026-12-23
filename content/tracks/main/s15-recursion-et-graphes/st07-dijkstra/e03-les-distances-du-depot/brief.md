@@ -1,0 +1,4 @@
+- Dijkstra : un tas de paires `(distance, sommet)`, les entrées périmées sautées.
+- Retenir le sommet d'où l'on vient à chaque amélioration ; remonter depuis l'arrivée.
+- Une distance devient définitive quand le sommet sort du tas.
+- `min(…, key=lambda x: (critère1, critère2))` choisit selon deux critères.

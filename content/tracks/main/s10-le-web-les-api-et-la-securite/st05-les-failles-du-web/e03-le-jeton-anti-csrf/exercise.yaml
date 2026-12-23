@@ -1,0 +1,15 @@
+slug: le-jeton-anti-csrf
+title: Le jeton anti-CSRF
+type: php
+context: Scène · transfert de billets
+scaffold: completion
+aiPolicy: no-ai
+concepts: [securite.failles-web]
+estimatedMinutes: 20
+hints:
+  - "Quelles méthodes modifient quelque chose ?"
+  - "Un en-tête Origin absent et un en-tête Origin qui vaut « null » sont-ils la même chose ?"
+why: Pourquoi le jeton protège-t-il, alors que le site piégé peut lui aussi envoyer un champ csrf_token ?
+php:
+  entry: src/CsrfGuard.php
+  bootstrap: bootstrap.php

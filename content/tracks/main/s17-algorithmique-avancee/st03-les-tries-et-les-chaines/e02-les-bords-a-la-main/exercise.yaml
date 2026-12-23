@@ -1,0 +1,51 @@
+slug: les-bords-a-la-main
+title: Les bords à la main
+type: predict
+context: Volta · journaux de scan
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.chaines, algo.trie]
+estimatedMinutes: 12
+hints:
+  - "Pour chaque préfixe, cherche à la main le plus long préfixe propre qui en est aussi suffixe, puis vérifie avec la boucle."
+  - "Dans la chaîne motif + « # » + texte, à quelle position du texte se termine une occurrence quand pi vaut 3 ?"
+  - "Combien de nœuds un trie crée-t-il pour un préfixe partagé par plusieurs mots ? La racine compte-t-elle ?"
+predict:
+  code:
+    language: python
+    source: |
+      def fonction_prefixe(s):
+          pi = [0] * len(s)
+          k = 0
+          for i in range(1, len(s)):
+              while k > 0 and s[i] != s[k]:
+                  k = pi[k - 1]
+              if s[i] == s[k]:
+                  k += 1
+              pi[i] = k
+          return pi
+
+
+      print(fonction_prefixe("abacaba"))
+      print(fonction_prefixe("aabaaab"))
+
+      motif, texte = "aba", "ababcabab"
+      pi = fonction_prefixe(motif + "#" + texte)
+      print([i - 2 * len(motif) for i, v in enumerate(pi) if v == len(motif)])
+
+      s = "abcabcab"
+      p = fonction_prefixe(s)
+      print(len(s) - p[-1])
+
+      racine = {}
+      noeuds = 0
+      for mot in ["GARE", "GAZ", "GARAGE", "GA"]:
+          noeud = racine
+          for c in mot:
+              if c not in noeud:
+                  noeud[c] = {}
+                  noeuds += 1
+              noeud = noeud[c]
+      print(noeuds, sorted(racine["G"]["A"]))
+  answers:
+    - "[0, 0, 1, 0, 1, 2, 3]\n[0, 1, 0, 1, 2, 2, 3]\n[0, 5]\n3\n8 ['R', 'Z']"

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "progression": {
+      "command": "node",
+      "args": ["serveurs/progression/index.js", "--export", "data/progression.json"]
+    },
+    "tickets": {
+      "type": "http",
+      "url": "https://tickets.example.test/mcp",
+      "headers": { "Authorization": "Bearer ${TICKETS_TOKEN}" }
+    }
+  }
+}

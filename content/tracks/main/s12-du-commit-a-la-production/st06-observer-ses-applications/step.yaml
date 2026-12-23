@@ -1,0 +1,25 @@
+title: Observer ses applications
+summary: >
+  Écrire des journaux structurés qu'on peut filtrer, mesurer avec des percentiles plutôt que des moyennes, et
+  déclencher des alertes sur ce que vivent les utilisateurs, sans réveiller personne pour rien.
+ticket:
+  id: FLO-1100
+  text: >
+    Mardi, des clients se sont plaints de lenteurs pendant une heure ; le tableau de bord affichait une durée
+    moyenne de 180 ms et aucune alerte n'a sonné. Les journaux, en texte libre, ne permettaient pas de retrouver
+    les requêtes concernées. Il faut des journaux structurés, des percentiles par route et des alertes utiles.
+introduces: [devops.observabilite]
+objectives:
+  - "Écrire des journaux structurés avec un identifiant de requête et sans donnée sensible."
+  - "Calculer des percentiles et expliquer pourquoi la moyenne trompe."
+  - "Définir une alerte sur un symptôme, sur une fenêtre de temps, avec un volume minimal."
+recap:
+  - "Un message fixe, les détails dans des champs ; un identifiant de requête dans chaque ligne ; aucun secret."
+  - "Débit, taux d'erreur, durée : les trois signaux d'une API (RED)."
+  - "La moyenne cache les lenteurs ; le p95 est la durée sous laquelle passent 95 % des requêtes."
+  - "Une alerte porte sur un symptôme, sur une fenêtre de quelques minutes, avec un minimum de requêtes, et renvoie vers une procédure."
+checks:
+  - question: "95 requêtes à 50 ms et 5 à 4 000 ms : moyenne et p95 ?"
+    answer: "Moyenne 247,5 ms, qui ne décrit aucune requête ; p95 de 50 ms (rang 95), p99 de 4 000 ms : les lenteurs apparaissent au-delà du p95."
+  - question: "Pourquoi exiger un minimum de requêtes dans une alerte sur le taux d'erreur ?"
+    answer: "À 3 heures du matin, 1 erreur sur 2 requêtes fait 50 % : sans minimum, l'alerte réveillerait quelqu'un pour un incident qui n'en est pas un."

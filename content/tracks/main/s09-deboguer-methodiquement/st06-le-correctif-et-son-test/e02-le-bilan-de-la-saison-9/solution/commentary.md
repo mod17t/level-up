@@ -1,0 +1,6 @@
+- La trace se lit de haut en bas jusqu'au premier appel de ton code : c'est là que tu peux agir.
+- Un bug qui dépend du contexte se reproduit en contrôlant ce contexte (saison 6 : l'injection d'une horloge).
+- La dichotomie sur l'historique : 800 commits, dix étapes.
+- Les familles de bugs valent aussi en SQL : la jointure interne qui perd les lignes sans correspondance (saison 2).
+- Un invariant vérifié à chaque étape localise le bug au moment où il se produit.
+- Un test qui casse après un correctif est une information, pas un obstacle : on le comprend avant d'avancer.

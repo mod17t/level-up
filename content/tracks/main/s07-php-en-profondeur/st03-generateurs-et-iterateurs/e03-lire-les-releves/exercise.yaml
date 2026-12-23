@@ -1,0 +1,15 @@
+slug: lire-les-releves
+title: Lire les relevés
+type: php
+context: FlottO · télématique
+scaffold: completion
+aiPolicy: no-ai
+concepts: [php.generateurs]
+estimatedMinutes: 15
+hints:
+  - "Le numéro de ligne d'une erreur compte-t-il les lignes que l'on saute ?"
+  - "Que se passe-t-il si tu construis un tableau de relevés et le renvoies à la fin ?"
+why: Comment le test peut-il vérifier que ton analyse ne lit pas tout le flux d'avance ?
+php:
+  entry: src/TelemetryParser.php
+  bootstrap: bootstrap.php

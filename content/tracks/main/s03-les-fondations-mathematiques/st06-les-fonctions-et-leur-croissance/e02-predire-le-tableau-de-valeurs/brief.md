@@ -1,0 +1,2 @@
+- Une fonction transforme chaque entrée en une seule sortie : remplace n par sa valeur.
+- La puissance se calcule avant la multiplication et l'addition.

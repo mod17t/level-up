@@ -1,0 +1,17 @@
+slug: les-bornes-de-surveillance
+title: Les bornes de surveillance
+type: python
+context: Volta · nouvelle ville
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.dp-intervalles-et-arbres, algo.bfs]
+estimatedMinutes: 75
+difficulty: difficile
+timeoutMs: 15000
+why: Pourquoi deux états par carrefour (« avec borne », « sans borne ») ne suffisent-ils pas, et que dit le troisième ?
+hints:
+  - "Un carrefour sans borne peut être surveillé par un enfant, par son parent, ou pas encore : son sous-arbre suffit-il à dire lequel ?"
+  - "Pour qu'au moins un enfant porte une borne, que coûte le fait d'en forcer une chez l'enfant le moins cher à forcer ?"
+  - "Dans quel ordre traiter les carrefours pour que ceux de dessous soient toujours prêts, sans récursion ?"
+python:
+  entry: surveillance.py

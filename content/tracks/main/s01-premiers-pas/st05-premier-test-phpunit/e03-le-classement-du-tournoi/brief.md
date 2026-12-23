@@ -1,0 +1,3 @@
+- Les outils de l'étape « PHP moderne » et du cours de cette étape suffisent : rien de plus n'est attendu.
+- Commence par le test fourni le plus simple, fais-le passer, puis élargis.
+- Relis le ticket : chaque phrase est un critère, y compris les équipes qui n'ont pas joué.

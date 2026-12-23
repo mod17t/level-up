@@ -1,0 +1,12 @@
+slug: le-lien-de-reinitialisation
+title: 'Le lien de réinitialisation'
+type: php
+context: FlottO · comptes conducteurs
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [securite.mots-de-passe, conception.exceptions]
+estimatedMinutes: 50
+timeoutMs: 8000
+php:
+  entry: src/ResetTokens.php
+  bootstrap: bootstrap.php

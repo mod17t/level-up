@@ -1,0 +1,3 @@
+- `git status` range les fichiers en trois groupes : dans l'index, modifiés hors index, non suivis.
+- Seul le contenu de l'**index** part dans le prochain commit.
+- `git add .` ajoute tout le dossier : préfère ajouter les fichiers un par un.

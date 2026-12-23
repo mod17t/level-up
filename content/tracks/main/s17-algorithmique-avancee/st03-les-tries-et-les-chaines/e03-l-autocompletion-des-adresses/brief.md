@@ -1,0 +1,4 @@
+- Dans un trie, le nœud d'un préfixe est la racine de toutes les adresses qui commencent par ce préfixe.
+- Un parcours en profondeur avec une pile explicite n'a pas de limite de profondeur.
+- Le compteur de passages d'un nœud doit toujours égaler le nombre d'adresses rangées sous lui.
+- Une opération refusée ne laisse aucune trace.

@@ -1,0 +1,35 @@
+slug: les-couches-et-le-cache
+title: Les couches et le cache
+type: quiz
+context: FlottO · image de production
+scaffold: completion
+aiPolicy: no-ai
+concepts: [devops.conteneurs]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "On ajoute un paquet dans composer.json (et composer.lock). À partir de quelle instruction le Dockerfile corrigé rejoue-t-il ?"
+      choices:
+        - { text: "COPY composer.json composer.lock ./", correct: true }
+        - { text: "RUN composer install seulement" }
+        - { text: "FROM composer:2" }
+    - prompt: "RUN apt-get update est en cache depuis trois mois. Que risque-t-on ?"
+      choices:
+        - { text: "Une liste de paquets périmée : le cache ignore que le monde a changé ; on reconstruit régulièrement sans cache", correct: true }
+        - { text: "Rien : Docker vérifie sur Internet que la liste des paquets est à jour avant de réutiliser cette couche du cache" }
+        - { text: "Une erreur de construction certaine dès que la liste a plus d'un mois" }
+    - prompt: "Un conteneur est-il une machine virtuelle ?"
+      choices:
+        - { text: "Non : un processus isolé qui partage le noyau de la machine hôte", correct: true }
+        - { text: "Oui : chaque conteneur démarre son propre noyau, comme une machine virtuelle" }
+        - { text: "Oui, mais plus légère : un noyau réduit est partagé entre conteneurs" }
+    - prompt: "On supprime un fichier secret dans une instruction RUN rm suivante. Le secret est-il encore dans l'image ?"
+      choices:
+        - { text: "Oui : la couche du COPY le contient toujours, rm n'ajoute qu'une couche qui le masque", correct: true }
+        - { text: "Non : rm le retire de l'image, la couche suivante remplace la précédente" }
+        - { text: "Seulement si l'image est publiée sur un registre : une image privée, restée sur la machine, ne garde pas les couches" }
+    - prompt: "docker stop envoie SIGTERM au PID 1. Le conteneur s'arrête au bout de dix secondes au lieu d'une. Cause probable ?"
+      choices:
+        - { text: "Le PID 1 est un script shell qui ne transmet pas le signal ; Docker finit par envoyer SIGKILL", correct: true }
+        - { text: "Le conteneur manque de mémoire et met du temps à libérer ses pages avant que Docker puisse l'arrêter" }
+        - { text: "Le réseau est lent : Docker attend la fin des connexions ouvertes" }

@@ -1,0 +1,2 @@
+- Vivante : le processus répond (sinon, redémarrage). Prête : ses dépendances indispensables répondent (sinon, pas de trafic).
+- Un volume nommé survit à down ; down -v le supprime.

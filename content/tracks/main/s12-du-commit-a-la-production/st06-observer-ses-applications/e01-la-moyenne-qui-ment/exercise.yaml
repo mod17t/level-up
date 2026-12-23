@@ -1,0 +1,25 @@
+slug: la-moyenne-qui-ment
+title: La moyenne qui ment
+type: quiz
+context: FlottO · incident de mardi
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [devops.observabilite]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Pourquoi la moyenne restait-elle à 180 ms pendant l'incident ?"
+      choices:
+        - { text: "Les milliers de requêtes rapides des autres routes noyaient les lenteurs d'une seule route", correct: true }
+        - { text: "Parce que la moyenne était mal calculée par l'outil de supervision, qui ignorait les valeurs extrêmes" }
+        - { text: "Parce que les requêtes lentes n'étaient pas écrites dans le journal" }
+    - prompt: "Quel indicateur aurait montré le problème ?"
+      choices:
+        - { text: "Le p95 de la route GET /vehicles/{id}/trips", correct: true }
+        - { text: "La moyenne de toutes les routes, calculée minute par minute" }
+        - { text: "Le nombre total de requêtes reçues par l'API pendant l'incident" }
+    - prompt: "Pourquoi le request_id a-t-il permis de trouver la cause ?"
+      choices:
+        - { text: "Il relie la ligne lente de l'API aux lignes de la même requête, dont la requête SQL de 2,4 s", correct: true }
+        - { text: "Parce qu'il contient la durée de la requête, lisible directement sans chercher dans les autres journaux" }
+        - { text: "Parce qu'il identifie le client qui a envoyé la requête lente" }

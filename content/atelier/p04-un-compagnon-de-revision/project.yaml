@@ -1,0 +1,16 @@
+title: Un compagnon de révision
+part: A
+build: Un skill qui transforme tes notes de cours en quiz de révision, à la façon de Level Up.
+gesture: "Les skills (.claude/skills/<nom>/SKILL.md) : un en-tête name et description, des instructions, des fichiers chargés à la demande."
+lasting: Encapsuler un savoir-faire pour le réutiliser.
+verifiedOn: '2026-12-03'
+minutes: 90
+files:
+  - path: .claude/skills/quiz-revision/SKILL.md
+    check: skill-md
+    purpose: "Le skill : quand l'utiliser, et comment fabriquer un bon quiz à partir de notes."
+checklist:
+  - "Dans une nouvelle session, Claude charge le skill tout seul quand je lui demande « fais-moi réviser mes notes sur les jointures »."
+  - Les questions produites testent la compréhension, pas la mémorisation mot pour mot.
+  - Chaque question a une seule bonne réponse et des mauvaises réponses plausibles.
+  - "J'ai ajouté un fichier de référence (exemples de bonnes questions) que le skill ne charge qu'au besoin."

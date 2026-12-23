@@ -1,0 +1,3 @@
+- On fige ce que le code **fait** aujourd'hui, pas ce qu'il devrait faire.
+- La valeur attendue s'obtient en exécutant le code.
+- Un test qui échoue après un refactoring signale un changement de comportement.

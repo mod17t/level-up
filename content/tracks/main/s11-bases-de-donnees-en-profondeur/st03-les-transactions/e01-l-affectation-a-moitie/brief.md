@@ -1,0 +1,2 @@
+- Le rollBack se fait dans le chemin d'erreur, avant de relancer l'exception.
+- Les vérifications « lire puis écrire » se font dans la transaction.

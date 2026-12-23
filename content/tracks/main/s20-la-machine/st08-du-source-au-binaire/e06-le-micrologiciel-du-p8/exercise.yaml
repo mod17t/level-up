@@ -1,0 +1,18 @@
+slug: le-micrologiciel-du-p8
+title: Le micrologiciel du P8
+type: c
+context: Silice · micrologiciel
+scaffold: ticket
+aiPolicy: no-ai
+concepts:
+  - outillage.compilation
+  - systemes.pointeurs
+  - systemes.pile-et-tas
+  - systemes.processeur
+  - systemes.langage-c
+estimatedMinutes: 90
+difficulty: difficile
+timeoutMs: 8000
+why: Pourquoi relever les adresses de tous les modules avant de corriger la première relocation ?
+c:
+  entry: lieur.c

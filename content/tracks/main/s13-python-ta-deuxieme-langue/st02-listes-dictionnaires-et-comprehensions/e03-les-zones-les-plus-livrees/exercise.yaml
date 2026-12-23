@@ -1,0 +1,27 @@
+slug: les-zones-les-plus-livrees
+title: Les zones les plus livrées
+type: parsons
+context: Volta · statistiques
+scaffold: completion
+aiPolicy: no-ai
+concepts: [python.collections]
+estimatedMinutes: 8
+hints:
+  - "Que faut-il compter : toutes les missions, ou seulement certaines ?"
+  - "most_common départage-t-il les égalités par ordre alphabétique ?"
+parsons:
+  language: python
+  lines:
+    - "def zones_les_plus_livrees(missions, n):"
+    - "    comptes = Counter(m[\"zone\"] for m in missions if m[\"statut\"] == \"livre\")"
+    - "    classement = sorted(comptes.items(), key=lambda paire: (-paire[1], paire[0]))"
+    - "    return [zone for zone, _ in classement[:n]]"
+  distractors:
+    - "    comptes = Counter(m[\"zone\"] for m in missions)"
+    - "    classement = sorted(comptes.items(), key=lambda paire: (paire[1], paire[0]))"
+    - "    return comptes.most_common(n)"
+  python:
+    entry: zones.py
+    before: |
+      from collections import Counter
+

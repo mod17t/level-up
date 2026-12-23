@@ -1,0 +1,30 @@
+slug: les-quatre-etapes
+title: Les quatre étapes
+type: quiz
+context: Silice · micrologiciel
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [outillage.compilation]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "D'où viennent les 820 lignes de `bonjour.i` ?"
+      choices:
+        - { text: "Du texte de stdio.h et des en-têtes qu'il inclut, recopié avant le code", correct: true }
+        - { text: "Du code de puts et de toute la bibliothèque C, recopié avant celui de main" }
+        - { text: "De la traduction de main en assembleur, une ligne par instruction du processeur" }
+    - prompt: "Dans `nm bonjour.o`, que veut dire `U puts` ?"
+      choices:
+        - { text: "Ce fichier utilise puts, définie dans un autre", correct: true }
+        - { text: "La fonction puts est définie ici, mais jamais utilisée" }
+        - { text: "Le nom puts est inconnu de gcc" }
+    - prompt: "Pourquoi l'octet `e8` est-il suivi de quatre zéros dans `bonjour.o`, et pas dans `bonjour` ?"
+      choices:
+        - { text: "L'éditeur de liens a mis dans ce trou l'écart jusqu'à puts", correct: true }
+        - { text: "Le compilateur connaît l'adresse, et ne l'écrit que si on ne met pas -c" }
+        - { text: "Le processeur remplit ce trou à la première exécution" }
+    - prompt: "On retire la ligne `#include <stdio.h>`, avec une version de gcc qui en fait une erreur. Quelle étape se plaint ?"
+      choices:
+        - { text: "Le compilateur : aucune ligne ne lui a annoncé puts", correct: true }
+        - { text: "Le préprocesseur : il lui manque un fichier à recopier" }
+        - { text: "L'éditeur de liens : puts n'a plus de définition" }

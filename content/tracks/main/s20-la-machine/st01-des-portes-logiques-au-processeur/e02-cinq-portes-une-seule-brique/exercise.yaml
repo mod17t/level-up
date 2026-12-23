@@ -1,0 +1,14 @@
+slug: cinq-portes-une-seule-brique
+title: Cinq portes, une seule brique
+type: java
+context: Silice · modèle du P8
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.portes-logiques, maths.logique]
+estimatedMinutes: 25
+why: "Le sélecteur calcule ses deux entrées et n'en garde qu'une, alors que le if de Java n'exécute qu'une branche. Pourquoi un circuit ne peut-il pas faire comme le if ?"
+hints:
+  - "Pour quelles lignes de la table la sortie vaut-elle 1, et quel ET reconnaît chacune d'elles ?"
+  - "Dans le sélecteur, que doit devenir l'entrée qui n'est pas choisie pour ne plus compter dans un OU ?"
+java:
+  entry: src/silice/Portes.java

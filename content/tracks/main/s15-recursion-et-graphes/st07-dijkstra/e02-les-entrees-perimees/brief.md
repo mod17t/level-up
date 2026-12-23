@@ -1,0 +1,4 @@
+- `heapq.heappop` sort la plus petite paire ; les tuples se comparent élément par élément.
+- Une amélioration pousse une nouvelle entrée ; l'ancienne reste dans le tas.
+- Une entrée dont la distance dépasse la meilleure connue est périmée.
+- Un dict garde l'ordre d'insertion de ses clés.

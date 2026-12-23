@@ -1,0 +1,4 @@
+- On reproduit avant de corriger : un test qui échoue pour la bonne raison.
+- Corriger le symptôme cache le bug ; corriger la cause le supprime.
+- Quand un code accumule les bugs, on les traite un par un : un test, un correctif, la suite complète.
+- Un tableau trié avec `usort` : la fonction de comparaison peut comparer deux tableaux de critères avec `<=>`.

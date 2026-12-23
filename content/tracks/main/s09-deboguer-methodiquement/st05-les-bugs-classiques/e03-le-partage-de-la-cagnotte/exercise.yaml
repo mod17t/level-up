@@ -1,0 +1,16 @@
+slug: le-partage-de-la-cagnotte
+title: Le partage de la cagnotte
+type: php
+context: Arène · cagnotte
+scaffold: free
+aiPolicy: no-ai
+concepts: [debogage.bugs-classiques, debogage.reproduire]
+estimatedMinutes: 30
+hints:
+  - "Écris d'abord les deux tests qui reproduisent les deux rapports, avec le moins de données possible."
+  - "En centimes entiers, que vaut la part de chacun arrondie par défaut ? Combien de centimes reste-t-il, et à qui les donner ?"
+  - "Que se passe-t-il s'il y a moins d'équipes classées que de places payées ?"
+why: Pourquoi la somme des parts est-elle maintenant toujours égale à la cagnotte ?
+php:
+  entry: src/PrizePool.php
+  bootstrap: bootstrap.php

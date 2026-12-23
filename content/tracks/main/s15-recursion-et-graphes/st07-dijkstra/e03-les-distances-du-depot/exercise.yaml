@@ -1,0 +1,16 @@
+slug: les-distances-du-depot
+title: Les distances du dépôt
+type: python
+context: Volta · itinéraires
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.dijkstra, algo.tas]
+estimatedMinutes: 30
+timeoutMs: 10000
+hints:
+  - "dijkstra donne déjà toutes les distances : quelles fonctions n'ont qu'à lire son résultat ?"
+  - "Pour l'itinéraire, que faut-il mettre à jour en même temps que la distance, à chaque amélioration ?"
+  - "Deux cibles sont à la même distance : laquelle choisir, et comment le dire au tri ?"
+why: "Pourquoi `plus_proche` et `dans_un_rayon` ne relancent-elles pas Dijkstra pour chaque cible ?"
+python:
+  entry: distances.py

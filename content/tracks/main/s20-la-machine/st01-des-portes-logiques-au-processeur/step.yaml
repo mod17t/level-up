@@ -1,0 +1,26 @@
+title: Des portes logiques au processeur
+summary: >
+  Construire en Java, à partir de la seule porte NON-ET, tout ce qu'il faut pour calculer : les autres portes, un
+  additionneur, un sélecteur, une mémoire, puis le P8, un petit processeur qui exécute de vraies instructions.
+ticket:
+  id: SIL-1810
+  text: >
+    L'équipe dessine le P8, le premier processeur de Silice. Avant de le graver, elle veut un modèle en Java que
+    l'on puisse tester porte par porte, puis un simulateur qui exécute de vrais programmes.
+introduces: [systemes.portes-logiques, systemes.processeur]
+objectives:
+  - "Écrire la table de vérité d'un circuit et le construire avec des portes NON-ET."
+  - "Assembler des additionneurs d'un bit pour additionner deux nombres de 8 bits, et y lire la retenue finale."
+  - "Expliquer comment un circuit garde une valeur, et à quoi sert l'horloge."
+  - "Suivre un programme du P8 instruction par instruction : chercher, décoder, exécuter."
+recap:
+  - "La porte NON-ET suffit à construire toutes les autres."
+  - "Un additionneur de 8 bits est une chaîne de huit additionneurs d'un bit : chacun passe sa retenue au suivant."
+  - "Un registre garde sa valeur entre deux tops d'horloge et n'en change qu'au top."
+  - "Un processeur répète trois gestes : chercher l'instruction à l'adresse du compteur, la décoder, l'exécuter."
+  - "Les instructions et les données sont les mêmes octets : seul le compteur dit lesquels sont exécutés."
+checks:
+  - question: "Un additionneur de 8 bits calcule 200 + 100. Que donne-t-il, et que devient le reste ?"
+    answer: "44, car 300 − 256 = 44 ; la retenue finale vaut 1 et signale que le résultat ne tient pas sur 8 bits."
+  - question: "Un programme du P8 écrit un octet à l'adresse de sa prochaine instruction. Que se passe-t-il ?"
+    answer: "L'octet écrit est exécuté comme une instruction : rien, dans la mémoire, ne distingue un programme d'une donnée."

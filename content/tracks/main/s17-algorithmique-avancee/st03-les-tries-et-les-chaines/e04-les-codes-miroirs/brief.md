@@ -1,0 +1,4 @@
+- `pi[i]` est la longueur du plus long bord de `s[:i + 1]`, et se calcule en O(n) pour toute la chaîne.
+- La fonction préfixe renseigne aussi sur la chaîne entière : ses bords, sa période.
+- Un code peut contenir n'importe quel caractère : un séparateur choisi au hasard peut y apparaître.
+- Sur une longue répétition d'un même caractère, une comparaison naïve à chaque position est quadratique.

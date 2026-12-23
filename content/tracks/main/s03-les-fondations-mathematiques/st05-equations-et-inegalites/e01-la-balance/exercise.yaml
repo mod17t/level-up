@@ -1,0 +1,36 @@
+slug: la-balance
+title: La balance
+type: quiz
+context: Arène · budget
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.equations]
+estimatedMinutes: 6
+why: Pourquoi diviser une inégalité par un nombre négatif en retourne-t-il le sens ?
+quiz:
+  questions:
+    - prompt: Résous 3x + 5 = 20.
+      choices:
+        - { text: 'x = 5', correct: true }
+        - { text: 'x = 8,33' }
+        - { text: 'x = 15' }
+    - prompt: Résous −2x < 6.
+      choices:
+        - { text: 'x < −3' }
+        - { text: 'x > −3', correct: true }
+        - { text: 'x > 3' }
+    - prompt: "Chaque joueur paie 15 €, coûte 7 €, et les frais fixes sont de 410 €. Le plus petit nombre de joueurs pour être à l'équilibre ?"
+      choices:
+        - { text: '51' }
+        - { text: '52', correct: true }
+        - { text: '28' }
+    - prompt: "Chaque joueur paie 10 € et en coûte 12, avec 200 € de frais fixes. À partir de combien de joueurs est-on à l'équilibre ?"
+      choices:
+        - { text: '100 joueurs' }
+        - { text: 'Jamais', correct: true }
+        - { text: '−100 joueurs' }
+    - prompt: Une équipe a 14 points, une victoire en rapporte 3. Combien de victoires au minimum pour atteindre 25 points ?
+      choices:
+        - { text: '3' }
+        - { text: '4', correct: true }
+        - { text: '11' }

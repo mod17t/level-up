@@ -1,0 +1,16 @@
+slug: le-tableau-a-elimination
+title: Le tableau à élimination
+type: php
+context: Arène · élimination directe
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.logarithmes, maths.puissances]
+estimatedMinutes: 20
+hints:
+  - "Combien de places le tableau compte-t-il, sachant que `tours` a été calculé pour les remplir ?"
+  - "Après le premier tour, combien d'équipes reste-t-il, et pourquoi est-ce une puissance de 2 ?"
+  - "Au dernier tour, combien d'équipes jouent la finale ? Remonte tour par tour à partir de là."
+why: "Pourquoi le nombre d'équipes en lice est-il une puissance de 2 à partir du deuxième tour, quel que soit le nombre d'inscrits ?"
+php:
+  entry: src/Elimination.php
+  bootstrap: bootstrap.php

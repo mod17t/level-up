@@ -1,0 +1,16 @@
+title: Ta boîte à outils
+part: A
+build: "Un plugin qui regroupe tes meilleurs skills, hooks, agents et serveurs MCP, installable en une commande sur n'importe quelle machine."
+gesture: "Les plugins (.claude-plugin/plugin.json, /plugin), les marketplaces (marketplace.json) et leur installation."
+lasting: "Ce que tu construis une fois te sert partout, y compris au travail (sans données de l'entreprise)."
+verifiedOn: '2026-12-03'
+minutes: 150
+files:
+  - path: .claude-plugin/plugin.json
+    check: plugin-json
+    purpose: "Le manifeste du plugin : son nom (préfixe de ses commandes), sa version, sa description."
+checklist:
+  - "Le plugin contient au moins un skill, un hook et un agent des projets précédents."
+  - "Je l'ai installé depuis ma propre marketplace (un dépôt Git) sur une session vierge."
+  - "Un README explique ce que fait chaque élément et comment le désactiver."
+  - "Rien dans le plugin n'est propre à un projet, à une entreprise ou à une machine (pas de chemin absolu, pas de secret)."

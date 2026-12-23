@@ -1,0 +1,13 @@
+slug: la-serie-sans-incident
+title: 'La série sans incident'
+type: php
+context: FlottO · sécurité
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.sorting]
+difficulty: facile
+estimatedMinutes: 15
+timeoutMs: 8000
+php:
+  entry: src/Safety.php
+  bootstrap: bootstrap.php

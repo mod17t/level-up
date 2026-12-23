@@ -1,0 +1,30 @@
+title: La récurrence
+summary: >
+  Démontrer une propriété pour tous les entiers en deux temps, base et hérédité ; la récurrence forte, la
+  récurrence structurelle, les erreurs qui font passer une preuve fausse. Puis transformer une preuve par
+  récurrence en algorithme.
+ticket:
+  id: VOL-1111
+  text: >
+    Les robots se rechargent par blocs de 3 ou de 5 minutes. Le support affirme que toute durée d'au moins
+    8 minutes est possible, sans pouvoir le justifier, et le calcul actuel plante au-delà de quelques milliers de
+    minutes. Le service des entrepôts, lui, veut paver des zones carrées en dalles en L autour d'un poteau.
+introduces: [maths.recurrence]
+objectives:
+  - "Rédiger une démonstration par récurrence : base, hypothèse de récurrence, hérédité."
+  - "Choisir une récurrence forte et compter les bases nécessaires quand l'hérédité recule de plus d'un pas."
+  - "Repérer l'erreur d'une fausse preuve par récurrence (base manquante, hérédité qui ne vaut pas au premier pas)."
+  - "Transformer une preuve par récurrence constructive en algorithme, récursif ou itératif."
+recap:
+  - "Base P(n₀), puis hérédité : pour n ≥ n₀ quelconque, P(n) ⇒ P(n + 1). Alors P(n) est vraie pour tout n ≥ n₀."
+  - "Récurrence forte : on suppose P(n₀), …, P(n) ; si l'hérédité recule de k, il faut k bases."
+  - "La récurrence structurelle démontre une propriété d'une structure (arbre, expression) à partir de ses parties."
+  - "Une preuve constructive par récurrence est un algorithme : la base est le cas de base, l'hérédité la construction."
+  - "Une hérédité doit valoir pour tout n ≥ n₀, y compris le premier : c'est là que se cachent les fausses preuves."
+checks:
+  - question: "Toute durée d'au moins 8 minutes se compose de blocs de 3 et 5. Pourquoi faut-il trois cas de base ?"
+    answer: "L'hérédité obtient n à partir de n − 3 : elle ne couvre un nombre que si celui qui est trois rangs plus bas l'est déjà. Il faut donc trois points de départ consécutifs (8, 9, 10)."
+  - question: "Où échoue la « preuve » que tous les chevaux d'un groupe ont la même couleur ?"
+    answer: "Au passage de 1 à 2 : les deux sous-groupes d'un cheval ne se chevauchent pas, donc on ne peut pas transmettre la couleur de l'un à l'autre."
+  - question: "Une preuve par récurrence se traduit en fonction récursive. Que faut-il vérifier avant d'en faire du code de production ?"
+    answer: "La profondeur de récursion : si l'hérédité ne recule que d'un pas, la profondeur est proportionnelle à n et dépasse vite la limite de Python. On la réécrit en boucle, ou on trouve une formule directe."

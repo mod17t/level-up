@@ -1,0 +1,15 @@
+slug: la-soute-et-le-volume
+title: La soute et le volume
+type: python
+context: Volta · chargement des soutes
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.sac-a-dos, algo.tabulation]
+estimatedMinutes: 50
+why: Qu'ajoute la seconde contrainte à l'état, combien de cases ta table compte-t-elle au maximum, et pourquoi le réassort se contente-t-il d'une seule dimension ?
+hints:
+  - "Pour décider des colis restants avec deux contraintes, de quoi faut-il se souvenir ?"
+  - "Avec des exemplaires illimités, le meilleur pour une capacité c peut-il réutiliser le meilleur pour c - poids, même s'il contient déjà ce modèle ?"
+  - "Pour retrouver les quantités, que faut-il retenir pour chaque capacité ?"
+python:
+  entry: soute.py

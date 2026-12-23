@@ -1,0 +1,16 @@
+slug: premiere-requete
+title: Les véhicules à réviser
+type: sql
+context: FlottO · atelier
+scaffold: completion
+aiPolicy: no-ai
+concepts: [sql.select-where, sql.order-by-limit]
+estimatedMinutes: 8
+hints:
+  - Quels véhicules le mot « en service » exclut-il ?
+  - "« Atteint le seuil » : un véhicule à exactement 30 000 km est-il concerné ?"
+  - "Deux véhicules au même kilométrage : dans quel ordre sortent-ils ?"
+why: Pourquoi ajouter un second critère de tri alors que le ticket ne demande que le kilométrage ?
+sql:
+  engine: '5.7'
+  ordered: true

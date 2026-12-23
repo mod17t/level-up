@@ -1,0 +1,16 @@
+slug: le-taux-de-victoire
+title: Le taux de victoire
+type: php
+context: Arène · statistiques
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.fractions-pourcentages]
+estimatedMinutes: 20
+hints:
+  - "Par quel nombre faut-il diviser le numérateur et le dénominateur pour qu'on ne puisse plus simplifier ? La classe sait déjà le calculer."
+  - "Où doit se trouver le signe moins d'une fraction simplifiée, et que devient une fraction dont le numérateur est nul ?"
+  - "Dans une moyenne pondérée, par quoi divise-t-on : le nombre de valeurs, ou autre chose ?"
+why: "Pourquoi divise-t-on par la somme des poids, et non par le nombre de valeurs, dans une moyenne pondérée ?"
+php:
+  entry: src/Statistiques.php
+  bootstrap: bootstrap.php

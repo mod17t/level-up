@@ -1,0 +1,27 @@
+title: La récursion
+summary: >
+  Résoudre un problème en s'appelant sur un problème plus petit : le cas de base, la progression, la pile
+  d'appels qui garde chaque appel en attente, et la pile explicite quand la profondeur devient trop grande.
+ticket:
+  id: VOL-1310
+  text: >
+    Les zones de livraison de Volta sont imbriquées : la ville contient des quartiers, qui contiennent des îlots,
+    qui contiennent des points de dépôt. Les outils actuels ne savent lire qu'un niveau. L'équipe veut des
+    fonctions qui parcourent toute l'arborescence, quelle que soit sa profondeur.
+introduces: [algo.recursion]
+objectives:
+  - "Écrire une fonction récursive avec un cas de base atteignable et une progression vers lui."
+  - "Prévoir l'ordre d'exécution d'une récursion : ce qui se passe à la descente et à la remontée."
+  - "Remplacer la récursion par une pile explicite quand la profondeur dépasse la limite."
+recap:
+  - "Une fonction récursive = un cas de base + un appel sur un problème plus petit."
+  - "Le code après l'appel récursif s'exécute à la remontée, dans l'ordre inverse de la descente."
+  - "Python s'arrête vers 1000 appels imbriqués (RecursionError) ; le correcteur, bien plus tôt si la récursion passe par un générateur, sum ou max."
+  - "Une pile explicite (une liste, append et pop) remplace la pile d'appels, sans limite de profondeur."
+checks:
+  - question: "Une fonction récursive ne s'arrête jamais. Quelles sont les deux causes possibles ?"
+    answer: "Pas de cas de base, ou des appels qui ne s'en rapprochent pas (le problème ne rétrécit pas)."
+  - question: "Comment prouver qu'une fonction récursive est juste pour toutes les entrées, et pas seulement celles testées ?"
+    answer: "Par récurrence : le cas de base est juste, et si les appels sur les problèmes plus petits sont justes, la combinaison l'est aussi. La progression vers le cas de base fait le reste."
+  - question: "Pourquoi une version avec pile explicite visite-t-elle les sous-zones dans l'ordre inverse si on les empile dans l'ordre ?"
+    answer: "pop sort le dernier élément empilé : la dernière sous-zone ressort la première. Il faut les empiler à l'envers pour garder l'ordre."

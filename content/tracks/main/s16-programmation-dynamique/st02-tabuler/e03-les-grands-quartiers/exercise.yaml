@@ -1,0 +1,15 @@
+slug: les-grands-quartiers
+title: Les grands quartiers
+type: python
+context: Volta · trajets en quartier
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.tabulation, algo.memoisation]
+estimatedMinutes: 35
+hints:
+  - "La fonction récursive lit trois voisines : dans quel ordre parcourir les cases pour que les trois soient prêtes ?"
+  - "Comment éviter de tester les bords du plan à chaque case ?"
+  - "Pendant la remontée du trajet, que doit valoir la voisine choisie par rapport à la case où tu es ?"
+why: "Pourquoi la version tabulée tient-elle sur des plans que la version mémoïsée ne supportait pas ?"
+python:
+  entry: collecte.py

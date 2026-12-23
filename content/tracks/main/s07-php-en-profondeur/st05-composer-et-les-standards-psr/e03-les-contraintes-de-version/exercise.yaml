@@ -1,0 +1,15 @@
+slug: les-contraintes-de-version
+title: Les contraintes de version
+type: php
+context: FlottO · outillage
+scaffold: free
+aiPolicy: no-ai
+concepts: [php.composer-psr]
+estimatedMinutes: 30
+hints:
+  - "Quelles versions une contrainte accepte-t-elle, au plus bas et au plus haut ? Chaque borne est-elle incluse ?"
+  - "Comment comparer deux versions sans comparer leurs textes caractère par caractère ?"
+why: Pourquoi `^0.4` s'arrête-t-il à 0.5.0 et pas à 1.0.0 ?
+php:
+  entry: src/VersionConstraint.php
+  bootstrap: bootstrap.php

@@ -1,0 +1,38 @@
+slug: combien-de-lignes
+title: Combien de lignes ?
+type: quiz
+context: FlottO · parc
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.null]
+estimatedMinutes: 5
+quiz:
+  questions:
+    - prompt: Combien de lignes renvoie cette requête sur la table ci-contre ?
+      code:
+        language: sql
+        source: |
+          -- fuel : 'diesel', 'diesel', 'essence', NULL, 'electrique'
+          SELECT plate FROM vehicles WHERE fuel <> 'diesel';
+      choices:
+        - { text: '2', correct: true }
+        - { text: '3' }
+        - { text: '5' }
+    - prompt: Et celle-ci, sur la même table ?
+      code:
+        language: sql
+        source: |
+          SELECT COUNT(*), COUNT(fuel), COUNT(DISTINCT fuel) FROM vehicles;
+      choices:
+        - { text: '5, 4, 3', correct: true }
+        - { text: '5, 5, 4' }
+        - { text: '4, 4, 3' }
+    - prompt: driver_id vaut 3, 5, NULL et 8 sur quatre véhicules. Combien de lignes renvoie la requête ?
+      code:
+        language: sql
+        source: |
+          SELECT plate FROM vehicles WHERE driver_id NOT IN (5, NULL);
+      choices:
+        - { text: '0', correct: true }
+        - { text: '2' }
+        - { text: '3' }

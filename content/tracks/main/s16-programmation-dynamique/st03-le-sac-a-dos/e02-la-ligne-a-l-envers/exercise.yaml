@@ -1,0 +1,26 @@
+slug: la-ligne-a-l-envers
+title: La ligne à l'envers
+type: parsons
+context: Volta · chargement des soutes
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.sac-a-dos, algo.tabulation]
+estimatedMinutes: 9
+hints:
+  - "Quand on calcule la capacité c pour un colis, que doit encore contenir la case c - poids ?"
+  - "Les capacités plus petites que le poids du colis peuvent-elles changer ?"
+parsons:
+  language: python
+  lines:
+    - "def meilleure_valeur(colis, capacite):"
+    - "    ligne = [0] * (capacite + 1)"
+    - "    for poids, valeur in colis:"
+    - "        for c in range(capacite, poids - 1, -1):"
+    - "            ligne[c] = max(ligne[c], valeur + ligne[c - poids])"
+    - "    return ligne[capacite]"
+  distractors:
+    - "        for c in range(poids, capacite + 1):"
+    - "            ligne[c] = valeur + ligne[c - poids]"
+    - "    ligne = [0] * capacite"
+  python:
+    entry: soute.py

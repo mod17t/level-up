@@ -1,0 +1,3 @@
+- `composer.json` dit ce qu'on accepte ; `composer.lock` ce qui est installé.
+- `composer install` installe le lock ; `composer update` le recalcule.
+- `^3.5` accepte de 3.5.0 inclus à 4.0.0 exclu.

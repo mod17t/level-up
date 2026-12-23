@@ -1,0 +1,40 @@
+slug: le-bilan-de-la-saison-9
+title: Le bilan de la saison 9
+type: quiz
+context: Arène · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [debogage.messages-d-erreur, debogage.reproduire, debogage.dichotomie, debogage.tracer-l-etat, debogage.bugs-classiques, debogage.correctif-et-test, conception.injection, algo.binary-search, sql.left-join]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Une trace d'erreur liste six appels. Par où commencer la lecture ?"
+      choices:
+        - { text: "Le message et la ligne en haut, puis le premier appel qui vient de ton propre code", correct: true }
+        - { text: "Le dernier appel de la liste, toujours : c'est là que tout a commencé" }
+        - { text: "Les appels du framework, puisque c'est là que l'erreur est levée" }
+    - prompt: "Un bug n'apparaît qu'en production, la nuit. Quelle est la première chose à faire ?"
+      choices:
+        - { text: "Trouver ce qui diffère (heure, fuseau, données) et le contrôler dans un test qui échoue", correct: true }
+        - { text: "Ajouter des var_dump en production pour voir les valeurs la nuit, puis les retirer une fois le bug trouvé" }
+        - { text: "Relire tout le code modifié depuis un mois, fichier par fichier" }
+    - prompt: "Le rapport de facturation est faux depuis une mise à jour, sur 800 commits. Que fais-tu ?"
+      choices:
+        - { text: "Un test qui reproduit l'erreur, puis git bisect run : une dizaine d'étapes", correct: true }
+        - { text: "Lire les 800 commits, du plus récent au plus ancien" }
+        - { text: "Revenir à l'ancienne version et abandonner les 800 commits" }
+    - prompt: "Un rapport SQL oublie les conducteurs qui n'ont aucun trajet. Quelle famille de bug, et quel suspect ?"
+      choices:
+        - { text: "Le cas vide : une jointure interne qui élimine les lignes sans correspondance, au lieu d'un LEFT JOIN", correct: true }
+        - { text: "Les arrondis : un AVG sur des entiers qui arrondit à zéro les conducteurs aux petits trajets, qui sortent alors du rapport" }
+        - { text: "Le temps : un fuseau horaire qui décale les trajets hors de la période" }
+    - prompt: "Après chaque virement, la somme des soldes devrait rester constante. Comment s'en servir pour déboguer ?"
+      choices:
+        - { text: "Vérifier cet invariant après chaque opération : le programme s'arrête à la première qui le casse", correct: true }
+        - { text: "Comparer la somme une fois par mois, au moment de la clôture des comptes, et chercher l'écart à la main" }
+        - { text: "Arrondir les soldes après chaque virement pour que la somme retombe juste" }
+    - prompt: "Ton correctif fait passer le test de reproduction, et trois autres tests échouent maintenant. Que fais-tu ?"
+      choices:
+        - { text: "Je comprends pourquoi : mon correctif change un comportement attendu, ou ces tests révèlent un autre cas", correct: true }
+        - { text: "Je supprime les trois tests : ils vérifiaient l'ancien comportement buggé, ils n'ont plus de raison d'exister" }
+        - { text: "Je pousse quand même : mon bug est corrigé, les autres tests attendront" }

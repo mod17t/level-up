@@ -1,0 +1,3 @@
+- Une récurrence a une base et une hérédité ; sans base, elle ne démontre rien.
+- En récurrence forte, si l'hérédité recule de k, il faut k bases consécutives.
+- Une preuve constructive par récurrence se lit comme une fonction récursive, avec la même profondeur.

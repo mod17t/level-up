@@ -1,0 +1,15 @@
+slug: les-conducteurs-a-relancer
+title: Les conducteurs à relancer
+type: sql
+context: FlottO · amendes
+scaffold: completion
+aiPolicy: no-ai
+concepts: [sql.group-by]
+estimatedMinutes: 8
+hints:
+  - "WHERE filtre les lignes avant le regroupement : peut-il filtrer sur un COUNT ?"
+  - "Quelle clause filtre les groupes, après le calcul des agrégats ?"
+why: Pourquoi ne peut-on pas écrire WHERE COUNT(*) >= 2 ?
+sql:
+  engine: '5.7'
+  ordered: true

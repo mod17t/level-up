@@ -1,0 +1,25 @@
+title: Ce que fait le moteur PHP
+summary: >
+  Sous ton code : une requête qui repart de zéro, des opcodes mis en cache par OPcache, des tableaux copiés à
+  l'écriture, des objets partagés, des références qui survivent aux boucles. Puis le ticket de la saison.
+ticket:
+  id: FLO-600
+  text: >
+    Importer chaque nuit les relevés de télématique, quelle que soit la taille du fichier : relevés valides comptés,
+    lignes rejetées avec leur motif, kilomètres parcourus par véhicule.
+introduces: [php.moteur]
+objectives:
+  - "Expliquer le cycle de vie d'une requête PHP et le rôle d'OPcache."
+  - "Prédire le comportement d'un tableau copié, d'un objet partagé et d'une référence."
+  - "Écrire un traitement dont la mémoire ne dépend pas de la taille de l'entrée."
+recap:
+  - "Chaque requête PHP-FPM repart d'une mémoire vide : une variable statique ne survit pas à la requête."
+  - "OPcache garde le code compilé en opcodes ; le JIT aide le calcul pur, peu une application Web."
+  - "Un tableau affecté ou passé en paramètre n'est copié qu'à la première écriture ; un objet n'est jamais copié sans `clone`."
+  - "Après `foreach ($a as &$v)`, `$v` reste une référence au dernier élément : `unset($v)`."
+  - "La mémoire d'un traitement en flux ne dépend que de ce qu'on garde, pas de la taille de l'entrée."
+checks:
+  - question: "Une méthode met des résultats en cache dans une propriété `static`. Le cache sert-il à la requête suivante ?"
+    answer: "Non : en PHP-FPM, chaque requête repart d'une mémoire vide. Pour partager entre requêtes, il faut un cache externe (APCu, Redis) ou la base."
+  - question: "Passer un tableau d'un million d'éléments à une fonction qui le lit seulement coûte-t-il une copie ?"
+    answer: "Non : grâce au copy-on-write, la fonction partage le même tableau tant qu'elle ne l'écrit pas."

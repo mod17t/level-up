@@ -1,0 +1,15 @@
+slug: les-calculs-modulaires
+title: Les calculs modulaires
+type: python
+context: Volta · énergie
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.arithmetique-modulaire]
+estimatedMinutes: 40
+why: Combien de tours fait ta boucle de puissance_modulaire pour un exposant e, et pourquoi le résultat est-il juste à la fin ?
+hints:
+  - "Dans Euclide étendu, quelle égalité chaque ligne vérifie-t-elle, et comment la conserver en passant à la ligne suivante ?"
+  - "Une fois les coefficients de Bézout trouvés, lequel est l'inverse, et comment le ramener entre 0 et m − 1 ?"
+  - "Si tu lis les bits de l'exposant un par un, que faut-il faire de la base à chaque bit, et du résultat quand le bit vaut 1 ?"
+python:
+  entry: modulaire.py

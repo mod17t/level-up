@@ -1,0 +1,11 @@
+slug: les-modeles-repandus
+title: 'Les modèles répandus'
+type: sql
+context: FlottO · achats
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.group-by]
+estimatedMinutes: 8
+sql:
+  engine: '8.4'
+  ordered: true

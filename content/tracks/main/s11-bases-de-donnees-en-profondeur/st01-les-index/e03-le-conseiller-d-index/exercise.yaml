@@ -1,0 +1,16 @@
+slug: le-conseiller-d-index
+title: Le conseiller d'index
+type: php
+context: FlottO · revue des index
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.index]
+estimatedMinutes: 35
+hints:
+  - "Jusqu'à quelle colonne de l'index la requête peut-elle avancer, et qu'est-ce qui l'arrête ?"
+  - "Une colonne fixée par égalité change-t-elle l'ordre des lignes retenues ?"
+  - "Quelle colonne un index secondaire InnoDB contient-il toujours, sans qu'on l'ait demandée ?"
+why: Pourquoi une colonne fixée par égalité ne gêne-t-elle jamais l'ORDER BY ?
+php:
+  entry: src/IndexAdvisor.php
+  bootstrap: bootstrap.php

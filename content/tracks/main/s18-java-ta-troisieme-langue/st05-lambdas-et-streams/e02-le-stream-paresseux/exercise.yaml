@@ -1,0 +1,35 @@
+slug: le-stream-paresseux
+title: Le stream paresseux
+type: predict
+context: Silice · rapport de lot
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.streams]
+estimatedMinutes: 10
+hints:
+  - "Le filtre est-il exécuté au moment où la variable rapides est créée ?"
+  - "Combien d'éléments faut-il examiner pour en trouver deux qui passent le filtre ?"
+predict:
+  code:
+    language: java
+    source: |
+      import java.util.List;
+      import java.util.stream.Collectors;
+      import java.util.stream.Stream;
+
+      public class Main {
+          public static void main(String[] args) {
+              List<Integer> frequences = List.of(3400, 2100, 3600, 2900, 3300);
+              Stream<Integer> rapides = frequences.stream().filter(f -> {
+                  System.out.println("teste " + f);
+                  return f >= 3000;
+              });
+              System.out.println("rien encore");
+              System.out.println(rapides.limit(2).map(f -> f / 100).toList());
+              System.out.println(frequences.stream().mapToInt(Integer::intValue).average().orElse(0));
+              System.out.println(Stream.of("W3", "W1", "W2", "W1").distinct().sorted().collect(Collectors.joining("+", "[", "]")));
+              System.out.println(frequences.stream().anyMatch(f -> f < 2000) + " " + frequences.stream().filter(f -> f > 9000).count());
+          }
+      }
+  answers:
+    - "rien encore\nteste 3400\nteste 2100\nteste 3600\n[34, 36]\n3060.0\n[W1+W2+W3]\nfalse 0"

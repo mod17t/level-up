@@ -1,0 +1,3 @@
+- ZF1 : `/module/contrôleur/action/clé/valeur` appelle `Module_ContrôleurController::actionAction()`.
+- `$this->_getParam()` lit une donnée de l'utilisateur ; `$this->view` alimente le script `.phtml`.
+- 1 jour = 86 400 secondes ; en PHP 8, diviser par zéro lève une erreur.

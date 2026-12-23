@@ -1,0 +1,25 @@
+title: Lire un EXPLAIN
+summary: >
+  Demander à MySQL son plan, lire les colonnes qui comptent, repérer les signaux d'alerte, et reconnaître le
+  problème N+1 qu'aucun EXPLAIN ne montre.
+ticket:
+  id: FLO-1020
+  text: >
+    Le rapport quotidien des trajets met quarante secondes. Un EXPLAIN de la requête principale montre des signaux
+    inquiétants, et le journal compte 1 200 requêtes pour une seule page. Il faut lire le plan, corriger la
+    requête, puis supprimer les requêtes en trop.
+introduces: [sql.explain, sql.n-plus-un]
+objectives:
+  - "Lire les colonnes type, key, rows et Extra d'un EXPLAIN."
+  - "Repérer les signaux d'alerte : parcours complet, index ignoré, tri externe, table temporaire, sous-requête dépendante."
+  - "Supprimer un problème N+1 en chargeant les détails en une requête groupée."
+recap:
+  - "type va de const (une ligne) à ALL (toute la table) ; key vide veut dire aucun index utilisé."
+  - "key vide malgré un index : possible_keys NULL, la requête l'empêche (fonction sur la colonne) ; possible_keys rempli, MySQL l'a écarté."
+  - "Using filesort et Using temporary coûtent cher sur beaucoup de lignes ; DEPENDENT SUBQUERY se réexécute pour chaque ligne."
+  - "Le N+1 : une requête par élément d'une liste. On collecte les identifiants distincts et on charge en une fois avec IN (…)."
+checks:
+  - question: "Que conclure d'une ligne avec possible_keys = idx_plate et key = NULL ?"
+    answer: "MySQL a envisagé l'index puis l'a écarté : une conversion de type (une plaque comparée à un nombre), ou une estimation qui juge le parcours complet moins cher. Une fonction sur la colonne, elle, donne possible_keys = NULL."
+  - question: "Pourquoi un EXPLAIN ne révèle-t-il pas un problème N+1 ?"
+    answer: "Chaque requête prise seule est rapide et bien indexée ; le problème est leur nombre. On le voit en comptant les requêtes de la page."

@@ -1,0 +1,3 @@
+- Ce bilan reprend toute la saison, avec des notions des saisons 1 et 3.
+- Réponds de mémoire d'abord ; les erreurs te disent quoi réviser.
+- Pour les plages et les préfixes, dessine un petit axe sur une feuille.

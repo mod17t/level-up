@@ -1,0 +1,3 @@
+- Les feuilles sont en `arbre[n:]`, chaque nœud interne est la somme de ses deux enfants.
+- La requête porte sur `[g, d)`, `d` exclu.
+- Une mise à jour recalcule la feuille et tous ses ancêtres.

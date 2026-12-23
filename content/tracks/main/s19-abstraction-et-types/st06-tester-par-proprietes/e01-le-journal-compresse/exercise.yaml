@@ -1,0 +1,30 @@
+slug: le-journal-compresse
+title: Le journal compressé
+type: quiz
+context: Silice · journal de la sonde
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [tests.par-proprietes]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Pourquoi les 1000 textes tirés parmi 26 lettres n'ont-ils rien trouvé ?"
+      choices:
+        - { text: "Dix lettres identiques de suite n'y arrivent presque jamais", correct: true }
+        - { text: "Mille essais ne suffisent jamais : il en faut au moins un million" }
+        - { text: "La graine 2026 est mauvaise : une autre graine aurait trouvé" }
+    - prompt: "Quelle est la cause que montre le texte réduit, BBBBBBBBBB ?"
+      choices:
+        - { text: "decompresser ne lit qu'un chiffre : à partir de dix, le nombre en a deux", correct: true }
+        - { text: "compresser compte mal les longues suites et s'arrête à neuf lettres" }
+        - { text: "decompresser confond la lettre B et le chiffre 8, qui se ressemblent" }
+    - prompt: "Le test aller-retour passe enfin. Quelle version absurde le ferait passer elle aussi ?"
+      choices:
+        - { text: "compresser et decompresser renvoient toutes les deux le texte reçu, sans rien changer", correct: true }
+        - { text: "compresser et decompresser renvoient toutes les deux un texte vide" }
+        - { text: "compresser garde seulement la première lettre de chaque suite, sans la compter" }
+    - prompt: "Que faire du texte BBBBBBBBBB une fois le bogue corrigé ?"
+      choices:
+        - { text: "L'ajouter aux tests par exemple, pour que ce bogue ne revienne pas", correct: true }
+        - { text: "Le jeter : la graine est fixée, le test par propriété le retrouvera toujours, même si le générateur change" }
+        - { text: "Le retirer du générateur, pour laisser la place à d'autres textes" }

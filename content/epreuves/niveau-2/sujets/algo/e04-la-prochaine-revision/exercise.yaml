@@ -1,0 +1,13 @@
+slug: la-prochaine-revision
+title: 'La prochaine révision'
+type: php
+context: FlottO · entretien préventif
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.nombres, maths.equations, maths.fonctions]
+difficulty: facile
+estimatedMinutes: 15
+timeoutMs: 8000
+php:
+  entry: src/Revision.php
+  bootstrap: bootstrap.php

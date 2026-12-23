@@ -1,0 +1,16 @@
+slug: le-dernier-plein
+title: Le dernier plein
+type: sql
+context: FlottO · pleins
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.fenetrage]
+estimatedMinutes: 20
+hints:
+  - "Si chaque plein portait son rang parmi les pleins de son véhicule, lequel garderais-tu ?"
+  - "Le WHERE ne voit pas les fonctions de fenêtrage : où faut-il calculer le numéro pour pouvoir filtrer dessus ?"
+  - "Deux pleins à la même minute : qu'est-ce qui les départage, d'après l'énoncé ?"
+why: Pourquoi MAX(filled_at) avec un GROUP BY ne suffit-il pas pour afficher les litres du dernier plein ?
+sql:
+  engine: '8.4'
+  ordered: true

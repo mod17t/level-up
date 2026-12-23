@@ -1,0 +1,4 @@
+- `new Random(graine)` redonne toujours les mêmes tirages ; `nextInt(n)` va de 0 à n − 1.
+- Un générateur d'arbre est récursif : une feuille quand la profondeur atteint zéro, sinon une feuille ou un nœud.
+- Peu de valeurs différentes, et des mesures près des seuils : c'est ce qui fait apparaître les égalités et les frontières.
+- Une propriété trop faible reste vraie d'un code bogué : une promesse du commentaire, une propriété.

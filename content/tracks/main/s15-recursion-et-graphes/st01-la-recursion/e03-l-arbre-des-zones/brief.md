@@ -1,0 +1,4 @@
+- Une fonction récursive a un cas de base et s'appelle sur un problème plus petit.
+- Fais confiance à l'appel sur chaque sous-zone, et demande-toi seulement comment combiner les réponses.
+- Une information qui remonte passe par la valeur de retour ; `None` peut signifier « pas ici ».
+- `max(…, default=…)` donne une valeur pour une suite vide.

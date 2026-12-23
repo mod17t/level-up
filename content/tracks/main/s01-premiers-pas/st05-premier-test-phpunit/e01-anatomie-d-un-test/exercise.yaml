@@ -1,0 +1,42 @@
+slug: anatomie-d-un-test
+title: L'anatomie d'un test
+type: quiz
+context: Arène · tests
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [tests.premier-test-phpunit]
+estimatedMinutes: 4
+quiz:
+  questions:
+    - prompt: Dans ce test, quelle ligne est l'étape **Agir** ?
+      code:
+        language: php
+        source: |
+          public function test_un_nul_rapporte_1_point(): void
+          {
+              $scored = 2;
+              $conceded = 2;
+
+              $points = Points::forMatch($scored, $conceded);
+
+              $this->assertSame(1, $points);
+          }
+      choices:
+        - { text: "$scored = 2; : c'est la première ligne qui fait quelque chose dans le test" }
+        - { text: '$points = Points::forMatch($scored, $conceded);', correct: true }
+        - { text: '$this->assertSame(1, $points);' }
+    - prompt: Dans assertSame(1, $points), que représente le 1 ?
+      choices:
+        - { text: 'La valeur attendue', correct: true }
+        - { text: 'La valeur obtenue' }
+        - { text: 'Le numéro du test' }
+    - prompt: Pourquoi préférer assertSame à assertEquals ici ?
+      choices:
+        - { text: 'assertSame compare aussi le type : la chaîne 1 ne passerait pas', correct: true }
+        - { text: "assertSame est plus rapide : il ne compare que les adresses en mémoire" }
+        - { text: "assertEquals n'existe plus depuis PHPUnit 10, il a été remplacé" }
+    - prompt: Lequel de ces tests attrape un bug que ce test-ci laisserait passer ?
+      choices:
+        - { text: "Le même nul 2-2, écrit avec assertEquals au lieu d'assertSame" }
+        - { text: 'Un 0-0, qui est aussi un nul', correct: true }
+        - { text: "Le même test renommé, pour que son nom décrive mieux le cas" }

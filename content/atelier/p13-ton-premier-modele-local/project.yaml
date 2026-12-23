@@ -1,0 +1,17 @@
+title: "Ton premier modèle local"
+part: B
+build: "Un assistant de révision qui tourne entièrement sur ta machine, avec un modèle ouvert configuré par un Modelfile."
+gesture: "Ollama (ou LM Studio, ou llama.cpp directement), modèles open-weight au format GGUF, quantification (Q4 contre Q8), mémoire nécessaire, longueur de contexte (num_ctx), tokens par seconde."
+lasting: "Taille, qualité et vitesse sont un compromis. Et les données ne quittent pas la machine."
+verifiedOn: '2026-12-03'
+minutes: 120
+files:
+  - path: Modelfile
+    check: modelfile
+    purpose: "Le modèle de base, ses paramètres (contexte, température) et son rôle (SYSTEM)."
+checklist:
+  - "Le modèle répond sans connexion à Internet (mode avion ou réseau coupé)."
+  - "J'ai comparé deux quantifications du même modèle (par exemple Q4 et Q8) : mémoire utilisée, tokens par seconde, qualité sur trois questions."
+  - "Je sais dire quelle taille de modèle ma machine supporte, et pourquoi (mémoire vive ou vidéo)."
+  - "J'ai lu la licence du modèle choisi et je sais ce qu'elle permet."
+  - "Mon Modelfile fixe le contexte et le rôle ; mon assistant se lance avec une seule commande."

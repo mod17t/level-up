@@ -1,0 +1,3 @@
+- Construire une fois, déployer le même artefact partout ; seule la configuration change, par l'environnement.
+- Un secret n'apparaît ni dans le dépôt, ni dans l'image, ni dans un message d'erreur.
+- `parse_url` découpe une URL en schéma, utilisateur, mot de passe, hôte, port, chemin.

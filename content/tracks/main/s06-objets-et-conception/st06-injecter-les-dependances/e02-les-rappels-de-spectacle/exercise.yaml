@@ -1,0 +1,15 @@
+slug: les-rappels-de-spectacle
+title: Les rappels de spectacle
+type: php
+context: Scène · rappels
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.injection]
+estimatedMinutes: 15
+hints:
+  - "D'où doit venir l'instant présent dans ce calcul ?"
+  - "« Dans les 48 heures à venir » : où commence cet intervalle, et où finit-il ?"
+why: Comment le test de ta classe fait-il pour vérifier un spectacle qui commence exactement dans 48 heures ?
+php:
+  entry: src/ReminderService.php
+  bootstrap: bootstrap.php

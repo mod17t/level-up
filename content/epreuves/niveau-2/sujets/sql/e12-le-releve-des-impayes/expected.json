@@ -1,0 +1,58 @@
+{
+  "hash": "81f3d7b981141ba0",
+  "results": {
+    "1-base": {
+      "columns": [
+        "name",
+        "plate",
+        "amount"
+      ],
+      "rows": [
+        [
+          "Gabriel Roche",
+          "KP-654-ZW",
+          "135"
+        ],
+        [
+          "Gabriel Roche",
+          "NB-321-XY",
+          "68"
+        ],
+        [
+          "Alice Fontaine",
+          "KP-654-ZW",
+          "45"
+        ]
+      ]
+    },
+    "2-egalites": {
+      "columns": [
+        "name",
+        "plate",
+        "amount"
+      ],
+      "rows": [
+        [
+          "Zoé Laurent",
+          "CC-800-DD",
+          "90"
+        ],
+        [
+          "Manon Michel",
+          "AA-900-BB",
+          "90"
+        ],
+        [
+          "Bastien Giraud",
+          "CC-800-DD",
+          "90"
+        ],
+        [
+          "Zoé Laurent",
+          "AA-900-BB",
+          "35"
+        ]
+      ]
+    }
+  }
+}

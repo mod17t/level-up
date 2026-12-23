@@ -1,0 +1,23 @@
+title: Le coût d'un algorithme
+summary: >
+  Estimer ce que coûte ton code quand les données grossissent, et remplacer une double boucle par un tableau
+  associatif.
+ticket:
+  id: VIG-12
+  text: >
+    Le contrôle des événements en double fait tomber le serveur du site « Entrepôt Nord » (200 000 événements par
+    jour). Le rendre utilisable sur ce volume.
+introduces: [algo.complexite, algo.hashing]
+objectives:
+  - "Estimer la complexité d'un extrait de code en comptant les tours."
+  - "Repérer les boucles cachées dans les fonctions PHP."
+  - "Remplacer une recherche linéaire répétée par un tableau associatif."
+recap:
+  - "Deux boucles imbriquées sur n éléments : O(n²), inutilisable au-delà de quelques milliers."
+  - "`in_array` dans une boucle est une double boucle déguisée."
+  - "`isset($t[$clé])` répond en temps constant : la clé du tableau sert d'index."
+checks:
+  - question: "Une boucle de n tours appelle `in_array` sur une liste de taille n. Quel coût ?"
+    answer: "O(n²) : n tours, chacun en O(n)."
+  - question: "Deux boucles de n tours l'une après l'autre (pas imbriquées) : quel coût ?"
+    answer: "O(n) : on additionne, 2n, et les constantes disparaissent."

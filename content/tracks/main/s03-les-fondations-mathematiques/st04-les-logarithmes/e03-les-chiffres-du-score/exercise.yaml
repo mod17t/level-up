@@ -1,0 +1,16 @@
+slug: les-chiffres-du-score
+title: Les chiffres du score
+type: php
+context: Arène · affichage
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.logarithmes, maths.nombres]
+estimatedMinutes: 20
+hints:
+  - "Combien de fois peux-tu diviser 4 096 par 10 (division entière) avant de tomber sous 10 ? Quel lien avec son nombre de chiffres ?"
+  - "Que donne ta méthode sur 999 999 999 999 999 999 ? Et sur le plus grand entier PHP ?"
+  - "Combien de chiffres faut-il pour écrire 0 ?"
+why: "Pourquoi `floor(log10($n)) + 1` peut-il compter un chiffre de trop pour un très grand entier ?"
+php:
+  entry: src/Chiffres.php
+  bootstrap: bootstrap.php

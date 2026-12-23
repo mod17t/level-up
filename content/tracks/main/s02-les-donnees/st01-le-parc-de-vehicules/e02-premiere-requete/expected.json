@@ -1,0 +1,52 @@
+{
+  "hash": "886febf773dab36b",
+  "results": {
+    "1-base": {
+      "columns": [
+        "plate",
+        "model",
+        "mileage"
+      ],
+      "rows": [
+        [
+          "HJ-905-MN",
+          "Kangoo",
+          "67350"
+        ],
+        [
+          "FG-482-KL",
+          "Clio",
+          "41200"
+        ]
+      ]
+    },
+    "2-limites": {
+      "columns": [
+        "plate",
+        "model",
+        "mileage"
+      ],
+      "rows": [
+        [
+          "BB-200-EE",
+          "Clio",
+          "45000"
+        ],
+        [
+          "TT-200-DD",
+          "Clio",
+          "45000"
+        ],
+        [
+          "ZX-100-AA",
+          "Zoé",
+          "30000"
+        ]
+      ]
+    },
+    "3-aucun": {
+      "columns": [],
+      "rows": []
+    }
+  }
+}

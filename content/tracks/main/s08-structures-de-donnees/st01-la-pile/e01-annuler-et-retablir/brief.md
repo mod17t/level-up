@@ -1,0 +1,2 @@
+- Une pile n'offre qu'empiler, dépiler et regarder le sommet, en O(1).
+- `array_pop` retire le dernier élément d'un tableau et renvoie `null` si le tableau est vide.

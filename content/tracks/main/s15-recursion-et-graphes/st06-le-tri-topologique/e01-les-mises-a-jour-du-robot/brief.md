@@ -1,0 +1,4 @@
+- Degré entrant : le nombre de dépendances pas encore faites ; un module à 0 est prêt.
+- Après chaque module déployé, ses suivants perdent une dépendance.
+- Des modules jamais prêts signalent un cycle.
+- `heapq` sort toujours le plus petit élément.

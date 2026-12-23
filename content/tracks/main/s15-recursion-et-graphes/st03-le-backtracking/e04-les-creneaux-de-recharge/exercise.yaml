@@ -1,0 +1,15 @@
+slug: les-creneaux-de-recharge
+title: Les créneaux de recharge
+type: python
+context: Volta · recharge
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.backtracking]
+estimatedMinutes: 45
+why: Pourquoi vérifier les contraintes au moment de placer chaque robot plutôt qu'une fois l'affectation complète ?
+hints:
+  - "L'état partiel : quels robots sont déjà placés, et quels créneaux sont pris ? Une seule structure peut-elle répondre aux deux ?"
+  - "Comment savoir si placer un robot sur un créneau respecte tout ce qui est déjà décidé ?"
+  - "Compter et trouver la première solution partagent le même parcours : qu'est-ce qui change à l'arrêt ?"
+python:
+  entry: recharge.py

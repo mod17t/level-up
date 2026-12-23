@@ -1,0 +1,11 @@
+slug: les-billets-vendus
+title: Les billets vendus
+type: sql
+context: Scène · billetterie
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.left-join, sql.group-by]
+estimatedMinutes: 6
+sql:
+  engine: '8.4'
+  ordered: true

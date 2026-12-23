@@ -1,0 +1,3 @@
+- Les flottants ne représentent pas exactement 0,1 : l'argent se compte en centimes entiers.
+- Bornes : une boucle qui fait un tour de trop ou de moins.
+- `intdiv` donne le quotient entier, `%` le reste.

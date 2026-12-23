@@ -1,0 +1,4 @@
+- La fonction d'abstraction donne la valeur d'un état ; `equals`, `hashCode` et `toString` parlent de cette valeur.
+- Deux objets égaux ont le même `hashCode`.
+- `TreeMap` garde ses clés triées : `floorEntry(k)`, `ceilingEntry(k)`, `higherEntry(k)` renvoient une entrée ou `null`, en temps logarithmique.
+- Un `int` déborde sans erreur ; `(long) a - b` calcule en `long`.

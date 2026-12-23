@@ -1,0 +1,3 @@
+- Case `i` : parent `intdiv(i - 1, 2)`, enfants `2i + 1` et `2i + 2`.
+- La descente d'une case l'échange avec le plus petit de ses enfants, tant qu'il est plus petit qu'elle.
+- Dans un tas min, le minimum est toujours à la racine.

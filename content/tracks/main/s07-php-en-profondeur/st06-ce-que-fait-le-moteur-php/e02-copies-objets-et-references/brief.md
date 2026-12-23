@@ -1,0 +1,3 @@
+- Un tableau affecté ou passé en paramètre se comporte comme une copie ; un objet, non.
+- `clone` crée un nouvel objet.
+- Une référence `&` fait de deux noms la même variable, et elle survit à la boucle qui l'a créée.

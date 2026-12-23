@@ -1,0 +1,25 @@
+slug: chercher-et-inserer
+title: Chercher et insérer
+type: quiz
+context: Vigie · index des caméras
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.arbre-binaire]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Pourquoi `insert` peut-il s'arrêter dès qu'il trouve une case `null` du bon côté ?"
+      choices:
+        - { text: "Le chemin suivi est exactement celui que suivra une recherche de cette clé : elle la trouvera là", correct: true }
+        - { text: "Parce que l'arbre reste toujours équilibré après chaque insertion : la case libre est donc au bon niveau" }
+        - { text: "Parce que les clés arrivent triées : la case libre est forcément la bonne" }
+    - prompt: "Les numéros de caméras sont attribués dans l'ordre croissant. Que devient `contains` ?"
+      choices:
+        - { text: "O(n) : l'arbre n'a que des enfants droits, c'est une liste", correct: true }
+        - { text: "Toujours O(log n) : un arbre binaire de recherche coupe en deux à chaque niveau" }
+        - { text: "O(1) : le dernier numéro inséré se retrouve à la racine" }
+    - prompt: "Pourquoi une boucle plutôt qu'une fonction récursive dans `insert` ?"
+      choices:
+        - { text: "Le résultat est le même ; la boucle évite d'empiler un appel par niveau, utile si l'arbre devient très haut", correct: true }
+        - { text: "Parce que PHP ne permet pas qu'une méthode s'appelle elle-même : la récursion est réservée aux fonctions" }
+        - { text: "Pour que l'arbre reste équilibré : la boucle rééquilibre à chaque niveau" }

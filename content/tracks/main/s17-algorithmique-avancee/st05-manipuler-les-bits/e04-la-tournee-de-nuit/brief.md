@@ -1,0 +1,3 @@
+- Essayer tous les ordres de `n - 1` arrêts coûte `(n - 1)!`.
+- Un ensemble d'arrêts tient dans un masque ; un masque est toujours plus grand que ses sous-ensembles stricts.
+- Une table de programmation dynamique se remplit dans l'ordre de ses dépendances, et garde de quoi reconstruire la solution.

@@ -1,0 +1,4 @@
+- Un problème de programmation dynamique : une récurrence, et des sous-problèmes qui reviennent.
+- Définis l'état avant d'écrire la moindre ligne : ce qui décrit ce qu'il reste à faire.
+- Une réponse impossible doit rester distincte d'une réponse vide.
+- Les tuples se comparent élément par élément, comme les listes, et ils sont hachables.

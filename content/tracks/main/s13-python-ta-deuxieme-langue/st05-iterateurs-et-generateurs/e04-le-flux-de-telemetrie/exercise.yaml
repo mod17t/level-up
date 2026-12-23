@@ -1,0 +1,15 @@
+slug: le-flux-de-telemetrie
+title: Le flux de télémétrie
+type: python
+context: Volta · télémétrie en direct
+scaffold: free
+aiPolicy: no-ai
+concepts: [python.iterateurs]
+estimatedMinutes: 50
+hints:
+  - "Peux-tu écrire et tester lire_trames seule, avant alertes ?"
+  - "Pour chaque robot, que faut-il retenir d'une trame à la suivante pour savoir si une alerte est nouvelle ?"
+  - "Comment vérifier, dans tes propres essais, qu'une fonction ne lit pas plus de lignes que nécessaire ?"
+why: Pourquoi garder un état par robot plutôt que regrouper les trames de chaque robot avec groupby ?
+python:
+  entry: telemetrie.py

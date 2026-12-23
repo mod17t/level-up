@@ -1,0 +1,35 @@
+slug: vivante-ou-prete
+title: Vivante ou prête ?
+type: quiz
+context: FlottO · production
+scaffold: completion
+aiPolicy: no-ai
+concepts: [devops.compose]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "La sonde « vivante » de l'API vérifie le service de courriel. Il ralentit. Que fait l'orchestrateur ?"
+      choices:
+        - { text: "Il redémarre l'API en boucle, sans rien réparer", correct: true }
+        - { text: "Il redémarre le service de courriel, puisque c'est lui qui ralentit" }
+        - { text: "Rien : une sonde « vivante » ne déclenche jamais d'action" }
+    - prompt: "La base est indisponible. Que doit répondre la sonde « prête » de l'API ?"
+      choices:
+        - { text: "503 : ne plus envoyer de trafic, sans redémarrer", correct: true }
+        - { text: "200 : l'API elle-même fonctionne, seule la base est en cause" }
+        - { text: "500, avec le message d'erreur de PDO pour aider au diagnostic" }
+    - prompt: "Le service de courriel, facultatif, est en panne. Que répond la sonde « prête » ?"
+      choices:
+        - { text: "200, avec un état dégradé", correct: true }
+        - { text: "503 : tant qu'une dépendance est en panne, l'API n'est pas prête" }
+        - { text: "Elle ne répond pas, pour que l'orchestrateur redémarre l'API" }
+    - prompt: "Pourquoi la réponse d'une sonde ne contient-elle pas le message de l'exception ?"
+      choices:
+        - { text: "Elle est souvent joignable sans authentification : un message peut révéler un hôte, un utilisateur, une version", correct: true }
+        - { text: "Pour qu'elle soit plus rapide : un message long ralentit la sonde, qui risquerait alors de dépasser son délai et d'échouer" }
+        - { text: "Parce qu'une réponse 503 ne peut pas avoir de corps : HTTP n'y autorise que le code de statut" }
+    - prompt: "Que fait docker compose down -v ?"
+      choices:
+        - { text: "Supprime les conteneurs et les volumes nommés : les données de la base sont perdues", correct: true }
+        - { text: "Arrête les conteneurs en affichant plus de détails (-v pour verbeux)" }
+        - { text: "Arrête les conteneurs sans les supprimer, pour les relancer plus vite" }
