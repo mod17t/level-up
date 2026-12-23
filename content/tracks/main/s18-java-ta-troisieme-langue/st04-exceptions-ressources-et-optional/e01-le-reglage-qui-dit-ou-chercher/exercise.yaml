@@ -1,0 +1,30 @@
+slug: le-reglage-qui-dit-ou-chercher
+title: Le réglage qui dit où chercher
+type: quiz
+context: Silice · calibrage
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [java.exceptions]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Pourquoi lireReglage déclare-t-elle throws ReglageInvalideException ?"
+      choices:
+        - { text: "L'exception est vérifiée : une méthode qui peut la laisser sortir doit l'annoncer, sinon le code ne compile pas", correct: true }
+        - { text: "Pour que l'exception soit journalisée automatiquement par la machine virtuelle, avec la ligne où elle a été levée" }
+        - { text: "throws est obligatoire pour toute méthode qui contient un throw, quelle que soit l'exception" }
+    - prompt: "Pourquoi attraper NumberFormatException et pas Exception ?"
+      choices:
+        - { text: "Seule la valeur non entière est une erreur de réglage ; une autre exception est un bogue qui doit remonter tel quel", correct: true }
+        - { text: "catch (Exception e) ne compile pas quand le try appelle Integer.parseInt, qui exige qu'on attrape son exception précise" }
+        - { text: "NumberFormatException est plus rapide à attraper qu'une exception générale" }
+    - prompt: "À quoi sert le second argument e de new ReglageInvalideException(…, e) ?"
+      choices:
+        - { text: "Il garde l'exception d'origine comme cause, visible dans la trace d'appels", correct: true }
+        - { text: "Il remplace le message de la nouvelle exception par celui de e" }
+        - { text: "Il relance e automatiquement juste après la nouvelle exception" }
+    - prompt: "Le PHP renvoyait null pour une clé absente. Que renvoie la version Java, et pourquoi ?"
+      choices:
+        - { text: "Optional.empty() : le type dit à l'appelant que la valeur peut manquer, et il doit traiter ce cas", correct: true }
+        - { text: "0, la valeur par défaut d'un int quand la clé n'existe pas dans le fichier de réglages, comme le null de PHP" }
+        - { text: "Elle lève NullPointerException, comme toute valeur absente en Java" }

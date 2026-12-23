@@ -1,0 +1,14 @@
+slug: les-criteres-qui-se-combinent
+title: Les critères qui se combinent
+type: java
+context: Silice · critères de tri
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.classes, conception.composition]
+estimatedMinutes: 25
+hints:
+  - "Une méthode par défaut a accès aux autres méthodes de l'interface : laquelle appelle-t-elle sur this ?"
+  - "Que doit faire ou quand le premier critère accepte déjà la puce ?"
+why: "Pourquoi une simple lambda suffit-elle à créer un `Critere` ?"
+java:
+  entry: src/silice/Critere.java

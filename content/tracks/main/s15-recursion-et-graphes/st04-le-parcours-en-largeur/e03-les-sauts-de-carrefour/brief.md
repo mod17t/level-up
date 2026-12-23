@@ -1,0 +1,4 @@
+- Parcours en largeur : une `deque`, `popleft`, et un sommet marqué dès qu'il entre dans la file.
+- Retenir, pour chaque sommet découvert, le sommet d'où l'on vient ; remonter depuis l'arrivée, puis inverser.
+- Un dict de distances contient exactement les sommets atteints.
+- `sorted` sur des chaînes donne l'ordre alphabétique.

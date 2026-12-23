@@ -1,0 +1,25 @@
+slug: demarree-trop-tot
+title: Démarrée trop tôt
+type: quiz
+context: FlottO · environnement local
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [devops.compose]
+estimatedMinutes: 7
+quiz:
+  questions:
+    - prompt: "Pourquoi l'erreur n'arrivait-elle qu'une fois sur deux ?"
+      choices:
+        - { text: "Tout dépendait de la vitesse de démarrage de MySQL face à celle de l'application", correct: true }
+        - { text: "Parce que Docker Compose choisit au hasard l'ordre de démarrage des services" }
+        - { text: "Parce que le port 3306 était parfois encore occupé par un ancien conteneur MySQL resté allumé depuis la veille" }
+    - prompt: "Pourquoi garder start_period dans la sonde de MySQL ?"
+      choices:
+        - { text: "L'initialisation de la base prend du temps : les échecs de ce début ne comptent pas", correct: true }
+        - { text: "Pour retarder le démarrage de MySQL jusqu'à ce que l'application soit prête" }
+        - { text: "Pour accélérer la sonde, qui ne s'exécute qu'après ce délai" }
+    - prompt: "Pourquoi le service mailpit reste-t-il en service_started ?"
+      choices:
+        - { text: "Il est facultatif pour démarrer : l'application peut fonctionner sans lui quelques secondes", correct: true }
+        - { text: "Parce qu'un service de courriel ne peut pas déclarer de sonde de santé : il n'expose aucun port HTTP à interroger" }
+        - { text: "Par oubli : il devrait attendre service_healthy comme MySQL" }

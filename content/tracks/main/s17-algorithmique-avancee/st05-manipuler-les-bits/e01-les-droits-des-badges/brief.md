@@ -1,0 +1,4 @@
+- Le droit `i` correspond au bit `i`, le bit 0 étant le plus à droite.
+- `a & b == a` exprime l'inclusion ; les priorités de `&` et `==` changent d'un langage à l'autre.
+- Un masque de `k` bits à 1 a `2^k` sous-ensembles, vide compris.
+- En Python, un entier négatif se comporte comme une infinité de 1 à gauche.

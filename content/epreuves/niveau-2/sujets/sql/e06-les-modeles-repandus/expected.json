@@ -1,0 +1,33 @@
+{
+  "hash": "9e591aa8c8d43c85",
+  "results": {
+    "1-base": {
+      "columns": [
+        "model",
+        "total"
+      ],
+      "rows": [
+        [
+          "Kangoo",
+          "4"
+        ]
+      ]
+    },
+    "2-bornes": {
+      "columns": [
+        "model",
+        "total"
+      ],
+      "rows": [
+        [
+          "Berlingo",
+          "3"
+        ],
+        [
+          "Trafic",
+          "3"
+        ]
+      ]
+    }
+  }
+}

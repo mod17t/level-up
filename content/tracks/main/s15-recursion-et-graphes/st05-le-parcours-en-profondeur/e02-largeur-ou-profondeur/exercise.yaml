@@ -1,0 +1,38 @@
+slug: largeur-ou-profondeur
+title: Largeur ou profondeur
+type: quiz
+context: Volta · réseau après travaux
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.dfs, algo.bfs]
+estimatedMinutes: 9
+hints:
+  - "La question porte-t-elle sur une distance, sur ce qui est atteignable, ou sur la forme des chemins ?"
+  - "Dans un graphe orienté, revenir sur un sommet déjà vu prouve-t-il qu'on a fait une boucle ?"
+quiz:
+  questions:
+    - prompt: "Le nombre minimal de carrefours à traverser pour rejoindre le dépôt depuis chaque carrefour ?"
+      choices:
+        - { text: "Un parcours en largeur depuis le dépôt", correct: true }
+        - { text: "Un parcours en profondeur depuis le dépôt" }
+        - { text: "Un parcours en profondeur depuis chaque carrefour" }
+    - prompt: "Après les travaux, le dépôt nord peut-il encore envoyer un robot au dépôt sud ?"
+      choices:
+        - { text: "Un parcours, en largeur ou en profondeur : seule l'atteignabilité compte", correct: true }
+        - { text: "Seulement un parcours en largeur, le seul qui garantit de trouver l'arrivée" }
+        - { text: "Il faut énumérer tous les chemins pour être sûr qu'aucun ne passe" }
+    - prompt: "Rues à sens unique : a → b, b → c, a → c. Un parcours depuis a retrouve c déjà vu en passant par b. Est-ce une boucle ?"
+      choices:
+        - { text: "Non : c est terminé, deux chemins convergent vers lui ; une boucle exige un arc vers un sommet encore en cours", correct: true }
+        - { text: "Oui : revenir sur un sommet déjà vu prouve qu'il existe une boucle, puisqu'on y arrive par deux chemins différents depuis a" }
+        - { text: "Impossible à savoir : seul un parcours en largeur détecte les boucles" }
+    - prompt: "Un réseau de 20 000 carrefours en enfilade, parcouru en profondeur. Quelle version choisir en Python ?"
+      choices:
+        - { text: "Une pile explicite : la version récursive dépasserait la limite d'environ 1000 appels", correct: true }
+        - { text: "La version récursive, après sys.setrecursionlimit(10 ** 9) : la limite levée, plus rien ne peut déborder" }
+        - { text: "Les deux conviennent : Python agrandit la pile au besoin" }
+    - prompt: "Dans un parcours en profondeur avec pile explicite de paires (sommet, voisins restants), que représente la pile à un instant donné ?"
+      choices:
+        - { text: "Le chemin actuel, du départ au sommet en cours d'exploration", correct: true }
+        - { text: "Tous les sommets déjà vus depuis le début du parcours" }
+        - { text: "Les sommets terminés, dans l'ordre où ils ont fini" }

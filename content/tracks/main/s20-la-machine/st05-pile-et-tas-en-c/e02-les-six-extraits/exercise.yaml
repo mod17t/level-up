@@ -1,0 +1,134 @@
+slug: les-six-extraits
+title: Les six extraits
+type: quiz
+context: Silice · enregistreur du banc
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.pile-et-tas]
+estimatedMinutes: 25
+hints:
+  - "Sur chaque chemin qui mène à un return, combien de blocs ont été demandés, et combien rendus ?"
+  - "Quand une structure est copiée, combien de blocs existent sur le tas ?"
+  - "L'adresse utilisée est-elle encore valable à cette ligne, et qui a pu la rendre périmée ?"
+quiz:
+  questions:
+    - prompt: "La fonction rend true quand la moyenne est calculée. Quelle est la faute ?"
+      code:
+        language: c
+        source: |
+          /* Rend true et range la moyenne des mesures positives, ou rend false s'il n'y en a pas. */
+          bool moyenne(const int32_t *t, size_t n, int32_t *resultat) {
+              int32_t *gardees = malloc(n * sizeof *gardees);
+              if (gardees == NULL) return false;
+              size_t k = 0;
+              for (size_t i = 0; i < n; i++) {
+                  if (t[i] > 0) gardees[k++] = t[i];
+              }
+              if (k == 0) return false;
+              *resultat = total(gardees, k) / (int32_t)k;
+              free(gardees);
+              return true;
+          }
+      choices:
+        - { text: "Une fuite, quand aucune mesure n'est positive", correct: true }
+        - { text: "Un débordement, quand toutes les mesures sont positives" }
+        - { text: "Un usage après libération, car total lit gardees après le free" }
+        - { text: "Aucune faute : chaque malloc est suivi de son free" }
+    - prompt: "Quelle est la faute de ce programme ?"
+      code:
+        language: c
+        source: |
+          struct nom { char *texte; };
+
+          void nom_detruire(struct nom *n) {
+              free(n->texte);
+              n->texte = NULL;
+          }
+
+          int main(void) {
+              struct nom a = {dupliquer("banc 3")};
+              struct nom b = a;
+              nom_detruire(&a);
+              nom_detruire(&b);
+              return 0;
+          }
+      choices:
+        - { text: "Une double libération : a et b désignent le même bloc", correct: true }
+        - { text: "Une fuite : le texte de b n'est jamais rendu, seul celui de a l'est" }
+        - { text: "Une adresse locale : a et b vivent sur la pile de main" }
+        - { text: "Aucune faute : texte est remis à NULL après chaque free" }
+    - prompt: "Quelle est la faute de cette fonction ?"
+      code:
+        language: c
+        source: |
+          struct vue { const char *debut; size_t longueur; };
+
+          struct vue lire_nom(void) {
+              char tampon[8] = "U12";
+              struct vue v = {tampon, 3};
+              return v;
+          }
+      choices:
+        - { text: "La vue rendue contient l'adresse d'un tableau qui disparaît au retour", correct: true }
+        - { text: "La vue v est une variable locale : la rendre est interdit en C" }
+        - { text: "Le tableau tampon doit être rendu avec free avant le return" }
+        - { text: "Le tableau tampon est trop court pour le texte et son zéro final" }
+    - prompt: "Quelle est la faute de cette fonction ?"
+      code:
+        language: c
+        source: |
+          /* t est un bloc de n cases (n > 0) obtenu par malloc. Rend le bloc agrandi à 2n cases, ou NULL. */
+          int32_t *agrandir(int32_t *t, size_t n) {
+              int32_t *derniere = &t[n - 1];
+              int32_t *plus = realloc(t, 2 * n * sizeof *plus);
+              if (plus == NULL) return NULL;
+              plus[n] = *derniere;
+              return plus;
+          }
+      choices:
+        - { text: "derniere peut désigner l'ancien bloc, déjà rendu par realloc", correct: true }
+        - { text: "plus[n] est hors du nouveau bloc, qui a seulement n cases" }
+        - { text: "Le bloc t fuit quand realloc réussit : il manque un free(t) avant le return" }
+        - { text: "realloc ne garde pas les anciennes mesures : la case copiée est quelconque" }
+    - prompt: "Quelle est la faute de cette fonction ?"
+      code:
+        language: c
+        source: |
+          /* Rend « prefixe » suivi de « nom », à libérer par l'appelant, ou NULL si la mémoire manque. */
+          char *assembler(const char *prefixe, const char *nom) {
+              size_t a = strlen(prefixe);
+              size_t b = strlen(nom);
+              char *s = malloc(a + b);
+              if (s == NULL) return NULL;
+              memcpy(s, prefixe, a);
+              memcpy(s + a, nom, b + 1);
+              return s;
+          }
+      choices:
+        - { text: "Elle écrit un octet après la fin du bloc", correct: true }
+        - { text: "Elle oublie de copier le zéro final du nom" }
+        - { text: "Elle rend une adresse locale, périmée au retour" }
+        - { text: "Elle oublie free(s) : le bloc fuit à chaque appel réussi" }
+    - prompt: "Et ce programme, que faut-il en dire ?"
+      code:
+        language: c
+        source: |
+          int main(void) {
+              int32_t *t = NULL;
+              for (size_t n = 1; n <= 3; n++) {
+                  int32_t *plus = realloc(t, n * sizeof *plus);
+                  if (plus == NULL) {
+                      free(t);
+                      return 1;
+                  }
+                  t = plus;
+                  t[n - 1] = 0;
+              }
+              free(t);
+              return 0;
+          }
+      choices:
+        - { text: "Aucune faute : chaque chemin rend le bloc exactement une fois", correct: true }
+        - { text: "Une fuite : trois blocs sont demandés, un seul est rendu" }
+        - { text: "Un pointeur NULL utilisé : le premier realloc reçoit NULL" }
+        - { text: "Une double libération : realloc et free rendent le même bloc" }

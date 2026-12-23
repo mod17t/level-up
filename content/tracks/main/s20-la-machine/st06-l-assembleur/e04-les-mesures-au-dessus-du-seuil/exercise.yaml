@@ -1,0 +1,15 @@
+slug: les-mesures-au-dessus-du-seuil
+title: Les mesures au-dessus du seuil
+type: c
+context: Silice · banc de test
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.assembleur, systemes.pointeurs]
+estimatedMinutes: 30
+difficulty: moyen
+hints:
+  - "Combien d'octets séparent deux cases voisines de ce tableau ?"
+  - "Que contient un registre de 64 bits après la lecture d'une case négative de 32 bits ?"
+  - "Que fait ta boucle quand le tableau est vide ? Et juste après la dernière case ?"
+c:
+  entry: tableau.s

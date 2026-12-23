@@ -1,0 +1,14 @@
+slug: l-escalade-des-alertes
+title: 'L’escalade des alertes'
+type: php
+context: Vigie · astreinte
+scaffold: free
+aiPolicy: no-ai
+concepts: [tests.premier-test-phpunit, debogage.correctif-et-test]
+estimatedMinutes: 20
+timeoutMs: 8000
+php:
+  entry: tests/EscalationTest.php
+  bootstrap: bootstrap.php
+  mode: write-tests
+  subject: src/Escalation.php

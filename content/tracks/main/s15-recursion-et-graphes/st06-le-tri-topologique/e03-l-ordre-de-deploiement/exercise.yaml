@@ -1,0 +1,15 @@
+slug: l-ordre-de-deploiement
+title: L'ordre de déploiement
+type: python
+context: Volta · déploiement
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.tri-topologique]
+estimatedMinutes: 45
+why: Pourquoi les modules restants à la fin de l'algorithme de Kahn sont-ils exactement ceux d'un cycle et ceux qui en dépendent ?
+hints:
+  - "Quelles informations sur le graphe les trois fonctions doivent-elles toutes connaître ?"
+  - "Un module qui n'apparaît que dans une liste de dépendances fait-il partie du déploiement ?"
+  - "Pour les modules à redéployer, quel parcours fais-tu, et dans quel graphe ?"
+python:
+  entry: deploiement.py

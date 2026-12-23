@@ -1,0 +1,2 @@
+- Une clé va dans la case `hash(clé) % capacité`.
+- `ord` donne le code d'un caractère : `a` vaut 97, et chaque lettre suivante 1 de plus.

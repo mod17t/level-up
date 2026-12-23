@@ -1,0 +1,4 @@
+- Appeler une fonction qui contient `yield` crée un générateur sans exécuter son corps.
+- Chaque `next` avance jusqu'au prochain `yield` ; les variables locales sont conservées entre deux.
+- `itertools.islice(it, n)` prend les n premiers éléments, et ne demande rien de plus.
+- Un itérateur ne se parcourt qu'une fois.

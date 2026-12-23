@@ -1,0 +1,30 @@
+slug: le-cache-qui-ne-sert-a-rien
+title: Le cache qui ne sert à rien
+type: quiz
+context: FlottO · performance
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [php.moteur]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Pourquoi le cache `static` ne réduit-il pas le nombre de requêtes SQL d'une requête HTTP à l'autre ?"
+      choices:
+        - { text: "Chaque requête HTTP repart d'une mémoire vide : le cache est perdu à la fin de chacune", correct: true }
+        - { text: "Parce que `static` est interdit dans une classe `final`, le cache est ignoré" }
+        - { text: "Parce qu'OPcache vide les propriétés statiques entre deux appels de méthode, pour éviter qu'elles ne grossissent sans fin" }
+    - prompt: "À quoi sert ce cache, finalement ?"
+      choices:
+        - { text: "À éviter de refaire la requête plusieurs fois au cours d'une même requête HTTP", correct: true }
+        - { text: "À rien : un cache qui ne survit pas à la requête HTTP n'évite aucun travail" }
+        - { text: "À partager les tarifs déjà lus entre tous les utilisateurs du serveur" }
+    - prompt: "Que met OPcache en cache ?"
+      choices:
+        - { text: "Le code PHP compilé en opcodes, partagé entre les processus", correct: true }
+        - { text: "Le résultat des requêtes SQL, partagé entre les processus du serveur" }
+        - { text: "Les pages HTML déjà générées, renvoyées sans exécuter le PHP" }
+    - prompt: "Activer le JIT accélérerait-il nettement cette page ?"
+      choices:
+        - { text: "Peu : elle passe son temps à attendre la base, pas à calculer", correct: true }
+        - { text: "Oui, le JIT accélère toujours tout d'un facteur 3" }
+        - { text: "Oui : le JIT compile aussi les requêtes SQL et garde leurs résultats en cache entre deux appels" }

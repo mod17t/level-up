@@ -1,0 +1,3 @@
+- `WHERE` avec `AND` pour cumuler deux conditions.
+- « Au moins » s'écrit `>=`.
+- `ORDER BY a DESC, b` : chaque colonne a son propre sens de tri.

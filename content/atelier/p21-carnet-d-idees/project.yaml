@@ -1,0 +1,13 @@
+title: "Carnet d'idées"
+part: B
+build: "Tes propres projets, librement : un bot Discord, un assistant de cuisine, de la domotique, un jeu dont les personnages sont pilotés par un modèle local…"
+gesture: "Tout ce qui précède, combiné : Claude Code pour construire, modèles locaux pour faire tourner, evals pour mesurer, garde-fous pour rester sûr."
+lasting: "Ce que tu sais construire seul, tu peux le refaire avec n'importe quel outil du moment."
+verifiedOn: '2026-12-03'
+minutes: 600
+optional: true
+checklist:
+  - "Mon projet répond à un besoin que j'ai vraiment, décrit en trois phrases dans son README."
+  - "Il combine au moins deux choses apprises dans l'atelier (par exemple RAG et agent, ou modèle local et evals)."
+  - "Il a ses garde-fous : ce que le modèle ne doit jamais pouvoir faire est bloqué par le code."
+  - "Je l'ai montré à quelqu'un, ou utilisé moi-même pendant une semaine, et noté ce qu'il faudrait changer."

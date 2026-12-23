@@ -1,0 +1,2 @@
+- Dans un arbre binaire de recherche, le sous-arbre gauche est plus petit que le nœud, le droit plus grand.
+- Chercher et insérer coûtent O(hauteur).

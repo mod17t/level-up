@@ -1,0 +1,4 @@
+- Un échantillon de réservoir garde `k` éléments, et décide pour chaque nouvel élément s'il entre et qui il remplace.
+- Un mélange uniforme donne la même probabilité à chacun des `n!` ordres.
+- Une méthode qui produit des suites de tirages équiprobables ne donne des ordres équiprobables que si chaque ordre correspond au même nombre de suites.
+- Des tirages faits avec le générateur reçu en paramètre sont reproductibles.

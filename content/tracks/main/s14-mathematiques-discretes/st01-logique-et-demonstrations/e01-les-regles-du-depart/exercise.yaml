@@ -1,0 +1,36 @@
+slug: les-regles-du-depart
+title: Les règles du départ
+type: quiz
+context: Volta · moteur de règles
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.logique]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "La règle dit « si la batterie est pleine, le robot peut partir ». Le robot R3 ne peut pas partir. Que peut-on conclure ?"
+      choices:
+        - { text: "Sa batterie n'est pas pleine (contraposée)", correct: true }
+        - { text: "Sa batterie est pleine, mais un capteur est en panne" }
+        - { text: "Rien du tout : la règle ne parle que des robots prêts" }
+    - prompt: "Combien de lignes a la table de vérité d'une condition qui porte sur 5 booléens ?"
+      choices:
+        - { text: "32", correct: true }
+        - { text: "10" }
+        - { text: "25" }
+        - { text: "5" }
+    - prompt: "Quelle condition est équivalente à `not (pleine and testee)` ?"
+      choices:
+        - { text: "`(not pleine) or (not testee)`", correct: true }
+        - { text: "`(not pleine) and (not testee)`" }
+        - { text: "`not pleine and testee`" }
+    - prompt: "On veut réfuter « toute tournée de moins de 10 km dure moins d'une heure ». Que faut-il ?"
+      choices:
+        - { text: "Une seule tournée de moins de 10 km qui dure au moins une heure", correct: true }
+        - { text: "Montrer que la plupart des tournées courtes durent plus d'une heure" }
+        - { text: "Une tournée de plus de 10 km qui dure moins d'une heure" }
+    - prompt: "Avec les faits {a} et les règles « a ⇒ b », « b et c ⇒ d », « a ⇒ c », que déduit-on ?"
+      choices:
+        - { text: "a, b, c et d", correct: true }
+        - { text: "a, b et c seulement : la règle de d n'a pas été vue après c" }
+        - { text: "a et b seulement" }

@@ -1,0 +1,2 @@
+- Une clé va dans la case `hash(clé) % capacité`.
+- Les clés qui tombent dans la même case y sont chaînées dans une liste.

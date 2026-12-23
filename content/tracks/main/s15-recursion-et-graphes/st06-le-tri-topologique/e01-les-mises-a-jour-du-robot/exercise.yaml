@@ -1,0 +1,35 @@
+slug: les-mises-a-jour-du-robot
+title: Les mises à jour du robot
+type: quiz
+context: Volta · déploiement
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.tri-topologique]
+estimatedMinutes: 9
+quiz:
+  questions:
+    - prompt: "Quel est le degré entrant de planificateur au départ ?"
+      choices:
+        - { text: "2 : il dépend de carte et de navigation", correct: true }
+        - { text: "0" }
+        - { text: "4 : toutes les dépendances en amont" }
+    - prompt: "Que renvoie ordre(DEPENDANCES) avec ce code ?"
+      choices:
+        - { text: "['capteurs', 'carte', 'moteurs', 'navigation', 'planificateur']", correct: true }
+        - { text: "['moteurs', 'capteurs', 'carte', 'navigation', 'planificateur']" }
+        - { text: "['carte', 'capteurs', 'moteurs', 'planificateur', 'navigation']" }
+    - prompt: "On ajoute \"moteurs\": [\"planificateur\"]. Que se passe-t-il ?"
+      choices:
+        - { text: "ValueError : moteurs, navigation et planificateur forment un cycle", correct: true }
+        - { text: "L'ordre commence par planificateur, qui n'a plus de dépendance" }
+        - { text: "La boucle while ne s'arrête jamais : les trois modules s'attendent et le déploiement reste bloqué" }
+    - prompt: "Pourquoi un tas plutôt qu'une file pour les modules prêts ?"
+      choices:
+        - { text: "Pour obtenir toujours le même ordre : le plus petit module prêt d'abord", correct: true }
+        - { text: "Parce que la file donne un ordre qui ne respecte pas les dépendances" }
+        - { text: "Parce que le tas est plus rapide qu'une file" }
+    - prompt: "Comment Kahn reconnaît-il un cycle ?"
+      choices:
+        - { text: "Il reste des modules jamais devenus prêts quand il n'y a plus rien à déployer", correct: true }
+        - { text: "Il retombe sur un module déjà déployé en suivant une dépendance, comme un parcours qui revient sur ses pas" }
+        - { text: "Le degré entrant d'un module devient négatif pendant le calcul" }

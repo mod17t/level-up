@@ -1,0 +1,22 @@
+number: 9
+title: Déboguer méthodiquement
+app: Arène
+ticket: Corriger le classement de fin de saison
+level: 2
+summary: >
+  De retour chez Arène, la plateforme de tournois de ta première saison. Le classement de fin de saison est faux,
+  et les rapports de bugs s'accumulent. Cette saison, tu apprends la compétence qui sépare les bons des très bons :
+  lire un message d'erreur jusqu'au bout, reproduire un bug par un test, l'isoler par dichotomie, tracer l'état
+  avec des hypothèses, reconnaître les familles de bugs classiques, et livrer un correctif de la cause, avec le test
+  qui l'empêche de revenir.
+claudeMoment: >
+  Prends l'un des bugs de la saison, avant de lire le corrigé, et décris-le à Claude comme le ferait un rapport
+  d'utilisateur. Observe sa démarche : propose-t-il un correctif tout de suite, ou commence-t-il par reproduire ?
+  Trouve-t-il la cause ou un symptôme ? Compare avec la méthode de la saison, et note ce que tu ferais mieux que lui.
+objectives:
+  - "Lire un message d'erreur et une trace d'appels, et remonter jusqu'à la ligne fautive de ton code."
+  - "Transformer un rapport de bug en un test minimal qui échoue."
+  - "Isoler un bug par dichotomie, dans l'historique Git comme dans les données."
+  - "Tracer l'état d'un programme par hypothèses et invariants, et reconnaître les bugs classiques."
+  - "Corriger la cause d'un bug, avec un test de non-régression."
+prerequisites: "Les saisons 1 à 8, en particulier les tests PHPUnit (saison 1), l'injection de dépendances (saison 6) et la recherche binaire (saison 4)."

@@ -1,0 +1,15 @@
+slug: la-synchronisation-des-bornes
+title: La synchronisation des bornes
+type: python
+context: Volta · énergie
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.arithmetique-modulaire]
+estimatedMinutes: 50
+why: Démontre que, quand ta fusion de deux congruences renvoie une solution, celle-ci vérifie les deux, et que, quand elle renvoie None, aucune solution n'existe.
+hints:
+  - "Toutes les solutions de x ≡ r₁ (mod m₁) s'écrivent r₁ + m₁·t : quelle équation sur t la seconde congruence impose-t-elle ?"
+  - "Une équation m₁·t ≡ c (mod m₂) peut n'avoir aucune solution : que doit diviser le PGCD de m₁ et m₂, et que faire une fois tout divisé par lui ?"
+  - "Après avoir fusionné deux congruences en une seule, modulo quoi est-elle, et comment continuer avec la suivante ?"
+python:
+  entry: bornes.py

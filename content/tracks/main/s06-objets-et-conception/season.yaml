@@ -1,0 +1,22 @@
+number: 6
+title: Objets et conception
+app: Scène
+ticket: Ajouter un tarif réduit et un abonnement
+level: 2
+summary: >
+  Scène vend des billets de concerts et de spectacles. Jusqu'ici, ses prix circulaient en tableaux et en nombres à
+  virgule, vérifiés un peu partout, et parfois pas du tout. Tu apprends à écrire des objets qui protègent leurs
+  règles, à les faire collaborer par des interfaces, à traiter les erreurs proprement, à composer plutôt qu'hériter,
+  puis à assembler le tout par injection de dépendances pour livrer le tarif réduit et l'abonnement.
+claudeMoment: >
+  Demande à Claude de concevoir le calcul de prix du ticket final (tarif réduit, abonnement, frais) sans lui montrer
+  ta solution. Compare : quelles règles a-t-il protégées dans les objets, lesquelles a-t-il laissées au code qui
+  appelle ? Où a-t-il utilisé l'héritage là où tu as composé ? Laquelle des deux conceptions accueille le plus
+  facilement un nouveau tarif ?
+objectives:
+  - "Écrire des objets qui garantissent leurs règles (invariants) et refusent un état invalide."
+  - "Remplacer un `switch` sur un type par des classes qui partagent une interface."
+  - "Signaler une erreur par une exception précise, et ne l'attraper que là où l'on sait quoi en faire."
+  - "Composer de petits objets plutôt qu'empiler des sous-classes."
+  - "Reconnaître les principes SOLID dans du code réel et injecter les dépendances par le constructeur."
+prerequisites: "Les saisons 1 à 5 : PHP 8.3 moderne (types stricts, `readonly`, `match`), tests PHPUnit, et le refactoring à petits pas de la saison 5."

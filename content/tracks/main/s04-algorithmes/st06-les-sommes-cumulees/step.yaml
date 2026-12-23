@@ -1,0 +1,29 @@
+title: Les sommes cumulées
+summary: >
+  Précalculer une fois les sommes des préfixes pour répondre à chaque question « combien sur cette plage ? » en
+  O(1), puis les combiner avec un tableau associatif pour compter les plages qui totalisent une valeur donnée.
+ticket:
+  id: VIG-50
+  text: >
+    Les opérateurs interrogent sans cesse le tableau de bord : « combien d'événements entre 14 h 05 et 14 h 40 ? »,
+    « à quels moments le bilan des passages a-t-il été exactement de +12 ? ». Chaque question relit toute la
+    journée, et le tableau de bord rame dès que plusieurs opérateurs sont connectés.
+introduces: [algo.sommes-cumulees, php.classes]
+objectives:
+  - "Construire le tableau des sommes cumulées et lire la somme d'une plage en O(1)."
+  - "Éviter le décalage d'un indice grâce au préfixe vide."
+  - "Compter les plages de somme donnée en O(n) avec les sommes cumulées et un tableau associatif."
+  - "Garder un précalcul dans un objet : propriété privée, constructeur, `$this`."
+recap:
+  - "`prefix[0] = 0`, `prefix[i + 1] = prefix[i] + a[i]` : n + 1 cases, construites en O(n)."
+  - "Somme de la plage `[a, b]` : `prefix[b + 1] - prefix[a]`, en O(1)."
+  - "Une plage totalise `k` quand deux préfixes diffèrent de `k` : compter les préfixes déjà vus dans un tableau associatif."
+  - "Un objet garde ses données entre deux appels : le constructeur remplit les propriétés au `new`, les méthodes les lisent avec `$this`."
+  - "Tableau des différences : `+v` au début d'une plage, `-v` juste après, puis une somme cumulée reconstruit tout."
+checks:
+  - question: "Pourquoi le tableau des sommes cumulées a-t-il une case de plus que les données ?"
+    answer: "La case 0 vaut 0 (le préfixe vide) : la plage qui commence au premier élément se calcule avec la même formule, sans cas particulier."
+  - question: "Pourquoi une fenêtre glissante ne suffit-elle plus quand les valeurs peuvent être négatives ?"
+    answer: "Agrandir la fenêtre ne fait plus forcément grandir la somme : on ne sait plus de quel côté avancer. Les sommes cumulées, elles, ne dépendent pas du signe."
+  - question: "Mille règles ajoutent chacune 1 à toutes les minutes d'une plage. Comment obtenir le total par minute sans boucler sur chaque plage ?"
+    answer: "Le tableau des différences : +1 à la minute de début, -1 à la minute qui suit la fin, puis une seule somme cumulée sur la journée. O(règles + minutes)."

@@ -1,0 +1,1 @@
+- Les familles de bugs servent de liste d'hypothèses : chacune se vérifie par un test ou une trace.

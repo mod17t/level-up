@@ -1,0 +1,13 @@
+slug: l-attente-aux-bornes
+title: "L'attente aux bornes"
+type: php
+context: FlottO · bornes de recharge
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.tas, algo.sorting, algo.complexite]
+difficulty: moyen
+estimatedMinutes: 40
+timeoutMs: 8000
+php:
+  entry: src/Charging.php
+  bootstrap: bootstrap.php

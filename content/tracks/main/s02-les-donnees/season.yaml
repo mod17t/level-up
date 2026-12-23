@@ -1,0 +1,18 @@
+number: 2
+title: Les données
+app: FlottO
+ticket: Liste des amendes non payées par conducteur
+level: 1
+summary: >
+  Le gestionnaire de parc de FlottO veut savoir quels conducteurs ont des amendes en attente. Tu apprends à
+  interroger une base MySQL 5.7 : filtrer, joindre, regrouper, sans perdre ceux qui n'ont rien à payer.
+claudeMoment: >
+  Fais expliquer ta requête finale par Claude, ligne par ligne, puis vérifie chaque affirmation toi-même sur
+  le jeu de données : où a-t-il raison, où simplifie-t-il trop ?
+objectives:
+  - "Parler le vocabulaire d'un gestionnaire de parc sans confondre les notions."
+  - "Écrire une requête qui choisit, filtre, trie et limite des lignes."
+  - "Raisonner juste avec `NULL` : savoir quand une condition est vraie, fausse ou inconnue."
+  - "Relier des tables par une jointure interne ou externe, et regrouper pour compter et additionner."
+  - "Exécuter une requête depuis PHP avec des paramètres, sans jamais ouvrir la porte à l'injection SQL."
+prerequisites: "La saison 1 : lire un ticket, Git, PHP moderne (types stricts, tableaux). Aucune connaissance SQL n'est supposée."

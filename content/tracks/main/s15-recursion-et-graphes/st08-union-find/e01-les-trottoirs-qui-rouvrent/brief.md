@@ -1,0 +1,4 @@
+- Union-find : un dict `parent`, une racine par groupe, `trouver` remonte à la racine.
+- Unir accroche la racine du petit groupe sous celle du grand ; le nombre de groupes baisse de 1.
+- Deux éléments déjà dans le même groupe : l'union ne fait rien.
+- La compression fait pointer le chemin parcouru directement vers la racine.

@@ -1,0 +1,11 @@
+export * from './schema.ts';
+export type * from './bundle-types.ts';
+export { loadCatalog, loadContent, loadExercise, findExerciseDirs, splitFrontMatter, opaqueId, ContentError, sqlHash, pythonTestInfo, javaTestInfo, cTestInfo } from './load.ts';
+export { gradeExercise, humanizeTestName, GraderInternalError, phpStringLiterals, normalizeOutput } from './grade.ts';
+export type { Check, Comparison, GradeResult, GradeDeps, Verdict } from './grade.ts';
+export { parsePhpUnitFailure } from './phpunit-diff.ts';
+export { pythonStringLiterals, pythonAuthoredMatchers, pythonHiddenMessage } from './grade-python.ts';
+export { javaStringLiterals, javaAuthoredMatchers, javaHiddenMessage, javaComparison } from './grade-java.ts';
+export { checkAtelierFile, decide, CHECKER_KINDS, MAX_FILE as ATELIER_MAX_FILE } from './atelier-check.ts';
+export type { CheckerKind, FileCheck, SimulatedCall, SimulatedEvent } from './atelier-check.ts';
+export { retrievalScores, validateArgs } from './atelier-check-b.ts';

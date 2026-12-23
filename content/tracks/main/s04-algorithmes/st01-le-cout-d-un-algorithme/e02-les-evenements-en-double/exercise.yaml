@@ -1,0 +1,16 @@
+slug: les-evenements-en-double
+title: Les événements en double
+type: php
+context: Vigie · événements
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.complexite, algo.hashing]
+estimatedMinutes: 15
+timeoutMs: 6000
+hints:
+  - Pour chaque identifiant, que dois-tu savoir des identifiants déjà vus ?
+  - Quelle structure répond à « ai-je déjà vu cet identifiant ? » en temps constant ?
+why: Pourquoi un tableau associatif répond-il en temps constant à « ai-je déjà vu cet identifiant ? » ?
+php:
+  entry: src/Duplicates.php
+  bootstrap: bootstrap.php

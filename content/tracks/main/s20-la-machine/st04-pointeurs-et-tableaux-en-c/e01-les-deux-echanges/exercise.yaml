@@ -1,0 +1,36 @@
+slug: les-deux-echanges
+title: Les deux échanges
+type: quiz
+context: Silice · banc de mesure
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [systemes.pointeurs]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Pourquoi echanger_faux ne change-t-elle rien dans le tableau ?"
+      choices:
+        - { text: "Elle échange deux copies, qui disparaissent au retour", correct: true }
+        - { text: "Elle oublie de rendre le tableau modifié avec return à la fin" }
+        - { text: "Elle a besoin de const pour avoir le droit de modifier ses arguments" }
+    - prompt: "Dans echanger, au moment du dessin, que contient la variable a elle-même ?"
+      choices:
+        - { text: "Le nombre 1000, une adresse", correct: true }
+        - { text: "Le nombre 12, la première mesure" }
+        - { text: "Le nombre 30, qui vient d'y être rangé" }
+    - prompt: "Un collègue remplace les trois lignes de echanger par : int32_t *garde = a; a = b; b = garde; Que devient le tableau ?"
+      choices:
+        - { text: "Il ne change pas : seules les copies locales des adresses sont échangées", correct: true }
+        - { text: "Il est échangé comme avant, car échanger deux adresses échange aussi les cases qu'elles désignent" }
+        - { text: "Il est abîmé : les cases reçoivent des adresses à la place des mesures" }
+    - prompt: "Quel appel échange les deux premières mesures de t ?"
+      choices:
+        - { text: "echanger(t, t + 1)", correct: true }
+        - { text: "echanger(t[0], t[1])" }
+        - { text: "echanger(*t, *(t + 1))" }
+        - { text: "echanger(&t, &t + 1)" }
+    - prompt: "Que se passe-t-il avec echanger(&t[0], &t[3]), alors que t a trois cases ?"
+      choices:
+        - { text: "Le C ne garantit plus rien : on lit et on écrit hors du tableau", correct: true }
+        - { text: "Une exception arrête le programme, comme en Java" }
+        - { text: "L'appel est ignoré, puisque la case d'indice 3 n'existe pas" }

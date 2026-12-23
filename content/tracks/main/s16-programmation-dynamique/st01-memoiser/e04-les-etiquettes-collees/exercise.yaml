@@ -1,0 +1,15 @@
+slug: les-etiquettes-collees
+title: Les étiquettes collées
+type: python
+context: Volta · étiquettes de colis
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.memoisation]
+estimatedMinutes: 40
+why: Qu'est-ce qui décrit entièrement un sous-problème de lecture, combien y en a-t-il pour une étiquette de n caractères, et pourquoi la version sans mémoïsation explose-t-elle ?
+hints:
+  - "Après avoir lu un premier code, que reste-t-il à lire ? Et qu'est-ce qui suffit à le décrire ?"
+  - "Deux lectures ont le même nombre de codes : laquelle l'énoncé préfère-t-il ?"
+  - "Comment distinguer une fin d'étiquette illisible d'une fin vide ?"
+python:
+  entry: etiquettes.py

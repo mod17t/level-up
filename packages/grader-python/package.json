@@ -1,0 +1,23 @@
+{
+  "name": "@level-up/grader-python",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Exécute des tests unittest sur du code Python 3.12, dans CPython compilé en WebAssembly (WASI), sans accès au serveur.",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@antonz/python-wasi": "3.12.0",
+    "@bjorn3/browser_wasi_shim": "0.4.2"
+  }
+}

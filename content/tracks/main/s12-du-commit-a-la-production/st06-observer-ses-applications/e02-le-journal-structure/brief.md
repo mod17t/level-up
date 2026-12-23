@@ -1,0 +1,2 @@
+- Un message fixe, les détails dans des champs ; un identifiant de requête dans chaque ligne ; aucun secret.
+- `JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES` garde les accents et les barres obliques.

@@ -1,0 +1,14 @@
+slug: la-plaquette-qui-ne-fuit-pas
+title: La plaquette qui ne fuit pas
+type: java
+context: Silice · modèle
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.classes]
+estimatedMinutes: 30
+why: Pourquoi un champ private final de type List ne suffit-il pas à protéger les invariants d'une plaquette ?
+hints:
+  - "Un appelant qui obtient une liste de la plaquette peut-il contourner les règles d'ajouter ?"
+  - "Comment savoir rapidement si un identifiant est déjà présent sur la plaquette ?"
+java:
+  entry: src/silice/Plaquette.java

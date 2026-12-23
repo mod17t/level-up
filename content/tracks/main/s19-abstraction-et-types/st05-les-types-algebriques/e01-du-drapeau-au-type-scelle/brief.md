@@ -1,0 +1,4 @@
+- Un record est un « et » : il porte tous ses composants. Une interface scellée est un « ou » : une valeur est l'un des cas.
+- `sealed` ferme la liste des cas ; le compilateur la connaît donc en entier.
+- `case Type(int x) ->` teste le type et nomme le composant ; `when` ajoute une condition.
+- Les branches sont essayées de haut en bas.

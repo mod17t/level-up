@@ -1,0 +1,5 @@
+- `EnumMap` parcourt ses clés dans l'ordre de déclaration de l'enum ; `Categorie.values()` les donne toutes.
+- `merge(cle, 1, Integer::sum)` ajoute 1 à la valeur associée à une clé.
+- `Comparator.comparingInt(…)`, `reversed()` et `thenComparing(…)` construisent un tri par clés successives.
+- `List.of` est non modifiable ; `new ArrayList<>(liste)` en fait une copie modifiable.
+- Un `int` déborde sans erreur au-delà de 2 147 483 647.

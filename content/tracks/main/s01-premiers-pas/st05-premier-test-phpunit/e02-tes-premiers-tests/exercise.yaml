@@ -1,0 +1,17 @@
+slug: tes-premiers-tests
+title: Tes premiers tests
+type: php
+context: Arène · tests
+scaffold: completion
+aiPolicy: no-ai
+concepts: [tests.premier-test-phpunit]
+estimatedMinutes: 15
+why: Pourquoi un test qui passe ne prouve-t-il pas, à lui seul, que le code est juste ?
+hints:
+  - Pour chaque règle de la docblock, as-tu un test qui échouerait si la règle était fausse ?
+  - Quels scores sont des cas limites pour un nul ? Et pour un total sur plusieurs matchs ?
+php:
+  entry: tests/PointsTest.php
+  bootstrap: bootstrap.php
+  mode: write-tests
+  subject: src/Points.php

@@ -1,0 +1,15 @@
+slug: les-secteurs-du-reseau
+title: Les secteurs du réseau
+type: python
+context: Volta · réseau après travaux
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.dfs]
+estimatedMinutes: 30
+hints:
+  - "atteignables est déjà écrite : que renvoie-t-elle depuis un carrefour, comparé à un secteur ?"
+  - "Comment éviter de relancer un parcours depuis un carrefour déjà rangé dans un secteur ?"
+  - "Une fois les secteurs connus, que reste-t-il à calculer pour les deux autres fonctions ?"
+why: "Pourquoi `atteignables` utilise-t-elle une pile explicite plutôt qu'une fonction récursive ?"
+python:
+  entry: secteurs.py

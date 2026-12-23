@@ -1,0 +1,15 @@
+slug: la-liste-des-evenements
+title: La liste des événements
+type: php
+context: Vigie · supervision
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.liste-chainee]
+estimatedMinutes: 20
+hints:
+  - "Pour chaque méthode, quels liens changent quand la liste est vide ? Quand elle a un seul élément ?"
+  - "Après l'inversion, qui est la tête, et qui est la queue ?"
+why: Que se passe-t-il si `popFront` vide la liste sans remettre la queue à `null` ?
+php:
+  entry: src/EventList.php
+  bootstrap: bootstrap.php

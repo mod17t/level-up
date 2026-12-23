@@ -1,0 +1,3 @@
+- Cycle eulérien si et seulement si les rues sont connexes et tous les degrés pairs ; chemin si exactement deux degrés impairs.
+- Le nombre de sommets de degré impair est toujours pair.
+- Hierholzer suit des arêtes inutilisées jusqu'au blocage, puis greffe des cycles ; avec une pile, il est linéaire.

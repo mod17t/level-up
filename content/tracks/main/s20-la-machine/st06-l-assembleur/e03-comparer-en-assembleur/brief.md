@@ -1,0 +1,4 @@
+- Premier argument dans `rdi`, deuxième dans `rsi`, résultat dans `rax`. Pour un nombre de 32 bits : `edi`, `esi`, `eax`.
+- `cmp a, b` prépare le saut ; `jl`, `jle`, `jg`, `jge` lisent des nombres signés, `jb`, `jbe`, `ja`, `jae` des non signés.
+- `neg rax` change le signe de `rax`.
+- Sans saut, l'exécution continue simplement à la ligne suivante, étiquette ou pas.

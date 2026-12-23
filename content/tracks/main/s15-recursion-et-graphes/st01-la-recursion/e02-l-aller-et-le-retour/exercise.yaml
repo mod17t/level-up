@@ -1,0 +1,36 @@
+slug: l-aller-et-le-retour
+title: L'aller et le retour
+type: predict
+context: Volta · zones de livraison
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.recursion]
+estimatedMinutes: 8
+hints:
+  - "Écris la pile d'appels sur papier : une ligne par appel en attente, avec la valeur de ses variables."
+  - "Une ligne affichée après l'appel récursif s'exécute-t-elle avant ou après tout le sous-arbre ?"
+predict:
+  code:
+    language: python
+    source: |
+      def charger(n):
+          if n == 0:
+              print("quai")
+              return 0
+          print("aller", n)
+          poids = charger(n - 1) + n
+          print("retour", n, poids)
+          return poids
+
+
+      def zones(zone, prefixe=""):
+          nom, sous = zone
+          print(prefixe + nom)
+          for s in reversed(sous):
+              zones(s, prefixe + "-")
+
+
+      print(charger(3))
+      zones(("ville", [("nord", [("gare", [])]), ("sud", [])]))
+  answers:
+    - "aller 3\naller 2\naller 1\nquai\nretour 1 1\nretour 2 3\nretour 3 6\n6\nville\n-sud\n-nord\n--gare"

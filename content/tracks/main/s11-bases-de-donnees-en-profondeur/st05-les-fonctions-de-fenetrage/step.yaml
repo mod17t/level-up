@@ -1,0 +1,26 @@
+title: Les fonctions de fenêtrage
+summary: >
+  Calculer sur un groupe de lignes sans les fusionner : comparer une ligne à la précédente, garder la plus
+  récente de chaque groupe, et faire un cumul qui repart à zéro.
+ticket:
+  id: FLO-1050
+  text: >
+    Le service financier veut, pour chaque véhicule, les kilomètres parcourus entre deux relevés, le dernier plein,
+    et le cumul des dépenses de carburant mois par mois. Aujourd'hui, ces chiffres sont calculés dans un tableur à
+    partir de trois exports.
+introduces: [sql.fenetrage]
+objectives:
+  - "Expliquer la différence entre un GROUP BY, qui fusionne les lignes, et une fonction de fenêtrage, qui les garde."
+  - "Utiliser PARTITION BY et ORDER BY dans OVER, avec LAG, ROW_NUMBER et SUM."
+  - "Combiner un regroupement et une fenêtre dans la même requête."
+recap:
+  - "Une fonction de fenêtrage calcule sur un ensemble de lignes liées à la ligne courante, sans les fusionner."
+  - "PARTITION BY découpe en groupes, ORDER BY ordonne dans chaque groupe."
+  - "LAG lit la ligne précédente ; ROW_NUMBER numérote : le premier par groupe, c'est le numéro 1."
+  - "SUM(…) OVER (… ORDER BY …) donne un cumul ; il repart à zéro à chaque partition."
+  - "Une fenêtre s'applique après le GROUP BY : on peut écrire SUM(SUM(x)) OVER (…). Et on ne filtre pas sur une fenêtre dans le WHERE : on passe par une sous-requête ou une CTE."
+checks:
+  - question: "Pourquoi ne peut-on pas écrire WHERE ROW_NUMBER() OVER (…) = 1 ?"
+    answer: "Le WHERE est évalué avant les fonctions de fenêtrage. On calcule le numéro dans une CTE ou une sous-requête, puis on filtre dessus."
+  - question: "Que renvoie LAG(km) sur la première ligne de chaque partition ?"
+    answer: "NULL, faute de ligne précédente (ou la valeur par défaut donnée en troisième argument)."

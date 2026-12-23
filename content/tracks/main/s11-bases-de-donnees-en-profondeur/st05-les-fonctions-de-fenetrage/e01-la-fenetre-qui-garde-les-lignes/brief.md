@@ -1,0 +1,2 @@
+- Une fonction de fenêtrage calcule sur un ensemble de lignes liées à la ligne courante, sans les fusionner.
+- PARTITION BY découpe en groupes, ORDER BY ordonne dans chaque groupe.

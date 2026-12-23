@@ -1,0 +1,14 @@
+slug: la-plus-longue-tournee
+title: La plus longue tournée
+type: php
+context: FlottO · véhicules électriques
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.complexite]
+difficulty: moyen
+pattern: Fenêtre glissante
+estimatedMinutes: 25
+timeoutMs: 6000
+php:
+  entry: src/Tour.php
+  bootstrap: bootstrap.php

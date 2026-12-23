@@ -1,0 +1,15 @@
+slug: le-planning-du-banc
+title: Le planning du banc
+type: java
+context: Silice · planning du banc
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.invariant-de-representation, java.collections, algo.intervals]
+estimatedMinutes: 40
+why: Pourquoi changerFin n'a-t-elle besoin de regarder qu'un seul autre créneau, même si le planning en contient cinquante ?
+hints:
+  - "Quelles paires de voisins un changement de fin peut-il abîmer ?"
+  - "Entre quels créneaux y a-t-il du temps libre, et qu'y a-t-il aux deux bouts de la journée ?"
+  - "Si une méthode refuse l'appel, à quel moment la liste a-t-elle le droit d'avoir changé ?"
+java:
+  entry: src/silice/Planning.java

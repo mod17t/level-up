@@ -1,0 +1,3 @@
+- Relis le ticket : chaque critère d'acceptation est un test, y compris les conducteurs qui ne doivent rien.
+- Une valeur saisie voyage à part de la requête ; ce qui n'est pas une valeur se choisit dans une liste fermée.
+- Vérifie ta requête sur l'exemple, ligne par ligne, avant de la brancher en PHP.

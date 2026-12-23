@@ -1,0 +1,25 @@
+title: Composer des services
+summary: >
+  Décrire plusieurs services, leurs volumes et leur ordre de démarrage ; distinguer « démarré » de « prêt » avec
+  une sonde de santé ; et écrire les sondes d'une application.
+ticket:
+  id: FLO-1130
+  text: >
+    Au premier lancement de l'environnement, l'application plante une fois sur deux avec « Connection refused » :
+    elle démarre avant que MySQL accepte les connexions. En production, l'orchestrateur redémarre l'API en boucle
+    dès que le service de courriel ralentit.
+introduces: [devops.compose]
+objectives:
+  - "Écrire un fichier compose avec volumes, variables et dépendances conditionnelles."
+  - "Distinguer un service démarré d'un service prêt, et une sonde « vivante » d'une sonde « prête »."
+  - "Calculer un ordre de démarrage et écrire une sonde de santé utile et sûre."
+recap:
+  - "depends_on seul attend le démarrage du conteneur ; condition: service_healthy attend que sa sonde réussisse."
+  - "Un volume nommé survit à down ; down -v le supprime."
+  - "Vivante : le processus répond (sinon, redémarrage). Prête : ses dépendances indispensables répondent (sinon, pas de trafic)."
+  - "Une sonde est rapide, distingue l'indispensable du facultatif, et ne révèle aucun détail interne."
+checks:
+  - question: "Pourquoi une sonde « vivante » ne doit-elle pas vérifier la base de données ?"
+    answer: "Si la base tombe, tous les conteneurs de l'application seraient redémarrés en boucle sans rien réparer ; c'est le rôle de la sonde « prête » de retirer le trafic."
+  - question: "Que se passe-t-il pour une donnée MySQL après docker compose down, sans -v ?"
+    answer: "Elle est conservée dans le volume nommé ; seuls les conteneurs sont supprimés."

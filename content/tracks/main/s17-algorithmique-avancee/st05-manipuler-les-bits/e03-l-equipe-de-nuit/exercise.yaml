@@ -1,0 +1,15 @@
+slug: l-equipe-de-nuit
+title: L'équipe de nuit
+type: python
+context: Volta · badges des robots
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.bits]
+estimatedMinutes: 35
+hints:
+  - "Pour noms, quel test sur le masque dit si le droit numéro i est présent ?"
+  - "Une équipe est un ensemble de robots : elle aussi tient dans un masque, de 0 à 2 ** n - 1. Que vaut l'union des droits d'une équipe ?"
+  - "L'union des droits d'une équipe est l'union de ceux d'une équipe plus petite et d'un seul robot. Laquelle connais-tu déjà ?"
+why: "Pourquoi calculer les droits d'une équipe à partir d'une équipe plus petite déjà vue ?"
+python:
+  entry: badges.py

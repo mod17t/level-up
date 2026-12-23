@@ -1,0 +1,3 @@
+- Trace la fonction sur un cas normal, puis sur les **cas limites** : toutes les équipes à 0 point, égalité en tête.
+- Une valeur de départ arbitraire est un suspect classique.
+- Le ticket décrit un symptôme : cherche quelle donnée le provoque.

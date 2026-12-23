@@ -1,0 +1,3 @@
+- Sur un univers équiprobable, P(A) = |A| / |Ω| ; sachant B, seules les issues de B restent, toujours équiprobables.
+- A et B sont indépendants si P(A ∩ B) = P(A) × P(B).
+- L'espérance est la moyenne de X sur les issues, ou Σ x P(X = x).

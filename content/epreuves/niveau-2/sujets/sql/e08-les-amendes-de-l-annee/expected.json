@@ -1,0 +1,45 @@
+{
+  "hash": "e6dfea046ba2bc2a",
+  "results": {
+    "1-base": {
+      "columns": [
+        "name",
+        "fines"
+      ],
+      "rows": [
+        [
+          "Lina Moreau",
+          "0"
+        ],
+        [
+          "Rose Dumont",
+          "2"
+        ],
+        [
+          "Victor Hubert",
+          "1"
+        ]
+      ]
+    },
+    "2-anciennes": {
+      "columns": [
+        "name",
+        "fines"
+      ],
+      "rows": [
+        [
+          "Axel Renaud",
+          "0"
+        ],
+        [
+          "Ethan Bonnet",
+          "1"
+        ],
+        [
+          "Mila Gauthier",
+          "1"
+        ]
+      ]
+    }
+  }
+}

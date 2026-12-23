@@ -1,0 +1,3 @@
+- Un glouton n'est juste que si son choix local ne ferme aucune porte ; un seul contre-exemple suffit à l'écarter.
+- Une table à une dimension, remplie dans l'ordre avec la trace du dernier choix, permet de reconstruire la solution.
+- La pile du correcteur est petite : au-delà de quelques dizaines de niveaux de récursion, tabule.

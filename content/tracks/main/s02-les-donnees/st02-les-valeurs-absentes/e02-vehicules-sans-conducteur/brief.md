@@ -1,0 +1,3 @@
+- On teste l'absence de valeur avec `IS NULL`.
+- Le ticket a deux critères : sans conducteur **et** en service.
+- Une requête fausse avec `NULL` ne lève pas d'erreur : elle renvoie juste trop peu de lignes.

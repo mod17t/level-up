@@ -1,0 +1,28 @@
+title: Intervalles et arbres
+summary: >
+  Deux formes de programmation dynamique qu'on retrouve dans les problèmes les plus difficiles : la table indexée
+  par un intervalle, remplie par longueur croissante, et la table portée par les nœuds d'un arbre, remplie des
+  feuilles vers la racine. Le point dur n'est plus de coder la table, mais de trouver l'état et la récurrence.
+ticket:
+  id: VOL-1460
+  text: >
+    Deux demandes que l'équipe n'arrive pas à résoudre par essais : dans quel ordre démonter une ligne de bornes
+    pour récupérer le plus de pièces, et où poser des bornes de surveillance sur le réseau en arbre de la
+    nouvelle ville pour que chaque carrefour soit surveillé au moindre coût.
+introduces: [algo.dp-intervalles-et-arbres]
+objectives:
+  - "Définir un état sur un intervalle, choisir la décision qui sépare deux morceaux indépendants, et remplir la table par longueur croissante."
+  - "Définir plusieurs états par nœud d'un arbre et les combiner des feuilles vers la racine, sans récursion."
+  - "Écrire une récurrence, son ordre de remplissage et son coût avant de coder, puis la confronter à une recherche exhaustive."
+recap:
+  - "Intervalle : `t[i][j]` pour le morceau de i à j ; on essaie chaque point de coupe k ; on remplit par longueur croissante ; O(n³) le plus souvent."
+  - "La bonne décision est celle qui laisse deux morceaux qui ne s'influencent plus l'un l'autre."
+  - "Arbre : un ou plusieurs états par nœud, calculés à partir de ceux de ses enfants ; on traite les nœuds dans l'ordre inverse d'un parcours depuis la racine."
+  - "Quand un choix dépend du parent ou d'au moins un enfant, il faut un état de plus pour le dire."
+checks:
+  - question: "Pourquoi remplit-on une table d'intervalles par longueur croissante, et pas ligne par ligne ?"
+    answer: "Chaque case t[i][j] utilise des cases d'intervalles strictement plus courts contenus dans [i, j] ; en remplissant par longueur, elles sont toutes prêtes."
+  - question: "Pourquoi une table sur un arbre se calcule-t-elle sans récursion dans l'ordre inverse d'un parcours en largeur depuis la racine ?"
+    answer: "Ce parcours range chaque nœud avant ses enfants ; à l'envers, chaque nœud vient après tous ses enfants, dont les valeurs sont donc prêtes."
+  - question: "Combien coûte une table d'intervalles sur n éléments où chaque case essaie tous les points de coupe ?"
+    answer: "Environ n²/2 cases, chacune en O(n) : O(n³). Pour n = 150, environ 560 000 essais."

@@ -1,0 +1,4 @@
+- Dijkstra : un tas, des entrées périmées sautées, `parent` mis à jour à chaque amélioration.
+- La clé du tas peut porter plusieurs critères : `(mètres, nombre, chemin)` se compare élément par élément.
+- Un `frozenset({a, b})` représente une paire sans ordre, et sert de clé ou d'élément d'ensemble.
+- Une distance devient définitive quand le sommet sort du tas.

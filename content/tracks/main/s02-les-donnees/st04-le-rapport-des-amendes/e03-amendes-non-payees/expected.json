@@ -1,0 +1,95 @@
+{
+  "hash": "5e10cee495e9f0ff",
+  "results": {
+    "1-base": {
+      "columns": [
+        "id",
+        "last_name",
+        "unpaid_count",
+        "unpaid_total"
+      ],
+      "rows": [
+        [
+          "12",
+          "Morel",
+          "2",
+          "225.00"
+        ],
+        [
+          "17",
+          "Benali",
+          "1",
+          "35.00"
+        ],
+        [
+          "21",
+          "Garnier",
+          "0",
+          "0.00"
+        ]
+      ]
+    },
+    "2-toutes-payees": {
+      "columns": [
+        "id",
+        "last_name",
+        "unpaid_count",
+        "unpaid_total"
+      ],
+      "rows": [
+        [
+          "1",
+          "Roux",
+          "1",
+          "375.00"
+        ],
+        [
+          "4",
+          "Garnier",
+          "2",
+          "135.00"
+        ],
+        [
+          "3",
+          "Benali",
+          "0",
+          "0.00"
+        ],
+        [
+          "2",
+          "Lefèvre",
+          "0",
+          "0.00"
+        ]
+      ]
+    },
+    "3-inactifs-et-egalites": {
+      "columns": [
+        "id",
+        "last_name",
+        "unpaid_count",
+        "unpaid_total"
+      ],
+      "rows": [
+        [
+          "3",
+          "Bernard",
+          "1",
+          "90.00"
+        ],
+        [
+          "1",
+          "Martin",
+          "1",
+          "90.00"
+        ],
+        [
+          "4",
+          "Petit",
+          "2",
+          "90.00"
+        ]
+      ]
+    }
+  }
+}

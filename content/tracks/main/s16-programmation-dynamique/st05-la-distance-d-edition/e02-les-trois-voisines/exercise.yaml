@@ -1,0 +1,56 @@
+slug: les-trois-voisines
+title: Les trois voisines
+type: predict
+context: Volta · correction d'adresses
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.distance-edition]
+estimatedMinutes: 12
+hints:
+  - "Remplis la table de gare et garde sur papier, case par case, avant de suivre la remontée."
+  - "Quand plusieurs cas expliquent la valeur d'une case, lequel la remontée essaie-t-elle en premier ?"
+predict:
+  code:
+    language: python
+    source: |
+      def table(a, b):
+          d = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+          for i in range(len(a) + 1):
+              d[i][0] = i
+          for j in range(len(b) + 1):
+              d[0][j] = j
+          for i in range(1, len(a) + 1):
+              for j in range(1, len(b) + 1):
+                  if a[i - 1] == b[j - 1]:
+                      d[i][j] = d[i - 1][j - 1]
+                  else:
+                      d[i][j] = 1 + min(d[i - 1][j], d[i][j - 1], d[i - 1][j - 1])
+          return d
+
+
+      def operations(a, b):
+          d = table(a, b)
+          i, j, ops = len(a), len(b), []
+          while i > 0 or j > 0:
+              if i > 0 and j > 0 and a[i - 1] == b[j - 1] and d[i][j] == d[i - 1][j - 1]:
+                  ops.append("=" + a[i - 1])
+                  i, j = i - 1, j - 1
+              elif i > 0 and j > 0 and d[i][j] == d[i - 1][j - 1] + 1:
+                  ops.append(a[i - 1] + ">" + b[j - 1])
+                  i, j = i - 1, j - 1
+              elif i > 0 and d[i][j] == d[i - 1][j] + 1:
+                  ops.append("-" + a[i - 1])
+                  i -= 1
+              else:
+                  ops.append("+" + b[j - 1])
+                  j -= 1
+          return ops[::-1]
+
+
+      for ligne in table("gare", "garde"):
+          print(ligne)
+      print(operations("gare", "garde"))
+      print(operations("port", "pont"))
+      print(operations("ecole", "colle"))
+  answers:
+    - "[0, 1, 2, 3, 4, 5]\n[1, 0, 1, 2, 3, 4]\n[2, 1, 0, 1, 2, 3]\n[3, 2, 1, 0, 1, 2]\n[4, 3, 2, 1, 1, 1]\n['=g', '=a', '=r', '+d', '=e']\n['=p', '=o', 'r>n', '=t']\n['-e', '=c', '=o', '+l', '=l', '=e']"

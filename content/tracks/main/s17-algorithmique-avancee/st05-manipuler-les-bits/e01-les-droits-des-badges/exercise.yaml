@@ -1,0 +1,35 @@
+slug: les-droits-des-badges
+title: Les droits des badges
+type: quiz
+context: Volta · badges des robots
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.bits]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Que vaut masque([\"tapis\", \"nuit\"]) ?"
+      choices:
+        - { text: "10, soit 0b1010 : les bits 1 et 3", correct: true }
+        - { text: "6, soit 0b0110 : les bits 1 et 2" }
+        - { text: "5, soit 0b0101 : les bits 0 et 2" }
+    - prompt: "Que vaut retirer(0b1011, \"froid\") ?"
+      choices:
+        - { text: "0b1011 : le bit 2 est déjà à 0, & ~ ne change rien", correct: true }
+        - { text: "0b1111 : & ~ inverse le bit 2, qui passe à 1" }
+        - { text: "0b0011 : & ~ retire aussi le bit de poids fort, le bit 3, du badge" }
+    - prompt: "Pourquoi peut_ouvrir écrit-elle (badge & porte) == porte, et pas badge & porte == porte sans parenthèses ?"
+      choices:
+        - { text: "En Python les deux se lisent pareil, mais les parenthèses évitent l'erreur en PHP, en C ou en Java, où == passe avant &", correct: true }
+        - { text: "Sans parenthèses, Python lève une SyntaxError sur cette ligne, car & et == ne peuvent pas se suivre dans une expression" }
+        - { text: "Sans parenthèses, Python calcule badge & True, qui vaut 0 ou 1" }
+    - prompt: "Combien de fois la boucle de sous_equipes tourne-t-elle pour un badge qui a trois droits ?"
+      choices:
+        - { text: "7 : tous les sous-ensembles non vides de trois droits", correct: true }
+        - { text: "8 : tous les sous-ensembles, vide compris" }
+        - { text: "16 : tous les masques de quatre bits" }
+    - prompt: "Un badge vaut -1 à cause d'une erreur de saisie. Que renvoie noms(-1) ?"
+      choices:
+        - { text: "Les quatre droits : -1 a tous ses bits à 1 en Python, et la boucle ne lit que les bits 0 à 3", correct: true }
+        - { text: "Une liste vide : un nombre négatif n'a aucun bit à 1, le signe étant gardé à part de la valeur absolue du nombre" }
+        - { text: "Une ValueError, levée par l'opérateur & sur un négatif" }

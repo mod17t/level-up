@@ -1,0 +1,11 @@
+slug: le-releve-des-batteries
+title: 'Le relevé des batteries'
+type: python
+context: Volta · télémétrie
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [python.collections, python.fonctions, pratiques.lire-un-ticket]
+estimatedMinutes: 50
+timeoutMs: 10000
+python:
+  entry: releve.py

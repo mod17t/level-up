@@ -1,0 +1,15 @@
+slug: la-structure-union-find
+title: La structure union-find
+type: python
+context: Volta · fin des travaux
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.union-find]
+estimatedMinutes: 35
+hints:
+  - "unir commence par trouver les deux racines : que faire si ce sont les mêmes ?"
+  - "Quelle information faut-il tenir à jour à chaque union pour savoir quel groupe est le plus petit ?"
+  - "Que se passe-t-il quand tu unis deux carrefours déjà dans le même groupe ?"
+why: "Pourquoi rattacher la plus petite racine sous la plus grande lors d'une union ?"
+python:
+  entry: groupes.py

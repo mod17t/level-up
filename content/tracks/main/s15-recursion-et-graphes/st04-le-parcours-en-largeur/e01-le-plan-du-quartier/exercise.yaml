@@ -1,0 +1,35 @@
+slug: le-plan-du-quartier
+title: Le plan du quartier
+type: quiz
+context: Volta · zones piétonnes
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.bfs]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Pourquoi tester 0 <= l < len(plan) et 0 <= c < len(plan[0]) avant plan[l][c] ?"
+      choices:
+        - { text: "Pour ne pas sortir du plan : un indice négatif lirait silencieusement l'autre bord en Python", correct: true }
+        - { text: "Parce que lire plan[l][c] est lent quand l'indice est grand, alors qu'une comparaison ne coûte presque rien" }
+        - { text: "Pour éviter les obstacles, qui sont rangés hors du plan" }
+    - prompt: "Que renvoie etapes(PLAN, (0, 0), (2, 0)) ?"
+      choices:
+        - { text: "2 : descendre deux fois, la colonne 0 est libre", correct: true }
+        - { text: "4 : le parcours fait le tour par la colonne 1" }
+        - { text: "None : l'arrivée n'est pas joignable depuis le départ" }
+    - prompt: "Que renvoie etapes(PLAN, (0, 0), (0, 3)) ?"
+      choices:
+        - { text: "7 : il faut contourner les obstacles par le bas", correct: true }
+        - { text: "3 : trois pas vers la droite sur la première ligne" }
+        - { text: "None : les obstacles ferment le passage vers la droite" }
+    - prompt: "On remplace file.popleft() par file.pop(). Que devient la fonction ?"
+      choices:
+        - { text: "Un parcours en profondeur : elle trouve l'arrivée, mais pas forcément par le chemin le plus court", correct: true }
+        - { text: "Elle reste juste et devient plus rapide : pop() est plus léger que popleft() sur une deque, qui n'a rien à décaler" }
+        - { text: "Elle boucle sans fin : la file ne se vide plus" }
+    - prompt: "Combien de fois, au plus, une case entre-t-elle dans la file ?"
+      choices:
+        - { text: "Une fois : elle est marquée dans dist dès qu'elle y entre", correct: true }
+        - { text: "Quatre fois, une par voisin" }
+        - { text: "Autant de fois qu'il y a de chemins pour l'atteindre" }

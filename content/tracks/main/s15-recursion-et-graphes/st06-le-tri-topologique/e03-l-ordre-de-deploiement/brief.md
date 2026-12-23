@@ -1,0 +1,4 @@
+- Kahn : degré entrant, modules prêts, et suivants qui perdent une dépendance après chaque déploiement.
+- `heapq` sort toujours le plus petit élément prêt.
+- Des modules jamais prêts signalent un cycle (ou dépendent d'un cycle).
+- `", ".join(liste)` assemble des noms séparés par une virgule et une espace.

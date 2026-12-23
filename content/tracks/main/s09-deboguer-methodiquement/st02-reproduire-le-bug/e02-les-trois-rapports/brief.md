@@ -1,0 +1,3 @@
+- Un test de reproduction échoue sur la version boguée et passe sur la version corrigée.
+- Le test minimal ne garde que les données nécessaires au bug.
+- `assertSame` compare deux tableaux en tenant compte de l'ordre et des types.

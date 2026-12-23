@@ -1,0 +1,16 @@
+slug: les-autorisations-de-depart
+title: Les autorisations de départ
+type: python
+context: Volta · moteur de règles
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.logique, algo.complexite]
+estimatedMinutes: 50
+timeoutMs: 10000
+why: Pourquoi ton moteur examine-t-il chaque prémisse de chaque règle un nombre borné de fois, quel que soit l'ordre des règles ?
+hints:
+  - "Quand une règle devient-elle applicable, et quel événement est le seul à pouvoir changer ce qu'il lui manque ?"
+  - "Pour chaque fait, comment retrouver vite les règles où il apparaît en prémisse ?"
+  - "Pour la preuve, quelle information garder au moment où un fait est déduit pour la première fois, et comment remonter du but sans récursion ?"
+python:
+  entry: regles.py

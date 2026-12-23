@@ -1,0 +1,54 @@
+slug: inverser-les-fleches
+title: Inverser les flèches
+type: predict
+context: Vigie · supervision
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.liste-chainee, php.moteur]
+estimatedMinutes: 7
+hints:
+  - "Dessine les nœuds et leurs flèches, puis mets à jour le dessin à chaque tour de boucle."
+  - "Après la boucle, vers quoi pointe `$a->next` ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      final class Node
+      {
+          public ?Node $next = null;
+          public function __construct(public string $v) {}
+      }
+
+      function show(?Node $n): string
+      {
+          $s = '';
+          for (; $n !== null; $n = $n->next) {
+              $s .= $n->v;
+          }
+          return $s;
+      }
+
+      $a = new Node('a');
+      $b = new Node('b');
+      $c = new Node('c');
+      $a->next = $b;
+      $b->next = $c;
+      echo show($a), "\n";
+
+      $prev = null;
+      $cur = $a;
+      while ($cur !== null) {
+          $next = $cur->next;
+          $cur->next = $prev;
+          $prev = $cur;
+          $cur = $next;
+          echo show($prev), ' ';
+      }
+      echo "\n", show($a), ' ', show($prev), "\n";
+
+      $same = $b;
+      $same->v = 'B';
+      echo show($prev), "\n";
+  answers:
+    - "abc\na ba cba\na cba\ncBa"

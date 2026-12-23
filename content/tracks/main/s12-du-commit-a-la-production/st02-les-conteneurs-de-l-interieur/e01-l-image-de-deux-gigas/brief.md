@@ -1,0 +1,2 @@
+- Dès qu'une couche est reconstruite, toutes les suivantes le sont.
+- Ce qui change rarement en haut (dépendances), ce qui change souvent en bas (code).

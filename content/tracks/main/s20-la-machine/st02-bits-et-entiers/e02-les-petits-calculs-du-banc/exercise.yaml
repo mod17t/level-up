@@ -1,0 +1,14 @@
+slug: les-petits-calculs-du-banc
+title: Les petits calculs du banc
+type: c
+context: Silice · outils du P8
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.langage-c]
+estimatedMinutes: 25
+hints:
+  - "Pour les boîtes : que dit le reste de la division sur la dernière boîte ?"
+  - "Pour les chiffres : combien vaut 4096 / 10 en C, et combien de fois peux-tu recommencer avant d'arriver à un seul chiffre ?"
+  - "Pour les multiples : de combien avance le compteur de la boucle à chaque tour ?"
+c:
+  entry: calculs.c

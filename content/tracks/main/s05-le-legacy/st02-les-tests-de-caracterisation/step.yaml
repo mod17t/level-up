@@ -1,0 +1,19 @@
+title: Les tests de caractérisation
+summary: >
+  Avant de toucher à un code sans tests, figer ce qu'il fait aujourd'hui, bugs compris, pour être prévenu au
+  moindre changement de comportement.
+introduces: [legacy.tests-de-caracterisation]
+objectives:
+  - "Écrire un test de caractérisation dont la valeur vient de l'exécution du code."
+  - "Choisir les entrées qui traversent chaque condition, seuils exacts compris."
+  - "Faire échouer chaque mutant, y compris sur la casse et les arrondis."
+recap:
+  - "Un test de caractérisation fige ce que le code fait, même si c'est étrange."
+  - "La valeur attendue vient de l'exécution : assertion fausse, puis recopie."
+  - "Une entrée de chaque côté de chaque condition, et le seuil exact."
+  - "Un mutant survivant = un changement que tes tests ne verraient pas."
+checks:
+  - question: "Un code renvoie 99,99 € là où la règle dit 100 €. Que doit affirmer son test de caractérisation ?"
+    answer: "99,99 € : le comportement actuel. Le nom du test (et un ticket) signale l'écart."
+  - question: "Avec `if ($x > 50)`, quelles valeurs tester ?"
+    answer: "50 (le seuil exact, sans l'effet) et une valeur juste au-dessus, comme 51 ; plus un cas loin du seuil si utile."

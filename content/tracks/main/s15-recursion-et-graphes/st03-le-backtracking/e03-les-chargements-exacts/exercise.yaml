@@ -1,0 +1,15 @@
+slug: les-chargements-exacts
+title: Les chargements exacts
+type: python
+context: Volta · chargement
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.backtracking]
+estimatedMinutes: 30
+hints:
+  - "Dans explorer, quelles sont les trois actions pour chaque colis encore proposable ?"
+  - "Pour le meilleur chargement, un état partiel où il reste de la place peut-il être la meilleure réponse ?"
+  - "Comment comparer deux candidats sur deux critères à la fois, en gardant le premier trouvé à égalité ?"
+why: "Pourquoi utiliser `continue` et non `break` quand un colis ne tient pas ?"
+python:
+  entry: soute.py

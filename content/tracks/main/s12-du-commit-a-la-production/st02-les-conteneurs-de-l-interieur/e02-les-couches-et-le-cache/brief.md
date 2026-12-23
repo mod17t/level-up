@@ -1,0 +1,2 @@
+- Une couche est réutilisée si son instruction et tout ce qui la précède sont identiques ; pour un COPY, le contenu des fichiers compte.
+- RUN, COPY, ADD = une couche de fichiers ; un conteneur = un processus isolé sur l'image.

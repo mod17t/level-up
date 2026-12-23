@@ -1,0 +1,35 @@
+slug: le-tri-des-adresses
+title: Le tri des adresses
+type: quiz
+context: Volta · ordre de livraison
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.diviser-pour-regner, algo.sorting]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Combien de niveaux d'appels `tri_fusion` empile-t-elle pour 1 024 colis ?"
+      choices:
+        - { text: "11 : de 1 024 à 1 en divisant par deux, soit 10 divisions et 11 niveaux", correct: true }
+        - { text: "1 024 : un niveau d'appel par colis, comme pour une boucle qui parcourt la liste" }
+        - { text: "2 : un niveau pour la moitié gauche, un autre pour la moitié droite de la liste" }
+    - prompt: "Pourquoi le coût total est-il O(n log n) ?"
+      choices:
+        - { text: "Chaque niveau fusionne n colis en tout, en O(n), et il y a environ log₂ n niveaux", correct: true }
+        - { text: "Chaque appel coûte O(log n), et il y a n appels en tout dans l'arbre des appels" }
+        - { text: "La fusion coûte O(n log n) à elle seule, le découpage étant gratuit en Python" }
+    - prompt: "Pourquoi `fusionner` compare-t-elle avec `<=` et pas `<` ?"
+      choices:
+        - { text: "À adresse égale, le colis de gauche, scanné plus tôt, sort en premier : le tri est stable", correct: true }
+        - { text: "Avec `<`, la boucle ne s'arrêterait jamais quand deux adresses sont égales dans les deux listes" }
+        - { text: "Pour gagner une comparaison à chaque tour, `<=` étant plus rapide à évaluer que `<`" }
+    - prompt: "`valeurs[:milieu]` copie la moitié de la liste. Combien de mémoire supplémentaire le tri fusion utilise-t-il, au plus, à un instant donné ?"
+      choices:
+        - { text: "O(n) : les copies d'un même chemin font n/2 + n/4 + …, et la fusion crée une liste de n", correct: true }
+        - { text: "O(n log n) : chaque niveau de l'arbre garde en même temps sa propre copie complète des colis" }
+        - { text: "O(1) : Python ne copie pas les listes découpées, il partage la mémoire de la liste d'origine" }
+    - prompt: "Un collègue propose un tri maison qui garantirait 10 × n comparaisons au pire, pour n'importe quelle liste de colis comparés deux à deux. Ta réaction ?"
+      choices:
+        - { text: "Impossible pour un grand n : distinguer les n! ordres demande au moins log₂(n!) ≈ n log₂ n comparaisons", correct: true }
+        - { text: "Plausible : avec un bon pivot, un tri rapide fait exactement 10 × n comparaisons dans tous les cas" }
+        - { text: "Plausible si les colis tiennent en mémoire, puisque le tri fusion copie la liste à chaque niveau" }

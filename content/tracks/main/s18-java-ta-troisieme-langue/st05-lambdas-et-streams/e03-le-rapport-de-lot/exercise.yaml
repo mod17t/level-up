@@ -1,0 +1,14 @@
+slug: le-rapport-de-lot
+title: Le rapport de lot
+type: java
+context: Silice · rapport de lot
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.streams]
+estimatedMinutes: 35
+hints:
+  - "Pour chaque méthode, quel est l'élément du stream à la fin, et quel collecteur produit le type demandé ?"
+  - "Que doit renvoyer plusEfficace pour un lot vide, et quelle opération terminale le donne directement ?"
+why: "Pourquoi utiliser `reduce` plutôt que `max` pour trouver la puce la plus efficace ?"
+java:
+  entry: src/silice/RapportDeLot.java

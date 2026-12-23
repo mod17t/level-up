@@ -1,0 +1,3 @@
+- PSR-4 : on retire le préfixe d'espace de noms, les `\` deviennent des `/`, on ajoute `.php`.
+- Quand plusieurs préfixes conviennent, c'est le plus long qui compte.
+- `str_starts_with`, `substr`, `strlen`, `ltrim` et `str_replace` manipulent les chaînes.

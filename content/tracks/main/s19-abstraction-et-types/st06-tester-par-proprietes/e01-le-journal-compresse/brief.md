@@ -1,0 +1,4 @@
+- Une propriété est vraie pour toutes les entrées permises ; un seul contre-exemple la réfute.
+- Aller-retour : défaire ce qu'on vient de faire redonne le point de départ.
+- Un générateur utile produit souvent les cas rares : peu de valeurs différentes, des répétitions, des valeurs près des seuils.
+- La graine fixée permet de rejouer l'échec ; la réduction le rend lisible.

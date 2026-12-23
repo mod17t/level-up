@@ -1,0 +1,16 @@
+slug: lire-une-requete
+title: Lire une requête
+type: php
+context: Scène · passerelle
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.http]
+estimatedMinutes: 40
+hints:
+  - "Commence par découper la tête (jusqu'à la première ligne vide) et le reste. Que faire s'il n'y a pas de ligne vide ?"
+  - "Pour chaque règle de l'énoncé, demande-toi : deux lecteurs différents pourraient-ils comprendre cette requête de deux façons ?"
+  - "Le corps se mesure en octets : quelle fonction compte des octets, et laquelle découpe des octets ?"
+why: Pourquoi chaque ambiguïté refusée par ta passerelle est-elle un risque de sécurité, et pas seulement une question de propreté ?
+php:
+  entry: src/RequestParser.php
+  bootstrap: bootstrap.php

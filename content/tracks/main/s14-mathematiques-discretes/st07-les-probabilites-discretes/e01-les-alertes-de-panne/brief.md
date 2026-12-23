@@ -1,0 +1,3 @@
+- P(A | B) = P(A ∩ B) / P(B) ; indépendance : P(A ∩ B) = P(A) P(B).
+- La linéarité de l'espérance vaut même pour des variables dépendantes ; une indicatrice a pour espérance sa probabilité.
+- n valeurs parmi q donnent en moyenne C(n, 2) / q paires égales.

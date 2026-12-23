@@ -1,0 +1,35 @@
+slug: la-preuve-des-dominos
+title: La preuve des dominos
+type: quiz
+context: Volta · recharges
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.recurrence]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Dans `recharge(n)`, à quoi correspondent les trois lignes `if n == 8`, `if n == 9`, `if n == 10` ?"
+      choices:
+        - { text: "Aux trois cas de base de la récurrence forte", correct: true }
+        - { text: "À des optimisations pour les petites durées" }
+        - { text: "À l'hypothèse de récurrence" }
+    - prompt: "On retire le cas `n == 10`. Que se passe-t-il pour `recharge(13)` ?"
+      choices:
+        - { text: "Il appelle recharge(10), puis recharge(7), qui n'a pas de cas de base", correct: true }
+        - { text: "Il renvoie quand même la bonne réponse, plus lentement, en repassant par recharge(8) et recharge(5)" }
+        - { text: "Il renvoie (1, 2), calculé à partir de recharge(8)" }
+    - prompt: "Une « preuve » démontre P(n) ⇒ P(n + 1) pour tout n ≥ 1, mais pas P(1). Que vaut-elle ?"
+      choices:
+        - { text: "Rien : sans base, elle n'établit aucun P(n)", correct: true }
+        - { text: "Elle établit P(n) pour tout n ≥ 2" }
+        - { text: "Elle établit P(n) pour les n assez grands seulement" }
+    - prompt: "Pourquoi `recharge(5000)` échoue-t-il en Python alors que la preuve vaut pour tout n ≥ 8 ?"
+      choices:
+        - { text: "Environ 1 700 appels imbriqués dépassent la limite de récursion", correct: true }
+        - { text: "Il n'existe pas de décomposition de 5000 en blocs de 3 et de 5, car 5000 n'est pas multiple de 8" }
+        - { text: "Les entiers dépassent la taille maximale gérée par Python" }
+    - prompt: "Que démontre la récurrence structurelle de l'exemple sur les arbres ?"
+      choices:
+        - { text: "Feuilles = nœuds internes + 1, si chaque nœud a 0 ou 2 enfants", correct: true }
+        - { text: "Un arbre binaire de n nœuds a une hauteur d'au plus log₂ n" }
+        - { text: "Tout arbre binaire a au moins autant de feuilles que de nœuds" }

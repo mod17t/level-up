@@ -1,0 +1,16 @@
+slug: le-classement-des-envois
+title: Le classement des envois
+type: python
+context: Volta · tableau des envois
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.tas]
+difficulty: facile
+pattern: Tas de taille k (top-k)
+estimatedMinutes: 20
+timeoutMs: 8000
+hints:
+  - "Pour répondre, as-tu besoin de garder tous les envois, ou seulement certains ?"
+  - "Parmi les envois que tu gardes, lequel faut-il pouvoir retrouver et retirer très vite quand un plus lourd arrive ?"
+python:
+  entry: classement.py

@@ -1,0 +1,11 @@
+docs/
+design/
+content/
+infra/
+pnpm-lock.yaml
+packages/grader-php/assets/
+**/.svelte-kit/
+**/drizzle/
+THIRD_PARTY.md
+.claude/
+.vercel/

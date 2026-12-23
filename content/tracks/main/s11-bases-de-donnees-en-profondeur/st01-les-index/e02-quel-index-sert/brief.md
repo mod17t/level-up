@@ -1,0 +1,2 @@
+- Un index composite sert de gauche à droite : colonnes en égalité, puis une seule colonne en plage.
+- Un index secondaire InnoDB contient aussi la clé primaire.

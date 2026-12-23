@@ -1,0 +1,26 @@
+title: Déployer
+summary: >
+  Construire une fois et déployer le même artefact partout, configurer par l'environnement sans exposer de secret,
+  basculer d'une version à l'autre avec un retour arrière immédiat, et faire évoluer la base sans couper le service.
+ticket:
+  id: FLO-1150
+  text: >
+    Le dernier déploiement a coupé FlottO douze minutes : une colonne renommée a cassé l'ancienne version encore en
+    service, le retour arrière a demandé une reconstruction complète, et le mot de passe de la base est apparu dans
+    un message d'erreur. Il faut un déploiement qui ne coupe rien et qui revient en arrière en une seconde.
+introduces: [devops.deploiement]
+objectives:
+  - "Faire évoluer un schéma par expansion puis contraction, sans casser la version en service."
+  - "Lire et valider la configuration depuis l'environnement, sans jamais afficher un secret."
+  - "Déployer par bascule d'un lien, vérifier par la sonde, et revenir en arrière automatiquement."
+recap:
+  - "Construire une fois, déployer le même artefact partout ; seule la configuration change, par l'environnement."
+  - "Expansion puis contraction : ajouter, écrire des deux côtés, basculer la lecture, puis seulement supprimer."
+  - "Une bascule de lien est atomique : le retour arrière est un changement de lien."
+  - "Après la bascule, la sonde de santé décide ; en cas d'échec, retour à la version précédente."
+  - "Un secret n'apparaît ni dans le dépôt, ni dans l'image, ni dans un message d'erreur."
+checks:
+  - question: "Pourquoi ne pas renommer une colonne et déployer le nouveau code en même temps ?"
+    answer: "Pendant le déploiement, l'ancienne version tourne encore et lit l'ancien nom : elle casse. Et un retour arrière ne retrouverait plus sa colonne."
+  - question: "Pourquoi garder plusieurs versions précédentes sur le serveur ?"
+    answer: "Le retour arrière n'est alors qu'un changement de lien, sans reconstruction ni téléchargement."

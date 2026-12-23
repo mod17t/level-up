@@ -1,0 +1,14 @@
+slug: les-regles-en-briques
+title: Les règles en briques
+type: python
+context: Volta · validation des colis
+scaffold: completion
+aiPolicy: no-ai
+concepts: [python.fonctions, conception.composition]
+estimatedMinutes: 30
+hints:
+  - "Que reçoit la fabrique, que renvoie-t-elle, et que reçoit ce qu'elle renvoie ?"
+  - "Dans toutes_ces_regles, de quoi la fonction renvoyée a-t-elle besoin pour décider, et où le trouve-t-elle ?"
+why: "Pourquoi la fabrique copie-t-elle la liste des zones au lieu de garder celle qu'on lui passe ?"
+python:
+  entry: regles.py

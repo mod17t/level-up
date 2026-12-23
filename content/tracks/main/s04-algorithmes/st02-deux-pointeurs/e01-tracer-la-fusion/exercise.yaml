@@ -1,0 +1,31 @@
+slug: tracer-la-fusion
+title: Tracer la fusion
+type: predict
+context: Vigie · journaux
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.two-pointers]
+estimatedMinutes: 5
+hints:
+  - Note à chaque tour les valeurs de $i, $j et ce qui est ajouté à $out.
+  - Que se passe-t-il quand l'une des deux listes est épuisée ?
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $a = [2, 5, 9];
+      $b = [3, 4, 10, 12];
+      $i = $j = 0;
+      $out = [];
+      while ($i < count($a) && $j < count($b)) {
+          if ($a[$i] <= $b[$j]) {
+              $out[] = $a[$i++];
+          } else {
+              $out[] = $b[$j++];
+          }
+      }
+      echo implode(' ', $out), PHP_EOL;
+      echo "$i $j";
+  answers:
+    - "2 3 4 5 9\n3 2"

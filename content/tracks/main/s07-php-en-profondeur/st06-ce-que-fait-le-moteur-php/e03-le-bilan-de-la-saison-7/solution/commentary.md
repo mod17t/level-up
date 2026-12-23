@@ -1,0 +1,7 @@
+- **PHPStan** : un `(int)` transformerait `false` en `0`, une valeur fausse et silencieuse. On traite le cas.
+- **Enum** : liste fermée, connue à l'écriture du code. Une table si elle changeait sans déploiement.
+- **Immuabilité** : `extendedTo` renvoie un nouvel objet ; les autres rapports gardent la période d'origine.
+- **Générateurs** : `fetchAll` charge 3 millions de lignes en mémoire ; un flux n'en garde qu'une poignée.
+- **SPL et complexité** : `array_shift` renumérote tout, O(n) par retrait ; `SplQueue` est en O(1).
+- **Composer** : on déploie ce que la CI a testé, c'est-à-dire le lock.
+- **Injection** (saison 6) : on injecte ce qui touche le monde extérieur.

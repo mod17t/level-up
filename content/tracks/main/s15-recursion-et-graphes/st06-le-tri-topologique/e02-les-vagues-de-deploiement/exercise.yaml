@@ -1,0 +1,38 @@
+slug: les-vagues-de-deploiement
+title: Les vagues de déploiement
+type: predict
+context: Volta · déploiement
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.tri-topologique]
+estimatedMinutes: 9
+hints:
+  - "Écris le degré restant de chaque module, et mets-le à jour à chaque module d'une vague."
+  - "À quel moment exact un module entre-t-il dans la vague suivante ?"
+predict:
+  code:
+    language: python
+    source: |
+      def vagues(deps):
+          restant = {m: len(v) for m, v in deps.items()}
+          suivants = {m: [] for m in deps}
+          for m, v in deps.items():
+              for d in v:
+                  suivants[d].append(m)
+          vague, numero = sorted(m for m, n in restant.items() if n == 0), 1
+          while vague:
+              print(numero, " ".join(vague))
+              prochaine = []
+              for m in vague:
+                  for s in suivants[m]:
+                      restant[s] -= 1
+                      if restant[s] == 0:
+                          prochaine.append(s)
+              vague, numero = sorted(prochaine), numero + 1
+          print("bloqués :", sorted(m for m, n in restant.items() if n > 0))
+
+
+      vagues({"e": ["c", "d"], "d": ["b"], "c": ["a", "b"], "b": [], "a": [], "f": ["a"]})
+      vagues({"x": ["y"], "y": ["x"], "z": ["x"], "w": []})
+  answers:
+    - "1 a b\n2 c d f\n3 e\nbloqués : []\n1 w\nbloqués : ['x', 'y', 'z']"

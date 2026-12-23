@@ -1,0 +1,38 @@
+slug: l-etat-du-depot
+title: Lire l'état du dépôt
+type: quiz
+context: Arène · poste de travail
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [outillage.git-bases]
+estimatedMinutes: 4
+quiz:
+  questions:
+    - prompt: Quels fichiers partiront dans le prochain `git commit` ?
+      code:
+        language: shell
+        source: |
+          $ git status
+          On branch ARE-12-classement
+          Changes to be committed:
+                  modified:   src/Standings.php
+
+          Changes not staged for commit:
+                  modified:   tests/StandingsTest.php
+
+          Untracked files:
+                  notes.txt
+      choices:
+        - { text: 'src/Standings.php seulement', correct: true }
+        - { text: 'src/Standings.php et tests/StandingsTest.php' }
+        - { text: 'Les trois fichiers' }
+    - prompt: Tu veux que le test parte dans le même commit, mais pas `notes.txt`. Quelle commande ?
+      choices:
+        - { text: "git add . : seuls les fichiers modifiés partent, notes.txt est ignoré" }
+        - { text: 'git add tests/StandingsTest.php', correct: true }
+        - { text: 'git commit -a' }
+    - prompt: Sur quelle branche es-tu ?
+      choices:
+        - { text: 'main' }
+        - { text: 'ARE-12-classement', correct: true }
+        - { text: 'Impossible à savoir avec git status' }

@@ -1,0 +1,16 @@
+slug: les-quais-du-soir
+title: Les quais du soir
+type: python
+context: Volta · logistique
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.denombrement, maths.arithmetique-modulaire]
+estimatedMinutes: 60
+timeoutMs: 12000
+why: Pourquoi la somme alternée de rangements ne compte-t-elle que les répartitions où aucun quai ne dépasse sa capacité ?
+hints:
+  - "Sans capacité, combien de répartitions de n colis identiques sur k quais ? Et pour les codes, sans contrainte, combien de codes de longueur n ?"
+  - "Quels sont les « défauts » à exclure dans chaque cas, et combien d'objets restent quand on force i défauts choisis ?"
+  - "Tu calcules beaucoup de coefficients binomiaux modulo p : que précalculer une fois pour que chacun coûte O(1) ?"
+python:
+  entry: quais.py

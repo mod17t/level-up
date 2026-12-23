@@ -1,0 +1,5 @@
+- Une bascule ne change qu'au top. Avec une commande d'écriture à 0, elle recopie sa propre valeur.
+- Un tour : lire les deux octets à l'adresse `pc`, avancer `pc` de 2, puis exécuter.
+- Seules `AJOUTER`, `SOUSTRAIRE` et `ET` changent `z`.
+- `APPELER n` range dans `r3` l'adresse de l'instruction suivante ; `REVENIR` recopie `r3` dans `pc`.
+- Les résultats sont gardés modulo 256.

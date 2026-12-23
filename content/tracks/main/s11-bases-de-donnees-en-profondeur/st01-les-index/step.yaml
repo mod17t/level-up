@@ -1,0 +1,26 @@
+title: Les index
+summary: >
+  Ce qu'est un index B-tree, pourquoi un index composite ne sert que de gauche à droite, comment il évite un tri
+  ou même la lecture de la table, et ce qui l'empêche de servir.
+ticket:
+  id: FLO-1010
+  text: >
+    La page « Relevés d'un véhicule » met huit secondes sur la table des relevés kilométriques (12 millions de
+    lignes). L'équipe veut l'index qui la rend instantanée, et comprendre pourquoi les trois index déjà créés au
+    hasard ne servent à rien.
+introduces: [sql.index]
+objectives:
+  - "Expliquer comment un index B-tree trouve une ligne, et ce que contient un index secondaire InnoDB."
+  - "Appliquer la règle du préfixe à un index composite : égalités, puis une plage."
+  - "Savoir quand un index évite le tri, quand il est couvrant, et ce qui l'empêche de servir."
+recap:
+  - "Un index B-tree trouve une valeur en O(log n) ; sans index, c'est un parcours complet."
+  - "Un index composite sert de gauche à droite : colonnes en égalité, puis une seule colonne en plage."
+  - "Un ORDER BY qui suit l'index (après les égalités) évite le tri."
+  - "Un index couvrant contient toutes les colonnes utiles : la table n'est pas lue. Un index secondaire InnoDB contient aussi la clé primaire."
+  - "Une fonction ou un calcul sur la colonne empêche l'index : on réécrit la condition sur la valeur brute."
+checks:
+  - question: "Un index sur (vehicle_id, recorded_at) sert-il à WHERE recorded_at > '2027-01-01' ?"
+    answer: "Non pour chercher : l'index est trié d'abord par véhicule ; les dates d'un véhicule sont dispersées dans tout l'index. Il faudrait un index qui commence par recorded_at."
+  - question: "Pourquoi WHERE YEAR(recorded_at) = 2027 n'utilise-t-il pas l'index sur recorded_at ?"
+    answer: "L'index est trié sur les valeurs brutes, pas sur YEAR(valeur). On écrit recorded_at >= '2027-01-01' AND recorded_at < '2028-01-01'."

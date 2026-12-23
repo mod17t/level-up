@@ -1,0 +1,2 @@
+- STRIDE : usurpation, altération, répudiation, fuite, déni de service, élévation de privilège.
+- Chaque menace devient une protection et un test, ou un risque accepté et écrit.

@@ -1,0 +1,26 @@
+title: Du source au binaire
+summary: >
+  Suivre un programme du fichier .c au binaire qui tourne : préprocesseur, compilateur, assembleur, éditeur de liens,
+  puis écrire l'éditeur de liens du P8.
+ticket:
+  id: SIL-1880
+  text: >
+    Le micrologiciel du P8 est écrit en plusieurs modules, assemblés chacun de son côté. Personne ne sait les réunir :
+    les adresses de l'un écrasent celles de l'autre. Il manque un éditeur de liens.
+introduces: [outillage.compilation]
+objectives:
+  - "Nommer les quatre étapes de la compilation, et dire laquelle produit une erreur donnée."
+  - "Dire quels symboles un fichier définit, exporte ou attend, et corriger une erreur d'édition des liens."
+  - "Expliquer ce qu'est une relocation, et la calculer à la main."
+  - "Écrire un éditeur de liens : placer les modules, résoudre les symboles, corriger les adresses."
+recap:
+  - "Préprocesseur (texte), compilateur (assembleur), assembleur (fichier objet), éditeur de liens (exécutable)."
+  - "Un fichier objet contient du code, des données, une table des symboles et une liste de relocations."
+  - "« undefined reference » vient de l'éditeur de liens : la fonction est annoncée, et définie nulle part."
+  - "static garde un symbole dans son fichier ; deux définitions exportées du même nom sont une erreur."
+  - "Une relocation dit : à cet endroit, écris l'adresse finale de ce symbole."
+checks:
+  - question: "Le programme compile fichier par fichier, puis gcc annonce « undefined reference to 'somme' ». Que chercher ?"
+    answer: "Une fonction annoncée dans un en-tête et définie dans aucun des fichiers donnés à l'éditeur de liens : fichier oublié, nom mal écrit, ou définition static."
+  - question: "Pourquoi le compilateur ne peut-il pas écrire lui-même l'adresse finale d'une fonction d'un autre fichier ?"
+    answer: "Il traduit un fichier à la fois : il ne sait ni où elle sera placée, ni même si elle existe. Il laisse une relocation que l'éditeur de liens remplit."

@@ -1,0 +1,35 @@
+slug: la-selection-rapide
+title: La sélection rapide
+type: quiz
+context: Volta · délais de livraison
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.probabilistes]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "k_ieme est-elle un algorithme Las Vegas ou Monte-Carlo ?"
+      choices:
+        - { text: "Las Vegas : la réponse est toujours juste, seul le nombre de tours dépend des tirages", correct: true }
+        - { text: "Monte-Carlo : elle peut renvoyer une mauvaise valeur si le pivot est mal tiré" }
+        - { text: "Ni l'un ni l'autre : elle est déterministe" }
+    - prompt: "Sans le cas des valeurs égales au pivot, que se passerait-il sur une liste de mille délais tous égaux à 3 ?"
+      choices:
+        - { text: "Une boucle infinie : petits et grands seraient vides, et les candidats ne diminueraient jamais", correct: true }
+        - { text: "La fonction renverrait 3 au premier tour, sans changement, puisque toutes les valeurs sont égales" }
+        - { text: "Une IndexError, quand le pivot sort de la liste vide" }
+    - prompt: "Pourquoi le coût est-il O(n) en espérance ?"
+      choices:
+        - { text: "Un pivot tiré au hasard retire en moyenne une part fixe des candidats : n + 3n/4 + (3/4)²n + … reste proportionnel à n", correct: true }
+        - { text: "Parce qu'on ne trie jamais la liste, et que trier coûte n log n : tout ce qui évite le tri complet est donc forcément linéaire" }
+        - { text: "Parce que chaque tour parcourt exactement la moitié de la liste précédente" }
+    - prompt: "Une liste déjà triée de cent mille délais est-elle un cas piège pour cette fonction ?"
+      choices:
+        - { text: "Non : le pivot ne dépend pas de l'ordre de la liste, seulement des tirages", correct: true }
+        - { text: "Oui : comme pour un pivot pris en tête, chaque tour ne retire qu'un élément" }
+        - { text: "Oui, mais seulement si k vaut 0" }
+    - prompt: "Pourquoi passer rng en paramètre plutôt qu'appeler random.randrange directement ?"
+      choices:
+        - { text: "Un test peut passer random.Random(graine) : les tirages, donc l'exécution, deviennent reproductibles", correct: true }
+        - { text: "Parce que random.randrange n'existe plus dans les versions récentes de Python" }
+        - { text: "Pour que la fonction soit plus rapide, sans appel au module random" }

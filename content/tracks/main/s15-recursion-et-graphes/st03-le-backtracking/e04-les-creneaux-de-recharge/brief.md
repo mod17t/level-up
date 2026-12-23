@@ -1,0 +1,4 @@
+- Choisir, explorer, annuler ; l'état revient à l'identique après chaque essai.
+- Élaguer : abandonner une branche dès qu'une contrainte est violée.
+- Un dict `robot → créneau` et un `set` de créneaux pris décrivent un état partiel.
+- Les créneaux qui se suivent ont des positions voisines dans la liste : `enumerate` donne les positions.

@@ -1,0 +1,4 @@
+- `ligne.split(";")` découpe une chaîne ; `strip()` retire les espaces aux deux bouts ; `startswith("#")`.
+- `float(texte)` convertit, ou lève `ValueError` si le texte n'est pas un nombre.
+- `enumerate(lignes, start=1)` donne le numéro avec chaque élément.
+- Un `dict` garde l'ordre d'insertion ; `sorted(d)` donne ses clés triées.

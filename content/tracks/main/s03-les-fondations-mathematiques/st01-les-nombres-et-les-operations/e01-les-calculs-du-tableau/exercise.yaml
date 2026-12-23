@@ -1,0 +1,47 @@
+slug: les-calculs-du-tableau
+title: Les calculs du tableau de bord
+type: quiz
+context: Arène · tableau de bord
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.nombres]
+estimatedMinutes: 6
+why: Pourquoi le nombre de minibus s'arrondit-il vers le haut, alors que le nombre de groupes complets s'arrondit vers le bas ?
+quiz:
+  questions:
+    - prompt: Qu'affiche ce code ?
+      code:
+        language: php
+        source: |
+          echo 2 + 3 * 4;
+      choices:
+        - { text: '14', correct: true }
+        - { text: '20' }
+        - { text: '24' }
+    - prompt: Qu'affiche ce code ?
+      code:
+        language: php
+        source: |
+          echo intdiv(23, 5), ' ', 23 % 5;
+      choices:
+        - { text: '4 3', correct: true }
+        - { text: '4.6 3' }
+        - { text: '5 2' }
+    - prompt: 20 joueurs partent en minibus de 8 places. Combien de minibus faut-il réserver ?
+      choices:
+        - { text: '2' }
+        - { text: '2,5' }
+        - { text: '3', correct: true }
+    - prompt: Qu'affiche ce code ?
+      code:
+        language: php
+        source: |
+          var_dump(0.1 + 0.2 == 0.3);
+      choices:
+        - { text: 'bool(true)' }
+        - { text: 'bool(false)', correct: true }
+    - prompt: "Un match se termine 3 à 7. Quelle expression donne l'écart de buts, quel que soit le vainqueur ?"
+      choices:
+        - { text: '$a - $b' }
+        - { text: 'abs($a - $b)', correct: true }
+        - { text: '-($a - $b)' }

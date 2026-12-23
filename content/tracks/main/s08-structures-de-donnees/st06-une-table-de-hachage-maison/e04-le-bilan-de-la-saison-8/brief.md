@@ -1,0 +1,2 @@
+- Ce bilan reprend toute la saison, avec des notions des saisons 4 et 7.
+- Pour choisir une structure, liste les opérations dont le problème a besoin et leur fréquence.

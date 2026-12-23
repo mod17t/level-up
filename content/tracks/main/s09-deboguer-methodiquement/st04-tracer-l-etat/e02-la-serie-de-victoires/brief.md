@@ -1,0 +1,1 @@
+- Une trace affiche l'état à chaque tour : on y cherche le premier tour où l'état diverge de l'attendu.

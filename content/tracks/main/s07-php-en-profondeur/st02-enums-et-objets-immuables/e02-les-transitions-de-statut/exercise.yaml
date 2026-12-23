@@ -1,0 +1,15 @@
+slug: les-transitions-de-statut
+title: Les transitions de statut
+type: php
+context: FlottO · parc
+scaffold: completion
+aiPolicy: no-ai
+concepts: [php.enums]
+estimatedMinutes: 15
+hints:
+  - "Pour chaque cas de départ, quels cas d'arrivée sont permis ?"
+  - "Les anciens codes sont-ils les valeurs de l'enum ? Que ferait `from` avec l'un d'eux ?"
+why: Pourquoi les transitions autorisées sont-elles écrites dans l'enum plutôt que dans le formulaire de modification ?
+php:
+  entry: src/VehicleStatus.php
+  bootstrap: bootstrap.php

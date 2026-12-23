@@ -1,0 +1,25 @@
+slug: le-catalogue
+title: Le catalogue
+type: quiz
+context: Arène · cagnotte
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [debogage.bugs-classiques]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "« Le classement affiche une équipe de trop en bas de page. » Quelle famille essayer en premier ?"
+      choices:
+        - { text: "Les bornes : une boucle qui fait un tour de trop", correct: true }
+        - { text: "Le temps : un fuseau horaire décale la journée d'une équipe" }
+        - { text: "Les comparaisons souples : une équipe est comptée deux fois" }
+    - prompt: "« La facture des équipes ne tombe pas juste : il manque parfois un centime. » Quelle famille ?"
+      choices:
+        - { text: "Les arrondis : un partage calculé en flottants, arrondi part par part", correct: true }
+        - { text: "Le cas vide : une équipe sans match reçoit une part nulle" }
+        - { text: "L'état partagé : deux factures modifient le même total" }
+    - prompt: "« Le bug n'arrive que la nuit du dernier dimanche de mars. » Quelle famille ?"
+      choices:
+        - { text: "Le temps : le changement d'heure", correct: true }
+        - { text: "Les bornes : la boucle des jours fait un tour de trop" }
+        - { text: "Les comparaisons : deux dates égales sont vues comme différentes" }

@@ -1,0 +1,12 @@
+slug: les-places-du-tournoi
+title: 'Les places du tournoi'
+type: php
+context: Arène · inscriptions
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [sql.isolation, sql.transactions, pratiques.lire-un-ticket]
+estimatedMinutes: 50
+timeoutMs: 8000
+php:
+  entry: src/Registrations.php
+  bootstrap: bootstrap.php

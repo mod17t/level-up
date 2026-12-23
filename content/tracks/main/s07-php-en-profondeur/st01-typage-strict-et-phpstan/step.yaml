@@ -1,0 +1,24 @@
+title: Typage strict et PHPStan
+summary: >
+  Les types que PHP vérifie à l'exécution, ceux que PHPStan vérifie avant, et les bugs qu'il trouve dans des
+  branches que personne n'a testées : la valeur nulle, le `false` caché, la clé absente.
+ticket:
+  id: FLO-601
+  text: >
+    PHPStan passe au niveau 8 sur le module de rapports de la flotte. Le rapport signale trois erreurs : corrige-les
+    avant que le rapport de la nuit ne plante sur un véhicule sans conducteur.
+introduces: [php.analyse-statique]
+objectives:
+  - "Lire un message de PHPStan et retrouver le cas d'exécution qui casserait."
+  - "Traiter `null` et les `false` des fonctions natives avant de s'en servir."
+  - "Écrire les types que PHP ne sait pas exprimer : `list<Vehicle>`, `array<string, int>`."
+recap:
+  - "PHP vérifie les types à l'exécution, ligne par ligne ; PHPStan vérifie tout le code avant, branches non testées comprises."
+  - "`?Driver` veut dire « un Driver ou null » : on traite null avant d'accéder à une propriété."
+  - "`end`, `array_search`, `strpos` peuvent renvoyer `false` ; `$tableau[false]` lit la clé 0 sans erreur."
+  - "Les PHPDoc `list<T>` et `array<K, V>` décrivent le contenu des tableaux pour PHPStan."
+checks:
+  - question: "Tes tests passent tous, et PHPStan signale « Cannot access property $name on Driver|null ». Qui a raison ?"
+    answer: "PHPStan : aucun test ne passe un véhicule sans conducteur, mais le type dit que c'est possible. Le jour où ça arrive en production, le code plante."
+  - question: "Pourquoi `$vehicles[array_search($plate, $plates)]` est-il dangereux ?"
+    answer: "Si la plaque est absente, `array_search` renvoie `false`, et `$vehicles[false]` lit `$vehicles[0]` : on obtient silencieusement le mauvais véhicule."

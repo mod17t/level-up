@@ -1,0 +1,26 @@
+title: Les conteneurs de l'intérieur
+summary: >
+  Ce que sont une image, une couche et un conteneur ; comment le cache de construction décide de réutiliser une
+  couche ; pourquoi l'ordre d'un Dockerfile, le .dockerignore et la construction en plusieurs étapes changent tout.
+ticket:
+  id: FLO-1120
+  text: >
+    Chaque modification d'une ligne de PHP relance un composer install de quatre minutes en CI, et l'image de
+    production pèse 1,9 Go. Il faut comprendre ce que fait le cache de construction, puis réordonner le
+    Dockerfile.
+introduces: [devops.conteneurs]
+objectives:
+  - "Expliquer la différence entre une image, une couche et un conteneur."
+  - "Prévoir quelles couches le cache réutilise après une modification."
+  - "Ordonner un Dockerfile, écrire un .dockerignore et séparer construction et exécution."
+recap:
+  - "RUN, COPY, ADD = une couche de fichiers ; une image = la pile des couches ; un conteneur = un processus isolé sur l'image."
+  - "Une couche est réutilisée si son instruction et tout ce qui la précède sont identiques ; pour un COPY, le contenu des fichiers compte."
+  - "Dès qu'une couche est reconstruite, toutes les suivantes le sont."
+  - "Ce qui change rarement en haut (dépendances), ce qui change souvent en bas (code) ; .dockerignore exclut .git, vendor et les secrets."
+  - "Construction en plusieurs étapes : les outils dans une étape, seul le résultat dans l'image finale."
+checks:
+  - question: "Pourquoi COPY . . avant RUN composer install oblige-t-il à réinstaller les dépendances à chaque modification du code ?"
+    answer: "Le COPY change dès qu'un fichier change ; toutes les couches suivantes, dont l'installation, sont reconstruites."
+  - question: "Pourquoi ajouter .git au .dockerignore ?"
+    answer: "Chaque commit modifie .git : avec COPY . ., le cache serait invalidé sans raison ; et l'historique n'a rien à faire dans l'image."

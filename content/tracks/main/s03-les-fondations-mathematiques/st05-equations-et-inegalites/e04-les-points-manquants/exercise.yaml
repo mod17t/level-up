@@ -1,0 +1,16 @@
+slug: les-points-manquants
+title: Les points manquants
+type: php
+context: Arène · qualification
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.equations]
+estimatedMinutes: 20
+hints:
+  - "Écris l'inégalité qui dit « l'objectif est atteint » avec v victoires. Quel est le plus petit entier v qui la vérifie ?"
+  - "Une réponse trouvée par le calcul est-elle toujours possible dans le temps qui reste ?"
+  - "Pour le dernier match, écris la moyenne avec le score inconnu, puis multiplie les deux côtés par le nombre de matchs : que reste-t-il à isoler ?"
+why: "Pourquoi multiplie-t-on par le nombre de matchs plutôt que de diviser la somme, pour trouver le score du dernier match ?"
+php:
+  entry: src/Objectif.php
+  bootstrap: bootstrap.php

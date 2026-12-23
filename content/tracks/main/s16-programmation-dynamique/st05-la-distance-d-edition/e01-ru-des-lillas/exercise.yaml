@@ -1,0 +1,35 @@
+slug: ru-des-lillas
+title: Ru des lillas
+type: quiz
+context: Volta · correction d'adresses
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.distance-edition]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Que vaut la case (r, r), et pourquoi ?"
+      choices:
+        - { text: "1 : lettres égales, on recopie la diagonale (po → pa), qui vaut 1", correct: true }
+        - { text: "0 : deux lettres égales ne coûtent rien, la case vaut donc toujours 0, quelle que soit la diagonale" }
+        - { text: "2 : 1 plus le minimum des trois voisines" }
+    - prompt: "Dans la dernière ligne (e), on passe de la case (e, c) à la case (t, c) au-dessus. Quelle opération est-ce ?"
+      choices:
+        - { text: "Supprimer le e de porte", correct: true }
+        - { text: "Insérer un e dans parc" }
+        - { text: "Remplacer e par c" }
+    - prompt: "Quelle est la distance entre « ru des lillas » et « rue des lilas » ?"
+      choices:
+        - { text: "2 : insérer le e de rue, supprimer un l", correct: true }
+        - { text: "1 : une seule faute de frappe" }
+        - { text: "4 : toutes les lettres décalées après l'erreur" }
+    - prompt: "On compare une saisie de 5 lettres à une adresse de 25 lettres, et seules les distances de 2 au plus intéressent. Que faire ?"
+      choices:
+        - { text: "Rien à calculer : la distance vaut au moins 20, l'écart des longueurs", correct: true }
+        - { text: "Remplir toute la table : il n'y a pas d'autre moyen de connaître la distance" }
+        - { text: "Comparer seulement les deux premières lettres, qui suffisent à trancher" }
+    - prompt: "Quel est le coût en mémoire si l'on ne veut que la distance, pas les modifications ?"
+      choices:
+        - { text: "Deux lignes de la table suffisent : O(len(b))", correct: true }
+        - { text: "Toute la table est nécessaire : O(len(a) × len(b))" }
+        - { text: "Une seule case" }

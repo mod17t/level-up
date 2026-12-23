@@ -1,0 +1,24 @@
+title: Les règles qui se chevauchent
+summary: >
+  Trier, puis balayer en un seul passage, pour détecter parmi des milliers de règles horaires celles qui entrent en
+  conflit. Puis le bilan de la saison et son ticket final.
+ticket:
+  id: VIG-40
+  text: >
+    Une caméra peut porter plusieurs règles horaires (enregistrer, masquer une zone, alerter). Deux règles qui se
+    chevauchent produisent un comportement imprévisible : les signaler toutes à l'installateur.
+introduces: [algo.intervals]
+objectives:
+  - "Écrire la condition de chevauchement de deux plages à fin exclue."
+  - "Trier puis balayer pour trouver tous les chevauchements en O(n log n)."
+  - "Livrer le ticket de la saison, cas limites compris."
+recap:
+  - "`[s1, e1)` et `[s2, e2)` se chevauchent si `s1 < e2` et `s2 < e1`."
+  - "Des plages qui se touchent ne se chevauchent pas quand la fin est exclue."
+  - "Trier par début, puis retenir la fin la plus tardive vue jusqu'ici."
+  - "Un chevauchement concerne deux plages : signale les deux, une seule fois chacune."
+checks:
+  - question: "`[9, 11)` et `[11, 12)` se chevauchent-elles ?"
+    answer: "Non : la fin 11 est exclue de la première, qui s'arrête juste avant le début de la seconde."
+  - question: "Pourquoi retenir la fin la plus tardive plutôt que celle de la plage précédente ?"
+    answer: "Une longue plage peut chevaucher plusieurs plages suivantes, même après une plage courte qui ne la dépasse pas."

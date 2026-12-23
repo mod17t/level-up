@@ -1,0 +1,15 @@
+slug: les-sauts-de-carrefour
+title: Les sauts de carrefour
+type: python
+context: Volta · réseau de carrefours
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.bfs]
+estimatedMinutes: 30
+hints:
+  - "Quelles fonctions peuvent se contenter du résultat de distances ?"
+  - "Pour le chemin, que faut-il retenir, au moment où un carrefour est découvert, pour pouvoir remonter ensuite ?"
+  - "Que doit répondre chaque fonction si le départ et l'arrivée sont le même carrefour ?"
+why: "Pourquoi le parcours en largeur donne-t-il le chemin avec le moins de sauts ?"
+python:
+  entry: carrefours.py

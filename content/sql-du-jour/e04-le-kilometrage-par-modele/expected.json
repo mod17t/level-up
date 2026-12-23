@@ -1,0 +1,43 @@
+{
+  "hash": "2a6b6b1634d6f2b5",
+  "results": {
+    "1-base": {
+      "columns": [
+        "model",
+        "vehicles",
+        "avg_mileage"
+      ],
+      "rows": [
+        [
+          "Kangoo",
+          "2",
+          "68676"
+        ],
+        [
+          "Clio",
+          "3",
+          "40397"
+        ]
+      ]
+    },
+    "2-vendus": {
+      "columns": [
+        "model",
+        "vehicles",
+        "avg_mileage"
+      ],
+      "rows": [
+        [
+          "Berlingo",
+          "2",
+          "25001"
+        ],
+        [
+          "Partner",
+          "2",
+          "25001"
+        ]
+      ]
+    }
+  }
+}

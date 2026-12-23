@@ -1,0 +1,14 @@
+slug: les-noms-des-sondes
+title: Les noms des sondes
+type: c
+context: Silice · banc de mesure
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.pointeurs]
+estimatedMinutes: 40
+why: Pourquoi copier demande-t-elle la capacité de la destination, au lieu de la calculer elle-même ?
+hints:
+  - "Dans copier, combien de cases restent pour les lettres une fois la place du zéro final gardée ?"
+  - "Dans comparer, quelles sont les deux raisons d'arrêter la boucle ?"
+  - "Au moment où comparer s'arrête, quels sont les deux octets à départager, et dans quel type ?"
+c: { entry: texte.c }

@@ -1,0 +1,26 @@
+title: Mémoïser
+summary: >
+  Reconnaître une récursion qui recalcule les mêmes sous-problèmes, définir l'état qui les décrit, et garder
+  chaque résultat pour ne le calculer qu'une fois.
+ticket:
+  id: VOL-1410
+  text: >
+    L'outil qui compte les trajets possibles d'un robot dans un quartier met plusieurs minutes dès que le
+    quartier dépasse dix carrefours de côté. Le code est juste, mais il refait sans cesse les mêmes calculs.
+    L'équipe veut des réponses instantanées, sans changer les résultats.
+introduces: [algo.memoisation]
+objectives:
+  - "Repérer des sous-problèmes qui se recouvrent dans un arbre d'appels."
+  - "Définir l'état d'un sous-problème avec des valeurs hachables et écrire la récurrence."
+  - "Mémoïser avec @cache ou un dict, et estimer le coût : nombre d'états × travail par état."
+recap:
+  - "Sous-problèmes qui se recouvrent + récurrence = programmation dynamique."
+  - "L'état contient tout ce qui suffit à décrire un sous-problème, et rien de plus."
+  - "@cache demande des arguments hachables : passe des indices, pas des listes."
+  - "Coût = nombre d'états différents × travail par état."
+  - "Dans le correcteur, la pile est petite : une vingtaine de niveaux avec @cache et min sur un générateur, au-delà il faut tabuler."
+checks:
+  - question: "Pourquoi le nombre d'appels de la version naïve explose-t-il alors que le nombre de sous-problèmes différents reste petit ?"
+    answer: "Le même sous-problème est atteint par de nombreuses branches différentes de l'arbre d'appels, et chacune le recalcule entièrement."
+  - question: "Une fonction mémoïsée reçoit la liste des colis en argument. Que se passe-t-il avec @cache, et comment l'éviter ?"
+    answer: "TypeError : une liste n'est pas hachable. On garde la liste accessible par fermeture et on ne passe que l'indice (ou on passe un tuple)."

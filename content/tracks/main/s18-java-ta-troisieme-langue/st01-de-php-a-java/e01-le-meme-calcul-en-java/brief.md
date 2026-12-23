@@ -1,0 +1,4 @@
+- Un primitif (`int`, `long`, `double`) ne vaut jamais `null` ; sa version objet (`Integer`, `Long`, `Double`) le peut.
+- Entre deux entiers, `/` est une division entière ; un `double` dans le calcul la rend décimale.
+- Un `int` déborde sans erreur au-delà de 2 147 483 647.
+- `tableau.length` est la taille d'un tableau ; lire `length` sur `null` lève `NullPointerException`.

@@ -1,0 +1,67 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "lire_fichier",
+      "description": "Lit un fichier texte du projet, en lecture seule, uniquement dans le dossier de travail.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "chemin": {
+            "type": "string",
+            "description": "Chemin relatif au dossier de travail, sans « .. ».",
+            "pattern": "^(?!.*\\.\\.)[\\w./-]+$"
+          }
+        },
+        "required": [
+          "chemin"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "lancer_tests",
+      "description": "Lance la suite PHPUnit du projet (commande fixe, aucune autre commande autorisée) et renvoie le résumé des échecs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "filtre": {
+            "type": "string",
+            "description": "Nom d'un test à lancer seul (facultatif).",
+            "pattern": "^[A-Za-z0-9_:]+$"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ecrire_fichier",
+      "description": "Remplace le contenu d'un fichier du dossier de travail, uniquement après confirmation dans le terminal.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "chemin": {
+            "type": "string",
+            "description": "Chemin relatif au dossier de travail, sans « .. ».",
+            "pattern": "^(?!.*\\.\\.)[\\w./-]+$"
+          },
+          "contenu": {
+            "type": "string",
+            "description": "Nouveau contenu complet du fichier."
+          }
+        },
+        "required": [
+          "chemin",
+          "contenu"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

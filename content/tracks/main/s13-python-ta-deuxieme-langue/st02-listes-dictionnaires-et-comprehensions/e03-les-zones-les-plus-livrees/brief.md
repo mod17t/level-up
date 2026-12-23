@@ -1,0 +1,3 @@
+- `Counter(iterable)` compte les occurrences ; `.items()` donne les paires (clé, nombre).
+- Une clé de tri faite d'un tuple compare élément par élément ; le signe moins inverse l'ordre d'un nombre.
+- Un découpage `xs[:n]` donne au plus les n premiers éléments, sans erreur si la liste est plus courte.

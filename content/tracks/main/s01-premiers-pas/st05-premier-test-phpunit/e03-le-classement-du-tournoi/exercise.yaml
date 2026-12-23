@@ -1,0 +1,12 @@
+slug: le-classement-du-tournoi
+title: Le classement du tournoi
+type: php
+context: Arène · classement
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [tests.premier-test-phpunit, php.arrays, algo.sorting, pratiques.lire-un-ticket]
+estimatedMinutes: 30
+why: Pourquoi faut-il initialiser chaque équipe avant de parcourir les matchs, plutôt qu'au fil des matchs ?
+php:
+  entry: src/Standings.php
+  bootstrap: bootstrap.php

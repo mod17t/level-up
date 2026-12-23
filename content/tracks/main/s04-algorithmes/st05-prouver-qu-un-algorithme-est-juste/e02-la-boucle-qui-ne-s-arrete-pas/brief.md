@@ -1,0 +1,3 @@
+- La terminaison d'une boucle se prouve avec une quantité qui diminue strictement à chaque tour, quelle que soit la branche prise.
+- Un invariant doit être vrai dès avant le premier tour, pas seulement ensuite.
+- `intdiv` arrondit vers le bas.

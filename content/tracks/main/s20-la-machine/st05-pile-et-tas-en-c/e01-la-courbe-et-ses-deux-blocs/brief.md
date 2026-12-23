@@ -1,0 +1,4 @@
+- Une variable locale vit dans le cadre de sa fonction ; un bloc de `malloc` vit jusqu'à `free`.
+- `malloc` et `calloc` rendent `NULL` quand la demande échoue ; `calloc` met le bloc à zéro.
+- Chaque bloc a un propriétaire, écrit dans le contrat de la fonction : c'est lui qui doit le rendre, une seule fois.
+- Après `free(p)`, l'adresse que p contient ne vaut plus rien, et p n'est pas remis à `NULL`.

@@ -1,0 +1,27 @@
+title: Le tas et la file de priorité
+summary: >
+  Un arbre rangé dans un tableau, qui garde toujours le plus petit en tête : ajout et retrait en O(log n), et les
+  k meilleurs d'un flux sans le trier ni le garder en mémoire. Et construire un tas d'un coup, en O(n), puis trier
+  avec.
+ticket:
+  id: VIG-740
+  text: >
+    Le rapport du matin liste les 10 caméras les plus bavardes parmi des centaines de milliers. Le script actuel
+    charge tous les compteurs et trie tout : il est lent et gourmand. Il faut garder seulement les 10 meilleurs au
+    fil du flux.
+introduces: [algo.tas]
+objectives:
+  - "Ranger un tas binaire dans un tableau et calculer parents et enfants."
+  - "Écrire la remontée et la descente d'un tas min, construire un tas en O(n) et trier par tas."
+  - "Garder les k meilleurs éléments d'un flux en O(n log k) et en mémoire O(k)."
+recap:
+  - "Dans un tas min, chaque parent est plus petit ou égal à ses enfants : le minimum est à la racine."
+  - "Case `i` : parent `intdiv(i - 1, 2)`, enfants `2i + 1` et `2i + 2`."
+  - "Ajouter : à la fin, puis remonter. Retirer le minimum : le dernier à la racine, puis descendre. O(log n) chacun."
+  - "Construire un tas de bas en haut (descendre les cases de `intdiv(n, 2) − 1` à 0) coûte O(n) : la plupart des cases sont près des feuilles. Le tri par tas coûte O(n log n)."
+  - "Les k plus grands d'un flux : un tas min de taille k, dont la racine est le moins bon des k gardés."
+checks:
+  - question: "Où sont les enfants de la case 4 d'un tas rangé dans un tableau ? Son parent ?"
+    answer: "Enfants en 9 et 10, parent en 1 (intdiv(4 - 1, 2))."
+  - question: "Pour garder les 10 plus grands d'un flux, pourquoi un tas **min** et pas un tas max ?"
+    answer: "Pour savoir en O(1) quel est le moins bon des 10 gardés, celui à remplacer quand un meilleur arrive."

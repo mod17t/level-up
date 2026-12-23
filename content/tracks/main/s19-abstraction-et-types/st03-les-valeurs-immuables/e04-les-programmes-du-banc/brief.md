@@ -1,0 +1,5 @@
+- Une valeur ne garde ni ne rend aucun objet modifiable : on copie à l'entrée, et on fige ce que l'on garde.
+- Un constructeur `private` et une méthode `static` de création laissent la classe seule maître de la construction de ses objets.
+- Une référence vers un objet immuable se partage sans copie, y compris entre plusieurs versions.
+- `equals(Object)` et `hashCode()` se redéfinissent ensemble et portent sur les mêmes champs.
+- Sur une `List<Integer>`, `remove(int)` retire par indice, `remove(Object)` retire une valeur.

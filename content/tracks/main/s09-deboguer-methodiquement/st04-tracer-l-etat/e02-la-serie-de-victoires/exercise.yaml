@@ -1,0 +1,39 @@
+slug: la-serie-de-victoires
+title: La série de victoires
+type: predict
+context: Arène · statistiques
+scaffold: completion
+aiPolicy: no-ai
+concepts: [debogage.tracer-l-etat]
+estimatedMinutes: 7
+hints:
+  - "Remplis un tableau à trois colonnes : le résultat, current, best, tour après tour."
+  - "Quand best est-il mis à jour ? Que se passe-t-il pour une série qui va jusqu'au bout de la liste ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      function longestStreak(array $results, bool $trace): int
+      {
+          $current = 0;
+          $best = 0;
+          foreach ($results as $i => $r) {
+              if ($r === 'V') {
+                  $current++;
+              } else {
+                  $best = max($best, $current);
+                  $current = 0;
+              }
+              if ($trace) {
+                  echo "$i $r current=$current best=$best\n";
+              }
+          }
+          return $best;
+      }
+
+      echo longestStreak(['V', 'V', 'D', 'V', 'V', 'V', 'N', 'V'], true), "\n";
+      echo longestStreak(['D', 'V', 'V', 'V', 'V'], false), "\n";
+      echo longestStreak(['V', 'V'], false), "\n";
+  answers:
+    - "0 V current=1 best=0\n1 V current=2 best=0\n2 D current=0 best=2\n3 V current=1 best=2\n4 V current=2 best=2\n5 V current=3 best=2\n6 N current=0 best=3\n7 V current=1 best=3\n3\n0\n0"

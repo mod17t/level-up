@@ -1,0 +1,16 @@
+slug: le-bon-segment
+title: Le bon segment
+type: php
+context: Vigie · enregistrements
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.binary-search, algo.complexite]
+estimatedMinutes: 20
+timeoutMs: 8000
+hints:
+  - Quelle propriété de la liste permet d'éliminer la moitié des segments en une comparaison ?
+  - "Quand $starts[$mid] <= $t, le segment cherché peut-il être avant $mid ?"
+why: Pourquoi la recherche binaire fait-elle au plus une vingtaine de tours sur un million de segments ?
+php:
+  entry: src/Segments.php
+  bootstrap: bootstrap.php

@@ -1,0 +1,3 @@
+- password_hash : bcrypt ou Argon2id, sel inclus, coût réglable ; password_verify compare en temps constant.
+- Hacher de nouveau à la connexion réussie, quand l'algorithme ou le coût a changé.
+- Même réponse et même travail pour un compte inconnu et un mauvais mot de passe.

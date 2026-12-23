@@ -1,0 +1,3 @@
+- Une relation d'équivalence découpe un ensemble en classes disjointes.
+- Un représentant canonique donne la même valeur à deux objets si et seulement s'ils sont équivalents.
+- Un dict regroupe des clés égales en O(1) par accès ; un tuple peut servir de clé.

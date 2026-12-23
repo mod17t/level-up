@@ -1,0 +1,53 @@
+slug: ce-que-dit-l-annotation
+title: Ce que dit l'annotation
+type: quiz
+context: Volta · typage
+scaffold: completion
+aiPolicy: no-ai
+concepts: [python.typage]
+estimatedMinutes: 9
+hints:
+  - "Python lit-il les annotations quand il exécute une fonction ?"
+  - "Pour un paramètre, vaut-il mieux exiger le type le plus précis ou le plus large qui convienne ?"
+quiz:
+  questions:
+    - prompt: "Que se passe-t-il à l'exécution de double(\"ab\") ?"
+      code:
+        language: python
+        source: |
+          def double(x: int) -> int:
+              return x * 2
+      choices:
+        - { text: "Elle renvoie \"abab\" : les annotations ne sont pas vérifiées à l'exécution", correct: true }
+        - { text: "Python lève TypeError avant d'exécuter la fonction, à cause de l'annotation" }
+        - { text: "Elle renvoie 0 : une chaîne est convertie en entier nul" }
+    - prompt: "Quelle annotation pour « un robot, ou rien s'il n'y en a pas » ?"
+      choices:
+        - { text: "Robot | None", correct: true }
+        - { text: "Robot = None" }
+        - { text: "list[Robot]" }
+    - prompt: "Une fonction parcourt ses colis une seule fois. Quel type de paramètre choisir ?"
+      choices:
+        - { text: "Iterable[Colis] : elle accepte une liste, un tuple ou un générateur", correct: true }
+        - { text: "list[Colis] : plus précis, donc toujours le meilleur choix" }
+        - { text: "Any, pour ne rien interdire à ceux qui appellent la fonction" }
+    - prompt: "Qu'apporte Protocol, comparé à une classe de base abstraite ?"
+      code:
+        language: python
+        source: |
+          class Rechargeable(Protocol):
+              def recharger(self, minutes: int) -> None: ...
+      choices:
+        - { text: "Tout objet qui a une méthode recharger(minutes) convient, sans hériter de Rechargeable", correct: true }
+        - { text: "Python vérifie à l'exécution que chaque objet passé a bien une méthode recharger, et lève une erreur sinon" }
+        - { text: "Rechargeable devient instanciable" }
+    - prompt: "Un JSON reçu est annoté avec un TypedDict Trame. Que garantit cette annotation sur les données ?"
+      choices:
+        - { text: "Rien à l'exécution : il faut toujours vérifier les données reçues", correct: true }
+        - { text: "Que les clés et les types sont corrects, sinon une exception est levée" }
+        - { text: "Que le JSON est bien formé" }
+    - prompt: "Qui signale l'appel autonomie_km(\"80\") quand autonomie_km attend un float ?"
+      choices:
+        - { text: "Un vérificateur statique comme mypy, avant l'exécution", correct: true }
+        - { text: "L'interpréteur Python, au chargement du module" }
+        - { text: "Personne : c'est impossible à détecter" }

@@ -1,0 +1,3 @@
+- SUM(…) OVER (… ORDER BY …) donne un cumul ; il repart à zéro à chaque partition.
+- Une fenêtre s'applique après le GROUP BY.
+- `DATE_FORMAT(d, '%Y-%m')` écrit une date sous la forme `2027-03`.

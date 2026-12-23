@@ -1,0 +1,2 @@
+- Chaque appel de fonction empile un contexte ; chaque `return` le dépile et reprend l'appelant.
+- `array_pop` retire le dernier élément ajouté.

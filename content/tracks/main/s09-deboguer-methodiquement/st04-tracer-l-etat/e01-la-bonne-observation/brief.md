@@ -1,0 +1,2 @@
+- Déboguer, c'est vérifier des hypothèses : on observe pour décider, pas au hasard.
+- Un invariant vérifié à chaque étape signale le bug là où il se produit.

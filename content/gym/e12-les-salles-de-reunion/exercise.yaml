@@ -1,0 +1,17 @@
+slug: les-salles-de-reunion
+title: Les salles de réunion
+type: java
+context: Silice · planning des revues
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.intervals, algo.tas]
+difficulty: moyen
+pattern: Tri par début et tas des fins
+estimatedMinutes: 30
+timeoutMs: 10000
+hints:
+  - "Si tu traites les revues par heure de début, de quoi as-tu besoin de savoir sur les salles déjà occupées ?"
+  - "Une revue qui finit à 10 h libère-t-elle sa salle pour une revue qui commence à 10 h ?"
+  - "Quelle structure donne en O(log n) la salle qui se libère le plus tôt ?"
+java:
+  entry: src/gym/Salles.java

@@ -1,0 +1,5 @@
+- Fuite : un bloc dont plus personne ne connaît l'adresse, ou que personne ne rend. Un `return` précoce est une cause fréquente.
+- Copier une `struct` copie ses champs, adresses comprises, mais pas les blocs qu'elles désignent.
+- Une adresse de variable locale est périmée dès le retour de sa fonction, où qu'on l'ait rangée.
+- `realloc(p, octets)` peut déplacer le bloc : quand il réussit, seule l'adresse rendue est valable.
+- `realloc(NULL, octets)` agit comme `malloc(octets)`, et `free(NULL)` ne fait rien.

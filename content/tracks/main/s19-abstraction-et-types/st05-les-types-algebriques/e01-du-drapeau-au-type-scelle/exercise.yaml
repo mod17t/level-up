@@ -1,0 +1,30 @@
+slug: du-drapeau-au-type-scelle
+title: Du drapeau au type scellé
+type: quiz
+context: Silice · verdicts de plaquettes
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [java.types-algebriques]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "D'où venait l'étiquette « rebut : null » de l'ancienne version ?"
+      choices:
+        - { text: "Le record ne pouvait pas dire « à retester » : ce verdict passait pour un refus sans motif", correct: true }
+        - { text: "Le record oubliait de vérifier le motif : avec un constructeur compact qui refuse null, « à retester » se serait affiché" }
+        - { text: "La comparaison du motif se faisait avec == au lieu de equals" }
+    - prompt: "Dans la nouvelle version, comment écrire un verdict refusé qui porte un numéro de lot ?"
+      choices:
+        - { text: "On ne peut pas : ce mélange n'a pas de constructeur", correct: true }
+        - { text: "new Verdict.Refusee(12), car Java convertit le numéro en motif" }
+        - { text: "new Verdict(false, 12, \"rayure\"), qui lève une exception à l'exécution" }
+    - prompt: "On ajoute record Perdue() implements Verdict {} dans l'interface. Que devient etiquette ?"
+      choices:
+        - { text: "Elle ne compile plus tant qu'une branche ne traite pas Perdue", correct: true }
+        - { text: "Elle compile, et renvoie null pour une plaquette perdue" }
+        - { text: "Elle compile, et la dernière branche du switch traite les plaquettes perdues" }
+    - prompt: "On échange les deux branches ARetester : la générale d'abord, celle avec when ensuite. Que se passe-t-il ?"
+      choices:
+        - { text: "Le compilateur refuse la seconde : la première prend déjà tous ses cas", correct: true }
+        - { text: "Rien ne change : Java choisit toujours la branche la plus précise, où qu'elle soit" }
+        - { text: "Le code compile, mais « dernier essai » ne s'affiche plus jamais" }

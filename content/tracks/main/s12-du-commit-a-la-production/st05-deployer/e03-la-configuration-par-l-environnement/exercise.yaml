@@ -1,0 +1,16 @@
+slug: la-configuration-par-l-environnement
+title: La configuration par l'environnement
+type: php
+context: FlottO · déploiement
+scaffold: completion
+aiPolicy: no-ai
+concepts: [devops.deploiement]
+estimatedMinutes: 35
+hints:
+  - "Si trois variables sont fausses, combien de relances faut-il pour toutes les découvrir avec ton code ?"
+  - "Comment retirer le mot de passe d'une URL sans risquer de toucher une autre partie qui lui ressemble ?"
+  - "Quelles valeurs de HTTP_TIMEOUT doivent être refusées : « 30s », « -1 », « 2.5 » ?"
+why: Pourquoi refuser de démarrer plutôt que d'utiliser une valeur par défaut quand une variable obligatoire manque ?
+php:
+  entry: src/Config.php
+  bootstrap: bootstrap.php

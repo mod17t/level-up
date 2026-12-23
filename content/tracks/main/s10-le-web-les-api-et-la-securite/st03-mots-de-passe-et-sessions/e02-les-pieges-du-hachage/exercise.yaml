@@ -1,0 +1,34 @@
+slug: les-pieges-du-hachage
+title: Les pièges du hachage
+type: predict
+context: Scène · comptes clients
+scaffold: completion
+aiPolicy: no-ai
+concepts: [securite.mots-de-passe]
+estimatedMinutes: 7
+hints:
+  - "Que contient un hachage bcrypt en plus de l'empreinte ? Le sel est-il le même d'un appel à l'autre ?"
+  - "Combien d'octets bcrypt lit-il ? Et que fait == avec deux chaînes qui ressemblent à des nombres ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $hash = password_hash('Concert2027!', PASSWORD_BCRYPT, ['cost' => 4]);
+      $again = password_hash('Concert2027!', PASSWORD_BCRYPT, ['cost' => 4]);
+      echo strlen($hash), ' ', substr($hash, 0, 7), "\n";
+      echo $hash === $again ? 'identiques' : 'différents', "\n";
+      echo password_verify('Concert2027!', $again) ? 'accepté' : 'refusé', ' ';
+      echo password_verify('concert2027!', $hash) ? 'accepté' : 'refusé', "\n";
+
+      $long = str_repeat('a', 72);
+      $h = password_hash($long . 'X', PASSWORD_BCRYPT, ['cost' => 4]);
+      echo password_verify($long . 'Y', $h) ? 'accepté' : 'refusé', "\n";
+
+      echo password_needs_rehash($hash, PASSWORD_BCRYPT, ['cost' => 4]) ? 'oui' : 'non', ' ';
+      echo password_needs_rehash($hash, PASSWORD_BCRYPT, ['cost' => 12]) ? 'oui' : 'non', "\n";
+
+      echo md5('240610708') == md5('QNKCDZO') ? 'égaux' : 'différents', ' ';
+      echo hash_equals(md5('240610708'), md5('QNKCDZO')) ? 'égaux' : 'différents', "\n";
+  answers:
+    - "60 $2y$04$\ndifférents\naccepté refusé\naccepté\nnon oui\négaux différents"

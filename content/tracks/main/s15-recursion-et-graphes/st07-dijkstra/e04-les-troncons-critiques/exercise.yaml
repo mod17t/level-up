@@ -1,0 +1,16 @@
+slug: les-troncons-critiques
+title: Les tronçons critiques
+type: python
+context: Volta · itinéraires
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.dijkstra]
+estimatedMinutes: 50
+timeoutMs: 15000
+why: Pourquoi seuls les tronçons du meilleur itinéraire peuvent-ils être critiques ?
+hints:
+  - "Les tronçons fermés doivent-ils exister dans le graphe que parcourt l'itinéraire ?"
+  - "Les règles d'égalité tiennent dans la clé du tas : qu'est-ce qui, à mètres égaux, doit sortir d'abord ?"
+  - "Fermer un tronçon qui n'est pas sur le meilleur itinéraire peut-il changer sa longueur ?"
+python:
+  entry: itineraires.py

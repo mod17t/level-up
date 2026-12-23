@@ -1,0 +1,26 @@
+title: Itérateurs et générateurs
+summary: >
+  Comprendre le protocole d'itération, produire les valeurs à la demande avec yield, et assembler des chaînes
+  de traitement paresseuses avec les expressions génératrices et itertools, pour des flux sans fin.
+ticket:
+  id: VOL-1250
+  text: >
+    Chaque robot envoie une trame de télémétrie par seconde : position, vitesse, charge. Le script actuel charge
+    la journée entière en mémoire avant de chercher les alertes, et tombe quand le flux ne s'arrête jamais (la
+    passerelle en direct). Il faut un traitement qui lit, filtre et alerte au fil de l'eau, en mémoire
+    constante.
+introduces: [python.iterateurs]
+objectives:
+  - "Distinguer itérable et itérateur, et prévoir ce que donne un générateur parcouru deux fois."
+  - "Écrire des générateurs qui transforment un flux, et les chaîner sans rien charger en mémoire."
+  - "Utiliser islice, pairwise et groupby à bon escient."
+recap:
+  - "Un itérable fournit un itérateur (iter) ; un itérateur donne next puis lève StopIteration ; il ne se parcourt qu'une fois."
+  - "Appeler une fonction génératrice n'exécute rien : le corps avance jusqu'au yield suivant à chaque next."
+  - "(f(x) for x in xs) est paresseux ; [f(x) for x in xs] calcule et stocke tout."
+  - "islice(it, n) prend les n premiers ; pairwise donne les paires consécutives ; groupby regroupe les éléments consécutifs de même clé."
+checks:
+  - question: "Pourquoi sum(gen) puis max(gen) sur le même générateur donne-t-il une erreur ou un résultat vide au second appel ?"
+    answer: "Le générateur est épuisé après sum : max reçoit une séquence vide et lève ValueError."
+  - question: "Comment prendre les dix premières alertes d'un flux sans fin ?"
+    answer: "itertools.islice(alertes, 10) : on consomme seulement ce qu'il faut, le reste n'est jamais calculé."

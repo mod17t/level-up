@@ -1,0 +1,38 @@
+slug: les-horloges-des-bornes
+title: Les horloges des bornes
+type: quiz
+context: Volta · énergie
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.arithmetique-modulaire]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Que renvoie `bezout(240, 46)` de l'exemple ?"
+      choices:
+        - { text: "(2, -9, 47)", correct: true }
+        - { text: "(2, 47, -9)" }
+        - { text: "(46, 1, -5)" }
+        - { text: "(4, -9, 47)" }
+    - prompt: "Quel est l'inverse de 7 modulo 26 ?"
+      choices:
+        - { text: "15", correct: true }
+        - { text: "19" }
+        - { text: "Il n'existe pas" }
+        - { text: "1/7" }
+    - prompt: "Que vaut 3^(10¹⁸) mod 7, sachant que 3⁶ ≡ 1 (mod 7) et que 10¹⁸ ≡ 4 (mod 6) ?"
+      choices:
+        - { text: "4", correct: true }
+        - { text: "1" }
+        - { text: "3" }
+        - { text: "2" }
+    - prompt: "Deux bornes se resynchronisent toutes les 6 et toutes les 10 minutes, décalées de 1 et de 4 minutes. Que conclure ?"
+      choices:
+        - { text: "Jamais en même temps : 1 et 4 n'ont pas la même parité", correct: true }
+        - { text: "Ensemble toutes les 60 minutes, car 6 × 10 = 60" }
+        - { text: "Ensemble toutes les 30 minutes, le PPCM de 6 et 10" }
+    - prompt: "Pourquoi réduire modulo m après chaque multiplication de l'exponentiation rapide ?"
+      choices:
+        - { text: "Pour garder des nombres petits sans changer le résultat final", correct: true }
+        - { text: "Parce qu'on ne peut réduire qu'une seule fois, à la toute fin" }
+        - { text: "Pour que l'exposant diminue de moitié à chaque tour" }

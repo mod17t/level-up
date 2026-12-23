@@ -1,0 +1,3 @@
+- Une file à deux piles transfère chaque élément au plus une fois de l'entrée vers la sortie.
+- Une case qui garde le maximum de tout ce qui est sous elle répond en O(1), tant que ce dessous ne change pas.
+- Le coût amorti se prouve en suivant un élément du début à la fin de sa vie dans la structure.

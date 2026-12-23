@@ -1,0 +1,35 @@
+slug: les-relations-du-schema
+title: Les relations du schéma
+type: quiz
+context: Volta · registre
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.ensembles]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Sur les robots, « a la même ville d'attache que » est :"
+      choices:
+        - { text: "Une relation d'équivalence", correct: true }
+        - { text: "Une relation d'ordre" }
+        - { text: "Une relation transitive mais pas symétrique" }
+    - prompt: "Sur les tournées, « est plus courte ou aussi longue que » (en kilomètres) n'est pas un ordre. Quelle propriété manque ?"
+      choices:
+        - { text: "L'antisymétrie : deux tournées distinctes peuvent avoir la même longueur", correct: true }
+        - { text: "La transitivité : la longueur ne se compare pas sur trois tournées" }
+        - { text: "La réflexivité : une tournée n'est pas plus courte qu'elle-même" }
+    - prompt: "Avec `R = {(1, 2), (2, 3)}`, quelle est la fermeture transitive ?"
+      choices:
+        - { text: "{(1, 2), (2, 3), (1, 3)}", correct: true }
+        - { text: "{(1, 2), (2, 3), (3, 1)}" }
+        - { text: "{(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)}" }
+    - prompt: "La fonction qui associe à chaque robot son quai d'attache envoie 40 robots sur 25 quais. Elle ne peut pas être :"
+      choices:
+        - { text: "Injective", correct: true }
+        - { text: "Surjective" }
+        - { text: "Une fonction" }
+    - prompt: "Dans l'exemple, pourquoi `classes` n'a-t-elle de sens que pour une relation d'équivalence ?"
+      choices:
+        - { text: "Sans transitivité, la classe dépendrait de l'élément de départ choisi", correct: true }
+        - { text: "Pour que le résultat sorte trié, dans l'ordre croissant des éléments" }
+        - { text: "Parce qu'une relation d'ordre ne forme jamais qu'une seule classe" }

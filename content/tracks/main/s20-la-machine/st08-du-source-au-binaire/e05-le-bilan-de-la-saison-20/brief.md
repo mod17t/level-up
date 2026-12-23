@@ -1,0 +1,6 @@
+- Une addition sur n bits garde le reste modulo 2ⁿ. Un `uint8_t` va de 0 à 255.
+- Un `float` garde environ 7 chiffres, où que soit la virgule.
+- `p++` avance d'un élément ; `*p++` se lit `*(p++)`.
+- `malloc` rend l'adresse du début d'un bloc.
+- À l'entrée d'une fonction, il manque 8 à `rsp` pour être un multiple de 16.
+- Un défaut de cache charge une ligne entière, qui reste là tant qu'aucune autre ne la chasse.

@@ -1,0 +1,41 @@
+{
+  "hash": "3e1f87a4a5a84f79",
+  "results": {
+    "1-base": {
+      "columns": [
+        "plate",
+        "average"
+      ],
+      "rows": [
+        [
+          "GG-100-AA",
+          "4.7"
+        ],
+        [
+          "HH-200-BB",
+          "8.0"
+        ]
+      ]
+    },
+    "2-jamais-note": {
+      "columns": [
+        "plate",
+        "average"
+      ],
+      "rows": [
+        [
+          "JJ-400-DD",
+          "5.0"
+        ],
+        [
+          "KK-300-CC",
+          "0.0"
+        ],
+        [
+          "LL-500-EE",
+          "4.0"
+        ]
+      ]
+    }
+  }
+}

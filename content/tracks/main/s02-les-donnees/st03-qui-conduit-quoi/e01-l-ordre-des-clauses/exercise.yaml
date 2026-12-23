@@ -1,0 +1,23 @@
+slug: l-ordre-des-clauses
+title: L'ordre des clauses
+type: parsons
+context: FlottO · parc
+scaffold: completion
+aiPolicy: no-ai
+concepts: [sql.inner-join, sql.order-by-limit]
+estimatedMinutes: 4
+hints:
+  - "Dans quel ordre SQL attend-il SELECT, FROM, JOIN, WHERE, ORDER BY et LIMIT ?"
+  - "Une ligne peut-elle être correcte pour MySQL et pourtant ne jamais rien renvoyer ?"
+parsons:
+  language: sql
+  lines:
+    - SELECT v.plate, d.last_name
+    - FROM vehicles v
+    - INNER JOIN drivers d ON d.id = v.driver_id
+    - WHERE v.status = 'active'
+    - ORDER BY d.last_name, v.plate
+    - LIMIT 10;
+  distractors:
+    - WHERE d.id = v.driver_id AND v.driver_id = NULL
+    - ORDER BY last_name LIMIT 10 WHERE v.status = 'active'

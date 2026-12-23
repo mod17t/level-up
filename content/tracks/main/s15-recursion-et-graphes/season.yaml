@@ -1,0 +1,24 @@
+number: 15
+title: Récursion et graphes
+app: Volta
+ticket: Le réseau de livraison
+level: 3
+summary: >
+  Les robots de Volta roulent sur un réseau de trottoirs, de carrefours et de dépôts : un graphe. Tu commences
+  par la récursion, sa preuve et la pile d'appels, puis diviser pour régner (le tri fusion et sa borne), le
+  backtracking pour explorer toutes les combinaisons, les parcours
+  en largeur et en profondeur, le tri topologique des mises à jour, Dijkstra pour les itinéraires et union-find
+  pour les secteurs. À la fin, tu écris le module qui calcule les secteurs, les trajets et la meilleure tournée.
+claudeMoment: >
+  Écris d'abord ton propre Dijkstra, sans aide. Ensuite, demande à Claude une implémentation et compare : gère-t-il
+  les entrées périmées du tas, les sommets inaccessibles, les longueurs négatives ? Construis toi-même un petit
+  graphe où une des deux versions se trompe ou fait du travail inutile, et explique pourquoi. Ne garde que ce
+  que tu peux justifier avec la fiche.
+objectives:
+  - "Écrire une fonction récursive avec un cas de base sûr, la prouver par récurrence, et passer à une pile explicite quand la profondeur l'exige."
+  - "Résoudre un problème en divisant pour régner, et lire son coût sur l'arbre des appels (O(n log n), borne des tris par comparaison)."
+  - "Explorer un espace de solutions par backtracking, en élaguant les branches sans issue."
+  - "Choisir entre parcours en largeur et en profondeur, et les appliquer à des graphes et des grilles."
+  - "Ordonner des dépendances par tri topologique et détecter les cycles."
+  - "Calculer des plus courts chemins avec Dijkstra et suivre des groupes qui fusionnent avec union-find."
+prerequisites: "La saison 8 (piles, files, tas, tables de hachage), la saison 13 (Python) et la saison 14 (récurrence, graphes)."

@@ -1,0 +1,27 @@
+title: La distance d'édition
+summary: >
+  Mesurer l'écart entre deux saisies par le nombre minimal d'insertions, de suppressions et de remplacements,
+  retrouver ces modifications, accélérer la recherche quand seule une petite distance intéresse, et adapter les
+  coûts.
+ticket:
+  id: VOL-1450
+  text: >
+    Les adresses tapées à la main par les opérateurs contiennent des fautes, et les robots partent vers des
+    rues qui n'existent pas. L'équipe veut proposer l'adresse connue la plus proche de chaque saisie, et
+    montrer à l'opérateur ce qui a été corrigé.
+introduces: [algo.distance-edition]
+objectives:
+  - "Écrire la récurrence de la distance d'édition et remplir sa table avec ses bords."
+  - "Retrouver une suite minimale de modifications en remontant la table."
+  - "Couper le calcul dès qu'il dépasse une limite, et changer les coûts des opérations."
+recap:
+  - "d[i][0] = i, d[0][j] = j : tout supprimer, tout insérer."
+  - "Caractères égaux : diagonale. Sinon : 1 + min(haut, gauche, diagonale), soit suppression, insertion, remplacement."
+  - "Remonter : diagonale égale = rien, diagonale + 1 = remplacement, haut = suppression, gauche = insertion."
+  - "Si toute une ligne dépasse la limite, la distance finale la dépasse aussi : on peut s'arrêter."
+  - "Des coûts différents par opération remplacent les 1 de la récurrence, et les bords deviennent des sommes de coûts."
+checks:
+  - question: "Pourquoi peut-on arrêter le calcul dès que toutes les cases d'une ligne dépassent la limite ?"
+    answer: "Chaque case des lignes suivantes vient d'une case de la ligne courante plus un coût positif ou nul : aucune ne peut redescendre sous le minimum de cette ligne."
+  - question: "Deux mots de longueurs 3 et 9 : que peut-on dire de leur distance sans remplir la table ?"
+    answer: "Elle vaut au moins 6 : il faut au moins six insertions pour compenser la différence de longueur."

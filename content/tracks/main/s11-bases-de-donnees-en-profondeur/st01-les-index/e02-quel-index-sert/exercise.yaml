@@ -1,0 +1,35 @@
+slug: quel-index-sert
+title: Quel index sert ?
+type: quiz
+context: FlottO · relevés
+scaffold: completion
+aiPolicy: no-ai
+concepts: [sql.index]
+estimatedMinutes: 7
+quiz:
+  questions:
+    - prompt: "Index (agency_id, status, plate). Combien de colonnes servent à WHERE agency_id = 3 AND plate = 'AB-123-CD' ?"
+      choices:
+        - { text: "Une : status manque entre les deux", correct: true }
+        - { text: "Deux : agency_id et plate, les colonnes comparées par égalité" }
+        - { text: "Trois : toutes les colonnes de l'index servent, dans n'importe quel ordre" }
+    - prompt: "Même index. WHERE agency_id = 3 AND status = 'active' ORDER BY plate : y a-t-il un tri ?"
+      choices:
+        - { text: "Non : pour ces deux valeurs fixées, les entrées sont rangées par plate", correct: true }
+        - { text: "Oui : un ORDER BY déclenche toujours un tri, index ou pas" }
+        - { text: "Oui : plate est une chaîne, et les chaînes sont triées à part" }
+    - prompt: "Index (vehicle_id, filled_at). Quelle condition l'utilise pour chercher ?"
+      choices:
+        - { text: "WHERE vehicle_id IN (4, 9) AND filled_at >= '2027-01-01'", correct: true }
+        - { text: "WHERE filled_at >= '2027-01-01', qui porte sur la seconde colonne" }
+        - { text: "WHERE vehicle_id + 0 = 4, qui ne garde que le véhicule 4" }
+    - prompt: "Index (driver_id). SELECT id, driver_id FROM fines WHERE driver_id = 12 : la table est-elle lue ?"
+      choices:
+        - { text: "Non : l'index secondaire contient aussi la clé primaire id, il est couvrant", correct: true }
+        - { text: "Oui : l'id n'est rangé que dans la table, il faut aller l'y lire" }
+        - { text: "Oui : un index secondaire ne suffit jamais à répondre seul" }
+    - prompt: "La colonne plate est un VARCHAR indexé. Quelle condition empêche l'index ?"
+      choices:
+        - { text: "WHERE plate = 482", correct: true }
+        - { text: "WHERE plate = 'AB-482-CD'" }
+        - { text: "WHERE plate LIKE 'AB-%'" }

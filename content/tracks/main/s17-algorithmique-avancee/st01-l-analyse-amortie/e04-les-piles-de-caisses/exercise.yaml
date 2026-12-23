@@ -1,0 +1,15 @@
+slug: les-piles-de-caisses
+title: Les piles de caisses
+type: python
+context: Volta · centre de tri
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.analyse-amortie, algo.pile]
+estimatedMinutes: 45
+why: Ta fonction contient une boucle dans une boucle. Combien de fois le corps de la boucle intérieure s'exécute-t-il au total, et pourquoi ?
+hints:
+  - "Pour portee, quand un relevé est plus haut qu'un relevé précédent, ce dernier peut-il encore arrêter la portée d'un relevé futur ?"
+  - "Pour le rectangle, une pile de hauteur h limite un rectangle de hauteur h : jusqu'où s'étend-il à gauche et à droite ?"
+  - "Au moment où une pile plus basse arrive, quelles piles en attente connaissent enfin leur limite droite ?"
+python:
+  entry: caisses.py

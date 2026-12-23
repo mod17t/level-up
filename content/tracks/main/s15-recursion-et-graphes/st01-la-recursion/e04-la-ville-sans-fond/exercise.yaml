@@ -1,0 +1,15 @@
+slug: la-ville-sans-fond
+title: La ville sans fond
+type: python
+context: Volta · zones de livraison
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.recursion]
+estimatedMinutes: 40
+why: Pourquoi une version récursive échoue-t-elle sur ces arborescences, et que contient exactement ta pile à un instant donné ?
+hints:
+  - "Que doit retenir chaque élément de ta pile pour que tu puisses calculer la profondeur sans récursion ?"
+  - "pop sort le dernier élément ajouté : dans quel ordre faut-il empiler les sous-zones pour les lire de haut en bas, dans l'ordre ?"
+  - "Pour reconstruire un chemin, que faut-il retenir en avançant ?"
+python:
+  entry: ville.py

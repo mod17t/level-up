@@ -1,0 +1,24 @@
+title: La liste chaînée
+summary: >
+  Des nœuds reliés par des références : insérer et retirer en O(1) quand on tient le nœud, et le cache LRU, qui
+  combine une liste doublement chaînée et une table de hachage.
+ticket:
+  id: VIG-720
+  text: >
+    L'écran de supervision affiche les miniatures des caméras. Le cache des miniatures évince parfois celles qu'on
+    consulte sans arrêt, et finit par dépasser sa capacité. Il faut le corriger.
+introduces: [algo.liste-chainee]
+objectives:
+  - "Manipuler des nœuds et leurs références sans perdre une partie de la liste."
+  - "Écrire une liste simplement chaînée avec tête et queue, et l'inverser sur place."
+  - "Corriger un cache LRU fait d'une liste doublement chaînée et d'une table de hachage."
+recap:
+  - "Une liste chaînée relie des nœuds ; lire le k-ième coûte O(n), insérer ou retirer un nœud qu'on tient coûte O(1)."
+  - "Garder une référence vers la queue rend l'ajout en fin en O(1)."
+  - "Chaque modification met à jour tous les liens concernés : suivant, précédent, tête, queue."
+  - "Un cache LRU combine une table (clé vers nœud) et une liste doublement chaînée (ordre d'utilisation)."
+checks:
+  - question: "Pourquoi inverser une liste chaînée demande-t-il de sauvegarder `$cur->next` avant de le modifier ?"
+    answer: "Parce qu'en faisant pointer `$cur->next` vers le précédent, on perd la seule référence vers la suite de la liste."
+  - question: "Dans un cache LRU, pourquoi une liste **doublement** chaînée ?"
+    answer: "Pour retirer en O(1) un nœud trouvé par la table de hachage : il faut pouvoir relier son précédent à son suivant sans parcourir la liste."

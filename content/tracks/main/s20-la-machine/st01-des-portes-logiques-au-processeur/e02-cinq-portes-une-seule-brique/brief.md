@@ -1,0 +1,4 @@
+- `NON-ET(a, b)` vaut 0 seulement si `a` et `b` valent 1.
+- Une recette pour passer d'une table à un circuit : un ET par ligne dont la sortie vaut 1, puis un OU qui les réunit.
+- Un ET avec 0 donne toujours 0 ; un ET avec 1 recopie l'autre entrée. Un OU avec 0 recopie l'autre entrée.
+- Une fois une porte vérifiée, on s'en sert comme d'une brique sans repenser à ce qu'elle contient.

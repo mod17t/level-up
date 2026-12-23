@@ -1,0 +1,1 @@
+- On échappe à la sortie, selon le contexte : htmlspecialchars pour le HTML, json_encode pour le JavaScript.

@@ -1,0 +1,19 @@
+slug: tester-le-contrat-pas-le-code
+title: Tester le contrat, pas le code
+type: java
+context: Silice · contrats
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.contrats, java.tests]
+estimatedMinutes: 40
+# Délai par exécution (la classe juste, puis chacun des 9 mutants), hors démarrage de la JVM et compilation.
+timeoutMs: 5000
+why: Pourquoi un test qui exige plus que le contrat est-il un mauvais test, même s'il passe aujourd'hui ?
+hints:
+  - "Pour chaque phrase du contrat, quel test échouerait si elle était fausse ?"
+  - "Quand plusieurs réponses sont permises, que peux-tu vérifier qui soit vrai de toutes ?"
+  - "Quels sont le plus petit et le plus grand n que le contrat permet ?"
+java:
+  entry: tests/silice/RechercheTest.java
+  mode: write-tests
+  subject: silice/Recherche.java

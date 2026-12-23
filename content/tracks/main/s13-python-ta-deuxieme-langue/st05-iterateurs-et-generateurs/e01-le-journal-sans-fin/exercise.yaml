@@ -1,0 +1,35 @@
+slug: le-journal-sans-fin
+title: Le journal sans fin
+type: quiz
+context: Volta · télémétrie
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [python.iterateurs]
+estimatedMinutes: 9
+quiz:
+  questions:
+    - prompt: "Que fait la ligne trames = lire(flux) ?"
+      choices:
+        - { text: "Elle crée un générateur ; aucune ligne n'est encore lue", correct: true }
+        - { text: "Elle lit tout le flux et range les trames dans une liste" }
+        - { text: "Elle lit la première ligne seulement, puis attend le prochain appel" }
+    - prompt: "Combien de lignes du flux sont lues pour obtenir les trois premières alertes ?"
+      choices:
+        - { text: "Juste assez pour trouver trois alertes : islice arrête de tirer ensuite", correct: true }
+        - { text: "Toutes les lignes du flux : le filtre doit tout lire avant de rendre la main" }
+        - { text: "Exactement trois lignes : islice en prend trois et s'arrête" }
+    - prompt: "Pourquoi la condition precedente >= seuil > charge ?"
+      choices:
+        - { text: "Pour n'alerter qu'au passage sous le seuil, pas à chaque trame qui y reste", correct: true }
+        - { text: "Pour ignorer les robots qui démarrent déjà sous le seuil de charge" }
+        - { text: "Pour trier les trames par charge décroissante avant de les comparer" }
+    - prompt: "Que donne un second for t in trames: après une première boucle complète ?"
+      choices:
+        - { text: "Rien : le générateur est épuisé", correct: true }
+        - { text: "Les mêmes trames, relues depuis le début" }
+        - { text: "Une exception StopIteration non rattrapée" }
+    - prompt: "Que se passerait-il si alertes renvoyait une liste construite par une boucle ?"
+      choices:
+        - { text: "Sur un flux sans fin, la fonction ne rendrait jamais la main", correct: true }
+        - { text: "Le même comportement, en plus rapide : une liste évite le coût de yield" }
+        - { text: "Une erreur de syntaxe : une fonction de filtre doit utiliser yield" }

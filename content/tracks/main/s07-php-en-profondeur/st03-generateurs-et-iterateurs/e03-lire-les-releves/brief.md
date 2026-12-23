@@ -1,0 +1,3 @@
+- Une fonction qui contient `yield` produit ses valeurs au fil de l'itération.
+- `yield $cle => $valeur` fournit aussi la clé.
+- `explode` découpe une chaîne ; `ctype_digit` vérifie qu'une chaîne n'est faite que de chiffres.

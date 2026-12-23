@@ -1,0 +1,3 @@
+- `intdiv(a, b)` : le quotient entier ; `a % b` : le reste, avec `a = b × quotient + reste`.
+- En PHP, le reste garde le signe du dividende.
+- `round` arrondit au plus proche, et `echo` affiche `4.0` sous la forme `4`.

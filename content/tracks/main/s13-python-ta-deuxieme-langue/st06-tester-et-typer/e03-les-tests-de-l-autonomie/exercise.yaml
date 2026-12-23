@@ -1,0 +1,17 @@
+slug: les-tests-de-l-autonomie
+title: Les tests de l'autonomie
+type: python
+context: Volta · tests
+scaffold: free
+aiPolicy: no-ai
+concepts: [python.tests]
+estimatedMinutes: 35
+why: Pourquoi un test de l'égalité pile détecte-t-il un bogue qu'aucun autre cas ne voit ?
+hints:
+  - "Relis chaque phrase des docstrings : pour chacune, quel test échouerait si elle était fausse ?"
+  - "Quelles distances sont des frontières pour un aller-retour avec réserve ? Teste pile dessus et juste au-delà."
+  - "Pour le tri, que se passe-t-il quand deux robots ont exactement la même charge ?"
+python:
+  entry: tests/test_livraison.py
+  mode: write-tests
+  subject: livraison.py

@@ -1,0 +1,3 @@
+- Tous les conducteurs actifs : quelle table à gauche, quelle jointure ?
+- Le filtre « non payée » porte sur la table de droite : `ON` ou `WHERE` ? Le cours explique la différence.
+- Une somme sur aucune ligne vaut `NULL`, et le ticket veut lire 0.

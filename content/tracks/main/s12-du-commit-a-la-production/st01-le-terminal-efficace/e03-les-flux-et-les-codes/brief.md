@@ -1,0 +1,2 @@
+- Sortie (1) pour les résultats, erreurs (2) pour les messages ; cmd > f 2>&1 met tout dans f.
+- 0 = succès, autre chose = échec (2 = mauvais usage).

@@ -1,0 +1,24 @@
+title: Lire un message d'erreur
+summary: >
+  Un message d'erreur dit quoi, où et par quel chemin. Le lire en entier, remonter la trace jusqu'à ton code, puis
+  trouver la valeur qui n'aurait jamais dû arriver là.
+ticket:
+  id: ARE-801
+  text: >
+    Le rapport de nuit des statistiques d'équipes a planté trois fois cette semaine. Les journaux contiennent les
+    trois erreurs : corrige le code pour qu'aucune ne se reproduise.
+introduces: [debogage.messages-d-erreur]
+objectives:
+  - "Identifier dans un message d'erreur le type, l'endroit et la trace d'appels."
+  - "Remonter une trace jusqu'à la première ligne de ton code en cause."
+  - "Distinguer l'endroit où l'erreur est levée de l'endroit où la mauvaise valeur est née."
+recap:
+  - "Un message d'erreur a trois parties : le type et le message, l'endroit, la trace d'appels."
+  - "La trace se lit du plus récent (#0) au plus ancien ; on cherche la première ligne de son propre code."
+  - "L'erreur est levée là où la valeur pose problème, pas forcément là où elle est née."
+  - "Un avertissement n'arrête pas le script, mais il annonce souvent l'erreur suivante."
+checks:
+  - question: "Dans une trace, pourquoi la ligne #0 n'est-elle pas toujours celle à corriger ?"
+    answer: "Elle dit où l'erreur a été levée. La valeur fautive a souvent été produite plus tôt, par un appelant : il faut remonter la trace jusqu'à l'endroit où elle est née."
+  - question: '« Undefined array key "Ours" », puis « array_column(): Argument #1 must be of type array, null given » : quel est le lien ?'
+    answer: "La clé absente donne `null` (avec un simple avertissement), et c'est ce `null` qui est ensuite passé à `array_column`. La vraie cause est la première ligne."

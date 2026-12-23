@@ -1,0 +1,4 @@
+- Un `switch` à motifs sur un type scellé : une branche par cas, `case Mesure.Reussie(int mhz) -> …`, sans `default`.
+- `case Mesure.Reussie m` donne le record entier (`m.mhz()`) ; avec des parenthèses, le motif l'ouvre et nomme ses composants.
+- La récursion suit la forme du type : une feuille répond seule, un nœud s'appuie sur ses parties.
+- Une constante d'enum se compare avec `==` et s'écrit avec son nom.

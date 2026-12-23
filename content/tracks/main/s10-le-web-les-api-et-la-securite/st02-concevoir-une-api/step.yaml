@@ -1,0 +1,25 @@
+title: Concevoir une API
+summary: >
+  Nommer des ressources, choisir les méthodes et les statuts, renvoyer des erreurs que les clients peuvent
+  traiter, paginer sans perdre d'éléments, et rendre rejouable une écriture qui ne l'est pas par nature.
+ticket:
+  id: SCN-920
+  text: >
+    Les revendeurs intègrent l'API de commande. Deux plaintes dès la première semaine : des erreurs illisibles,
+    toutes en 500 avec du HTML, et des commandes passées deux fois quand le réseau coupe.
+introduces: [conception.api-rest]
+objectives:
+  - "Concevoir les routes d'une ressource : noms, hiérarchie, méthodes, statuts."
+  - "Renvoyer des erreurs au format Problem Details, sans jamais divulguer l'intérieur du serveur."
+  - "Rendre un POST rejouable avec une clé d'idempotence."
+recap:
+  - "Des noms au pluriel dans le chemin, l'action dans la méthode, les filtres dans la chaîne de requête."
+  - "201 et Location à la création ; 404 pour un chemin inconnu, 405 et Allow pour une méthode inconnue."
+  - "Une erreur a toujours le même format : application/problem+json, avec type, title, status."
+  - "Une erreur 500 ne dit rien de l'intérieur : la trace va dans le journal, pas dans la réponse."
+  - "Idempotency-Key : même clé et même corps, même réponse, sans refaire l'opération."
+checks:
+  - question: "Pourquoi une erreur 500 ne doit-elle jamais contenir le message de l'exception ?"
+    answer: "Parce qu'il révèle l'intérieur du serveur (requêtes SQL, chemins, versions) à n'importe quel client, attaquant compris. Le détail va dans les journaux."
+  - question: "Un client renvoie la même clé d'idempotence avec un corps différent. Que répondre ?"
+    answer: "Une erreur (422) : la clé désigne une opération précise, la réutiliser pour une autre est une erreur du client. Rejouer l'ancienne réponse serait faux."

@@ -1,0 +1,4 @@
+- `^` accepte jusqu'à la prochaine version qui peut casser la compatibilité ; avant 1.0, c'est la mineure.
+- `~X.Y` laisse bouger Y, `~X.Y.Z` ne laisse bouger que Z.
+- `preg_match` vérifie et découpe une chaîne d'après une expression régulière.
+- Les tableaux PHP de même taille se comparent élément par élément avec `<`, `<=` et `<=>`.

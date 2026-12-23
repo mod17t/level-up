@@ -1,0 +1,24 @@
+title: Qui conduit quoi
+summary: >
+  Relier deux tables par une clé : chaque véhicule avec son conducteur attitré, et comprendre quelles lignes une
+  jointure interne fait disparaître.
+ticket:
+  id: FLO-211
+  text: >
+    Sur la fiche « Parc », afficher pour chaque véhicule en service le nom de son conducteur attitré. Les véhicules
+    de pool n'apparaissent pas dans cette liste (ils ont leur propre écran).
+introduces: [sql.inner-join]
+objectives:
+  - "Écrire une jointure interne avec `ON` et des alias."
+  - "Prédire quelles lignes une jointure interne fait disparaître."
+  - "Expliquer pourquoi une même ligne peut apparaître plusieurs fois."
+recap:
+  - "`INNER JOIN … ON` relie deux tables par leur clé, alias à l'appui."
+  - "Une jointure interne écarte les lignes sans correspondance, `NULL` compris."
+  - "Relation un à plusieurs : une ligne par couple, ce n'est pas un doublon."
+  - "« Même sans… » dans un ticket annonce une jointure externe."
+checks:
+  - question: "Un album a `artist_id = NULL`. Apparaît-il dans une jointure interne avec `artists` ?"
+    answer: "Non : `ar.id = NULL` est inconnu, aucune ligne ne correspond."
+  - question: "Dans quel ordre écrire `WHERE`, `JOIN` et `ORDER BY` ?"
+    answer: "`FROM … JOIN … ON`, puis `WHERE`, puis `ORDER BY`."

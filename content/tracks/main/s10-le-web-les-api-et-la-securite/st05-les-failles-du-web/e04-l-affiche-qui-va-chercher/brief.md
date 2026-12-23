@@ -1,0 +1,4 @@
+- SSRF : https seulement, et chaque adresse résolue doit être publique ; on se connecte à l'adresse vérifiée.
+- `parse_url` découpe une URL en schéma, utilisateur, mot de passe, hôte, port, chemin.
+- `inet_pton` transforme une adresse IPv4 ou IPv6 en octets (4 ou 16), ou renvoie `false`.
+- `filter_var($s, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)` reconnaît une adresse IPv4 écrite normalement.

@@ -1,0 +1,32 @@
+slug: ou-avec-des-non-et
+title: Un OU avec des NON-ET
+type: quiz
+context: Silice · modèle du P8
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [systemes.portes-logiques]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Que valent les fils `p` et `q` quand `a` vaut 1 et `b` vaut 0 ?"
+      choices:
+        - { text: "`p` = 0 et `q` = 1", correct: true }
+        - { text: "`p` = 1 et `q` = 0" }
+        - { text: "`p` = 1 et `q` = 1" }
+        - { text: "`p` = 0 et `q` = 0" }
+    - prompt: "On enlève la porte du bas et on relie `b` directement à la dernière porte. Que vaut la sortie quand `a` = 0 et `b` = 1 ?"
+      choices:
+        - { text: "0 : la dernière porte reçoit 1 et 1", correct: true }
+        - { text: "1 : la sortie ne dépend plus que de `a`, qui vaut 0 et sera inversé deux fois" }
+        - { text: "1 : une porte de moins ne change pas la table, elle rend seulement le circuit plus rapide" }
+    - prompt: "Pourquoi quatre lignes suffisent-elles à prouver que ce circuit est un OU ?"
+      choices:
+        - { text: "Quatre essais réussis rendent une erreur très improbable, comme dans une bonne suite de tests" }
+        - { text: "Deux fils ne peuvent porter que quatre combinaisons : aucun cas n'est laissé de côté", correct: true }
+        - { text: "Le circuit a trois portes, et il faut toujours une ligne de plus que le nombre de portes" }
+    - prompt: "Un circuit a trois entrées au lieu de deux. Combien de lignes sa table a-t-elle ?"
+      choices:
+        - { text: "8", correct: true }
+        - { text: "6" }
+        - { text: "9" }
+        - { text: "5" }

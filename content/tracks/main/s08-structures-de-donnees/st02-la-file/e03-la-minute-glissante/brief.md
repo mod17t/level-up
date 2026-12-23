@@ -1,0 +1,3 @@
+- Une fenêtre glissante se gère avec une file : on ajoute en queue, on retire en tête ce qui est sorti.
+- `array_shift` renumérote tout le tableau ; une file à indice de tête ou `SplQueue` retire en O(1).
+- Le coût amorti compte le travail total, divisé par le nombre d'appels.

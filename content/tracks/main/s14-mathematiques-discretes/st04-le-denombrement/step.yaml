@@ -1,0 +1,30 @@
+title: Le dénombrement
+summary: >
+  Compter sans énumérer : règles de la somme et du produit, permutations, combinaisons, triangle de Pascal,
+  étoiles et barres, inclusion-exclusion, principe des tiroirs. L'étape suivante passera aux milliards de
+  configurations, comptées modulo un nombre premier.
+ticket:
+  id: VOL-1131
+  text: >
+    Le service sécurité veut savoir combien de codes de casier respectent la nouvelle politique, et le service
+    logistique combien de façons il existe de redistribuer les colis du soir entre les casiers sans qu'aucun
+    ne revienne dans le sien. Le script actuel énumère toutes les possibilités et ne termine pas au-delà de dix colis.
+introduces: [maths.denombrement]
+objectives:
+  - "Choisir entre règle de la somme et règle du produit, et compter permutations, arrangements et combinaisons."
+  - "Calculer les coefficients binomiaux sans dépassement (triangle de Pascal, produit divisé au fur et à mesure)."
+  - "Compter des répartitions avec les étoiles et les barres, et des objets « sans aucun défaut » par inclusion-exclusion."
+  - "Prouver une collision par le principe des tiroirs."
+recap:
+  - "Choix exclusifs : on additionne ; choix successifs : on multiplie."
+  - "n! ordres ; C(n, k) = n! / (k! (n − k)!) sous-ensembles ; C(n + k − 1, k) choix de k parmi n types avec répétition."
+  - "Pascal : C(n, k) = C(n − 1, k − 1) + C(n − 1, k), le dernier objet est pris ou non."
+  - "Inclusion-exclusion : |A₁ ∪ … ∪ Aₘ| = Σ|Aᵢ| − Σ|Aᵢ ∩ Aⱼ| + … ; on compte « aucun défaut » par complément."
+  - "Tiroirs : n + 1 objets dans n tiroirs, un tiroir en contient deux."
+checks:
+  - question: "Combien de façons de choisir 3 robots parmi 10 pour une mission, si l'ordre ne compte pas ? Et s'il compte ?"
+    answer: "C(10, 3) = 120 sans ordre ; 10 × 9 × 8 = 720 avec ordre, soit 120 × 3! car chaque équipe peut être ordonnée de 6 façons."
+  - question: "Pourquoi le nombre de répartitions de k colis identiques sur n quais vaut-il C(n + k − 1, k) ?"
+    answer: "Une répartition s'écrit avec k étoiles (les colis) et n − 1 barres (les séparations entre quais) : choisir la position des k étoiles parmi n + k − 1 places la détermine entièrement."
+  - question: "Dans une ville de 400 000 habitants, pourquoi deux personnes au moins ont-elles le même code PIN à 4 chiffres ?"
+    answer: "Il n'y a que 10 000 codes possibles : avec plus de 10 000 personnes, par le principe des tiroirs, deux partagent un code (et en fait au moins 40 partagent le même)."

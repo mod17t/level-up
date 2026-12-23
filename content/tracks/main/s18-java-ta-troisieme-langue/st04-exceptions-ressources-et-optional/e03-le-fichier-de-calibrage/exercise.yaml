@@ -1,0 +1,15 @@
+slug: le-fichier-de-calibrage
+title: Le fichier de calibrage
+type: java
+context: Silice · calibrage
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.exceptions]
+estimatedMinutes: 35
+hints:
+  - "Pour chaque ligne, dans quel ordre faut-il vérifier les erreurs pour que le message nomme la bonne ?"
+  - "Le numéro de ligne d'une erreur compte-t-il les commentaires et les lignes vides ?"
+  - "Que renvoie get sur une Map pour une clé absente, et comment le dire dans le type de retour ?"
+why: "Pourquoi le bloc `try` autour de la conversion est-il si court ?"
+java:
+  entry: src/silice/Calibrage.java

@@ -1,0 +1,15 @@
+diff --git a/dist/drive.js b/dist/drive.js
+index 288d2188451385cc2814f4ac44021c8535c43137..b9c8c2992741b6de34ef803ddcf077600ab0f696 100644
+--- a/dist/drive.js
++++ b/dist/drive.js
+@@ -21,7 +21,9 @@ __export(drive_exports, {
+   Drive: () => Drive
+ });
+ module.exports = __toCommonJS(drive_exports);
+-var import_serde = require("@workflow/serde");
++// Level Up : @workflow/serde est un module ESM ; le chargeur de Vercel refuse require() sur un module ESM.
++// Ses deux seules valeurs sont des symboles globaux (Symbol.for), identiques où qu’on les crée.
++var import_serde = { WORKFLOW_SERIALIZE: Symbol.for("workflow-serialize"), WORKFLOW_DESERIALIZE: Symbol.for("workflow-deserialize") };
+ var import_api_client = require("./api-client/index.js");
+ var import_get_credentials = require("./utils/get-credentials.js");
+ var import_paginator = require("./utils/paginator.js");

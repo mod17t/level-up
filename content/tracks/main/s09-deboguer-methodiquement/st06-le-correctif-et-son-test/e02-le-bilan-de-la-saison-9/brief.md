@@ -1,0 +1,1 @@
+- Lire l'erreur, reproduire, isoler, observer, corriger la cause, garder le test.

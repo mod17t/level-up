@@ -1,0 +1,28 @@
+title: Manipuler les bits
+summary: >
+  Un entier est une suite de bits : un petit ensemble qui tient dans une seule valeur. Lire, poser et effacer
+  des bits, énumérer des sous-ensembles, et remplir une table de programmation dynamique indexée par des masques.
+ticket:
+  id: VOL-1550
+  text: >
+    Les badges des robots portent leurs droits (quai, tapis, zone froide…) dans un seul entier, et personne
+    n'ose plus toucher au code qui les lit. En parallèle, la tournée de nuit qui passe par une dizaine d'arrêts
+    est calculée en essayant tous les ordres, et ne finit plus à temps.
+introduces: [algo.bits]
+objectives:
+  - "Lire, poser, effacer et inverser un bit, isoler le bit le plus bas, compter les bits à 1."
+  - "Représenter un ensemble par un masque : union, intersection, différence, inclusion, sous-ensembles."
+  - "Remplir une table indexée par des masques (2ⁿ × n états) au lieu d'essayer les (n − 1)! ordres."
+recap:
+  - "Bit i : x >> i & 1 ; le poser : x | 1 << i ; l'effacer : x & ~(1 << i) ; l'inverser : x ^ 1 << i."
+  - "x & -x isole le bit à 1 le plus bas, x & (x - 1) l'efface ; x.bit_count() compte les 1."
+  - "Ensembles : a | b union, a & b intersection, a & ~b différence, a & b == a inclusion ; sous-ensembles de m : s = (s - 1) & m."
+  - "En Python, les entiers n'ont pas de taille : ~x vaut -x - 1, on masque avec & 0xFF… pour une taille fixe."
+  - "Une table indexée par un masque se remplit par masques croissants : un sous-ensemble est toujours plus petit."
+checks:
+  - question: "Que vaut x & (x - 1), et à quoi cela sert-il ?"
+    answer: "x sans son bit à 1 le plus bas. En le répétant jusqu'à 0, on parcourt les bits à 1 un par un (et on les compte)."
+  - question: "Pourquoi une table de tournée indexée par (masque, dernier arrêt) bat-elle l'essai de tous les ordres ?"
+    answer: "Elle a 2ⁿ × n états, chacun calculé une fois en O(n) ; les (n − 1)! ordres ne partagent rien. Pour n = 10 : environ 100 000 opérations contre 362 880 ordres."
+  - question: "Pourquoi un masque est-il toujours plus grand que chacun de ses sous-ensembles stricts ?"
+    answer: "Retirer des bits à 1 ne peut que faire baisser la valeur : parcourir les masques par ordre croissant garantit que les sous-ensembles sont déjà calculés."

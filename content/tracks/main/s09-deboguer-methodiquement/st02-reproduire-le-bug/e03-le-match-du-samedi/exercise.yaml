@@ -1,0 +1,15 @@
+slug: le-match-du-samedi
+title: Le match du samedi
+type: php
+context: Arène · calendrier
+scaffold: free
+aiPolicy: no-ai
+concepts: [debogage.reproduire, conception.injection]
+estimatedMinutes: 20
+hints:
+  - "Pour écrire un test « un samedi », que doit recevoir la classe ?"
+  - "Le serveur vit en UTC, les joueurs à Paris. Quel jour est-il à Paris le vendredi à 23 h 30 UTC ?"
+why: Pourquoi ces deux bugs ne pouvaient-ils pas être reproduits par un test avant ton changement ?
+php:
+  entry: src/MatchDay.php
+  bootstrap: bootstrap.php

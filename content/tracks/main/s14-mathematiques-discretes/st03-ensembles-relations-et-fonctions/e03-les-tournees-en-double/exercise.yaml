@@ -1,0 +1,16 @@
+slug: les-tournees-en-double
+title: Les tournées en double
+type: python
+context: Volta · registre
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.ensembles, algo.hashing]
+estimatedMinutes: 45
+timeoutMs: 8000
+why: Pourquoi « être la même tournée » est-elle une relation d'équivalence, et pourquoi ta forme canonique en donne-t-elle exactement les classes ?
+hints:
+  - "Combien de façons différentes d'écrire la même boucle de trottoirs existe-t-il pour une tournée de k arrêts ?"
+  - "Parmi toutes ces écritures, laquelle choisir pour que deux tournées équivalentes tombent toujours sur la même ?"
+  - "Une fois chaque tournée réduite à son écriture choisie, quelle structure regroupe les écritures égales sans comparer toutes les paires ?"
+python:
+  entry: tournees.py

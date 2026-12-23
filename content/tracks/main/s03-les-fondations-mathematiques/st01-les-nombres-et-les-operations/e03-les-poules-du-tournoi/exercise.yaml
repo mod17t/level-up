@@ -1,0 +1,16 @@
+slug: les-poules-du-tournoi
+title: Les poules du tournoi
+type: php
+context: Arène · poules
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.nombres]
+estimatedMinutes: 20
+hints:
+  - "Avec des poules de 4, combien de poules faut-il pour 8, 9, puis 12 équipes ? Qu'est-ce qui change d'un cas à l'autre ?"
+  - "Quand toutes les poules sont pleines, que vaut le reste de la division, et combien d'équipes compte alors la dernière poule ?"
+  - "Les terrains sont numérotés à partir de 1, les restes commencent à 0 : à quel moment faut-il décaler ?"
+why: "Pourquoi le terrain d'un match se calcule-t-il à partir du numéro du match diminué de 1, et non du numéro lui-même ?"
+php:
+  entry: src/Repartition.php
+  bootstrap: bootstrap.php

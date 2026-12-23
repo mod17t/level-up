@@ -1,0 +1,25 @@
+slug: les-pieges-de-la-traduction
+title: Les pièges de la traduction
+type: predict
+context: Volta · portage des scripts
+scaffold: completion
+aiPolicy: no-ai
+concepts: [python.bases]
+estimatedMinutes: 8
+hints:
+  - "Pour chaque division, demande-toi si le résultat est arrondi, et dans quel sens."
+  - "Une chaîne non vide peut-elle être fausse en Python ?"
+predict:
+  code:
+    language: python
+    source: |
+      print(7 / 2, 7 // 2, -7 // 2, 7 % 3)
+      print(bool("0"), bool(""), bool([]), bool([0]))
+      print(round(2.5), round(3.5), round(2.675, 2))
+      print("R" + "-" * 3 + str(7), len("Volta"))
+      charges = [82, 14]
+      copie = charges
+      copie.append(50)
+      print(charges, charges is copie)
+  answers:
+    - "3.5 3 -4 1\nTrue False False True\n2 4 2.67\nR---7 5\n[82, 14, 50] True"

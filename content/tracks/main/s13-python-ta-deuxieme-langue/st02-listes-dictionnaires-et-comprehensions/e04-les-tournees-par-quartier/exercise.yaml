@@ -1,0 +1,15 @@
+slug: les-tournees-par-quartier
+title: Les tournées par quartier
+type: python
+context: Volta · préparation des tournées
+scaffold: free
+aiPolicy: no-ai
+concepts: [python.collections]
+estimatedMinutes: 40
+hints:
+  - "Les colis trop lourds suivent-ils le même chemin que les autres ?"
+  - "Pour l'ordre des quartiers, de quoi as-tu besoin de connaître avant de trier ?"
+  - "Combien de fois calcules-tu le poids total d'un même quartier ?"
+why: Pourquoi arrondir le poids total d'un quartier seulement à la fin, et pas à chaque colis ?
+python:
+  entry: tournees.py

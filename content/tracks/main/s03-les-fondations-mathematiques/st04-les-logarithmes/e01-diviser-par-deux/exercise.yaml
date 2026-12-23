@@ -1,0 +1,36 @@
+slug: diviser-par-deux
+title: Diviser par deux
+type: quiz
+context: Arène · élimination directe
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.logarithmes]
+estimatedMinutes: 6
+why: Pourquoi doubler le nombre d'équipes n'ajoute-t-il qu'un seul tour à un tournoi à élimination ?
+quiz:
+  questions:
+    - prompt: Que vaut log₂ 32 ?
+      choices:
+        - { text: '5', correct: true }
+        - { text: '16' }
+        - { text: '6' }
+    - prompt: Un tournoi à élimination réunit 1 024 équipes. Combien de tours faut-il ?
+      choices:
+        - { text: '10', correct: true }
+        - { text: '512' }
+        - { text: '100' }
+    - prompt: Et pour 2 048 équipes ?
+      choices:
+        - { text: '20' }
+        - { text: '11', correct: true }
+        - { text: '1 024' }
+    - prompt: Combien de tours pour 50 équipes ?
+      choices:
+        - { text: '5' }
+        - { text: '6', correct: true }
+        - { text: '25' }
+    - prompt: Combien de chiffres a le nombre 1 000 000 ?
+      choices:
+        - { text: '6' }
+        - { text: '7', correct: true }
+        - { text: '20' }

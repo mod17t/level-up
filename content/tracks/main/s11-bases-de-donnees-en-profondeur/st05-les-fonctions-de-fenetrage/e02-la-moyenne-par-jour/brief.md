@@ -1,0 +1,2 @@
+- LAG lit la ligne précédente dans la partition ; NULL sur la première.
+- `WINDOW w AS (…)` nomme une fenêtre, réutilisable avec `OVER w`.

@@ -1,0 +1,12 @@
+slug: le-tarif-des-locations
+title: 'Le tarif des locations'
+type: php
+context: FlottO · ancien module de location
+scaffold: free
+aiPolicy: no-ai
+concepts: [legacy.refactoring, legacy.tests-de-caracterisation, php.enums]
+estimatedMinutes: 25
+timeoutMs: 8000
+php:
+  entry: src/tarifs.php
+  bootstrap: bootstrap.php

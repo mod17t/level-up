@@ -1,0 +1,30 @@
+slug: de-phpunit-a-junit
+title: De PHPUnit à JUnit
+type: quiz
+context: Silice · tests
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [java.tests]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Pourquoi l'assertion sur le pourcentage a-t-elle un troisième argument, 1e-9 ?"
+      choices:
+        - { text: "Deux double se comparent à une tolérance près : le calcul peut donner 66.66666666666667 au lieu de la valeur écrite", correct: true }
+        - { text: "C'est le nombre maximal d'essais avant que le test soit déclaré en échec, au cas où le calcul varierait d'une exécution à l'autre" }
+        - { text: "Il fixe le nombre de chiffres affichés dans le message en cas d'échec" }
+    - prompt: "Dans assertEquals(75.0, Rendement.pourcentage(3, 4), 1e-9), pourquoi 75.0 vient-il en premier ?"
+      choices:
+        - { text: "JUnit attend la valeur attendue en premier : le message d'échec dit « attendu : 75.0, obtenu : … »", correct: true }
+        - { text: "L'ordre n'a aucune importance : JUnit compare les deux valeurs, le message est le même" }
+        - { text: "Le premier argument est la valeur obtenue, le second la valeur attendue" }
+    - prompt: "Que fait assertThrows en plus de vérifier que l'exception est levée ?"
+      choices:
+        - { text: "Il la renvoie, ce qui permet de vérifier son message", correct: true }
+        - { text: "Il la journalise dans le rapport de test, avec sa trace complète" }
+        - { text: "Il relance le test une seconde fois, sans l'exception" }
+    - prompt: "Le @CsvSource contient quatre lignes. Combien de tests JUnit compte-t-il ?"
+      choices:
+        - { text: "Quatre : chaque ligne est un test à part, avec son propre résultat", correct: true }
+        - { text: "Un seul, qui échoue dès la première ligne fausse et ignore les suivantes" }
+        - { text: "Cinq, en comptant la méthode elle-même en plus des quatre lignes" }

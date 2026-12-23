@@ -1,0 +1,27 @@
+slug: la-preuve-de-la-reservation
+title: La preuve de la réservation
+type: parsons
+context: Silice · planning du banc
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.invariant-de-representation, maths.recurrence]
+estimatedMinutes: 15
+hints:
+  - "Qu'a-t-on le droit de supposer, et à quel moment de l'appel ?"
+  - "Que sait-on du créneau i − 1 dès la fin de la boucle ? Et du créneau i, avant et après le if ?"
+  - "Un appel refusé doit-il, lui aussi, laisser un état permis ?"
+parsons:
+  language: text
+  lines:
+    - "Hypothèse : juste avant l'appel, la liste est triée et disjointe."
+    - "On appelle reserver(c) sur cette liste. À la sortie de la boucle, le créneau i − 1, s'il existe, finit au plus tard au début de c : c'est le fait n° 1."
+    - "Ce fait établi, on passe au if. Premier cas : le créneau i existe et commence avant la fin de c. L'appel est refusé sans que la liste ait changé : elle reste triée et disjointe."
+    - "Second cas : l'appel n'est pas refusé. Alors le créneau i, s'il existe, commence au plus tôt à la fin de c : c'est le fait n° 2."
+    - "Dans ce second cas, l'insertion crée au plus deux paires de voisins, (i − 1, c) et (c, i) : elles sont dans l'ordre d'après les faits n° 1 et n° 2."
+    - "Les paires de voisins autres que ces deux-là existaient déjà avant l'appel : elles sont dans l'ordre d'après l'hypothèse."
+    - "Conclusion : dans les deux cas, la liste est triée et disjointe après l'appel."
+  distractors:
+    - "Hypothèse : juste après l'appel, la liste est triée et disjointe."
+    - "On appelle reserver(c) sur cette liste. À la sortie de la boucle, le créneau i, s'il existe, commence au plus tôt à la fin de c : le test du if ne sert donc à rien."
+    - "Ce fait établi, on passe au if. Premier cas : le créneau i existe et commence avant la fin de c. L'appel est refusé : l'invariant n'a donc plus besoin d'être vrai."
+    - "Conclusion : sur le planning du matin, la liste est restée triée et disjointe ; elle le restera donc sur tous les autres."

@@ -1,0 +1,4 @@
+- Las Vegas : toujours juste, temps aléatoire ; Monte-Carlo : temps garanti, réponse parfois fausse.
+- Une boucle qui ne réduit pas son problème à chaque tour ne s'arrête pas.
+- Une somme dont chaque terme est une fraction fixe du précédent reste proportionnelle à son premier terme.
+- Un générateur passé en paramètre rend les tirages reproductibles.

@@ -1,0 +1,15 @@
+slug: les-recharges-de-la-route
+title: Les recharges de la route
+type: python
+context: Volta · livraisons longue distance
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.tabulation]
+estimatedMinutes: 45
+why: Quel est l'état de ta table, dans quel ordre la remplis-tu, et pourquoi une version récursive mémoïsée échouerait-elle sur une route de 2000 bornes ?
+hints:
+  - "Que faut-il savoir pour chaque borne pour décider de la suite ?"
+  - "Comment comparer d'un seul coup le coût et le nombre d'arrêts, dans le bon ordre de priorité ?"
+  - "Pour retrouver les arrêts, que faut-il retenir pour chaque borne ?"
+python:
+  entry: recharges.py

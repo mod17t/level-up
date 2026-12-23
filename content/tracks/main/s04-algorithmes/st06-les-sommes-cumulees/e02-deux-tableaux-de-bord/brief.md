@@ -1,0 +1,3 @@
+- `new` crée un objet et appelle son constructeur ; chaque objet a ses propres propriétés.
+- Dans une méthode, `$this` est l'objet sur lequel on l'a appelée.
+- Une méthode `static` s'appelle sur la classe, avec `::`.

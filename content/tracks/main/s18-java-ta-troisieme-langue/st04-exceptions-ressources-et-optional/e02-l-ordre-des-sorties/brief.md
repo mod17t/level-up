@@ -1,0 +1,3 @@
+- `finally` s'exécute dans tous les cas, une fois calculée la valeur d'un `return`.
+- Les ressources d'un `try (…)` sont fermées à la sortie du bloc, dans l'ordre inverse de leur ouverture, avant le `catch`.
+- `Optional.map` transforme la valeur si elle est présente ; `orElse` donne la valeur par défaut sinon.

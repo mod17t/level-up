@@ -1,0 +1,19 @@
+slug: les-proprietes-du-simplificateur
+title: Les propriétés du simplificateur
+type: java
+context: Silice · règles de tri
+scaffold: completion
+aiPolicy: no-ai
+concepts: [tests.par-proprietes, java.types-algebriques, java.tests]
+estimatedMinutes: 60
+# Délai par exécution (la classe juste, puis chacun des 8 mutants), hors démarrage de la JVM et compilation.
+timeoutMs: 6000
+why: "Pourquoi une puce tirée entre 1 et 10 000 MHz laisse-t-elle passer un seuil décalé d'une unité, même avec des milliers d'essais ?"
+hints:
+  - "Combien de tes puces tombent exactement sur un seuil d'une de tes règles ?"
+  - "Ton générateur produit-il parfois deux côtés égaux ? Et une constante au milieu d'une grande règle ?"
+  - "Une méthode qui renverrait la règle sans y toucher respecterait-elle toutes tes propriétés ?"
+java:
+  entry: tests/silice/ReglesTest.java
+  mode: write-tests
+  subject: silice/Regles.java

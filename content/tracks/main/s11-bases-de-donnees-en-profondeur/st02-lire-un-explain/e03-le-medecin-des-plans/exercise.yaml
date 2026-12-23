@@ -1,0 +1,16 @@
+slug: le-medecin-des-plans
+title: Le médecin des plans
+type: php
+context: FlottO · revue des requêtes
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.explain]
+estimatedMinutes: 30
+hints:
+  - "Traite les lignes une par une, et pour chaque ligne applique les règles dans l'ordre de l'énoncé."
+  - "Combien de remarques une colonne Extra peut-elle contenir ? « Using index condition » est-elle la même remarque que « Using index » ?"
+  - "Sous quelles formes une colonne vide peut-elle arriver ?"
+why: Pourquoi un parcours complet d'une petite table n'est-il pas signalé ?
+php:
+  entry: src/ExplainDoctor.php
+  bootstrap: bootstrap.php

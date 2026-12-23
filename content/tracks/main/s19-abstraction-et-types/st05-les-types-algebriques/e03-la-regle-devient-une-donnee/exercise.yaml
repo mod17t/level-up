@@ -1,0 +1,14 @@
+slug: la-regle-devient-une-donnee
+title: La règle devient une donnée
+type: java
+context: Silice · règles de tri
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.types-algebriques, algo.recursion]
+estimatedMinutes: 35
+hints:
+  - "Dans la branche d'un nœud, quels morceaux as-tu sous la main, et quelle méthode sait déjà répondre pour eux ?"
+  - "Pour une feuille, faut-il un appel récursif ?"
+why: "Que se passe-t-il à la compilation si l'on ajoute un huitième cas à Regle, et pourquoi est-ce une bonne nouvelle ?"
+java:
+  entry: src/silice/Regles.java

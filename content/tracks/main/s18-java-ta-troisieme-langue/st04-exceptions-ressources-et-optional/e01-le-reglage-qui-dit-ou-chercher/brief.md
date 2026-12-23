@@ -1,0 +1,4 @@
+- Une exception vérifiée hérite d'`Exception` (hors `RuntimeException`) et doit être attrapée ou annoncée avec `throws`.
+- On attrape le type précis que l'on sait traiter.
+- `new X("message", cause)` garde l'exception d'origine.
+- `Optional.empty()` et `Optional.of(v)` disent dans le type qu'une valeur peut manquer.

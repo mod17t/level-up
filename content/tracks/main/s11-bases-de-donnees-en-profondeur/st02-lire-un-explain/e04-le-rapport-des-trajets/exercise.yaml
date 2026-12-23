@@ -1,0 +1,16 @@
+slug: le-rapport-des-trajets
+title: Le rapport des trajets
+type: php
+context: FlottO · rapport des trajets
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.n-plus-un]
+estimatedMinutes: 30
+hints:
+  - "Compte les appels du code actuel pour 3 trajets, puis pour 300. Lequel de ces nombres doit rester fixe ?"
+  - "Combien de requêtes ton code lance-t-il pour 100 trajets ? Que faudrait-il savoir avant de charger pour n'en lancer qu'une ?"
+  - "Quelles clés porte le tableau que tu passes à findMany ? Est-ce bien la forme qu'il attend ?"
+why: Pourquoi le code d'origine passait-il les tests de l'équipe en développement ?
+php:
+  entry: src/TripReport.php
+  bootstrap: bootstrap.php

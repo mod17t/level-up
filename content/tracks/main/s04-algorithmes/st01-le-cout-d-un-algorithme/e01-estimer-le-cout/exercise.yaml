@@ -1,0 +1,53 @@
+slug: estimer-le-cout
+title: Estimer le coût
+type: quiz
+context: Vigie · événements
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.complexite]
+estimatedMinutes: 5
+why: Pourquoi in_array dans une boucle est-il plus dangereux qu'une double boucle écrite en clair ?
+quiz:
+  questions:
+    - prompt: Quel est le coût de ce code pour n événements ?
+      code:
+        language: php
+        source: |
+          $count = 0;
+          foreach ($events as $e) {
+              if ($e['type'] === 'motion') { $count++; }
+          }
+      choices:
+        - { text: 'O(1)' }
+        - { text: 'O(n)', correct: true }
+        - { text: 'O(n²)' }
+    - prompt: Et celui-ci ?
+      code:
+        language: php
+        source: |
+          $unique = [];
+          foreach ($ids as $id) {
+              if (!in_array($id, $unique, true)) { $unique[] = $id; }
+          }
+      choices:
+        - { text: 'O(n)' }
+        - { text: 'O(n log n)' }
+        - { text: 'O(n²)', correct: true }
+    - prompt: Et celui-ci ?
+      code:
+        language: php
+        source: |
+          $seen = [];
+          foreach ($ids as $id) {
+              $seen[$id] = true;
+          }
+          $unique = array_keys($seen);
+      choices:
+        - { text: 'O(n)', correct: true }
+        - { text: 'O(n log n)' }
+        - { text: 'O(n²)' }
+    - prompt: Un code en O(n²) traite 10 000 événements en 1 seconde. Combien de temps pour 100 000 ?
+      choices:
+        - { text: 'Environ 10 secondes' }
+        - { text: 'Environ 100 secondes', correct: true }
+        - { text: 'Environ 1 000 secondes' }

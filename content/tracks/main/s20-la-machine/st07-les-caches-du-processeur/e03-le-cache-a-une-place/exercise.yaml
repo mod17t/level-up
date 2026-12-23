@@ -1,0 +1,15 @@
+slug: le-cache-a-une-place
+title: Le cache à une place
+type: c
+context: Silice · simulateur de cache
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.caches, systemes.pointeurs]
+estimatedMinutes: 35
+why: "Pourquoi chaque ligne du cache a-t-elle besoin d'un booléen valide en plus de son étiquette ?"
+hints:
+  - "Que doivent avoir en commun deux adresses pour être dans la même ligne ?"
+  - "Après un défaut, qu'est-ce qui doit avoir changé dans l'ensemble pour que la même lecture soit ensuite une touche ?"
+  - "Quel est le numéro de bloc du premier octet de la zone, et celui du dernier ?"
+c:
+  entry: cache_direct.c

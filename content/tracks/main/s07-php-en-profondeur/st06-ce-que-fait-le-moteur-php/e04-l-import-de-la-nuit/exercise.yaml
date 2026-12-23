@@ -1,0 +1,13 @@
+slug: l-import-de-la-nuit
+title: L'import de la nuit
+type: php
+context: FlottO · télématique
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [php.generateurs, php.enums, php.immuabilite, php.analyse-statique, php.moteur]
+estimatedMinutes: 40
+difficulty: moyen
+why: Pourquoi la mémoire utilisée par ton import ne dépend-elle pas du nombre de lignes du fichier ?
+php:
+  entry: src/TelemetryImport.php
+  bootstrap: bootstrap.php

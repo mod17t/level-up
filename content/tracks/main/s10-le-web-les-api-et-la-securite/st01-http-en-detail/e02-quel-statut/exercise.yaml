@@ -1,0 +1,40 @@
+slug: quel-statut
+title: Quel statut ?
+type: quiz
+context: Scène · API revendeurs
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.http]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Un revendeur sans jeton demande la liste de ses ventes."
+      choices:
+        - { text: "401 : il n'est pas authentifié", correct: true }
+        - { text: "403 : il n'a pas le droit de voir ces ventes" }
+        - { text: "404 : la liste n'existe pas pour lui" }
+    - prompt: "Un revendeur authentifié appelle la route d'administration des salles."
+      choices:
+        - { text: "403 : il est identifié, mais ce n'est pas autorisé", correct: true }
+        - { text: "401 : il n'est pas authentifié pour cette route" }
+        - { text: "405 : la méthode n'est pas acceptée sur cette route" }
+    - prompt: "POST /orders avec quantity = 0, dans un JSON parfaitement formé."
+      choices:
+        - { text: "422 : la requête est lisible, mais les données sont invalides", correct: true }
+        - { text: "400 : la requête est mal formée, puisqu'une quantité nulle n'a pas de sens" }
+        - { text: "500 : le serveur n'a pas pu créer la commande" }
+    - prompt: "DELETE /events/42 alors que la route n'accepte que GET."
+      choices:
+        - { text: "405, avec l'en-tête Allow: GET", correct: true }
+        - { text: "404 : cette route n'existe pas pour DELETE" }
+        - { text: "403 : la suppression est interdite à ce client" }
+    - prompt: "Réserver la place C12, déjà vendue entre-temps."
+      choices:
+        - { text: "409 : la demande est en conflit avec l'état actuel de la ressource", correct: true }
+        - { text: "422 : la place demandée n'est pas une donnée valide" }
+        - { text: "404 : la place C12 n'existe plus" }
+    - prompt: "Un revendeur dépasse 100 requêtes par minute."
+      choices:
+        - { text: "429, avec Retry-After", correct: true }
+        - { text: "503 : le service est temporairement indisponible" }
+        - { text: "403 : le revendeur n'a plus le droit d'appeler l'API" }

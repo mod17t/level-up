@@ -1,0 +1,16 @@
+slug: le-cache-des-couches
+title: Le cache des couches
+type: php
+context: FlottO · construction des images
+scaffold: free
+aiPolicy: no-ai
+concepts: [devops.conteneurs]
+estimatedMinutes: 50
+hints:
+  - "De quoi dépend la clé d'une instruction sans COPY ?"
+  - "Pour un COPY, quels fichiers du contexte sont réellement copiés, une fois le .dockerignore appliqué ?"
+  - "Si un fichier change de nom sans changer de contenu, la couche doit-elle être reconstruite ?"
+why: Pourquoi une couche ne peut-elle pas être réutilisée après une couche reconstruite, même si son instruction n'a pas changé ?
+php:
+  entry: src/BuildCache.php
+  bootstrap: bootstrap.php

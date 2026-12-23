@@ -1,0 +1,3 @@
+- Un sous-problème recalculé plusieurs fois, c'est un nœud qui apparaît plusieurs fois dans l'arbre d'appels.
+- Le nombre d'états, c'est le nombre de valeurs différentes que peuvent prendre les arguments.
+- `@cache` range les arguments dans un dict : ils doivent être hachables.

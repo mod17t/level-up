@@ -1,0 +1,13 @@
+title: Un jeu en terminal
+part: A
+build: Un petit jeu jouable dans le terminal (quiz, roguelike, pendu…), construit avec Claude Code.
+gesture: "Claude Code dans le terminal : la boucle agentique, accepter ou refuser une action, les permissions, revenir en arrière (Échap deux fois, /rewind)."
+lasting: Un LLM peut se tromper avec aplomb. C'est toi qui restes responsable du résultat.
+verifiedOn: '2026-12-03'
+minutes: 90
+checklist:
+  - Le jeu se lance avec une seule commande, écrite dans un README.
+  - Une partie complète se joue du début à la fin sans erreur.
+  - J'ai refusé au moins une action proposée par Claude, et je sais dire pourquoi.
+  - J'ai annulé une modification avec un retour en arrière (checkpoint).
+  - J'ai trouvé au moins une erreur dans ce que Claude a écrit (défi « trouve ce que l'IA a raté »).

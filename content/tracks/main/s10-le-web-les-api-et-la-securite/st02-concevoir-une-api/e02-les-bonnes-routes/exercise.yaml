@@ -1,0 +1,30 @@
+slug: les-bonnes-routes
+title: Les bonnes routes
+type: quiz
+context: Scène · API revendeurs
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.api-rest, conception.http]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Lister les places encore libres d'une séance."
+      choices:
+        - { text: "GET /showings/{id}/seats?status=available", correct: true }
+        - { text: "POST /showings/{id}/getAvailableSeats" }
+        - { text: "GET /availableSeats?showing={id}&action=list" }
+    - prompt: "Annuler une commande, qui reste consultable avec le statut « annulée »."
+      choices:
+        - { text: "POST /orders/{id}/cancellation, ou PATCH /orders/{id} avec le nouveau statut", correct: true }
+        - { text: "GET /orders/{id}/cancel, que le client appelle comme un lien" }
+        - { text: "DELETE /orders, avec l'identifiant de la commande dans le corps" }
+    - prompt: "Une liste de 50 000 ventes où de nouvelles ventes arrivent sans cesse. Quelle pagination ?"
+      choices:
+        - { text: "Par curseur : ?after=<dernier id vu>&limit=100", correct: true }
+        - { text: "Par numéro de page : ?page=37&limit=100, le plus simple à suivre" }
+        - { text: "Aucune : tout renvoyer d'un coup, le client filtre de son côté" }
+    - prompt: "Le champ price doit devenir un objet {amount, currency}. Les revendeurs lisent price aujourd'hui."
+      choices:
+        - { text: "Ajouter un nouveau champ (ou une nouvelle version), garder price le temps de la migration", correct: true }
+        - { text: "Changer price dès ce soir et prévenir les revendeurs par e-mail : c'est mieux conçu, ils s'adapteront vite" }
+        - { text: "Renvoyer l'un ou l'autre format selon la charge du serveur" }

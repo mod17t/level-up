@@ -1,0 +1,4 @@
+- Un `float` a 1 bit de signe, 8 bits d'exposant (biais 127) et 23 bits de fraction.
+- Un nombre normal vaut ± 1,fraction × 2^(exposant rangé − 127).
+- Après la virgule, les poids sont 1/2, 1/4, 1/8, 1/16…
+- Entre deux puissances de 2 qui se suivent, il y a toujours 2²³ `float`, régulièrement espacés.

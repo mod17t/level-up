@@ -1,0 +1,2 @@
+- Fais un tableau : une colonne par variable, une ligne par tour.
+- Note aussi la valeur des variables **après** la dernière itération : c'est souvent elle qui est affichée.

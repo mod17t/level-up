@@ -1,0 +1,14 @@
+slug: la-table-qui-possede-ses-cles
+title: La table qui possède ses clés
+type: c
+context: Silice · enregistreur du banc
+scaffold: free
+aiPolicy: no-ai
+concepts: [systemes.pile-et-tas, algo.table-de-hachage]
+estimatedMinutes: 75
+why: Pourquoi la table copie-t-elle chaque clé, au lieu de garder l'adresse reçue ?
+hints:
+  - "Combien de blocs appartiennent à une clé rangée dans la table, et qui les connaît ?"
+  - "Dans table_mettre, à quel moment sais-tu que plus rien ne peut échouer ?"
+  - "Pour retirer un maillon, quelle adresse, rangée ailleurs, doit changer avant de le libérer ?"
+c: { entry: table.c }

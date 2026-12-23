@@ -1,0 +1,4 @@
+- Une classe qui hérite de `unittest.TestCase`, des méthodes dont le nom commence par `test`.
+- `assertEqual(obtenu, attendu)`, `assertRaises` en bloc `with`, `subTest` pour plusieurs cas.
+- `assertAlmostEqual(a, b, places=n)` compare des flottants à n décimales près.
+- Un test utile vise les frontières des règles.

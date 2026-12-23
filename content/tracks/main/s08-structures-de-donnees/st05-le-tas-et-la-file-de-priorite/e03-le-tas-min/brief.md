@@ -1,0 +1,3 @@
+- Retirer le minimum : le dernier élément prend la place de la racine, puis descend.
+- Case `i` : enfants `2i + 1` et `2i + 2`.
+- `array_pop` retire le dernier élément d'un tableau en O(1).

@@ -1,0 +1,3 @@
+- Une implication n'équivaut pas à sa réciproque ; une récurrence demande autant de bases que son hérédité recule.
+- Compter par étoiles et barres ou par complément ; réduire modulo à chaque étape ; prouver par un certificat vérifiable.
+- Bayes : un test fiable sur un événement rare donne surtout des faux positifs ; les collisions arrivent vers √q.

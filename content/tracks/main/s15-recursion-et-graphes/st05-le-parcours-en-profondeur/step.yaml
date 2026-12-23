@@ -1,0 +1,25 @@
+title: Le parcours en profondeur
+summary: >
+  Explorer un graphe en allant le plus loin possible avant de revenir : composantes connexes, accessibilité,
+  et cycles dans les graphes orientés, avec une pile explicite qui tient sur les grands réseaux.
+ticket:
+  id: VOL-1340
+  text: >
+    Après les travaux, le réseau de Volta est morcelé, et certaines rues sont passées en sens unique. Les
+    opérateurs veulent savoir quels secteurs sont isolés les uns des autres, et repérer les boucles de sens
+    unique où un robot tournerait sans fin.
+introduces: [algo.dfs]
+objectives:
+  - "Écrire un parcours en profondeur avec une pile explicite, et savoir quand le préférer au parcours en largeur."
+  - "Découper un graphe en composantes connexes."
+  - "Détecter un cycle dans un graphe orienté avec trois états par sommet."
+recap:
+  - "Parcours en profondeur : une pile (append, pop) à la place de la file ; même ensemble de sommets atteints, autre ordre."
+  - "Composantes connexes : un parcours depuis chaque sommet pas encore vu."
+  - "Graphe orienté : un arc vers un sommet « en cours » (sur le chemin actuel) ferme un cycle ; vers un sommet « terminé », non."
+  - "Plus court chemin en étapes : largeur ; atteignabilité, composantes, cycles : profondeur."
+checks:
+  - question: "Pourquoi un ensemble « vus » ne suffit-il pas à détecter un cycle dans un graphe orienté ?"
+    answer: "Un sommet déjà vu peut avoir été atteint par une autre branche, terminée : y revenir ne forme pas de cycle. Il faut savoir s'il est encore sur le chemin en cours."
+  - question: "Combien de parcours faut-il pour trouver toutes les composantes connexes ?"
+    answer: "Un par composante : on lance un parcours depuis chaque sommet que les parcours précédents n'ont pas atteint."

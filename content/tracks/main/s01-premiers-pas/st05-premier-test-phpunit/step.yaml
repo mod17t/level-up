@@ -1,0 +1,23 @@
+title: Premier test PHPUnit
+summary: >
+  Écrire des tests qui attrapent de vrais bugs, puis livrer le ticket du classement de bout en bout.
+ticket:
+  id: ARE-12
+  text: >
+    Afficher le classement d'un tournoi : victoire 3 points, nul 1, défaite 0 ; points décroissants, puis
+    différence de buts, puis nom d'équipe.
+introduces: [tests.premier-test-phpunit]
+objectives:
+  - "Écrire un test PHPUnit en trois temps : préparer, agir, vérifier."
+  - "Choisir les cas qui tuent les mutants : frontières, branches, valeurs spéciales, cumuls."
+  - "Livrer un ticket complet en avançant test par test."
+recap:
+  - "`assertSame(attendu, obtenu)` : l'attendu d'abord, et le type compte."
+  - "Un test qui ne peut pas échouer ne protège rien."
+  - "Un cas limite par règle : la frontière exacte, zéro, le vide."
+  - "Un ticket se livre test par test : rouge, vert, propre."
+checks:
+  - question: "Pourquoi `assertSame` plutôt qu'`assertEquals` ?"
+    answer: "`assertSame` vérifie aussi le type : un `'1'` (chaîne) ne passerait pas pour un `1` (entier)."
+  - question: "Qu'est-ce qu'un mutant « survivant » ?"
+    answer: "Une version volontairement boguée du code que tous tes tests laissent passer : il manque un test."

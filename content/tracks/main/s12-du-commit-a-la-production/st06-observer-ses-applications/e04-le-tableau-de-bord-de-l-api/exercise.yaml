@@ -1,0 +1,13 @@
+slug: le-tableau-de-bord-de-l-api
+title: Le tableau de bord de l'API
+type: php
+context: FlottO · observabilité
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [devops.observabilite, devops.terminal, devops.deploiement]
+estimatedMinutes: 75
+difficulty: moyen
+why: Avec tes alertes, l'incident de mardi aurait-il été détecté ? Quelle règle l'aurait vu, et au bout de combien de minutes ?
+php:
+  entry: src/ApiDashboard.php
+  bootstrap: bootstrap.php

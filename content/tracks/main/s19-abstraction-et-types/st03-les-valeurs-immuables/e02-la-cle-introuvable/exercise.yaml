@@ -1,0 +1,47 @@
+slug: la-cle-introuvable
+title: La clé introuvable
+type: predict
+context: Silice · valeurs partagées
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.valeurs-immuables]
+estimatedMinutes: 12
+hints:
+  - "Combien de listes différentes existent en mémoire après les cinq premières lignes, et qui désigne laquelle ?"
+  - "Au moment de put, d'après quel contenu la case de la clé a-t-elle été choisie ?"
+  - "Pour retrouver une clé, quelles sont les deux comparaisons que fait une HashMap ?"
+predict:
+  code:
+    language: java
+    source: |
+      import java.util.ArrayList;
+      import java.util.Collections;
+      import java.util.HashMap;
+      import java.util.List;
+      import java.util.Map;
+
+      public class Main {
+          public static void main(String[] args) {
+              List<Integer> matin = new ArrayList<>(List.of(3200, 2600));
+              List<Integer> soir = matin;
+              List<Integer> essai = new ArrayList<>(matin);
+              List<Integer> vue = Collections.unmodifiableList(matin);
+              List<Integer> figee = List.copyOf(matin);
+              System.out.println((matin == soir) + " " + (matin == essai) + " " + matin.equals(essai));
+
+              soir.set(0, 3300);
+              essai.add(1800);
+              System.out.println(matin + " " + essai);
+              System.out.println(vue + " " + figee);
+
+              Map<List<Integer>, String> noms = new HashMap<>();
+              noms.put(matin, "recette A");
+              soir.add(1500);
+              System.out.println(noms.size() + " " + noms.get(matin));
+              System.out.println(noms.containsKey(List.of(3300, 2600)));
+              soir.remove(2);
+              System.out.println(noms.get(matin));
+          }
+      }
+  answers:
+    - "true false true\n[3300, 2600] [3200, 2600, 1800]\n[3300, 2600] [3200, 2600]\n1 null\nfalse\nrecette A"

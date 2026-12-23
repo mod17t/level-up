@@ -1,0 +1,42 @@
+slug: les-egalites-fausses
+title: Les égalités fausses
+type: predict
+context: Silice · banc de mesure
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.flottants]
+estimatedMinutes: 20
+hints:
+  - "Quels nombres s'écrivent exactement en binaire : 0,1 ? 0,25 ? 0,5 ?"
+  - "À la taille de chaque grand nombre, quel est l'écart entre deux float voisins ?"
+  - "Avec NaN, que vaut chaque petite comparaison, avant le &&, le || et le ! ?"
+predict:
+  code:
+    language: c
+    source: |
+      #include <stdio.h>
+
+      int main(void) {
+          printf("%d %d\n", 0.1 + 0.2 == 0.3, 0.25 + 0.5 == 0.75);
+          printf("%d %d\n", 0.1f == 0.1, 0.5f == 0.5);
+
+          float total = 16777216.0f;
+          printf("%.1f %.1f\n", total + 1.0f, total + 2.0f);
+
+          float grand = 100000000.0f;
+          float petit = 3.0f;
+          printf("%.1f %.1f\n", (grand + petit) - grand, (grand - grand) + petit);
+
+          double zero = 0.0;
+          double infini = 1.0 / zero;
+          printf("%d %d %d\n", infini > 1e300, infini == infini, infini - infini == 0.0);
+
+          double rien = zero / zero;
+          printf("%d %d %d\n", rien == rien, rien != rien, rien < 1.0);
+          printf("%d %d\n", rien >= 0.0 && rien <= 9.0, !(rien < 0.0 || rien > 9.0));
+
+          printf("%.1f %.1f\n", 7 / 2 * 2.0, 7 / 2.0 * 2);
+          return 0;
+      }
+  answers:
+    - "0 1\n0 1\n16777216.0 16777218.0\n0.0 3.0\n1 1 0\n0 1 0\n0 1\n6.0 7.0"

@@ -1,0 +1,27 @@
+title: Lambdas et streams
+summary: >
+  Passer des fonctions en paramètre avec les lambdas et les références de méthodes, composer des
+  comparateurs, et transformer une collection avec les streams : filtrer, transformer, regrouper, agréger,
+  en sachant quand une boucle reste plus claire.
+ticket:
+  id: SIL-1650
+  text: >
+    Le rapport de fin de lot fait trois cents lignes de boucles imbriquées que plus personne n'ose toucher, et
+    chaque commercial veut trier les puces à sa façon. L'équipe veut un rapport qui se lit comme une suite
+    de phrases, et des tris configurables sans une méthode par combinaison.
+introduces: [java.streams]
+objectives:
+  - "Écrire une lambda ou une référence de méthode pour une interface fonctionnelle de java.util.function."
+  - "Prévoir l'ordre d'exécution d'un stream paresseux, et ce qu'une opération terminale déclenche."
+  - "Filtrer, transformer, regrouper et agréger une collection avec les collecteurs."
+  - "Composer des comparateurs à partir d'une description, et signaler une description invalide."
+recap:
+  - "Une lambda implémente une interface fonctionnelle : Predicate, Function, Consumer, Supplier, Comparator."
+  - "Les opérations intermédiaires sont paresseuses ; rien ne se passe avant l'opération terminale, et un stream ne se parcourt qu'une fois."
+  - "groupingBy(clé, fabrique, collecteur) regroupe ; counting, averagingInt et joining agrègent."
+  - "max, min et findFirst renvoient un Optional : vide si le stream l'est."
+checks:
+  - question: "Un stream fait filter puis limit(2) sur dix éléments. Combien d'éléments passent par filter ?"
+    answer: "Juste assez pour en trouver deux qui passent le filtre : les éléments traversent la chaîne un par un, et limit arrête le parcours."
+  - question: "Pourquoi Comparator.comparing(Puce::frequence).thenComparing(Puce::id).reversed() n'est-il pas « fréquence décroissante puis identifiant croissant » ?"
+    answer: "reversed inverse tout le comparateur qui le précède : les identifiants seraient aussi en ordre décroissant."

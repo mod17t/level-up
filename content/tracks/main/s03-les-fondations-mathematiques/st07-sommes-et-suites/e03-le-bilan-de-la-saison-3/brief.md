@@ -1,0 +1,3 @@
+- Ce bilan reprend toute la saison, avec des notions des saisons 1 et 2.
+- Réponds de mémoire d'abord ; les erreurs te disent quoi réviser.
+- Pose les calculs sur une feuille quand c'est plus sûr que de tête.

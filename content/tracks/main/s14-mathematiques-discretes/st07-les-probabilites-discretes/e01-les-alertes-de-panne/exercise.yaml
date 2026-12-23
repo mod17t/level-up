@@ -1,0 +1,38 @@
+slug: les-alertes-de-panne
+title: Les alertes de panne
+type: quiz
+context: Volta · maintenance
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.probabilites-discretes]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "D'après l'exemple, que vaut P(panne | alerte) ?"
+      choices:
+        - { text: "Environ 9 %", correct: true }
+        - { text: "99 %" }
+        - { text: "98 %" }
+        - { text: "0,2 %" }
+    - prompt: "On lance deux dés équilibrés. A : « le premier fait 6 ». B : « la somme fait 7 ». A et B sont-ils indépendants ?"
+      choices:
+        - { text: "Oui : P(A ∩ B) = 1/36 = P(A) × P(B)", correct: true }
+        - { text: "Non : la somme dépend du premier dé" }
+        - { text: "Non : P(A ∩ B) = 1/6" }
+    - prompt: "Dix colis reçoivent un identifiant au hasard parmi 100. Combien de paires de même identifiant en moyenne ?"
+      choices:
+        - { text: "0,45", correct: true }
+        - { text: "0,1" }
+        - { text: "0,9" }
+        - { text: "1" }
+    - prompt: "Pourquoi peut-on additionner les espérances des indicatrices de paires alors qu'elles sont dépendantes ?"
+      choices:
+        - { text: "La linéarité de l'espérance ne demande pas l'indépendance", correct: true }
+        - { text: "Parce que, pour des paires distinctes, les indicatrices sont indépendantes" }
+        - { text: "On ne peut pas : il faut d'abord calculer la loi du nombre de collisions" }
+    - prompt: "En moyenne, combien de colis faut-il ouvrir pour avoir vu les 3 couleurs d'étiquette, chacune aussi probable ?"
+      choices:
+        - { text: "5,5", correct: true }
+        - { text: "3" }
+        - { text: "6" }
+        - { text: "4,5" }

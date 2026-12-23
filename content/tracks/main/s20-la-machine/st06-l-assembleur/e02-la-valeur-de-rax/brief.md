@@ -1,0 +1,4 @@
+- Un `int32_t` occupe 4 octets, et une adresse se compte en octets.
+- La taille lue en mémoire est celle du registre qui reçoit, sauf si `DWORD PTR` ou `QWORD PTR` la précise.
+- Sur 32 bits, −1 a les mêmes bits que 4 294 967 295, soit 2³² − 1.
+- `pop` prend la dernière valeur empilée.

@@ -1,0 +1,4 @@
+- Une fenêtre glissante se gère avec une file : on ajoute en queue, on retire en tête ce qui est sorti.
+- Un tableau PHP indexé par clé compte et retrouve en O(1).
+- Les k meilleurs d'un ensemble s'obtiennent avec un tas de taille k, en O(n log k).
+- Chaque structure répond à une opération : liste d'abord les opérations et leur fréquence.

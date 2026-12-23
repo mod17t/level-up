@@ -1,0 +1,49 @@
+{
+  "hash": "0685adb809c6ffd4",
+  "results": {
+    "1-base": {
+      "columns": [
+        "name",
+        "repairs"
+      ],
+      "rows": [
+        [
+          "Garage du Pont",
+          "3"
+        ],
+        [
+          "Auto Service Nord",
+          "1"
+        ],
+        [
+          "Mécanique Rapide",
+          "0"
+        ]
+      ]
+    },
+    "2-egalites": {
+      "columns": [
+        "name",
+        "repairs"
+      ],
+      "rows": [
+        [
+          "Carrosserie Martin",
+          "2"
+        ],
+        [
+          "Zénith Auto",
+          "2"
+        ],
+        [
+          "Atelier Ouest",
+          "0"
+        ],
+        [
+          "Box 24",
+          "0"
+        ]
+      ]
+    }
+  }
+}

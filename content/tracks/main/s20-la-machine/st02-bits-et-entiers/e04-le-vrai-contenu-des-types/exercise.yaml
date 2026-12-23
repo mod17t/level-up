@@ -1,0 +1,45 @@
+slug: le-vrai-contenu-des-types
+title: Le vrai contenu des types
+type: predict
+context: Silice · outils du P8
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.entiers-machine]
+estimatedMinutes: 20
+hints:
+  - "Pour chaque ligne : quel est le type de chaque valeur, et devient-elle un int avant le calcul ?"
+  - "Quand un signé rencontre un uint32_t, lequel des deux est converti ?"
+  - "Combien de bits ~bas a-t-il, et que valent ceux du haut ?"
+predict:
+  code:
+    language: c
+    source: |
+      #include <stdint.h>
+      #include <stdio.h>
+
+      int main(void) {
+          uint8_t a = 250;
+          uint8_t b = 10;
+          uint8_t somme = a + b;
+          printf("%d %d\n", a + b, somme);
+
+          int8_t t = (int8_t) 0xF0;
+          printf("%d %u\n", t, (uint8_t) t);
+
+          uint32_t restants = 3;
+          printf("%u\n", restants - 5);
+
+          int32_t froid = -1;
+          printf("%d %d\n", froid < 3, froid < restants);
+
+          printf("%d %d\n", -9 / 2, -9 >> 1);
+
+          uint32_t registre = 0xA5F0;
+          printf("%X %08X\n", (registre >> 4) & 0xFF, registre | 0xF);
+
+          uint8_t bas = 0x0F;
+          printf("%d %d\n", ~bas == 0xF0, (uint8_t) ~bas == 0xF0);
+          return 0;
+      }
+  answers:
+    - "260 4\n-16 240\n4294967294\n1 0\n-4 -5\n5F 0000A5FF\n0 1"

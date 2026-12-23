@@ -1,0 +1,2 @@
+- Dans un tas min, chaque parent est plus petit ou égal à ses enfants.
+- Case `i` : parent `intdiv(i - 1, 2)`, enfants `2i + 1` et `2i + 2`.

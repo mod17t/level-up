@@ -1,0 +1,3 @@
+- Propriété de coupe : la liaison la moins chère qui traverse une coupe appartient à un arbre couvrant minimal.
+- Une entrée du tas devenue inutile est ignorée à sa sortie, comme dans Dijkstra.
+- Un arbre couvrant minimal n'est pas toujours unique ; son coût, si.

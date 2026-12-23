@@ -1,0 +1,4 @@
+- Sans `needs`, les stages forment des barrières : chaque job attend le plus lent du stage précédent.
+- Avec `needs`, le pipeline devient un graphe ; on calcule son plus long chemin avant d'optimiser.
+- Après le découpage de `behat`, c'est `phpunit` qui fixe la durée : optimiser autre chose ne sert à rien.
+- Ce qui doit passer d'un job à l'autre est un artefact ; le cache n'est qu'un accélérateur.

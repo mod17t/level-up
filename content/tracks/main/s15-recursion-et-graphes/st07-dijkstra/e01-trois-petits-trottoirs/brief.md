@@ -1,0 +1,4 @@
+- Dijkstra : un tas de paires `(distance, sommet)`, le plus proche sort en premier.
+- Une entrée périmée (distance supérieure à la meilleure connue) est sautée.
+- Un sommet sorti avec sa distance à jour est définitif ; cela suppose des longueurs positives ou nulles.
+- `parent` est mis à jour à chaque amélioration.

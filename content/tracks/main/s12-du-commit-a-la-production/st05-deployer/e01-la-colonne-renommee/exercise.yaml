@@ -1,0 +1,25 @@
+slug: la-colonne-renommee
+title: La colonne renommée
+type: quiz
+context: FlottO · déploiement
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [devops.deploiement]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Pourquoi la version 4.1 a-t-elle cassé pendant le déploiement d'origine ?"
+      choices:
+        - { text: "Elle tournait encore et lisait la colonne km, qui n'existait plus", correct: true }
+        - { text: "Parce que la migration était trop lente et avait dépassé le délai accordé au déploiement" }
+        - { text: "Parce que le lien current pointait au mauvais endroit" }
+    - prompt: "À l'étape 2, pourquoi écrire dans les deux colonnes ?"
+      choices:
+        - { text: "Un retour arrière vers la 4.1 doit retrouver dans km des valeurs à jour", correct: true }
+        - { text: "Pour doubler la sécurité des données en cas de panne du disque" }
+        - { text: "Parce que MySQL exige que les deux colonnes restent identiques" }
+    - prompt: "Quand peut-on supprimer km ?"
+      choices:
+        - { text: "Quand plus aucune version susceptible de tourner, y compris en retour arrière, ne l'utilise", correct: true }
+        - { text: "Juste après l'ajout de odometer, puisque la nouvelle colonne existe et que les données y sont copiées" }
+        - { text: "Jamais : supprimer une colonne casse forcément une ancienne version" }

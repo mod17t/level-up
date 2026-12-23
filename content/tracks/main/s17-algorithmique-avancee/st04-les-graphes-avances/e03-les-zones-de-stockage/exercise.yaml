@@ -1,0 +1,15 @@
+slug: les-zones-de-stockage
+title: Les zones de stockage
+type: python
+context: Volta · câblage des bornes
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.arbre-couvrant, algo.union-find]
+estimatedMinutes: 40
+hints:
+  - "Pour cablage, combien de liaisons un câblage complet contient-il, et comment UnionFind te dit-il qu'une liaison est inutile ?"
+  - "Pour regrouper, que reste-t-il après avoir accepté les n - k liaisons les moins chères possibles ?"
+  - "Une fois les k groupes formés, quelle liaison donne l'écart ?"
+why: "Pourquoi arrêter Kruskal quand il reste k groupes donne-t-il le meilleur découpage en k zones ?"
+python:
+  entry: stockage.py

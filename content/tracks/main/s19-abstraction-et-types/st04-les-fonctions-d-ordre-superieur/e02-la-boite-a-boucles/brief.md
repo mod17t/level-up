@@ -1,0 +1,4 @@
+- On appelle une fonction reçue par la méthode de son interface : `f.apply(x)`, `garde.test(x)`, `etape.apply(a, x)`.
+- `<T, R>` devant le type de retour déclare deux types génériques : celui des éléments reçus et celui des résultats.
+- `? super T` accepte une fonction qui reçoit `T` ou un type plus général ; `? extends R`, une fonction qui renvoie `R` ou un type plus précis.
+- L'élément neutre d'une opération est celui qui ne change rien quand on le combine à un autre.

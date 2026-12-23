@@ -1,0 +1,35 @@
+slug: le-tri-des-colis
+title: Le tri des colis
+type: quiz
+context: Volta · entrepôt
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [python.collections]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Pourquoi le signe moins devant c[\"priorite\"] dans la clé de tri ?"
+      choices:
+        - { text: "Pour que la priorité la plus haute passe en premier, tout en gardant le poids croissant", correct: true }
+        - { text: "Pour retirer de la liste les colis dont la priorité est négative" }
+        - { text: "Parce que sorted ne sait trier dans l'ordre décroissant que des nombres négatifs : l'option reverse n'existe pas en Python" }
+    - prompt: "Pourquoi c[\"id\"] en dernier élément du tuple ?"
+      choices:
+        - { text: "Pour départager deux colis de même priorité et même poids : l'ordre ne dépend plus de l'arrivée", correct: true }
+        - { text: "Parce qu'une clé de tri en tuple doit toujours avoir trois éléments" }
+        - { text: "Pour retirer les doublons : deux colis de même identifiant n'en font qu'un" }
+    - prompt: "Que contient prets si aucun colis n'est en stock ?"
+      choices:
+        - { text: "Une liste vide : la compréhension ne garde rien, sans erreur", correct: true }
+        - { text: "None : une compréhension qui ne garde rien ne renvoie pas de liste" }
+        - { text: "Une exception StopIteration, levée par la compréhension vide" }
+    - prompt: "Que se passerait-il avec key=lambda c: (-c[\"quartier\"], c[\"poids\"]) ?"
+      choices:
+        - { text: "Une TypeError : on ne peut pas mettre un signe moins devant une chaîne", correct: true }
+        - { text: "Les quartiers seraient triés de Z à A, puis par poids" }
+        - { text: "Le signe moins serait ignoré pour les chaînes : les quartiers resteraient triés de A à Z, puis par poids" }
+    - prompt: "Que donne {c[\"quartier\"] for c in prets} ?"
+      choices:
+        - { text: "L'ensemble des quartiers des colis prêts, chacun une seule fois", correct: true }
+        - { text: "Un dict quartier → colis" }
+        - { text: "La liste des quartiers, avec doublons, dans l'ordre" }

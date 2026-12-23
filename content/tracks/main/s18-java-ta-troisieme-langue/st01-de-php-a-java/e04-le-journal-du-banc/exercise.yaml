@@ -1,0 +1,14 @@
+slug: le-journal-du-banc
+title: Le journal du banc
+type: java
+context: Silice · journal du banc
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.bases]
+estimatedMinutes: 35
+why: Pourquoi verdict == "OK" échoue-t-il sur une ligne lue du journal, alors que le même test réussit sur une chaîne écrite dans le code ?
+hints:
+  - "De combien de façons une ligne peut-elle être invalide ? Dans quel ordre les vérifier pour qu'aucune conversion ne plante ?"
+  - "Que se passe-t-il quand on calcule une moyenne sans aucune bonne puce ?"
+java:
+  entry: src/silice/Journal.java

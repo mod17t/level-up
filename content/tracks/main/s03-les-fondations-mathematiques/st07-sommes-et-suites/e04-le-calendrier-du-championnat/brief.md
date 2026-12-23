@@ -1,0 +1,3 @@
+- Relis le ticket : chaque critère d'acceptation est un test, y compris les tournois d'une seule équipe.
+- Une suite arithmétique ajoute toujours la même quantité d'un terme au suivant ; une somme Σ se lit comme une boucle qui additionne.
+- Vérifie chaque formule sur un petit cas que tu peux compter à la main.

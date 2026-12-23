@@ -1,0 +1,26 @@
+slug: l-ordre-du-flux
+title: L'ordre du flux
+type: parsons
+context: Scène · application mobile
+scaffold: completion
+aiPolicy: no-ai
+concepts: [securite.jetons-oauth2]
+estimatedMinutes: 5
+hints:
+  - "Lequel des deux, code_verifier ou code_challenge, peut voyager dans une URL sans risque ?"
+  - "Que vérifie l'application en revenant de la redirection, avant d'échanger le code ?"
+parsons:
+  language: text
+  lines:
+    - "L'application tire un code_verifier aléatoire et en calcule le code_challenge"
+    - "L'application ouvre /authorize avec client_id, redirect_uri, state et code_challenge"
+    - "L'utilisateur se connecte et consent sur le serveur d'identité"
+    - "Le serveur redirige vers redirect_uri avec un code et le state"
+    - "L'application vérifie que le state est celui qu'elle a envoyé"
+    - "L'application envoie le code et le code_verifier au point /token"
+    - "Le serveur vérifie le code, la redirect_uri et le code_verifier"
+    - "Le serveur renvoie l'access_token, le refresh_token et l'id_token"
+  distractors:
+    - "L'application envoie le mot de passe de l'utilisateur au point /token"
+    - "Le serveur place l'access_token dans l'URL de redirection"
+    - "L'application envoie le code_verifier dans l'URL de /authorize"

@@ -1,0 +1,45 @@
+slug: le-bilan-de-la-saison-7
+title: Le bilan de la saison 7
+type: quiz
+context: FlottO · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [php.analyse-statique, php.enums, php.immuabilite, php.generateurs, php.spl, php.composer-psr, php.moteur, conception.injection, algo.complexite]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "PHPStan signale « Method total() should return int but returns int|false » sur une ligne qui fait `return array_search(...)`. Que fais-tu ?"
+      choices:
+        - { text: "Je traite explicitement le cas `false` : c'est un résultat possible que le code ignore", correct: true }
+        - { text: "J'ajoute un `(int)` devant l'appel : `false` devient 0, l'erreur disparaît et le type promis est respecté" }
+        - { text: "J'ajoute la ligne à la baseline : le code fonctionne dans les tests" }
+    - prompt: "Le type de carburant d'un véhicule vaut `'diesel'`, `'essence'`, `'electrique'` ou `'hybride'`, et la liste ne change qu'avec une nouvelle version du code. Que choisis-tu ?"
+      choices:
+        - { text: "Un enum adossé à des chaînes", correct: true }
+        - { text: "Une table en base avec une clé étrangère" }
+        - { text: "Des constantes `const DIESEL = 'diesel'` dans une classe" }
+    - prompt: "Un service garde un `Period` (début, fin) partagé par trois rapports. Un rapport appelle `$period->extendedTo($date)`. Que voient les deux autres ?"
+      choices:
+        - { text: "La période d'origine : `extendedTo` renvoie un nouvel objet", correct: true }
+        - { text: "La période prolongée, puisqu'ils partagent le même objet" }
+        - { text: "Une erreur, car l'objet est `readonly`" }
+    - prompt: "Il faut exporter 3 millions de lignes de trajets en CSV. Quelle écriture tient en mémoire ?"
+      choices:
+        - { text: "Un générateur qui lit la base par paquets et écrit chaque ligne au fil de l'eau", correct: true }
+        - { text: "`fetchAll()` puis une boucle `foreach` qui écrit chaque ligne dans le fichier, sans jamais construire de grande chaîne" }
+        - { text: "`fetchAll()` puis `implode` des lignes, écrit en une seule fois" }
+    - prompt: "Une boucle traite une file avec `while ($q) { $x = array_shift($q); ... }` sur 100 000 éléments. Quelle est la complexité, et que changer ?"
+      choices:
+        - { text: "O(n²) ; `SplQueue` et `dequeue` ramènent à O(n)", correct: true }
+        - { text: "O(n) : chaque élément est retiré une seule fois, rien à changer" }
+        - { text: "O(n log n) : il faut trier la file d'abord, puis la parcourir" }
+    - prompt: "Le pipeline de déploiement lance `composer update`. Que proposes-tu en revue ?"
+      choices:
+        - { text: "`composer install --no-dev` : on déploie le lock testé par la CI", correct: true }
+        - { text: "`composer update --prefer-stable`, pour n'installer que des versions stables" }
+        - { text: "Supprimer le lock avant le déploiement, pour partir de versions fraîches" }
+    - prompt: "Un `ExportService` appelle `new DateTimeImmutable()` et `fopen('/var/exports/…')`. Comment le rendre testable ?"
+      choices:
+        - { text: "Lui injecter une horloge et une destination d'écriture par son constructeur", correct: true }
+        - { text: "Lancer ses tests chaque nuit à une heure fixe, avec un dossier réservé" }
+        - { text: "Ajouter un paramètre `bool $test` à chaque méthode pour changer de chemin" }

@@ -1,0 +1,3 @@
+- Note à chaque tour `lo`, `hi`, `mid` et la valeur au milieu.
+- `intdiv` arrondit vers le bas.
+- Trop petit : on cherche à droite ; trop grand : à gauche.

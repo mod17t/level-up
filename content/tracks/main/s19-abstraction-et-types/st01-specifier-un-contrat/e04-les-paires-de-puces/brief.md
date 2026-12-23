@@ -1,0 +1,4 @@
+- Précondition, garanties, exceptions, cas non précisés : chaque phrase d'un contrat est une exigence ou une liberté.
+- Une liste reçue peut être non modifiable ; `new ArrayList<>(liste)` en fait une copie modifiable.
+- `Comparator.comparingInt(…)` construit un comparateur ; un tri coûte O(n log n), comparer toutes les paires O(n²).
+- `Set.add` renvoie `false` si l'élément était déjà présent.

@@ -1,0 +1,18 @@
+slug: le-registre-des-recettes
+title: Le registre des recettes
+type: java
+context: Silice · registre
+scaffold: ticket
+aiPolicy: no-ai
+concepts:
+  - algo.structures-persistantes
+  - java.types-algebriques
+  - java.valeurs-immuables
+  - conception.contrats
+  - conception.invariant-de-representation
+estimatedMinutes: 90
+difficulty: difficile
+timeoutMs: 8000
+why: Pourquoi rétablir une ancienne version en crée-t-il une nouvelle, au lieu d'effacer celles qui ont suivi ?
+java:
+  entry: src/silice/Registre.java

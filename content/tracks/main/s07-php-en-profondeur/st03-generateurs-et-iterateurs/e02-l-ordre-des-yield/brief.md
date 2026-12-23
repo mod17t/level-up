@@ -1,0 +1,3 @@
+- Appeler une fonction génératrice n'exécute pas son corps.
+- Chaque demande de valeur reprend le générateur jusqu'au `yield` suivant.
+- Un `break` arrête l'itération : rien d'autre n'est demandé.

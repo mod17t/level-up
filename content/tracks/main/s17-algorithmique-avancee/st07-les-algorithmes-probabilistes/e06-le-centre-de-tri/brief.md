@@ -1,0 +1,4 @@
+- Un trie répond aux questions de préfixe en O(longueur du mot), quel que soit le nombre de mots rangés.
+- Un arbre de segments répond aux questions de plage et accepte les mises à jour, chacun en O(log n).
+- Un nœud qui porte un couple compare d'abord la première valeur, puis la seconde.
+- Une opération refusée ne laisse aucune trace.

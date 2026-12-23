@@ -1,0 +1,20 @@
+number: 1
+title: Premiers pas
+app: Arène
+ticket: Afficher le classement d'un tournoi
+level: 1
+summary: >
+  Arène organise des tournois amateurs : équipes, matchs, scores. Ton premier ticket consiste à afficher le
+  classement. Avant d'écrire une ligne, tu apprends à lire un ticket, à préparer ton poste (Git, Docker Compose),
+  à lire du PHP moderne et du code existant, puis à écrire ton premier test.
+claudeMoment: >
+  Ouvre une base de code que tu ne connais pas (un projet open source PHP de ton choix) et demande à Claude Code, en
+  style de sortie « Learning », de t'en faire visiter l'architecture. Puis vérifie trois de ses affirmations
+  toi-même, en lisant le code. Laquelle était fausse ou approximative ?
+objectives:
+  - "Lire un ticket et en extraire le besoin, les critères d'acceptation, le hors périmètre et les questions à poser."
+  - "Travailler sur une branche dédiée, faire des commits ciblés et lancer une application avec Docker Compose."
+  - "Lire et écrire du PHP 8.3 : types stricts, `match`, enums, tableaux associatifs."
+  - "Prédire ce que fait un code existant en le traçant à la main."
+  - "Écrire des tests PHPUnit qui attrapent de vrais bugs, puis livrer un ticket complet."
+prerequisites: "Aucun : c'est le point de départ. Il suffit de savoir ce qu'est une variable, une condition et une boucle, dans n'importe quel langage."

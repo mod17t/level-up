@@ -1,0 +1,21 @@
+{
+  "name": "@level-up/grader-c",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compile du C et de l'assembleur x86-64 (gcc) et exécute des tests, un processus par test, avec contrôle des erreurs de mémoire.",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "runner",
+    "sandbox"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

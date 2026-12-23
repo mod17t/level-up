@@ -1,0 +1,14 @@
+slug: la-boite-a-boucles
+title: La boîte à boucles
+type: java
+context: Silice · étalonnage
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.fonctions-ordre-superieur]
+estimatedMinutes: 30
+why: Pourquoi tous renvoie-t-elle vrai pour une liste vide, alors qu'aucun élément n'a passé le test ?
+hints:
+  - "Dans reduire, quelle variable change à chaque tour, et quelle est sa valeur avant le premier ?"
+  - "Pour chaque calcul, quel élément de départ laisse le premier élément intact ?"
+java:
+  entry: src/silice/Listes.java

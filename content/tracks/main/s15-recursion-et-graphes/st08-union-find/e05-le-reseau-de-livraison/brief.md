@@ -1,0 +1,5 @@
+- Composantes connexes par un parcours avec une pile, ou par union-find.
+- Dijkstra : un tas, des entrées périmées sautées ; les critères d'égalité peuvent entrer dans la clé.
+- Backtracking : choisir, explorer, annuler ; élaguer une branche déjà plus longue que la meilleure connue.
+- Union-find : unir renvoie faux quand deux éléments sont déjà ensemble ; Kruskal trie les liaisons par coût.
+- `sorted` est stable : à clé égale, l'ordre d'origine est conservé.

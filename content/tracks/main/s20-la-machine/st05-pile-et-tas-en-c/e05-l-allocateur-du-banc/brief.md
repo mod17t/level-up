@@ -1,0 +1,5 @@
+- `(uintptr_t)p % 16` donne le reste d'une adresse ; `(n + 15) / 16 * 16` arrondit au multiple de 16 supérieur.
+- Un `size_t` reboucle sans prévenir : près de `SIZE_MAX`, une somme peut donner un petit nombre.
+- Un en-tête placé juste avant le bloc se retrouve à partir de l'adresse du bloc ; sa taille mène au bloc suivant.
+- Pour lire un en-tête à une position, on convertit une adresse d'`unsigned char` en `struct entete *`.
+- Découper crée un bloc libre ; fusionner en fait disparaître un.

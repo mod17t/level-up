@@ -1,0 +1,4 @@
+- Une relocation désigne un octet à corriger et un symbole ; l'adresse n'est connue qu'une fois le module placé.
+- Un symbole local n'a de sens que dans son module ; un symbole attendu est défini ailleurs.
+- `strcmp(a, b)` vaut 0 si les deux chaînes sont égales. Entre deux tableaux de `char`, `==` compare des adresses.
+- Une conversion vers `uint8_t` garde le reste modulo 256.

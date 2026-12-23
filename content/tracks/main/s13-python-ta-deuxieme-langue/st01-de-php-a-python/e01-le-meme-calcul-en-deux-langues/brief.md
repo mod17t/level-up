@@ -1,0 +1,4 @@
+- L'indentation délimite les blocs ; `None`, `True`, `False` prennent une majuscule.
+- Les valeurs vides (`[]`, `""`, `0`, `None`) sont fausses dans un `if`.
+- `/` donne toujours un flottant, `//` la division entière arrondie vers le bas.
+- Python ne convertit jamais implicitement une chaîne en nombre.

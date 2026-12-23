@@ -1,0 +1,4 @@
+- Parcours en largeur : une `deque`, `popleft` pour sortir, `append` pour entrer.
+- Une case est vue dès qu'elle entre dans la file ; elle n'y entre qu'une fois.
+- Dans une grille, les voisins sont les quatre cases adjacentes, dans le plan et libres.
+- La première fois qu'on atteint une case, c'est par un plus court chemin en nombre d'étapes.

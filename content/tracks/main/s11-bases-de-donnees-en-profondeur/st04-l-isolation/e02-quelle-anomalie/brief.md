@@ -1,0 +1,2 @@
+- Lecture sale, non répétable, fantôme : ce qu'une transaction voit des autres. Mise à jour perdue : ce qu'elle écrase.
+- READ UNCOMMITTED < READ COMMITTED < REPEATABLE READ (InnoDB) < SERIALIZABLE.

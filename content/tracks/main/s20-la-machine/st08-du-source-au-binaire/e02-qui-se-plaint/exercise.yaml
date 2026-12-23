@@ -1,0 +1,84 @@
+slug: qui-se-plaint
+title: Qui se plaint, et pourquoi
+type: quiz
+context: Silice · micrologiciel
+scaffold: completion
+aiPolicy: no-ai
+concepts: [outillage.compilation, systemes.langage-c]
+estimatedMinutes: 20
+hints:
+  - "Pour chaque situation : combien de fichiers l'outil qui se plaint voit-il à la fois ?"
+  - "Une fois la garde d'inclusion passée, que contient chaque fichier objet ?"
+quiz:
+  questions:
+    - prompt: "`gcc -c` réussit sur les deux fichiers. Que se passe-t-il ensuite avec `gcc banc.o calcul.o -o prog` ?"
+      code:
+        language: c
+        source: |
+          /* banc.c */
+          int moyenne(int a, int b);
+          int main(void) { return moyenne(2, 4); }
+
+          /* calcul.c */
+          static int moyenne(int a, int b) { return (a + b) / 2; }
+      choices:
+        - { text: "Une erreur « undefined reference » : static cache moyenne aux autres fichiers", correct: true }
+        - { text: "Rien de spécial : la définition est dans l'un des deux fichiers" }
+        - { text: "Une erreur « multiple definition » : moyenne figure deux fois" }
+    - prompt: "L'en-tête a une garde d'inclusion. `banc.c` et `calcul.c` l'incluent tous les deux, une fois chacun. Qui se plaint ?"
+      code:
+        language: c
+        source: |
+          /* limite.h */
+          #ifndef LIMITE_H
+          #define LIMITE_H
+          int limite(void) { return 5; }
+          #endif
+      choices:
+        - { text: "L'éditeur de liens : limite est définie dans les deux fichiers objets", correct: true }
+        - { text: "Personne : la garde empêche que limite soit définie une seconde fois" }
+        - { text: "Le compilateur, sur le second fichier : il a déjà vu une fonction limite dans le premier" }
+    - prompt: "Un en-tête **sans** garde contient `struct mesure { int mhz; };`. Un même fichier `.c` le reçoit deux fois, par deux autres en-têtes. Qui se plaint ?"
+      choices:
+        - { text: "Le compilateur : il lit deux définitions de struct mesure", correct: true }
+        - { text: "Le préprocesseur : il refuse d'inclure deux fois le même en-tête" }
+        - { text: "L'éditeur de liens : le symbole mesure existe en double" }
+    - prompt: "Voici ce que `nm` affiche pour `pilote.o`. Quelle phrase est juste ?"
+      code:
+        language: text
+        source: |
+          0000000000000000 t arrondir
+                           U calibrer
+          0000000000000000 d compteur
+          000000000000002f T demarrer
+      choices:
+        - { text: "Un autre fichier peut appeler demarrer, mais pas arrondir", correct: true }
+        - { text: "Un autre fichier peut lire compteur en l'annonçant avec extern" }
+        - { text: "Le fichier est inutilisable : calibrer n'a pas d'adresse" }
+    - prompt: "`calcul.c` a oublié d'inclure `mesure.h`, et sa fonction a un paramètre de plus. Que se passe-t-il ?"
+      code:
+        language: c
+        source: |
+          /* mesure.h */
+          int mesurer(int puce);
+
+          /* banc.c */
+          #include "mesure.h"
+          int main(void) { return mesurer(8); }
+
+          /* calcul.c */
+          int mesurer(int puce, int mode) { return puce * mode; }
+      choices:
+        - { text: "Tout se construit : le programme tourne avec un mode quelconque", correct: true }
+        - { text: "L'éditeur de liens refuse : les deux fonctions n'ont pas le même nombre de paramètres" }
+        - { text: "Le compilateur refuse banc.c : l'appel ne correspond pas à la définition" }
+    - prompt: "`#define SEUIL 5` devient `#define SEUIL 7` dans `reglages.h`, inclus par `banc.c` et `calcul.c`. On relance `gcc -c calcul.c`, puis on relie les anciens et nouveaux `.o`. Que contient le programme ?"
+      choices:
+        - { text: "7 dans calcul.o et encore 5 dans banc.o, sans aucun message", correct: true }
+        - { text: "7 partout : l'éditeur de liens met à jour les constantes" }
+        - { text: "Rien : l'éditeur de liens refuse deux valeurs différentes" }
+    - prompt: "Sur le P8, un module est posé à l'adresse 60. Son symbole `table` a la valeur 12. Une relocation vers `table` vise un octet qui contient 3. Que vaut l'octet corrigé ?"
+      choices:
+        - { text: "75 : la base, la valeur du symbole et l'ajout", correct: true }
+        - { text: "72 : l'octet en place est remplacé par l'adresse finale" }
+        - { text: "15 : la valeur et l'ajout, sans la base" }

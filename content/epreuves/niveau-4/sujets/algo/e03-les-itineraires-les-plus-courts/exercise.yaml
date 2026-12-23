@@ -1,0 +1,12 @@
+slug: les-itineraires-les-plus-courts
+title: 'Les itinéraires les plus courts'
+type: python
+context: Volta · calcul d'itinéraires
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.dijkstra, algo.tas]
+difficulty: moyen
+estimatedMinutes: 40
+timeoutMs: 10000
+python:
+  entry: itineraires.py

@@ -1,0 +1,26 @@
+title: Pile et tas en C
+summary: >
+  Savoir où vit chaque donnée : la pile, qui se vide toute seule, et le tas, que tu demandes avec malloc et que tu
+  rends avec free ; puis écrire toi-même un petit allocateur.
+ticket:
+  id: SIL-1850
+  text: >
+    L'enregistreur du banc tourne des semaines sans redémarrer. Sa mémoire grossit chaque jour, et un correctif trop
+    rapide l'a fait planter : il rendait deux fois le même bloc.
+introduces: [systemes.pile-et-tas]
+objectives:
+  - "Dire où vit une variable et jusqu'à quand son adresse est valable."
+  - "Demander, agrandir et rendre de la mémoire avec malloc, realloc et free, échec compris."
+  - "Dire à qui appartient un bloc, et reconnaître fuite, double libération et usage après libération."
+  - "Expliquer et écrire un allocateur simple : en-têtes, découpe et fusion des blocs libres."
+recap:
+  - "Chaque appel de fonction a son cadre sur la pile ; il disparaît au retour, et ses adresses avec lui."
+  - "malloc rend un bloc non initialisé, ou NULL ; chaque bloc demandé est rendu une fois, et une seule."
+  - "Un bloc a un propriétaire : celui qui doit le rendre. Le contrat de la fonction le dit."
+  - "Doubler la capacité d'un tableau garde un coût amorti constant par ajout."
+  - "Un allocateur note la taille de chaque bloc dans un en-tête, et recolle les blocs libres voisins."
+checks:
+  - question: "Une fonction rend l'adresse d'un tableau local. Où est l'erreur ?"
+    answer: "Le tableau vit dans le cadre de la fonction, qui disparaît au retour : l'adresse désigne une zone qui servira à autre chose."
+  - question: "Pourquoi ne pas écrire p = realloc(p, n) ?"
+    answer: "Si realloc échoue, il rend NULL et l'ancien bloc existe toujours : son adresse est perdue, donc il fuit. On range le résultat dans une autre variable."

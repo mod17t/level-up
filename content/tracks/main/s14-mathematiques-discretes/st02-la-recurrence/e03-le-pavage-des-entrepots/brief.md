@@ -1,0 +1,3 @@
+- Une preuve constructive par récurrence est un algorithme : la base est le cas de base, l'hérédité la construction.
+- Diviser pour régner : découper le problème en sous-problèmes de même forme, plus petits.
+- Une zone de 2ⁿ × 2ⁿ cases se coupe en quatre zones de 2ⁿ⁻¹ × 2ⁿ⁻¹.

@@ -1,0 +1,12 @@
+slug: l-optimiseur-de-la-nuit
+title: L'optimiseur de la nuit
+type: python
+context: Volta · optimiseur de la nuit
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [algo.glouton, algo.tabulation, algo.memoisation, algo.sac-a-dos]
+estimatedMinutes: 80
+difficulty: moyen
+why: Pourquoi remplir chaque tournée au maximum minimise-t-il le nombre de tournées mais pas la pénalité, et qu'est-ce qui permet à ta table de trouver le meilleur découpage ?
+python:
+  entry: optimiseur.py

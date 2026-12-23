@@ -1,0 +1,3 @@
+- `?Driver` signifie « un `Driver` ou `null` » : ce cas se traite avant d'accéder à une propriété.
+- Certaines fonctions natives renvoient `false` en cas d'échec, et `false` utilisé comme clé vaut `0`.
+- `=== null` et `=== false` comparent sans conversion.

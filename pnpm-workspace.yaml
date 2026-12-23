@@ -1,0 +1,20 @@
+packages:
+  - apps/*
+  - packages/*
+
+ignoredBuiltDependencies:
+  - fs-ext-extra-prebuilt
+
+minimumReleaseAge: 4320
+
+onlyBuiltDependencies:
+  - '@node-rs/argon2'
+  - esbuild
+
+overrides:
+  ws@<8.23.0: 8.23.0
+  zod@<4.6.6: ^4.6.7
+
+patchedDependencies:
+  '@php-wasm/node@3.1.54': patches/@php-wasm__node@3.1.54.patch
+  '@vercel/drives@1.0.0': patches/@vercel__drives@1.0.0.patch

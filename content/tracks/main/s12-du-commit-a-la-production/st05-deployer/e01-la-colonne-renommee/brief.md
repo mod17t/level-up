@@ -1,0 +1,1 @@
+- Expansion puis contraction : ajouter, écrire des deux côtés, basculer la lecture, puis seulement supprimer.

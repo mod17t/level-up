@@ -1,0 +1,3 @@
+- Un contrat commun, une classe par calcul différent, et des paramètres de constructeur pour les valeurs.
+- Un objet invalide ne doit pas exister : chaque constructeur vérifie ses paramètres.
+- Les montants restent en centimes ; l'arrondi se fait une seule fois, avec `round`.

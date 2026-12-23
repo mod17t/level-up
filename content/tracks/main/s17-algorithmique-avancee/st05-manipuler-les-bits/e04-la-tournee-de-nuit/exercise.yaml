@@ -1,0 +1,15 @@
+slug: la-tournee-de-nuit
+title: La tournée de nuit
+type: python
+context: Volta · tournée de nuit
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.bits, algo.tabulation]
+estimatedMinutes: 55
+why: Quel est l'état de ta table, combien y en a-t-il pour n arrêts, et pourquoi l'ordre dans lequel les arrêts déjà faits ont été visités n'en fait-il pas partie ?
+hints:
+  - "Pour continuer une tournée commencée, de quoi as-tu besoin de savoir ? L'ordre exact des arrêts déjà faits compte-t-il ?"
+  - "Dans quel ordre parcourir les masques pour que chaque case soit complète avant d'être utilisée ?"
+  - "Pour rendre l'ordre des arrêts, que faut-il retenir dans chaque case en plus de la longueur ?"
+python:
+  entry: tournee.py

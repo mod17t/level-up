@@ -1,0 +1,15 @@
+slug: la-minute-glissante
+title: La minute glissante
+type: php
+context: Vigie · alertes
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.file, algo.complexite]
+estimatedMinutes: 25
+hints:
+  - "Quand un nouvel événement arrive, quels événements anciens ne serviront plus jamais ?"
+  - "Ta file permet-elle de retirer en tête sans toucher au reste ?"
+why: Pourquoi la boucle qui retire les vieux horodatages ne rend-elle pas l'algorithme quadratique ?
+php:
+  entry: src/BurstDetector.php
+  bootstrap: bootstrap.php

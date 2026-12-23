@@ -1,0 +1,27 @@
+title: Glouton ou dynamique
+summary: >
+  Un choix local qui ne revient jamais en arrière suffit parfois, et ne suffit pas d'autres fois : chercher un
+  contre-exemple, prouver par échange, comparer à une version exhaustive ; puis assembler la saison dans
+  l'optimiseur de la nuit.
+ticket:
+  id: VOL-1400
+  text: >
+    L'optimiseur de la nuit doit choisir les missions, payer les recharges et répartir les arrêts entre les
+    tournées. Pour chaque question, l'équipe hésite entre une règle simple (« toujours prendre le plus
+    grand », « finir le plus tôt ») et une table complète. Il faut décider, et justifier.
+introduces: [algo.glouton]
+objectives:
+  - "Écrire un algorithme glouton et reconnaître ce qu'il suppose."
+  - "Trouver un contre-exemple à un glouton, ou justifier qu'il est optimal par un argument d'échange."
+  - "Choisir entre glouton et programmation dynamique, et combiner les deux (trier, puis une récurrence)."
+recap:
+  - "Glouton : à chaque étape, le choix localement le meilleur, sans retour. Souvent un tri puis un parcours."
+  - "Juste seulement si le choix local ne ferme aucune porte : il faut le prouver (argument d'échange)."
+  - "Pour douter d'un glouton, chercher un contre-exemple sur de petits cas, ou le comparer à une version exhaustive."
+  - "Missions sans valeur : trier par heure de fin et prendre ce qui est compatible. Avec valeur : programmation dynamique."
+  - "Rendu de jetons : le glouton dépend des valeurs disponibles ; la table marche toujours."
+checks:
+  - question: "Pourquoi trier les missions par heure de début ne garantit-il pas d'en garder le plus possible ?"
+    answer: "Une mission qui commence tôt peut durer toute la nuit et bloquer toutes les autres ; c'est l'heure de fin qui laisse le plus de place à la suite."
+  - question: "Comment vérifier rapidement qu'un glouton n'est pas faux ?"
+    answer: "Le comparer à une solution exhaustive sur des milliers de petits cas aléatoires ; un seul désaccord donne un contre-exemple."

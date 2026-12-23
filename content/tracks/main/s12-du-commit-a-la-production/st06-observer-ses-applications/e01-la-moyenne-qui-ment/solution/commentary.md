@@ -1,0 +1,4 @@
+- On mesure **par route** : un agrégat global mélange des comportements sans rapport.
+- Les percentiles hauts (p95, p99) montrent la queue lente que la moyenne écrase.
+- L'identifiant de requête transforme des lignes isolées en un récit : de la route lente à la requête SQL fautive.
+- L'alerte doit porter sur ce que vivent les utilisateurs d'une route, pas sur une moyenne globale.

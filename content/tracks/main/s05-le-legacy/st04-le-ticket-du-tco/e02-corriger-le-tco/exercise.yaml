@@ -1,0 +1,13 @@
+slug: corriger-le-tco
+title: Corriger le TCO
+type: php
+context: FlottO · TCO
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [metier.tco, legacy.refactoring, legacy.tests-de-caracterisation, legacy.controleur-zf1]
+estimatedMinutes: 30
+difficulty: moyen
+why: Pourquoi la valeur de revente n'est-elle déduite qu'une fois le véhicule vendu ?
+php:
+  entry: src/Tco.php
+  bootstrap: bootstrap.php

@@ -1,0 +1,25 @@
+title: Les structures persistantes
+summary: >
+  Garder toutes les versions d'une structure sans la recopier : la liste chaînée partagée, l'arbre dont on ne
+  recopie que le chemin modifié, puis le registre des recettes de tri.
+ticket:
+  id: SIL-1700
+  text: >
+    Quand un client conteste un tri, il faut retrouver les règles en vigueur ce jour-là. L'outil actuel recopie
+    toutes les recettes à chaque changement : la mémoire du serveur est pleine en une semaine. L'équipe veut
+    garder chaque version, sans rien recopier d'inutile.
+introduces: [algo.structures-persistantes]
+objectives:
+  - "Écrire une liste et un arbre persistants, dont chaque modification renvoie une nouvelle version."
+  - "Expliquer quelles parties deux versions partagent, et combien de nœuds une modification crée."
+  - "Réunir contrat, invariant, types algébriques et propriétés dans un même programme."
+recap:
+  - "Une structure persistante garde toutes ses versions lisibles : une modification en renvoie une nouvelle."
+  - "Le partage n'est sûr que parce que les nœuds sont immuables."
+  - "Dans un arbre, une modification ne recopie que le chemin de la racine au nœud touché : la hauteur, pas la taille."
+  - "Pour un arbre équilibré d'un million de clés, une vingtaine de nœuds suffisent à créer une version."
+checks:
+  - question: "Ajouter un élément en tête d'une liste chaînée immuable de 10 000 éléments : combien de nœuds sont créés ?"
+    answer: "Un seul : il pointe vers l'ancienne liste, qui reste valable et partagée."
+  - question: "Pourquoi le partage entre versions serait-il dangereux si les nœuds étaient modifiables ?"
+    answer: "Modifier un nœud partagé changerait toutes les versions qui passent par lui : les anciennes ne seraient plus fidèles."

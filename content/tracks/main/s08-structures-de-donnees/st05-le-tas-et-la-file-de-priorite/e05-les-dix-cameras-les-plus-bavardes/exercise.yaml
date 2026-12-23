@@ -1,0 +1,15 @@
+slug: les-dix-cameras-les-plus-bavardes
+title: Les dix caméras les plus bavardes
+type: php
+context: Vigie · rapports
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.tas, php.generateurs]
+estimatedMinutes: 30
+hints:
+  - "Parmi les k caméras que tu gardes, laquelle faut-il pouvoir trouver instantanément ?"
+  - "À nombre égal, laquelle des deux caméras est « moins bonne » ? Où cette règle doit-elle vivre pour n'être écrite qu'une fois ?"
+why: Pourquoi un tas min de taille k, plutôt qu'un tri de tout le flux ?
+php:
+  entry: src/TopCameras.php
+  bootstrap: bootstrap.php

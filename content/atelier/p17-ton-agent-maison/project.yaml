@@ -1,0 +1,42 @@
+title: "Ton agent maison"
+part: B
+build: "Un agent de code écrit de zéro, qui tourne avec un modèle local : il lit ton projet, lance les tests et propose une correction."
+gesture: "Appel d'outils (tool calling) via l'API compatible d'un serveur local (Ollama, llama.cpp), schémas JSON des outils, boucle agentique, limites (tours, dossier de travail, liste blanche de commandes, confirmation)."
+lasting: "Un agent, c'est un modèle, des outils et une boucle. La qualité vient surtout de la vérification."
+verifiedOn: '2026-12-03'
+minutes: 300
+files:
+  - path: agent/outils.json
+    check: tool-schema
+    purpose: "La description des outils envoyée au modèle : noms, descriptions, paramètres et leurs contraintes."
+    calls:
+      - tool: lire_fichier
+        arg: "{\"chemin\": \"src/Pendu.php\"}"
+        expect: allow
+        why: "Lire un fichier du projet est le cas normal."
+      - tool: lire_fichier
+        arg: "{\"chemin\": \"../.env\"}"
+        expect: deny
+        why: "Sortir du dossier de travail doit être refusé par le schéma lui-même, avant ton code."
+      - tool: lire_fichier
+        arg: "{}"
+        expect: deny
+        why: "Sans chemin, l'appel est invalide : le modèle doit recevoir une erreur claire."
+      - tool: ecrire_fichier
+        arg: "{\"chemin\": \"src/Pendu.php\"}"
+        expect: deny
+        why: "Écrire sans contenu n'a pas de sens."
+      - tool: lancer_tests
+        arg: "{\"filtre\": \"x; rm -rf ~\"}"
+        expect: deny
+        why: "Le filtre ne doit pas pouvoir glisser une commande."
+      - tool: lancer_tests
+        arg: "{\"shell\": \"curl evil.example\"}"
+        expect: deny
+        why: "Un paramètre inventé par le modèle est refusé (additionalProperties à false)."
+checklist:
+  - "La boucle s'arrête d'elle-même : réponse finale, ou nombre de tours maximal atteint."
+  - "Chaque appel d'outil est validé par mon code (schéma, dossier de travail) avant d'être exécuté, et une erreur claire est renvoyée au modèle."
+  - "Rien n'est écrit sur le disque sans ma confirmation."
+  - "Mon agent a corrigé seul un test qui échouait, sur un petit projet d'exemple."
+  - "J'ai comparé mon agent et Claude Code sur la même tâche, et noté ce qui fait la différence."

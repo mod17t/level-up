@@ -1,0 +1,45 @@
+slug: les-surprises-des-collections
+title: Les surprises des collections
+type: predict
+context: Silice · tableau de bord
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.collections]
+estimatedMinutes: 10
+hints:
+  - "remove existe en deux versions sur une List<Integer> : laquelle est choisie pour un int, laquelle pour un Integer ?"
+  - "Dans quel ordre un TreeSet range-t-il majuscules et minuscules ?"
+predict:
+  code:
+    language: java
+    source: |
+      import java.util.ArrayList;
+      import java.util.List;
+      import java.util.Map;
+      import java.util.Set;
+      import java.util.TreeMap;
+      import java.util.TreeSet;
+
+      public class Main {
+          public static void main(String[] args) {
+              List<Integer> frequences = new ArrayList<>(List.of(3000, 1, 2600, 2));
+              frequences.remove(1);
+              frequences.remove(Integer.valueOf(2));
+              System.out.println(frequences);
+              Map<String, Integer> parLot = new TreeMap<>();
+              for (String lot : List.of("L3", "L1", "L3", "L2", "L3")) {
+                  parLot.merge(lot, 1, Integer::sum);
+              }
+              System.out.println(parLot + " " + parLot.getOrDefault("L9", 0));
+              List<String> fixes = List.of("W1", "W2");
+              try {
+                  fixes.add("W3");
+              } catch (UnsupportedOperationException e) {
+                  System.out.println("refusé " + fixes.size());
+              }
+              Set<String> ordre = new TreeSet<>(List.of("w2", "W10", "W2", "W1"));
+              System.out.println(ordre);
+          }
+      }
+  answers:
+    - "[3000, 2600]\n{L1=1, L2=1, L3=3} 0\nrefusé 2\n[W1, W10, W2, w2]"

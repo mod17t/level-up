@@ -1,0 +1,16 @@
+slug: couper-en-deux
+title: Couper en deux
+type: php
+context: Arène · outillage
+scaffold: free
+aiPolicy: no-ai
+concepts: [debogage.dichotomie, algo.binary-search]
+estimatedMinutes: 35
+hints:
+  - "Quelles bornes encadrent la réponse au départ, y compris le cas « aucun » ? Que doit-il rester vrai à chaque tour ?"
+  - "Si tu retires un morceau de la liste et que l'échec persiste, que t'apprend-il sur ce morceau ?"
+  - "Une liste est minimale quand aucun élément ne peut plus être retiré. Comment savoir qu'il faut refaire un passage ?"
+why: Pourquoi ta recherche du premier commit fautif reste-t-elle dans le budget d'appels pour toute taille ?
+php:
+  entry: src/Bisect.php
+  bootstrap: bootstrap.php

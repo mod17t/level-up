@@ -1,0 +1,15 @@
+slug: les-regles-de-prix
+title: Les règles de prix
+type: php
+context: Scène · remises
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.interfaces]
+estimatedMinutes: 15
+hints:
+  - Que doit faire le constructeur d'une règle quand son paramètre est absurde ?
+  - "Que doit renvoyer une remise fixe plus grande que le prix ?"
+why: Pourquoi valider le pourcentage dans le constructeur de `PercentDiscount` plutôt que dans `apply` ?
+php:
+  entry: src/PricingRules.php
+  bootstrap: bootstrap.php

@@ -1,0 +1,15 @@
+slug: le-registre-d-etat
+title: Le registre d'état
+type: c
+context: Silice · outils du P8
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.entiers-machine, systemes.langage-c, algo.bits]
+estimatedMinutes: 35
+hints:
+  - "Combien de bits à 1 veux-tu dans le masque, et que se passe-t-il quand c'est tous ?"
+  - "Avant de poser la nouvelle valeur, que reste-t-il de l'ancienne ? Et si la nouvelle est trop grande pour le champ ?"
+  - "Un champ de 4 bits vaut 1101. Quel est son bit de signe, et quels bits faut-il à sa gauche pour que les 32 bits valent −3 ?"
+why: "Pourquoi le registre est-il un uint32_t, et pas un int32_t ?"
+c:
+  entry: registre.c

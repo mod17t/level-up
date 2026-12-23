@@ -1,0 +1,49 @@
+slug: la-valeur-de-rax
+title: La valeur de rax
+type: predict
+context: Silice · banc de test
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.assembleur, systemes.entiers-machine]
+estimatedMinutes: 20
+hints:
+  - "À chaque crochet : l'instruction lit-elle la case, ou garde-t-elle l'adresse ? Et combien d'octets ?"
+  - "Que deviennent les 32 bits hauts de rax quand une instruction écrit dans eax ?"
+  - "Pour chaque saut, les deux nombres comparés sont-ils lus avec ou sans signe ?"
+predict:
+  code:
+    language: text
+    source: |
+      # rdi : l'adresse de t        rsi : 2
+          mov eax, [rdi + rsi*4]              # (1)
+          lea rax, [rsi + rsi*4 + 1]          # (2)
+          mov eax, [rdi + 4]                  # (3)
+          movsxd rax, DWORD PTR [rdi + 4]     # (4)
+
+          mov rcx, rax
+          mov rax, 100
+          cmp rcx, 2
+          jl .Lun
+          add rax, 5
+      .Lun:
+          add rax, 10                         # (5)
+          cmp rcx, 2
+          jb .Ldeux
+          add rax, 5
+      .Ldeux:
+          add rax, 1                          # (6)
+
+          mov rax, -1
+          mov eax, 6
+          add rax, rsi                        # (7)
+
+          lea rcx, [rdi + rsi*4]
+          mov eax, [rcx + 8]                  # (8)
+
+          push rsi
+          push rax
+          pop rcx
+          pop rax                             # (9)
+          sub rax, rcx                        # (10)
+  answers:
+    - "7\n11\n4294967293\n-3\n110\n116\n8\n5\n2\n-3"

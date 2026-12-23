@@ -1,0 +1,35 @@
+slug: trois-petits-trottoirs
+title: Trois petits trottoirs
+type: quiz
+context: Volta · itinéraires
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.dijkstra]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Que renvoie itineraire(RESEAU, \"depot\", \"gare\") ?"
+      choices:
+        - { text: "(300, ['depot', 'parc', 'ecole', 'gare'])", correct: true }
+        - { text: "(900, ['depot', 'gare'])" }
+        - { text: "(3, ['depot', 'parc', 'ecole', 'gare'])" }
+    - prompt: "Quand la gare est-elle d'abord poussée dans le tas, et avec quelle distance ?"
+      choices:
+        - { text: "Quand le dépôt sort, avec 900 ; une meilleure entrée à 300 est poussée plus tard", correct: true }
+        - { text: "Seulement quand l'école sort, avec 300 : c'est la seule entrée de la gare, poussée une fois pour toutes" }
+        - { text: "Au départ, avec 0, comme toutes les destinations" }
+    - prompt: "Que se passe-t-il pour l'entrée (900, 'gare') ?"
+      choices:
+        - { text: "Jamais traitée : la gare sort d'abord à 300 et la fonction s'arrête ; sinon, elle serait sautée comme périmée", correct: true }
+        - { text: "Elle remplace la distance 300 de la gare, car elle a été poussée en premier dans le tas et y reste prioritaire" }
+        - { text: "Elle provoque une erreur, une gare ne pouvant être deux fois dans le tas" }
+    - prompt: "Pourquoi s'arrêter dès que l'arrivée sort du tas, et non dès qu'elle y entre ?"
+      choices:
+        - { text: "Quand elle entre, un chemin plus court peut encore être trouvé ; quand elle sort, sa distance est définitive", correct: true }
+        - { text: "Les deux sont équivalents : la distance d'entrée est déjà la bonne, s'arrêter à la sortie ne fait que perdre du temps" }
+        - { text: "Parce que heapq interdit de lire un élément du tas avant qu'il en soit sorti" }
+    - prompt: "Un trottoir avait une longueur de -50 (une erreur de saisie). Que risque-t-on ?"
+      choices:
+        - { text: "Un résultat faux sans erreur : une distance déclarée définitive pourrait encore baisser", correct: true }
+        - { text: "Une ValueError levée par heapq, qui refuse les nombres négatifs dans les couples qu'on lui pousse" }
+        - { text: "Rien : Dijkstra gère les longueurs négatives comme les autres" }

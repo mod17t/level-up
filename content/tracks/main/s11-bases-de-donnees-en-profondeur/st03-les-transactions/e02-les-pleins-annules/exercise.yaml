@@ -1,0 +1,52 @@
+slug: les-pleins-annules
+title: Les pleins annulés
+type: predict
+context: FlottO · pleins
+scaffold: completion
+aiPolicy: no-ai
+concepts: [sql.transactions]
+estimatedMinutes: 8
+hints:
+  - "Une instruction qui échoue annule-t-elle la transaction entière, ou seulement elle-même ?"
+  - "Après ROLLBACK TO, la transaction est-elle terminée ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $pdo = new PDO('sqlite::memory:');
+      $pdo->exec('CREATE TABLE fuel (id INTEGER PRIMARY KEY, liters INTEGER NOT NULL CHECK (liters > 0))');
+      $count = fn () => $pdo->query('SELECT COUNT(*) FROM fuel')->fetchColumn();
+
+      $pdo->beginTransaction();
+      $pdo->exec('INSERT INTO fuel (liters) VALUES (40)');
+      $pdo->rollBack();
+      echo $count(), "\n";
+
+      $pdo->beginTransaction();
+      $pdo->exec('INSERT INTO fuel (liters) VALUES (40)');
+      try {
+          $pdo->exec('INSERT INTO fuel (liters) VALUES (-5)');
+      } catch (PDOException $e) {
+          echo 'refusé ';
+      }
+      $pdo->commit();
+      echo $count(), "\n";
+
+      $pdo->beginTransaction();
+      $pdo->exec('INSERT INTO fuel (liters) VALUES (30)');
+      $pdo->exec('SAVEPOINT plein');
+      $pdo->exec('INSERT INTO fuel (liters) VALUES (20)');
+      $pdo->exec('ROLLBACK TO plein');
+      $pdo->exec('INSERT INTO fuel (liters) VALUES (10)');
+      $pdo->commit();
+      echo $count(), ' ', $pdo->query('SELECT SUM(liters) FROM fuel')->fetchColumn(), "\n";
+
+      $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_SILENT);
+      $pdo->beginTransaction();
+      $ok = $pdo->exec('INSERT INTO fuel (liters) VALUES (0)');
+      $pdo->exec('INSERT INTO fuel (liters) VALUES (25)');
+      $pdo->commit();
+      echo var_export($ok, true), ' ', $count(), "\n";
+  answers:
+    - "0\nrefusé 1\n3 80\nfalse 4"

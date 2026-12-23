@@ -1,0 +1,15 @@
+slug: le-tampon-circulaire
+title: Le tampon circulaire
+type: php
+context: Vigie · diagnostic
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.file]
+estimatedMinutes: 15
+hints:
+  - "Avec `next` (où écrire) et `size` (combien d'éléments), où se trouve le plus ancien ?"
+  - "Qu'est-ce qui change dans `push` selon que le tampon est plein ou non ?"
+why: Pourquoi la mémoire du tampon ne dépend-elle pas du nombre d'événements reçus ?
+php:
+  entry: src/RingBuffer.php
+  bootstrap: bootstrap.php

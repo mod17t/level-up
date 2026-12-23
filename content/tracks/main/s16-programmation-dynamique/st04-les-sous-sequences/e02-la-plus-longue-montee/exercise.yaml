@@ -1,0 +1,42 @@
+slug: la-plus-longue-montee
+title: La plus longue montée
+type: predict
+context: Volta · relevés de batterie
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.sous-sequences]
+estimatedMinutes: 10
+hints:
+  - "Calcule fin et precedent élément par élément : pour chaque i, parcours tous les j plus petits dans l'ordre."
+  - "precedent[i] change-t-il quand fin[i] reste égal ?"
+predict:
+  code:
+    language: python
+    source: |
+      def montee(releves):
+          fin = [1] * len(releves)
+          precedent = [None] * len(releves)
+          for i in range(len(releves)):
+              for j in range(i):
+                  if releves[j] < releves[i] and fin[j] + 1 > fin[i]:
+                      fin[i] = fin[j] + 1
+                      precedent[i] = j
+          return fin, precedent
+
+
+      fin, precedent = montee([30, 10, 40, 20, 50, 35, 60])
+      print(fin)
+      print(precedent)
+
+      releves = [30, 10, 40, 20, 50, 35, 60]
+      i = fin.index(max(fin))
+      chemin = []
+      while i is not None:
+          chemin.append(releves[i])
+          i = precedent[i]
+      print(chemin[::-1])
+
+      fin, _ = montee([50, 10, 20, 30, 20, 5])
+      print(fin[-1], max(fin))
+  answers:
+    - "[1, 1, 2, 2, 3, 3, 4]\n[None, None, 0, 1, 2, 3, 4]\n[30, 40, 50, 60]\n1 3"

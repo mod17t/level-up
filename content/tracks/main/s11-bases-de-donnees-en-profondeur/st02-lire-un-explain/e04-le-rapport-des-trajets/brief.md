@@ -1,0 +1,1 @@
+- Le N+1 : une requête par élément d'une liste. On collecte les identifiants distincts et on charge en une fois avec IN (…).

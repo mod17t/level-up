@@ -1,0 +1,28 @@
+slug: les-pieges-des-types
+title: Les pièges des types
+type: predict
+context: Silice · portage des scripts
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.bases]
+estimatedMinutes: 10
+hints:
+  - "Pour chaque division, quel est le type des deux opérandes ?"
+  - "Une concaténation se lit de gauche à droite : à quel moment l'expression devient-elle une chaîne ?"
+predict:
+  code:
+    language: java
+    source: |
+      public class Main {
+          public static void main(String[] args) {
+              System.out.println(7 / 2 + " " + 7 / 2.0 + " " + -7 / 2 + " " + 7 % 3);
+              System.out.println((int) 3.99 + " " + Math.round(2.5) + " " + Math.round(-2.5));
+              System.out.println(Integer.MAX_VALUE + 1);
+              System.out.println("x" + 1 + 2 + " " + (1 + 2) + "x" + " " + ('a' + 1));
+              String a = "OK";
+              String b = new String("OK");
+              System.out.println((a == b) + " " + a.equals(b));
+          }
+      }
+  answers:
+    - "3 3.5 -3 1\n3 3 -2\n-2147483648\nx12 3x 98\nfalse true"

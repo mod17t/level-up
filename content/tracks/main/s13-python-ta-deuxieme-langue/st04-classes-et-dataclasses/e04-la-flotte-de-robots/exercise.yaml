@@ -1,0 +1,15 @@
+slug: la-flotte-de-robots
+title: La flotte de robots
+type: python
+context: Volta · flotte
+scaffold: free
+aiPolicy: no-ai
+concepts: [python.classes]
+estimatedMinutes: 45
+hints:
+  - "Quelle structure interne permet de retrouver un robot par son identifiant sans parcourir toute la flotte ?"
+  - "in doit accepter deux sortes de valeurs : comment les distinguer ?"
+  - "Les données passées au constructeur peuvent-elles être modifiées par l'appelant après coup ?"
+why: Pourquoi __iter__ renvoie-t-il les robots dans un ordre fixé plutôt que dans l'ordre d'ajout ?
+python:
+  entry: flotte.py

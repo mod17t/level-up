@@ -1,0 +1,15 @@
+slug: les-melanges-de-casiers
+title: Les mélanges de casiers
+type: python
+context: Volta · casiers
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.denombrement]
+estimatedMinutes: 40
+why: Dans surjections, combien de fois une fonction qui n'atteint pas exactement j casiers est-elle comptée au total, signes compris ?
+hints:
+  - "Pour les choix avec répétition, combien d'étoiles et combien de barres faut-il, et que se passe-t-il quand il n'y a aucun type ?"
+  - "Quelles sont les « propriétés interdites » à compter par inclusion-exclusion : un colis revenu dans son casier, un casier jamais atteint ?"
+  - "Si tu forces i casiers précis à rester vides, combien reste-t-il de fonctions possibles, et combien de façons de choisir ces i casiers ?"
+python:
+  entry: compter.py

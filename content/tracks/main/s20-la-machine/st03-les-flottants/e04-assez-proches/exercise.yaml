@@ -1,0 +1,15 @@
+slug: assez-proches
+title: Assez proches ?
+type: c
+context: Silice · banc de mesure
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.flottants]
+estimatedMinutes: 30
+hints:
+  - "Que répond chaque comparaison quand la mesure est NaN, et que devient cette réponse après un « ! » ?"
+  - "La tolérance relative est une part de quoi, et que devient ce nombre quand a et b sont négatifs ?"
+  - "Que vaut l'écart entre un infini et un nombre fini, et à quelle tolérance le compares-tu alors ?"
+why: "Pourquoi ne pas choisir une fois pour toutes la tolérance absolue 0,000001 ?"
+c:
+  entry: comparer.c

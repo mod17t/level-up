@@ -1,0 +1,14 @@
+slug: l-allocateur-du-banc
+title: L'allocateur du banc
+type: c
+context: Silice · enregistreur du banc
+scaffold: free
+aiPolicy: no-ai
+concepts: [systemes.pile-et-tas, systemes.pointeurs]
+estimatedMinutes: 150
+why: Pourquoi zone_rendre peut-elle se passer de la taille du bloc ?
+hints:
+  - "Quelles informations faut-il pour passer d'un bloc au suivant, et où les noter pour les retrouver à partir de l'adresse rendue ?"
+  - "Après chaque appel, les tailles notées dans les en-têtes couvrent-elles toute la zone, sans trou ni recouvrement ?"
+  - "Quel calcul de zone_allouer peut déborder, et quelle comparaison faite avant lui l'en empêche ?"
+c: { entry: zone.c }

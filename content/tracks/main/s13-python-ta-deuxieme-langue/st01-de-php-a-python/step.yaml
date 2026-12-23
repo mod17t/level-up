@@ -1,0 +1,25 @@
+title: De PHP à Python
+summary: >
+  Retrouver en Python ce que tu sais faire en PHP : fonctions, conditions, boucles, chaînes formatées et
+  exceptions, en repérant les différences qui piègent une traduction ligne à ligne.
+ticket:
+  id: VOL-1210
+  text: >
+    Bienvenue chez Volta. L'équipe exploitation suit les batteries et les missions des robots avec de petits
+    scripts PHP hérités de ta période FlottO ; tout l'outillage de Volta est en Python. Ta première mission :
+    porter ces scripts, sans changer leur comportement, puis écrire le résumé des journaux de mission.
+introduces: [python.bases]
+objectives:
+  - "Traduire une fonction PHP en Python en gardant exactement son comportement."
+  - "Prévoir le résultat des divisions, des tests de vérité et des arrondis en Python."
+  - "Lever et attraper des exceptions pour traiter des données invalides."
+recap:
+  - "L'indentation est la syntaxe : un bloc commence après « : » et dure tant que l'indentation reste la même."
+  - "7 / 2 vaut 3.5, 7 // 2 vaut 3, -7 // 2 vaut -4 ; round arrondit au pair le plus proche (round(2.5) vaut 2)."
+  - "Sont faux : None, 0, 0.0, la chaîne vide et les collections vides ; la chaîne « 0 » est vraie."
+  - "Python ne convertit jamais implicitement : int(« 12a ») lève ValueError, qu'on attrape pour signaler la donnée invalide."
+checks:
+  - question: "Pourquoi une traduction ligne à ligne de if ($code) en if code: peut-elle changer le comportement ?"
+    answer: "Si code est la chaîne « 0 », PHP la considère fausse et Python vraie."
+  - question: "Comment Python réagit-il à « R-07 » + 7 ?"
+    answer: "Par une TypeError : il ne convertit pas le nombre en chaîne. On écrit f« {nom}-{n} » ou str(7)."

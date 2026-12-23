@@ -1,0 +1,3 @@
+- Degré entrant : le nombre de dépendances pas encore faites ; un module à 0 est prêt.
+- Une vague : tous les modules prêts en même temps ; la suivante, ceux qu'elle libère.
+- Des modules jamais prêts sont bloqués par un cycle, ou dépendent d'un cycle.

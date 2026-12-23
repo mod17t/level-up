@@ -1,0 +1,2 @@
+- Le cache accélère sans garantie ; les artefacts transmettent des fichiers de façon garantie.
+- Un test clignotant passe et échoue sur le même code.

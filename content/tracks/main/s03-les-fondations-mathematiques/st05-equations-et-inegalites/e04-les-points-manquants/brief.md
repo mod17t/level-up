@@ -1,0 +1,3 @@
+- Nomme l'inconnue, écris l'inégalité, isole l'inconnue avec la même opération des deux côtés.
+- Le plus petit entier se lit après l'arrondi vers le haut.
+- Vérifie chaque réponse en la remplaçant dans l'énoncé.

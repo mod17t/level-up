@@ -1,0 +1,11 @@
+slug: la-note-des-inspections
+title: 'La note des inspections'
+type: sql
+context: FlottO · inspections
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.coalesce, sql.group-by]
+estimatedMinutes: 9
+sql:
+  engine: '8.4'
+  ordered: true

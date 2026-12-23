@@ -1,0 +1,4 @@
+- Un contrat est plus fort qu'un autre s'il n'exige rien de plus et garantit au moins autant.
+- Un contre-exemple est une entrée permise, avec une réponse que l'un des contrats permet et que l'autre interdit.
+- Une exception promise est une réponse comme une autre.
+- Deux contrats peuvent être incomparables.

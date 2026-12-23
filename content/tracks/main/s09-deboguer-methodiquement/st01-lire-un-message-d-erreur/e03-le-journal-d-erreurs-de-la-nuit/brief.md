@@ -1,0 +1,3 @@
+- Un message d'erreur a trois parties : le type et le message, l'endroit, la trace d'appels.
+- L'erreur est levée là où la valeur pose problème, pas forcément là où elle est née.
+- Un avertissement annonce souvent l'erreur suivante.

@@ -1,0 +1,4 @@
+- Un traitement en flux ne garde que ce dont il a besoin : sa mémoire dépend de ce qu'il accumule, pas de l'entrée.
+- `VehicleStatus::tryFrom` renvoie le cas, ou `null` pour une valeur inconnue.
+- `DateTimeImmutable::createFromFormat` renvoie `false` si la date ne respecte pas le format.
+- Un générateur ne se parcourt qu'une fois.

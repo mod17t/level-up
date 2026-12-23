@@ -1,0 +1,65 @@
+slug: le-bilan-de-la-saison-2
+title: Le bilan de la saison 2
+type: quiz
+context: FlottO · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.select-where, sql.order-by-limit, sql.null, sql.inner-join, sql.left-join, sql.group-by, sql.coalesce, securite.injection-sql, php.syntaxe-moderne, tests.premier-test-phpunit]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "La requête se termine par `ORDER BY km DESC LIMIT 5`. Quand `LIMIT` s'applique-t-il ?"
+      choices:
+        - { text: 'Après le tri', correct: true }
+        - { text: 'Avant le tri' }
+        - { text: 'Selon le moteur' }
+    - prompt: "`WHERE driver_id <> 3` garde-t-il un véhicule dont `driver_id` vaut `NULL` ?"
+      choices:
+        - { text: 'Non, la condition est inconnue', correct: true }
+        - { text: 'Oui, NULL est différent de 3' }
+        - { text: 'Oui, mais seulement en MySQL 8' }
+    - prompt: "Un véhicule de pool a `driver_id` à `NULL`. Combien de fois apparaît-il dans `vehicles v INNER JOIN drivers d ON d.id = v.driver_id` ?"
+      choices:
+        - { text: 'Zéro fois', correct: true }
+        - { text: 'Une fois' }
+        - { text: 'Une fois par conducteur' }
+    - prompt: "Un conducteur n'a aucune amende. Après `drivers d LEFT JOIN fines f ON f.driver_id = d.id` et `GROUP BY d.id`, que vaut `COUNT(*)` pour lui ?"
+      choices:
+        - { text: '1', correct: true }
+        - { text: '0' }
+        - { text: 'NULL' }
+    - prompt: "Même conducteur sans amende, même requête : que vaut `SUM(f.amount_cents)` ?"
+      choices:
+        - { text: 'NULL', correct: true }
+        - { text: '0' }
+        - { text: 'Une erreur' }
+    - prompt: "`drivers d LEFT JOIN fines f ON f.driver_id = d.id WHERE f.paid_at IS NULL` : que devient un conducteur dont toutes les amendes sont payées ?"
+      choices:
+        - { text: 'Il disparaît du résultat', correct: true }
+        - { text: 'Il sort avec zéro amende' }
+        - { text: 'Il sort une fois par amende' }
+    - prompt: "Pour ne garder que les conducteurs qui ont plus de deux amendes, quelle clause écrire ?"
+      choices:
+        - { text: '`HAVING COUNT(f.id) > 2`', correct: true }
+        - { text: '`WHERE COUNT(f.id) > 2`' }
+        - { text: '`AND COUNT(f.id) > 2` dans le `ON`' }
+    - prompt: "Quelle protection empêche une saisie comme `' OR 1=1 -- ` de modifier une requête ?"
+      choices:
+        - { text: '`prepare`, puis `execute` avec la saisie', correct: true }
+        - { text: '`addslashes` sur la saisie, puis concaténer' }
+        - { text: 'Un `LIMIT 1` ajouté en fin de requête' }
+    - prompt: "Requête préparée `plate LIKE :p`, avec `:p` = saisie suivie de `%`. L'utilisateur tape `A_`. Sans autre précaution, quelles plaques sortent ?"
+      choices:
+        - { text: 'Toutes celles qui commencent par A', correct: true }
+        - { text: 'Celles qui commencent par « A_ »' }
+        - { text: 'Aucune : `_` est refusé par PDO' }
+    - prompt: "Le fichier commence par `declare(strict_types=1);`. Que fait l'appel `total('12')` d'une fonction `total(int $n)` ?"
+      choices:
+        - { text: 'Il lève une TypeError', correct: true }
+        - { text: 'Il traite la valeur 12' }
+        - { text: 'Il traite la valeur 0' }
+    - prompt: "Un test PHPUnit passe sur le code correct et échoue sur un mutant. Que dit-on de ce mutant ?"
+      choices:
+        - { text: 'Il est tué', correct: true }
+        - { text: 'Il a survécu' }
+        - { text: 'Il est corrigé' }

@@ -1,0 +1,3 @@
+- Un défaut charge une ligne entière ; les autres lectures dans cette ligne sont des touches, tant qu'elle reste dans le cache.
+- Nombre de lignes à charger : la taille totale divisée par la taille d'une ligne, arrondie au-dessus.
+- Les champs d'une structure se suivent en mémoire, et les cases d'un tableau aussi.

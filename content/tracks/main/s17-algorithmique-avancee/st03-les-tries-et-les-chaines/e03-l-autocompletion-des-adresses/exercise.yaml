@@ -1,0 +1,16 @@
+slug: l-autocompletion-des-adresses
+title: L'autocomplétion des adresses
+type: python
+context: Volta · saisie des adresses
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.trie, algo.dfs]
+estimatedMinutes: 40
+timeoutMs: 9000
+hints:
+  - "Pour suggestions, depuis le nœud du préfixe, dans quel ordre faut-il visiter les enfants pour rencontrer les adresses dans l'ordre alphabétique ?"
+  - "Avec une pile, le dernier empilé sort le premier : dans quel ordre empiler les enfants ?"
+  - "Pour retirer, que faut-il savoir avant de toucher au moindre compteur ? Et quand un nœud devient-il inutile ?"
+why: "Pourquoi les suggestions sortent-elles déjà dans l'ordre alphabétique, sans tri final ?"
+python:
+  entry: annuaire.py

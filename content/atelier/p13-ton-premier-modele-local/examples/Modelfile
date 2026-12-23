@@ -1,0 +1,12 @@
+# Assistant de révision PHP, 100 % local.
+FROM ./modeles/assistant-8b-q4_K_M.gguf
+
+PARAMETER num_ctx 8192
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER stop "<|fin|>"
+
+SYSTEM """
+Tu es un tuteur PHP patient. Tu poses une question à la fois, tu n'écris jamais la solution complète,
+et tu réponds en français, en moins de 120 mots.
+"""

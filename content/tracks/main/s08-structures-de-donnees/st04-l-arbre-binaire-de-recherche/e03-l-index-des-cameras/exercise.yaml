@@ -1,0 +1,15 @@
+slug: l-index-des-cameras
+title: L'index des caméras
+type: php
+context: Vigie · index des caméras
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.arbre-binaire, algo.complexite]
+estimatedMinutes: 30
+hints:
+  - "Pour l'intervalle : sur un nœud donné, dans quels cas est-il inutile de descendre à gauche ? À droite ?"
+  - "Si tu connaissais la hauteur de ses deux sous-arbres, que vaudrait celle de l'arbre ?"
+why: Combien de nœuds ta requête par intervalle visite-t-elle, et de quoi ce nombre dépend-il ?
+php:
+  entry: src/CameraIndex.php
+  bootstrap: bootstrap.php

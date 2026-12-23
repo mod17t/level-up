@@ -1,0 +1,3 @@
+- Une liste chaînée relie des nœuds ; garder une référence vers la queue rend l'ajout en fin en O(1).
+- Chaque modification met à jour tous les liens concernés, y compris la tête et la queue.
+- Inverser sur place demande de sauvegarder le suivant avant de modifier un lien.

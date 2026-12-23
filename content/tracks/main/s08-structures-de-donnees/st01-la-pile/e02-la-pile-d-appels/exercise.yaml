@@ -1,0 +1,44 @@
+slug: la-pile-d-appels
+title: La pile d'appels
+type: predict
+context: Vigie · zones
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.pile]
+estimatedMinutes: 6
+hints:
+  - "Dessine la pile d'appels : chaque appel ajoute une ligne, chaque fin d'appel en retire une."
+  - "Que s'affiche-t-il avant l'appel récursif, et après son retour ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $zones = ['site' => ['nord' => ['quai' => []], 'sud' => []]];
+
+      function visit(string $name, array $children, int $depth): int
+      {
+          echo str_repeat('  ', $depth), "entre $name\n";
+          $count = 1;
+          foreach ($children as $child => $grandChildren) {
+              $count += visit($child, $grandChildren, $depth + 1);
+          }
+          echo str_repeat('  ', $depth), "sort $name ($count)\n";
+          return $count;
+      }
+
+      visit('site', $zones['site'], 0);
+
+      $stack = ['site'];
+      $order = [];
+      $tree = ['site' => ['nord', 'sud'], 'nord' => ['quai'], 'sud' => [], 'quai' => []];
+      while ($stack !== []) {
+          $zone = array_pop($stack);
+          $order[] = $zone;
+          foreach ($tree[$zone] as $child) {
+              $stack[] = $child;
+          }
+      }
+      echo implode(' ', $order), "\n";
+  answers:
+    - "entre site\n  entre nord\n    entre quai\n    sort quai (1)\n  sort nord (2)\n  entre sud\n  sort sud (1)\nsort site (4)\nsite sud nord quai"

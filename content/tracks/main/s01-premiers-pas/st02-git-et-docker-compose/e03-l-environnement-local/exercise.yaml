@@ -1,0 +1,48 @@
+slug: l-environnement-local
+title: L'environnement local
+type: quiz
+context: Arène · poste de travail
+scaffold: completion
+aiPolicy: no-ai
+concepts: [outillage.docker-compose]
+estimatedMinutes: 5
+hints:
+  - Dans « 8080:80 », lequel des deux nombres concerne ta machine ?
+  - Comment un conteneur en trouve-t-il un autre sur le réseau créé par Compose ?
+quiz:
+  questions:
+    - prompt: Avec ce fichier, quelle adresse ouvres-tu dans ton navigateur pour voir Arène ?
+      code:
+        language: yaml
+        source: |
+          services:
+            app:
+              build: .
+              ports:
+                - "8080:80"
+              depends_on: [db]
+            db:
+              image: mysql:5.7
+              environment:
+                MYSQL_DATABASE: arene
+      choices:
+        - { text: 'http://localhost' }
+        - { text: 'http://localhost:8080', correct: true }
+        - { text: 'http://localhost:80' }
+        - { text: 'http://app:8080' }
+    - prompt: Dans la configuration PHP de l'application (conteneur `app`), quel hôte de base de données ?
+      choices:
+        - { text: 'localhost' }
+        - { text: '127.0.0.1' }
+        - { text: 'db', correct: true }
+        - { text: 'mysql' }
+    - prompt: L'application renvoie une erreur 500. Quelle commande pour comprendre ?
+      choices:
+        - { text: 'docker compose logs -f app', correct: true }
+        - { text: 'docker compose down' }
+        - { text: 'docker compose up -d --build db' }
+    - prompt: Que fait `docker compose up -d` ?
+      choices:
+        - { text: 'Démarre tous les services du fichier, en arrière-plan', correct: true }
+        - { text: 'Démarre seulement le premier service' }
+        - { text: 'Supprime les conteneurs puis les recrée à vide' }

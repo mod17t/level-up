@@ -1,0 +1,3 @@
+- Un arbre couvrant relie n sommets avec exactement n − 1 arêtes, sans cycle.
+- Propriété de coupe : la liaison la moins chère qui traverse une coupe appartient à un arbre couvrant minimal.
+- Union-find dit en temps quasi constant si deux éléments sont déjà dans le même groupe.

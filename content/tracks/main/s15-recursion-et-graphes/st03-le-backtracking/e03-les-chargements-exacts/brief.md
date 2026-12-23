@@ -1,0 +1,4 @@
+- Choisir, explorer, annuler ; une solution s'enregistre en copie.
+- Combinaisons : l'appel suivant ne propose que les colis suivants.
+- Élaguer : un colis plus lourd que la place restante n'est pas essayé.
+- Un tuple se compare élément par élément : `(poids, -nombre)` exprime deux critères.

@@ -1,0 +1,14 @@
+slug: comparer-en-assembleur
+title: Comparer en assembleur
+type: c
+context: Silice · banc de test
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.assembleur, systemes.entiers-machine]
+estimatedMinutes: 25
+difficulty: moyen
+hints:
+  - "Dans quel cas ta fonction n'a-t-elle plus rien à faire ? Quel saut correspond à ce cas ?"
+  - "Pour chaque argument, sa valeur occupe-t-elle tout le registre, ou seulement sa moitié basse ?"
+c:
+  entry: comparer.s

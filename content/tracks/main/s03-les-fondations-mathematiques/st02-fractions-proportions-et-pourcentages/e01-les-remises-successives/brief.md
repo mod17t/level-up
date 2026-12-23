@@ -1,0 +1,3 @@
+- p % d'un nombre : ce nombre × p / 100.
+- Une hausse ou une baisse en pourcentage est une multiplication.
+- Simplifier une fraction : diviser haut et bas par le même nombre, le plus grand possible.

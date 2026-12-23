@@ -1,0 +1,16 @@
+slug: le-paiement-fantome
+title: Le paiement fantôme
+type: php
+context: Scène · paiement
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.exceptions]
+estimatedMinutes: 25
+hints:
+  - Pour chaque incident du ticket, quelle exception est levée, et où le code l'attrape-t-il ?
+  - "Que vaut le statut de la commande juste avant l'appel à la banque ?"
+  - Le code vérifie-t-il quelque chose avant de débiter une commande ?
+why: Quel bug le `catch (Exception $e)` de la version d'origine rendait-il impossible à détecter, et pourquoi ?
+php:
+  entry: src/Checkout.php
+  bootstrap: bootstrap.php

@@ -1,0 +1,4 @@
+- `git switch main` puis `git pull` : partir d'une base à jour.
+- `git switch -c nom` crée la branche et s'y place.
+- `git add` puis `git commit -m` : enregistrer un travail choisi.
+- `git push -u origin nom` publie la branche. `--force` et `reset --hard` sont dangereux.

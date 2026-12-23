@@ -1,0 +1,53 @@
+slug: la-moyenne-par-conducteur
+title: La moyenne par conducteur
+type: quiz
+context: FlottO · ancien rapport des trajets
+scaffold: free
+aiPolicy: no-ai
+concepts: [legacy.lire-du-code, php.arrays, maths.nombres]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: |
+        On appelle `rapport_conducteurs()` avec ces trajets :
+        `[['conducteur' => 'Ana', 'km' => 10], ['conducteur' => 'Bob', 'km' => 7], ['conducteur' => 'Ana', 'km' => 0], ['conducteur' => 'Ana', 'km' => 25]]`.
+        Quelle est la **première** ligne affichée ?
+      code:
+        language: php
+        source: |
+          <?php
+          // rapport.php — « ne pas toucher, ça marche »
+          function rapport_conducteurs($trajets)
+          {
+              $res = array();
+              foreach ($trajets as $t) {
+                  $res[$t['conducteur']][] = $t['km'];
+              }
+              foreach ($res as $nom => $kms) {
+                  $utiles = array_filter($kms);
+                  $moyenne = intdiv(array_sum($utiles), count($utiles));
+                  echo $nom . ' : ' . $moyenne . "\n";
+              }
+          }
+      choices:
+        - { text: 'Ana : 17', correct: true }
+        - { text: 'Ana : 11' }
+        - { text: 'Ana : 12' }
+        - { text: 'Ana : 17.5' }
+    - prompt: Avec les mêmes trajets, pourquoi la moyenne d'Ana est-elle plus haute que ses kilomètres divisés par son nombre de trajets ?
+      choices:
+        - { text: 'array_filter retire le trajet de 0 km, qui ne compte plus dans count', correct: true }
+        - { text: 'intdiv arrondit toujours vers le haut, au kilomètre supérieur' }
+        - { text: 'array_sum ajoute une seconde fois le dernier trajet du conducteur' }
+    - prompt: On appelle maintenant `rapport_conducteurs([['conducteur' => 'Cid', 'km' => 0]])`. Que se passe-t-il ?
+      choices:
+        - { text: 'Une DivisionByZeroError : il ne reste aucun trajet à compter', correct: true }
+        - { text: 'Le rapport affiche « Cid : 0 » sans aucune erreur' }
+        - { text: 'Cid est absent du rapport, sans aucun message' }
+        - { text: 'Le rapport affiche « Cid : » suivi d''une valeur vide' }
+    - prompt: Le ticket demande la moyenne sur **tous** les trajets, 0 km compris, arrondie au kilomètre le plus proche. Quelle ligne convient ?
+      choices:
+        - { text: '$moyenne = round(array_sum($kms) / count($kms));', correct: true }
+        - { text: '$moyenne = intdiv(array_sum($kms), count($kms));' }
+        - { text: '$moyenne = round(array_sum($utiles) / count($utiles));' }
+        - { text: '$moyenne = ceil(array_sum($kms) / count($kms));' }

@@ -1,0 +1,21 @@
+number: 8
+title: Structures de données
+app: Vigie
+ticket: Le tableau de bord en direct des caméras les plus actives
+level: 2
+summary: >
+  Vigie reçoit en continu les événements de milliers de caméras. Jusqu'ici, tu as utilisé les structures que PHP
+  te donne. Cette saison, tu les construis toi-même : pile, file et tampon circulaire, liste chaînée, arbre binaire
+  de recherche, tas, et ta propre table de hachage. Quand tu sais comment elles marchent, tu sais laquelle choisir,
+  et pourquoi un code est lent. Le ticket final les combine dans un tableau de bord en temps réel.
+claudeMoment: >
+  Demande à Claude d'écrire le tableau de bord du ticket final sans lui montrer le tien. Compare les structures
+  choisies et les complexités annoncées, puis vérifie-les : que coûte chaque événement, que coûte chaque lecture
+  du classement ? Lequel des deux tient le mieux un million d'événements par minute ?
+objectives:
+  - "Implémenter une pile, une file, un tampon circulaire et une liste chaînée, et dire le coût de chaque opération."
+  - "Écrire un arbre binaire de recherche, ses parcours et une requête par intervalle."
+  - "Écrire un tas binaire dans un tableau et s'en servir pour garder les k meilleurs d'un flux."
+  - "Expliquer et coder une table de hachage : fonction de hachage, collisions, redimensionnement."
+  - "Choisir la structure adaptée à un problème à partir des opérations qu'il demande."
+prerequisites: "La saison 4 (complexité, hachage, recherche binaire) et la saison 7 (SPL, générateurs, objets et références)."

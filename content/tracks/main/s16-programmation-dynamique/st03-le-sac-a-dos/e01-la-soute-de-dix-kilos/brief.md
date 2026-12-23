@@ -1,0 +1,3 @@
+- Une case du sac à dos compare deux choix : sans l'objet, ou avec l'objet et la capacité qu'il laisse.
+- La table a une ligne par objet ajouté et une colonne par capacité.
+- On retrouve les objets choisis en remontant la table depuis la dernière case.

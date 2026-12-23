@@ -1,0 +1,25 @@
+slug: les-cinq-pourquoi
+title: Les cinq pourquoi
+type: quiz
+context: Arène · classement
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [debogage.correctif-et-test]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Pourquoi le correctif proposé par Sam est-il refusé en revue ?"
+      choices:
+        - { text: "Il fait disparaître l'erreur mais l'équipe reste mal comptée : la cause est intacte", correct: true }
+        - { text: "Parce que l'opérateur `??` est interdit par les règles de code de l'équipe, qui lui préfèrent un `if` explicite" }
+        - { text: "Parce qu'il est trop court pour un bug signalé par plusieurs personnes" }
+    - prompt: "Que contient la demande de fusion acceptée ?"
+      choices:
+        - { text: "Le test qui reproduisait le bug, le correctif de la cause, et la référence du ticket", correct: true }
+        - { text: "Le correctif et un grand nettoyage du fichier, puisqu'on y est" }
+        - { text: "Le correctif seul : le test et le ticket seront ajoutés plus tard" }
+    - prompt: "Dans le post-mortem, quelle action répond au cinquième pourquoi ?"
+      choices:
+        - { text: "Ajouter un test avec une équipe sans match, et le garder dans la suite", correct: true }
+        - { text: "Rappeler à l'équipe d'être plus attentive lors des prochaines revues" }
+        - { text: "Interdire les reports de matchs dans l'application, pour éviter le cas" }

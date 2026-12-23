@@ -1,0 +1,4 @@
+- `itertools.pairwise(it)` donne les paires d'éléments consécutifs.
+- `math.dist(p, q)` donne la distance entre deux points.
+- Une fonction qui contient `yield` est un générateur ; une expression `(… for …)` aussi.
+- Un itérateur ne se parcourt qu'une fois.

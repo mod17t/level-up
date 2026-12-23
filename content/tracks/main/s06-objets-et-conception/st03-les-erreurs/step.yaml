@@ -1,0 +1,25 @@
+title: Les erreurs
+summary: >
+  Signaler un problème par une exception précise, au plus près de sa cause, et ne l'attraper que là où l'on sait
+  quoi en faire. Avaler une erreur, c'est cacher un bug.
+ticket:
+  id: SCN-120
+  text: >
+    Des commandes apparaissent payées alors que la banque a refusé la carte, et pendant la panne du prestataire de
+    paiement, personne n'a été alerté. Le code de paiement attrape tout et renvoie `false`.
+introduces: [conception.exceptions]
+objectives:
+  - "Choisir l'exception adaptée, et créer la sienne quand l'appelant doit réagir à un cas précis."
+  - "Attraper seulement ce que l'on sait traiter, et laisser remonter le reste."
+  - "Prédire l'ordre d'exécution de `try`, `catch` et `finally`."
+recap:
+  - "On lève une exception quand une méthode ne peut pas faire ce qu'on lui demande."
+  - "`InvalidArgumentException` pour un argument absurde, `DomainException` pour une règle métier, une classe à soi pour un cas que l'appelant traite."
+  - "On n'attrape que ce qu'on sait traiter ; un `catch (Exception $e)` qui renvoie `false` cache les bugs."
+  - "`finally` s'exécute toujours, exception ou pas."
+  - "On vérifie avant de modifier l'état : une exception ne doit pas laisser un objet à moitié modifié."
+checks:
+  - question: "Un `catch (Exception $e) { return false; }` entoure l'appel à la banque. Que devient une panne du prestataire de paiement ?"
+    answer: "Un simple `false`, impossible à distinguer d'un refus de carte : personne n'est alerté, et la commande ne sera pas réessayée une fois le prestataire revenu."
+  - question: "La banque refuse la carte. Exception ou valeur de retour ?"
+    answer: "Les deux se défendent ; ce qui compte, c'est que l'appelant puisse distinguer ce cas des autres. Une exception dédiée (`PaymentDeclined`) le permet, et elle ne peut pas être ignorée par oubli comme un `false`."

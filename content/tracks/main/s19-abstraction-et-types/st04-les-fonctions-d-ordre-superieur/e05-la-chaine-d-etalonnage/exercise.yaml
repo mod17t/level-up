@@ -1,0 +1,15 @@
+slug: la-chaine-d-etalonnage
+title: La chaîne d'étalonnage
+type: java
+context: Silice · étalonnage
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.fonctions-ordre-superieur, java.valeurs-immuables]
+estimatedMinutes: 45
+why: Pourquoi repeter vérifie-t-elle le nombre de fois à la fabrication, et non au premier appel ?
+hints:
+  - "Pour chaque méthode, que calcule-t-on à la fabrication, et que calcule-t-on à chaque appel ?"
+  - "Quelle fonction laisse toute mesure intacte, et à quoi sert-elle pour une chaîne vide ?"
+  - "Si l'on modifie la liste des corrections après avoir fabriqué la chaîne, que voit la fonction fabriquée ?"
+java:
+  entry: src/silice/Etalonnage.java

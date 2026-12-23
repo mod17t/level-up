@@ -1,0 +1,4 @@
+- Une chaîne est un tableau de `char` fini par `'\0'` ; un texte de n caractères prend n + 1 octets.
+- `s[i]` et `*(s + i)` désignent le même octet ; `s++` avance un pointeur d'un caractère.
+- `a == b` compare deux adresses, pas deux textes.
+- Avec gcc sur x86-64, `char` est signé : un octet au-delà de 127 y vaut un nombre négatif. `(unsigned char)c` le relit de 0 à 255.

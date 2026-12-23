@@ -1,0 +1,5 @@
+- Arguments, dans l'ordre : `rdi`, `rsi`, `rdx`, `rcx`. Une fonction reçue en argument est une adresse, sur 64 bits.
+- `call rbx` appelle la fonction dont l'adresse est dans `rbx`.
+- Préservés : `rbx`, `rbp`, `r12` à `r15`. Une fonction qui en utilise un doit d'abord le sauver.
+- `push` et `pop` vont par paires, en ordre inverse. `call` empile lui aussi 8 octets.
+- `mov [rbx], eax` écrit 4 octets en mémoire.

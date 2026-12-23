@@ -1,0 +1,3 @@
+- Requête préparée : la saisie de l'utilisateur ne touche jamais le texte SQL.
+- Dans un motif `LIKE`, `%` et `_` sont des jokers : si la saisie en contient, ils doivent compter comme de simples caractères.
+- Relis les critères : statut, tri, saisie vide.

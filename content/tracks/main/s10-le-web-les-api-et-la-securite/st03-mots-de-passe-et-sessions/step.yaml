@@ -1,0 +1,27 @@
+title: Mots de passe et sessions
+summary: >
+  Stocker un mot de passe pour qu'une fuite de la base ne livre rien, vérifier une connexion sans rien laisser
+  deviner, migrer d'anciens hachages sans forcer personne à changer de mot de passe, et tenir une session qu'on ne
+  peut ni voler ni imposer.
+ticket:
+  id: SCN-930
+  text: >
+    L'audit de Scène a trouvé des mots de passe hachés en MD5 datant de la première version, une connexion qui
+    dit « compte inconnu » aux attaquants, aucune limite d'essais, et une session qui garde le même identifiant
+    avant et après la connexion.
+introduces: [securite.mots-de-passe]
+objectives:
+  - "Expliquer pourquoi un mot de passe se stocke avec un hachage lent et salé, et pas un hachage rapide."
+  - "Écrire une connexion qui ne révèle pas quels comptes existent, limite les essais et migre les vieux hachages."
+  - "Tenir une session : identifiant aléatoire, renouvelé à la connexion, expirations, cookie protégé."
+recap:
+  - "password_hash : bcrypt ou Argon2id, sel inclus, coût réglable ; password_verify compare en temps constant."
+  - "Hacher de nouveau à la connexion réussie, quand l'algorithme ou le coût a changé."
+  - "Même réponse et même travail pour un compte inconnu et un mauvais mot de passe."
+  - "Nouvel identifiant de session à la connexion : contre la fixation de session."
+  - "Cookie de session : HttpOnly, Secure, SameSite ; expiration d'inactivité et durée maximale."
+checks:
+  - question: "Pourquoi SHA-256 n'est-il pas adapté au stockage des mots de passe ?"
+    answer: "Parce qu'il est conçu pour être rapide : une carte graphique en calcule des milliards par seconde, et un dictionnaire entier est testé en quelques minutes. bcrypt et Argon2id sont lents exprès, et leur coût se règle."
+  - question: "Qu'est-ce que la fixation de session, et comment l'éviter ?"
+    answer: "L'attaquant fait adopter à la victime un identifiant de session qu'il connaît ; si l'identifiant ne change pas à la connexion, l'attaquant est connecté avec elle. On génère un nouvel identifiant à chaque connexion."

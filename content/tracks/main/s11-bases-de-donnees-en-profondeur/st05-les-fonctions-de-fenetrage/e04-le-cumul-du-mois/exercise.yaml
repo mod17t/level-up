@@ -1,0 +1,16 @@
+slug: le-cumul-du-mois
+title: Le cumul du mois
+type: sql
+context: FlottO · pleins
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.fenetrage, sql.group-by]
+estimatedMinutes: 25
+hints:
+  - "Quelle requête, sans cumul, donnerait déjà le total de chaque véhicule pour chaque mois ?"
+  - "Une fenêtre s'applique-t-elle avant ou après le regroupement ?"
+  - "Le cumul repart à zéro le 1er janvier : que faut-il mettre dans la partition ?"
+why: "Pourquoi la fenêtre peut-elle additionner des totaux mensuels alors que la requête contient un `GROUP BY` ?"
+sql:
+  engine: '8.4'
+  ordered: true

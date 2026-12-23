@@ -1,0 +1,3 @@
+- Ce qui double à chaque étape vaut départ × 2ⁿ après n étapes.
+- √x est le nombre positif dont le carré vaut x ; `sqrt` renvoie un nombre à virgule, approché.
+- Les entiers PHP sont exacts jusqu'à 2⁶³ − 1, environ 9,2 × 10¹⁸.

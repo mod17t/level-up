@@ -1,0 +1,4 @@
+- Chercher dans une liste coûte O(n) ; refaire cette recherche pour chaque élément multiplie le coût.
+- Le cours montre une structure qui répond en temps constant à « déjà vu ? » : c'est elle qu'il te faut.
+- `sort()` trie les chaînes par ordre croissant.
+- Garde le comportement de la version actuelle : ce sont ses tests qui le décrivent.

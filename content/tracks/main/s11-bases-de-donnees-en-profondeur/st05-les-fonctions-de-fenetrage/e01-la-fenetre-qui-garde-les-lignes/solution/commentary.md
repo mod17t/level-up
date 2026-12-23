@@ -1,0 +1,4 @@
+- La fenêtre ne réduit pas le nombre de lignes : cinq relevés, cinq lignes.
+- `LAG` ne regarde que dans la partition : la première ligne de chaque véhicule n'a pas de précédent.
+- Sans partition, toutes les lignes forment une seule fenêtre, et les véhicules se mélangent.
+- Il y a deux `ORDER BY` : celui de `OVER` (le sens du calcul) et celui de la requête (l'ordre d'affichage).

@@ -1,0 +1,57 @@
+slug: le-bilan-de-la-saison-19
+title: Le bilan de la saison 19
+type: quiz
+context: Silice · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts:
+  - conception.contrats
+  - conception.invariant-de-representation
+  - java.valeurs-immuables
+  - java.fonctions-ordre-superieur
+  - java.types-algebriques
+  - tests.par-proprietes
+  - algo.structures-persistantes
+estimatedMinutes: 15
+quiz:
+  questions:
+    - prompt: "Contrat actuel : « exige une liste non vide ; renvoie une puce de fréquence maximale ». Lequel de ces contrats peut le remplacer sans prévenir les appelants ?"
+      choices:
+        - { text: "Exige une liste non vide ; renvoie, parmi les plus rapides, celle qui consomme le moins", correct: true }
+        - { text: "Exige une liste non vide et triée par fréquence ; renvoie une puce de fréquence maximale" }
+        - { text: "Accepte toute liste ; renvoie une puce dont la fréquence dépasse la moyenne, ou null si la liste est vide" }
+    - prompt: "Une classe garde une liste triée. Chaque méthode, prise seule, la laisse triée si elle l'était. Le constructeur range la liste reçue telle quelle. Que manque-t-il à la preuve ?"
+      choices:
+        - { text: "La base : rien ne dit que la liste est triée juste après le constructeur", correct: true }
+        - { text: "L'hérédité : il faut prouver chaque suite d'appels possible" }
+        - { text: "Rien : si chaque méthode garde la liste triée, elle l'est toujours" }
+    - prompt: "Un ensemble d'identifiants stocke des intervalles. L'un contient [1–3] et [4–6], l'autre [1–6]. Que doit répondre equals ?"
+      choices:
+        - { text: "true : ils représentent le même ensemble, même s'ils le stockent autrement", correct: true }
+        - { text: "false : leurs champs internes diffèrent, et equals compare les champs" }
+        - { text: "false, sauf si les deux objets ont été construits par la même suite d'appels" }
+    - prompt: "record Recette(String nom, Map<Categorie, Integer> seuils) {} est transmise à trois services. L'un d'eux modifie la map qu'il avait passée au constructeur. Quelle correction protège les autres ?"
+      choices:
+        - { text: "Écrire seuils = Map.copyOf(seuils) dans le constructeur compact", correct: true }
+        - { text: "Déclarer le composant seuils final dans l'en-tête du record" }
+        - { text: "Renvoyer une copie de la map dans l'accesseur seuils(), et garder le constructeur généré" }
+    - prompt: "Quelle réécriture peut changer le résultat, même si f et g n'ont aucun effet de bord ?"
+      choices:
+        - { text: "Remplacer f.andThen(g) par f.compose(g)", correct: true }
+        - { text: "Remplacer map(f) suivi de map(g) par un seul map(f.andThen(g))" }
+        - { text: "Réduire une somme d'entiers par morceaux, puis ajouter les sommes des morceaux" }
+    - prompt: "On ajoute un cas TemperatureMax à l'interface scellée Regle. Pourquoi l'équipe se réjouit-elle que trois méthodes ne compilent plus ?"
+      choices:
+        - { text: "Ce sont les trois switch à compléter, trouvés avant même de lancer un test", correct: true }
+        - { text: "Le compilateur a ajouté lui-même un default qui lève une exception dans ces trois méthodes" }
+        - { text: "C'est le signe que les anciennes règles enregistrées doivent toutes être recréées" }
+    - prompt: "Une propriété dit : « simplifier(r) accepte les mêmes puces que r ». Une version fautive de simplifier la respecte pourtant toujours. Laquelle ?"
+      choices:
+        - { text: "Celle qui renvoie r sans jamais rien simplifier", correct: true }
+        - { text: "Celle qui remplace Non(Non(r)) par Non(r), une négation étant de trop" }
+        - { text: "Celle qui remplace Ou(r, toujours) par r, car la constante semble inutile" }
+    - prompt: "Un arbre persistant équilibré contient un million de clés. On change une valeur et on garde les deux versions. De quoi la mémoire augmente-t-elle ?"
+      choices:
+        - { text: "Au plus d'une vingtaine de nœuds, ceux du chemin", correct: true }
+        - { text: "D'un seul nœud, celui dont la valeur a changé : les autres sont tous partagés" }
+        - { text: "D'un million de nœuds, car les deux versions doivent être indépendantes" }

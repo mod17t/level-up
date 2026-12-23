@@ -1,0 +1,2 @@
+- Ce bilan reprend toute la saison, avec des notions des saisons 4 et 6.
+- Réponds de mémoire d'abord ; les erreurs te disent quoi réviser.

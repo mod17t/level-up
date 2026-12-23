@@ -1,0 +1,17 @@
+slug: le-tableau-de-bord
+title: Le tableau de bord
+type: php
+context: Vigie · tableau de bord
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.sommes-cumulees]
+estimatedMinutes: 25
+timeoutMs: 10000
+hints:
+  - "Que doit contenir le tableau construit une fois pour toutes pour que chaque question se lise sans boucle ?"
+  - "Une borne hors de la journée : par quelle minute existante peux-tu la remplacer sans changer la réponse ?"
+  - "Pour la fenêtre la plus chargée, combien de fenêtres de cette longueur existe-t-il, et combien coûte chacune ?"
+why: "Pourquoi la recherche de la fenêtre la plus chargée coûte-t-elle O(n) quelle que soit la longueur de la fenêtre ?"
+php:
+  entry: src/Dashboard.php
+  bootstrap: bootstrap.php

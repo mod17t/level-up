@@ -1,0 +1,35 @@
+slug: les-tournees-en-commun
+title: Les tournées en commun
+type: quiz
+context: Volta · comparaison de tournées
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.sous-sequences]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Que signifie la case de la ligne « port », colonne « mairie », qui vaut 2 ?"
+      choices:
+        - { text: "Les quatre premiers carrefours de a et de b ont au plus 2 carrefours communs, dans le même ordre", correct: true }
+        - { text: "port et mairie sont à deux carrefours l'un de l'autre sur la tournée a, comme sur la tournée b, dans le même sens" }
+        - { text: "a et b passent tous les deux deux fois par le port" }
+    - prompt: "Pourquoi la case (ecole, ecole) vaut-elle 2, et pas 1 ?"
+      choices:
+        - { text: "Les éléments sont égaux : c'est la diagonale (gare, parc et parc, gare, port, mairie : 1) plus 1", correct: true }
+        - { text: "Parce qu'on prend le maximum de la case du haut et de celle de gauche, puis on ajoute 1 dans tous les cas" }
+        - { text: "Parce que la case compte les carrefours égaux vus jusqu'ici, quel que soit leur ordre dans les tournées" }
+    - prompt: "Si la remontée allait à gauche en cas d'égalité, quel résultat obtiendrait-on ?"
+      choices:
+        - { text: "['parc', 'port', 'mairie'] : une autre sous-séquence commune de même longueur", correct: true }
+        - { text: "Le même, ['gare', 'port', 'mairie'] : la remontée ne dépend pas de l'égalité" }
+        - { text: "Une liste plus courte : aller à gauche fait perdre un carrefour commun" }
+    - prompt: "Quel est le coût pour deux tournées de 1000 carrefours chacune ?"
+      choices:
+        - { text: "Un million de cases, chacune en temps constant", correct: true }
+        - { text: "2¹⁰⁰⁰ cases : une par sous-séquence possible de la première tournée" }
+        - { text: "2000 cases : une par carrefour des deux tournées" }
+    - prompt: "On cherche plutôt la plus longue portion contiguë commune. Que change-t-on dans le cas « différents » ?"
+      choices:
+        - { text: "La case vaut 0 : une portion contiguë s'interrompt, et la réponse devient le maximum de toute la table", correct: true }
+        - { text: "Rien : une sous-séquence commune est déjà une portion contiguë, les deux questions ont la même réponse" }
+        - { text: "On prend le minimum des voisines au lieu du maximum" }

@@ -1,0 +1,4 @@
+- L'hérédité suppose l'invariant vrai avant l'appel et démontre qu'il l'est encore après.
+- Une boucle `while` s'arrête dès que sa condition devient fausse ; ce qu'elle a déjà parcouru l'avait vérifiée.
+- Un appel peut finir de plusieurs façons, exception comprise : la preuve couvre chacune.
+- Un exemple aide à comprendre une preuve ; il n'en est pas une.

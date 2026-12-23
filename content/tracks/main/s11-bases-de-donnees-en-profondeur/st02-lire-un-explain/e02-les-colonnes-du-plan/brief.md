@@ -1,0 +1,3 @@
+- type va de const (une ligne) à ALL (toute la table) ; key vide veut dire aucun index utilisé.
+- Using filesort et Using temporary coûtent cher sur beaucoup de lignes.
+- Le N+1 : une requête par élément d'une liste.

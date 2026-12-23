@@ -1,0 +1,4 @@
+- Ordre : parenthèses, puissances, × et ÷, puis + et −.
+- `intdiv` donne le quotient entier, `%` le reste.
+- Un arrondi se choisit selon la question posée.
+- Les nombres à virgule sont approchés.

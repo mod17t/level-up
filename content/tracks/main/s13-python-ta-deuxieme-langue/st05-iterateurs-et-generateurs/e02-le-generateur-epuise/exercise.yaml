@@ -1,0 +1,45 @@
+slug: le-generateur-epuise
+title: Le générateur épuisé
+type: predict
+context: Volta · télémétrie
+scaffold: completion
+aiPolicy: no-ai
+concepts: [python.iterateurs]
+estimatedMinutes: 9
+hints:
+  - "Quand le corps de compte() commence-t-il à s'exécuter ?"
+  - "Après sum(charges), que reste-t-il dans le générateur ?"
+predict:
+  code:
+    language: python
+    source: |
+      from itertools import groupby, islice, pairwise
+
+      def compte():
+          print("début")
+          for n in range(3):
+              print("yield", n)
+              yield n
+          print("fin")
+
+      g = compte()
+      print("créé")
+      print(next(g))
+      print(list(g))
+
+      charges = (c for c in [80, 60, 30])
+      print(sum(charges), sum(charges))
+
+      print([b - a for a, b in pairwise([10, 15, 25])])
+      trames = ["R-1", "R-1", "R-2", "R-1"]
+      print([(k, len(list(v))) for k, v in groupby(trames)])
+
+      def naturels():
+          n = 0
+          while True:
+              yield n
+              n += 1
+
+      print(list(islice((n * n for n in naturels() if n % 2), 3)))
+  answers:
+    - "créé\ndébut\nyield 0\n0\nyield 1\nyield 2\nfin\n[1, 2]\n170 0\n[5, 10]\n[('R-1', 2), ('R-2', 1), ('R-1', 1)]\n[1, 9, 25]"

@@ -1,0 +1,37 @@
+slug: les-codes-de-casier
+title: Les codes de casier
+type: quiz
+context: Volta · sécurité
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.denombrement]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Combien de codes de 4 chiffres contiennent au moins un 7 ?"
+      choices:
+        - { text: "10⁴ − 9⁴ = 3 439", correct: true }
+        - { text: "4 × 10³ = 4 000" }
+        - { text: "C(10, 4) = 210" }
+        - { text: "4 × 9³ = 2 916" }
+    - prompt: "Combien de façons de ranger 6 colis identiques sur 3 quais, sans limite de capacité ?"
+      choices:
+        - { text: "C(8, 6) = 28", correct: true }
+        - { text: "3⁶ = 729" }
+        - { text: "C(6, 3) = 20" }
+        - { text: "6! / 3! = 120" }
+    - prompt: "Dans `rangements_bornes`, que compte le terme d'indice i de la somme ?"
+      choices:
+        - { text: "Les répartitions où i quais choisis sont forcés au-dessus de la capacité", correct: true }
+        - { text: "Les répartitions où exactement i quais dépassent leur capacité" }
+        - { text: "Les répartitions où i quais sont vides et les autres pleins" }
+    - prompt: "Volta a 367 robots. Que garantit le principe des tiroirs ?"
+      choices:
+        - { text: "Deux robots au moins ont la même date de mise en service dans l'année", correct: true }
+        - { text: "Deux robots au moins sont mis en service le même jour de la semaine, et pas plus" }
+        - { text: "Chaque jour de l'année, au moins un robot a été mis en service" }
+    - prompt: "Pourquoi la ligne suivante de `binomial` reste-t-elle entière : `r = r * (n - i) // (i + 1)` ?"
+      choices:
+        - { text: "Après le pas i, r vaut C(n, i + 1), qui est un entier", correct: true }
+        - { text: "Parce que n − i est toujours divisible par i + 1" }
+        - { text: "Elle ne l'est pas : // arrondit, et le résultat peut être faux" }

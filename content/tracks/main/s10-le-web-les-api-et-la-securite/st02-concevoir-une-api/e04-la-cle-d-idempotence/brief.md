@@ -1,0 +1,3 @@
+- Idempotency-Key : même clé et même corps, même réponse, sans refaire l'opération.
+- Une erreur a toujours le même format : application/problem+json, avec type, title, status.
+- Un tableau PHP garde l'ordre dans lequel ses clés ont été insérées ; une liste a les clés 0, 1, 2… dans l'ordre.

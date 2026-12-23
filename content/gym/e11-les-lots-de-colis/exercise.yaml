@@ -1,0 +1,16 @@
+slug: les-lots-de-colis
+title: Les lots de colis
+type: python
+context: Volta · chargement des robots
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.backtracking]
+difficulty: moyen
+pattern: Backtracking avec élagage et doublons
+estimatedMinutes: 30
+hints:
+  - "Si les poids sont triés, à quel moment peux-tu arrêter d'essayer les colis suivants ?"
+  - "Deux colis de même poids donnent-ils des lots différents ? À quel endroit de ta recherche faut-il ne prendre que le premier des deux ?"
+  - "Combien de lots différents faut-il produire pour trente colis de même poids ? Et combien ta recherche en essaie-t-elle ?"
+python:
+  entry: lots.py

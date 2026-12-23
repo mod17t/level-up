@@ -1,0 +1,15 @@
+slug: la-carte-retournee
+title: La carte retournée
+type: c
+context: Silice · carte de plaquette
+scaffold: free
+aiPolicy: no-ai
+concepts: [systemes.caches]
+estimatedMinutes: 50
+why: "Pour transposer, pourquoi échanger les deux boucles ne sert-il à rien, alors que cela suffit pour les sommes par colonne ?"
+hints:
+  - "Dans chaque version de départ, quel tableau est lu ou écrit en sautant d'une ligne de cache à l'autre ?"
+  - "Combien de lignes de cache un carré de B × B cases occupe-t-il dans la source, et combien dans la destination ?"
+  - "Où commence et où finit le dernier bloc, quand les dimensions ne sont pas des multiples de B ?"
+c:
+  entry: boucles.c

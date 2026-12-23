@@ -1,0 +1,25 @@
+slug: le-pipeline-de-vingt-deux-minutes
+title: Le pipeline de vingt-deux minutes
+type: quiz
+context: FlottO · intégration continue
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [devops.integration-continue]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Pourquoi phpunit démarrait-il après phpcs, alors qu'il n'en a pas besoin ?"
+      choices:
+        - { text: "Sans needs, un job attend tous les jobs des stages précédents", correct: true }
+        - { text: "Parce que GitLab lance un job à la fois" }
+        - { text: "Parce que phpcs produit des artefacts utiles à phpunit" }
+    - prompt: "Après correction, quel est le chemin critique ?"
+      choices:
+        - { text: "composer → phpunit → deploy", correct: true }
+        - { text: "composer → phpcs → deploy" }
+        - { text: "composer → behat (découpé) → deploy" }
+    - prompt: "Pourquoi vendor/ passe-t-il en artefact et plus seulement en cache ?"
+      choices:
+        - { text: "Les jobs suivants en ont besoin à coup sûr ; le cache peut manquer", correct: true }
+        - { text: "Parce que les artefacts sont plus rapides à écrire que le cache, qui doit être compressé à chaque job" }
+        - { text: "Parce que GitLab interdit le cache pour un dossier aussi gros" }

@@ -1,0 +1,15 @@
+slug: le-tableau-de-bord-du-lot
+title: Le tableau de bord du lot
+type: java
+context: Silice · tableau de bord
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.collections, algo.sorting]
+estimatedMinutes: 35
+hints:
+  - "Quelle Map garde ses clés dans l'ordre de déclaration d'un enum, et comment y faire figurer les catégories absentes du lot ?"
+  - "La liste reçue peut-elle être triée sur place ? Que se passe-t-il si c'est un List.of ?"
+  - "Deux puces de même fréquence : quel critère les départage, et dans quel sens ?"
+why: "Pourquoi trier une copie de la liste plutôt que la liste reçue ?"
+java:
+  entry: src/silice/TableauDeBord.java

@@ -1,0 +1,28 @@
+title: L'analyse amortie
+summary: >
+  Une opération peut coûter cher de temps en temps sans que la suite d'opérations le soit : compter le coût
+  total, et non le pire coût d'une opération multiplié par leur nombre.
+ticket:
+  id: VOL-1510
+  text: >
+    La file des colis à scanner du nouveau centre de tri ralentit à mesure que la nuit avance : une revue de
+    code a montré que chaque retrait recopie toute la file. Un collègue propose une file à deux piles, mais
+    l'équipe doute : « parfois, un retrait déplace des milliers de colis ». Il faut trancher par le calcul.
+introduces: [algo.analyse-amortie]
+objectives:
+  - "Distinguer coût dans le pire cas d'une opération, coût moyen et coût amorti d'une suite d'opérations."
+  - "Borner un coût total par l'agrégat, le comptable ou le potentiel."
+  - "Écrire une file à deux piles et une pile monotone, et justifier qu'elles sont linéaires au total."
+recap:
+  - "Coût amorti : une garantie sur toute suite de m opérations, sans hasard ; une opération isolée peut rester chère."
+  - "Tableau qui double : les recopies coûtent moins de n au total, donc O(1) amorti par ajout. Agrandir de +k donne O(n²)."
+  - "File à deux piles : chaque élément est transféré au plus une fois de l'entrée vers la sortie."
+  - "Pile monotone : chaque élément est empilé une fois et dépilé au plus une fois, donc O(n) malgré le while imbriqué."
+  - "Pour une boucle imbriquée, compte combien de fois le corps intérieur peut s'exécuter au total."
+checks:
+  - question: "Une opération est O(1) amorti. Peut-elle prendre O(n) une fois ? Et peut-on garantir que m opérations prennent O(m) ?"
+    answer: "Oui aux deux : une opération isolée peut être chère, mais le total de toute suite de m opérations est borné par O(m)."
+  - question: "Pourquoi un tableau qui grandit de 100 cases à chaque fois n'est-il pas O(1) amorti ?"
+    answer: "Les recopies coûtent 100 + 200 + 300 + … jusqu'à n, soit environ n²/200 : O(n) amorti par ajout. Il faut une croissance proportionnelle à la taille."
+  - question: "Une boucle for sur n éléments contient un while qui dépile. Comment montrer que le tout est O(n) ?"
+    answer: "Chaque élément est empilé une seule fois, donc dépilé au plus une fois : le while fait au plus n tours au total, sur toute la boucle."

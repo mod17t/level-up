@@ -1,0 +1,3 @@
+- Mémoïser quand les sous-problèmes reviennent, tabuler quand la récursion est trop profonde.
+- Une table se remplit dans l'ordre de ses dépendances.
+- Un glouton n'est juste que si l'on peut le prouver.

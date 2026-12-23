@@ -1,0 +1,3 @@
+- Une classe `readonly` ne change plus après son constructeur ; « modifier » revient à renvoyer une nouvelle instance.
+- Un objet invalide ne doit pas exister : les règles se vérifient à la création.
+- Un constructeur privé oblige à passer par les méthodes de fabrication de la classe.

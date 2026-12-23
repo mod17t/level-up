@@ -1,0 +1,3 @@
+- Une classe reçoit ses dépendances par son constructeur, sous forme d'interfaces.
+- En test, on passe de fausses implémentations, écrites par exemple en classes anonymes.
+- On injecte ce qui touche le monde extérieur ou ce qui varie.

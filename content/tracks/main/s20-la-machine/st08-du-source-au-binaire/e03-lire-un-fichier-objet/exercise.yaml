@@ -1,0 +1,15 @@
+slug: lire-un-fichier-objet
+title: Lire un fichier objet
+type: c
+context: Silice · micrologiciel
+scaffold: completion
+aiPolicy: no-ai
+concepts: [outillage.compilation, systemes.pointeurs]
+estimatedMinutes: 45
+difficulty: moyen
+hints:
+  - "Connaissant le début d'une table et la taille d'une entrée, où commence l'entrée numéro i ?"
+  - "Quand un nom occupe ses huit octets, où est le zéro final dans le fichier ?"
+  - "Quelles vérifications dois-tu faire avant d'avoir le droit de lire les tables ?"
+c:
+  entry: p8o.c

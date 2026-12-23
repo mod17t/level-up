@@ -1,0 +1,3 @@
+- Les bords de la table comptent les insertions ou les suppressions depuis la chaîne vide.
+- Une case intérieure regarde les deux derniers caractères : égaux, la diagonale ; différents, la moins chère des trois opérations.
+- Remonter la table retrouve les opérations : chaque direction en est une.

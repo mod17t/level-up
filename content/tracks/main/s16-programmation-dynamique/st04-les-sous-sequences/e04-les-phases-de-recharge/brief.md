@@ -1,0 +1,4 @@
+- La plus longue sous-séquence croissante : une case par élément, qui décrit la meilleure sous-séquence qui se termine par lui.
+- Changer ce qu'on optimise (une longueur, une somme) ou ajouter une condition au prolongement garde la même structure.
+- La meilleure réponse ne se termine pas forcément au dernier élément.
+- Un précédent par élément suffit pour reconstruire.

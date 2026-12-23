@@ -1,0 +1,30 @@
+title: Les problèmes difficiles
+summary: >
+  Certains problèmes n'ont aucun algorithme rapide connu. Les reconnaître (P, NP, réductions, NP-complétude),
+  puis les traiter quand même : exact sur de petites tailles, approximation garantie au-delà.
+ticket:
+  id: VOL-1570
+  text: >
+    La direction veut placer le moins de bornes de recharge possible aux carrefours de la ville, de sorte que
+    chaque rue ait une borne à l'un de ses deux bouts. Le premier prototype essaie tous les ensembles de
+    carrefours et ne termine plus au-delà de trente. Avant d'y passer des semaines, l'équipe veut savoir si un
+    algorithme rapide et exact existe, et sinon ce qu'on peut garantir.
+introduces: [algo.np-completude]
+objectives:
+  - "Distinguer P et NP, et vérifier une réponse « oui » en temps polynomial à partir d'un certificat."
+  - "Écrire une réduction entre deux problèmes, dans le bon sens, pour transférer un algorithme ou une difficulté."
+  - "Citer des problèmes NP-complets classiques et leurs voisins faciles, et repérer un algorithme pseudo-polynomial."
+  - "Traiter un problème NP-difficile : recherche exacte bornée pour de petites réponses, approximation garantie sinon."
+recap:
+  - "NP : une réponse « oui » se vérifie en temps polynomial avec un certificat. P ⊆ NP ; P = NP est une question ouverte."
+  - "Réduire A vers B (transformation polynomiale, même réponse) : B est au moins aussi difficile que A. Pour montrer B difficile, on part d'un problème difficile connu."
+  - "S est indépendant si et seulement si les autres sommets forment une couverture : un indépendant de taille k ⟺ une couverture de taille n − k."
+  - "Sac à dos en O(n × W) : pseudo-polynomial, car W s'écrit avec log₂ W bits."
+  - "Couverture : une arête non couverte force l'une de ses deux extrémités (2ᵏ branches) ; prendre les deux extrémités des arêtes non couvertes garantit au plus 2 × l'optimum."
+checks:
+  - question: "Ton problème B se réduit à un problème NP-complet connu. Qu'en conclus-tu sur la difficulté de B ?"
+    answer: "Rien sur sa difficulté : un problème facile se réduit aussi à un problème difficile. Pour montrer que B est difficile, il faut réduire un problème difficile connu vers B."
+  - question: "Pourquoi la table du sac à dos en O(n × W) ne prouve-t-elle pas que P = NP ?"
+    answer: "Le temps dépend de la valeur de W, pas de sa taille en bits : ajouter dix chiffres binaires à W multiplie le travail par environ mille. L'algorithme est pseudo-polynomial."
+  - question: "Pourquoi prendre les deux extrémités de chaque arête non couverte donne-t-il au plus deux fois l'optimum ?"
+    answer: "Les arêtes choisies n'ont aucune extrémité commune ; toute couverture doit contenir au moins un bout de chacune, donc l'optimum vaut au moins leur nombre, et on en prend exactement le double."

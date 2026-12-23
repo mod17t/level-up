@@ -1,0 +1,35 @@
+slug: la-preuve-de-la-fusion
+title: La preuve de la fusion
+type: quiz
+context: Vigie · flux d'événements
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.preuve, algo.two-pointers]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Pourquoi l'invariant est-il vrai avant le premier tour ?"
+      choices:
+        - { text: "`$out` est vide, `$i` et `$j` valent 0 : zéro élément pris, zéro élément manquant", correct: true }
+        - { text: "Parce que `$a` et `$b` sont triés, ce qui suffit à le rendre vrai à tout moment" }
+        - { text: "Il ne l'est pas : un invariant n'a besoin d'être vrai qu'à la fin de la boucle" }
+    - prompt: "Au tour où `$a[$i] <= $b[$j]`, pourquoi `$a[$i]` est-il le plus petit élément non encore placé ?"
+      choices:
+        - { text: "Le plus petit restant est en tête d'une des deux listes triées, et `$a[$i]` ne dépasse pas l'autre tête", correct: true }
+        - { text: "Parce que `$a` est la première liste reçue, et qu'elle passe toujours en priorité en cas de doute" }
+        - { text: "Parce que `$out` reste trié à chaque tour : ce qu'on ajoute à sa fin est donc forcément le plus petit des éléments restants" }
+    - prompt: "Quelle quantité prouve que la boucle s'arrête ?"
+      choices:
+        - { text: "`count($a) - $i + count($b) - $j`, les éléments restants : chaque tour la diminue de 1", correct: true }
+        - { text: "`count($out)`, qui augmente à chaque tour jusqu'à dépasser la taille des deux listes" }
+        - { text: "`$i - $j`, qui finit toujours par valoir zéro quand les deux listes ont la même taille" }
+    - prompt: "À la sortie du `while`, l'une des listes est épuisée. Pourquoi peut-on recopier le reste de l'autre tel quel ?"
+      choices:
+        - { text: "Ce reste est trié, et l'invariant garantit qu'il ne contient rien de plus petit que ce qui est déjà placé", correct: true }
+        - { text: "Parce que le reste ne contient jamais plus d'un élément quand les deux listes ont des tailles proches, comme dans le tri fusion" }
+        - { text: "On ne peut pas : il faudrait retrier `$out` après la copie pour être sûr du résultat" }
+    - prompt: "Quel test l'invariant te pousse-t-il à écrire en priorité ?"
+      choices:
+        - { text: "Une liste vide, et des éléments égaux dans les deux listes : là où « le plus petit restant » est fragile", correct: true }
+        - { text: "Deux listes d'un million d'éléments chacune, pour vérifier que la preuve tient sur un gros volume" }
+        - { text: "Aucun : une fois la preuve écrite, les tests ne servent plus à rien" }

@@ -1,0 +1,3 @@
+- La fonction de `usort` renvoie un entier ; `<=>` le calcule.
+- `$a <=> $b` : croissant ; `$b <=> $a` : décroissant.
+- `?:` passe au critère suivant quand le précédent vaut 0 (égalité).

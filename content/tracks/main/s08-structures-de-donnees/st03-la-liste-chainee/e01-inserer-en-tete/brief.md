@@ -1,0 +1,2 @@
+- Une liste chaînée relie des nœuds ; chaque nœud connaît le suivant.
+- Lire le k-ième élément demande de suivre k liens.

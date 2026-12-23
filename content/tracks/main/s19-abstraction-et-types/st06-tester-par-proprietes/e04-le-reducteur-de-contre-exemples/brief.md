@@ -1,0 +1,4 @@
+- Réduire : essayer une liste plus courte, la garder si l'échec demeure, sinon revenir à la précédente.
+- Retirer de gros blocs d'abord, puis des blocs de plus en plus petits, enfin les éléments seuls.
+- On s'arrête après un tour complet, élément par élément, sans aucun retrait réussi.
+- `new ArrayList<>(liste)` copie une liste ; `subList(debut, fin)` en est une vue, fin non comprise.

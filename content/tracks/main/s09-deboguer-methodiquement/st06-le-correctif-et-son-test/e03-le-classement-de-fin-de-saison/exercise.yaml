@@ -1,0 +1,13 @@
+slug: le-classement-de-fin-de-saison
+title: Le classement de fin de saison
+type: php
+context: Arène · classement
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [debogage.correctif-et-test, debogage.reproduire, debogage.tracer-l-etat, debogage.bugs-classiques, tests.premier-test-phpunit]
+estimatedMinutes: 50
+difficulty: moyen
+why: Pour chacune des quatre réclamations, quelle était la cause racine, et quel test la reproduisait ?
+php:
+  entry: src/Standings.php
+  bootstrap: bootstrap.php

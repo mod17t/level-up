@@ -1,0 +1,3 @@
+- Dans un arbre binaire de recherche, le sous-arbre gauche est plus petit que le nœud, le droit plus grand.
+- Le parcours infixe sort les clés triées.
+- Une requête par intervalle ne descend dans un sous-arbre que s'il peut contenir des clés de l'intervalle.

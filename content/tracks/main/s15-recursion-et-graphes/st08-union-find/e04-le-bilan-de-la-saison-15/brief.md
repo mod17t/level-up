@@ -1,0 +1,4 @@
+- Récursion : un cas de base, un problème plus petit ; une pile explicite quand la profondeur explose.
+- Backtracking : choisir, explorer, annuler ; enregistrer des copies.
+- Largeur : distances en étapes ; profondeur : atteignabilité, composantes, cycles.
+- Kahn pour les dépendances, Dijkstra pour les longueurs positives, union-find pour les fusions.

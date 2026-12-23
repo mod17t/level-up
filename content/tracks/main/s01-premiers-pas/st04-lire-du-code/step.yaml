@@ -1,0 +1,18 @@
+title: Lire du code
+summary: >
+  Prédire ce que fait un code existant avant de le modifier : tracer les variables, repérer les cas limites où il
+  se trompe, puis reconstituer une fonction de tri.
+introduces: [legacy.lire-du-code, algo.sorting]
+objectives:
+  - "Tracer une boucle à la main, variable par variable."
+  - "Trouver le cas limite qui fait échouer un code qui semble correct."
+  - "Lire et écrire une fonction de comparaison pour `usort`, avec départage."
+recap:
+  - "Tracer, c'est écrire la valeur de chaque variable à chaque tour, sans deviner."
+  - "Liste vide, valeurs égales, tout à zéro : les cas limites révèlent les bugs."
+  - "`$b <=> $a` trie en ordre décroissant ; `?:` enchaîne les critères de départage."
+checks:
+  - question: "Que renvoie `3 <=> 5` ?"
+    answer: "`-1` : 3 vient avant 5 dans l'ordre croissant."
+  - question: "Une recherche de la température la plus basse démarre à `$min = 100`. Quand se trompe-t-elle ?"
+    answer: "Quand aucune mesure n'est sous 100 (ou que la liste est vide) : le résultat reste 100, une valeur qui n'est pas une vraie mesure. Démarrer avec le premier élément, ou `null`, évite ce piège."

@@ -1,0 +1,24 @@
+title: Le correctif et son test
+summary: >
+  Corriger la cause et pas le symptôme, prouver le correctif par un test qui reste, et raconter l'incident pour
+  qu'il ne se reproduise pas. Puis le ticket de la saison : le classement de fin de saison.
+ticket:
+  id: ARE-800
+  text: >
+    Le classement de fin de saison est faux, et la remise des trophées a lieu samedi. Quatre équipes ont envoyé
+    une réclamation ; le correctif doit les régler toutes, sans en créer d'autres.
+introduces: [debogage.correctif-et-test]
+objectives:
+  - "Distinguer la cause racine du symptôme, avec la méthode des cinq pourquoi."
+  - "Livrer un correctif accompagné du test qui reproduisait le bug."
+  - "Corriger plusieurs bugs dans un même code sans en introduire de nouveaux."
+recap:
+  - "Corriger le symptôme cache le bug ; corriger la cause le supprime."
+  - "Cinq pourquoi successifs remontent du symptôme à la cause racine."
+  - "Le test de reproduction devient un test de non-régression, livré avec le correctif."
+  - "Un post-mortem sans reproche raconte ce qui s'est passé et ce qui change pour que cela ne revienne pas."
+checks:
+  - question: "Le classement plante sur une équipe sans match ; ajouter un `@` devant la ligne fait disparaître l'erreur. Pourquoi est-ce une mauvaise correction ?"
+    answer: "Parce qu'elle cache le symptôme : l'équipe reste absente ou mal comptée. La cause, un tableau construit seulement à partir des matchs, est toujours là."
+  - question: "Que contient un bon post-mortem ?"
+    answer: "La chronologie, l'impact, la cause racine, ce qui a permis de détecter le bug, et les actions pour qu'il ne revienne pas, sans chercher de coupable."

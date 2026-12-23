@@ -1,0 +1,34 @@
+slug: le-null-qui-se-propage
+title: Le null qui se propage
+type: predict
+context: FlottO · rapports
+scaffold: completion
+aiPolicy: no-ai
+concepts: [php.analyse-statique]
+estimatedMinutes: 5
+hints:
+  - "Que renvoie `?->` quand la valeur à gauche est `null` ? Et que fait alors le reste de la chaîne ?"
+  - "`??` regarde-t-il si la valeur est fausse, ou seulement si elle est `null` ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      declare(strict_types=1);
+
+      final class Driver { public function __construct(public readonly string $name) {} }
+      final class Vehicle { public function __construct(public readonly ?Driver $driver, public readonly int $km) {} }
+
+      $vehicles = [new Vehicle(new Driver('Inès'), 0), new Vehicle(null, 120)];
+
+      foreach ($vehicles as $v) {
+          echo $v->driver?->name ?? 'personne', ' ';
+          echo $v->km ?: 'neuf', ' ';
+          echo $v->km ?? 'inconnu', "\n";
+      }
+
+      $plates = ['AB-123-CD', 'EF-456-GH'];
+      var_dump(array_search('ZZ-999-ZZ', $plates));
+      echo $plates[(int) array_search('ZZ-999-ZZ', $plates)], "\n";
+  answers:
+    - "Inès neuf 0\npersonne 120 120\nbool(false)\nAB-123-CD"

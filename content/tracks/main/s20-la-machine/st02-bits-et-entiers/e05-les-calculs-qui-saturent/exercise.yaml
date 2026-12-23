@@ -1,0 +1,15 @@
+slug: les-calculs-qui-saturent
+title: Les calculs qui saturent
+type: c
+context: Silice · régulation du P8
+scaffold: free
+aiPolicy: no-ai
+concepts: [systemes.entiers-machine, systemes.langage-c]
+estimatedMinutes: 45
+hints:
+  - "Avant d'ajouter b à a : combien de place reste-t-il jusqu'à la borne, et ce calcul-là peut-il déborder ?"
+  - "Quel nombre de 32 bits n'a pas d'opposé, et ta soustraction s'en sert-elle ?"
+  - "Pour la moyenne : que se passe-t-il selon que les deux nombres ont le même signe, ou des signes opposés ?"
+why: "Le C fixe le résultat d'un dépassement non signé, mais pas celui d'un dépassement signé. Qu'y gagne le compilateur ?"
+c:
+  entry: saturation.c

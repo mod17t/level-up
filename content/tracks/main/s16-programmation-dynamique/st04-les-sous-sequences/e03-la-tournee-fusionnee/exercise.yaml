@@ -1,0 +1,15 @@
+slug: la-tournee-fusionnee
+title: La tournée fusionnée
+type: python
+context: Volta · comparaison de tournées
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.sous-sequences, algo.tabulation]
+estimatedMinutes: 35
+hints:
+  - "Pour la portion, que doit valoir une case quand les deux éléments diffèrent, et où se trouve la réponse dans la table ?"
+  - "Pour garder la première portion dans a en cas d'égalité, quand faut-il remplacer la meilleure trouvée jusque-là ?"
+  - "Pour la fusion, suis la même remontée que parcours_commun : que faut-il ajouter à la tournée quand on monte, quand on va à gauche, et quand la remontée touche un bord ?"
+why: "Pourquoi la tournée fusionnée part-elle du plus long parcours commun ?"
+python:
+  entry: tournees.py

@@ -1,0 +1,41 @@
+slug: l-export-des-revendeurs
+title: L'export des revendeurs
+type: quiz
+context: Scène · revue de code
+scaffold: free
+aiPolicy: no-ai
+concepts: [securite.failles-web, securite.injection-sql, sql.n-plus-un]
+estimatedMinutes: 25
+quiz:
+  questions:
+    - prompt: Quels problèmes de sécurité bloquent la fusion ? Coche toutes les bonnes réponses.
+      choices:
+        - { text: "Le paramètre from est inséré tel quel dans la requête SQL", correct: true }
+        - { text: "Le revendeur vient de l'URL : n'importe quel revendeur connecté peut lire les ventes d'un autre", correct: true }
+        - { text: "Un nom de client qui commence par = sera interprété comme une formule à l'ouverture dans un tableur", correct: true }
+        - { text: "Le (int) sur reseller ne suffit pas à empêcher une injection SQL par ce paramètre" }
+        - { text: "Le type text/csv permet une faille XSS dans le navigateur" }
+    - prompt: Quels autres problèmes demandent une correction avant la fusion ? Coche toutes les bonnes réponses.
+      choices:
+        - { text: "Deux requêtes supplémentaires par commande", correct: true }
+        - { text: "Un point-virgule ou un retour à la ligne dans un nom ou un titre décale les colonnes", correct: true }
+        - { text: "Sans from, toutes les ventes depuis l'origine sont chargées en mémoire d'un coup", correct: true }
+        - { text: "SELECT * sur orders au lieu de la liste des colonnes utilisées par l'export" }
+        - { text: "Le nom de la classe devrait finir par Action plutôt que par Controller" }
+    - prompt: Comment corriger l'injection ?
+      choices:
+        - { text: "Une requête préparée, avec from et le revendeur passés en paramètres liés", correct: true }
+        - { text: "Passer from dans addslashes avant de l'insérer dans la requête" }
+        - { text: "Refuser from dès qu'il contient une apostrophe ou un point-virgule" }
+        - { text: "Passer from dans strip_tags pour retirer tout code éventuel" }
+    - prompt: Quel commentaire de revue est le plus utile pour le problème du revendeur ?
+      choices:
+        - { text: "« Le revendeur doit venir de la session, pas de l'URL : aujourd'hui, ?reseller=12 donne les ventes d'un concurrent. Peux-tu ajouter un test : connecté comme 11, demander 12 ne renvoie aucune vente de 12 ? »", correct: true }
+        - { text: "« Attention à la sécurité ici : quelqu'un pourrait voir des ventes qui ne sont pas les siennes. Il faudrait revoir ce contrôleur avant de fusionner, et vérifier les autres exports par la même occasion. »" }
+        - { text: "« Utilise des identifiants aléatoires plutôt que des nombres, personne ne pourra les deviner. »" }
+        - { text: "« Je réécrirais ce contrôleur autrement, il mélange trop de choses à la fois. »" }
+    - prompt: Pour l'écriture du fichier, que proposer ?
+      choices:
+        - { text: "fputcsv avec le séparateur ;, et neutraliser les cellules qui commencent par =, +, - ou @", correct: true }
+        - { text: "Remplacer chaque ; par une virgule dans les valeurs, puis les joindre avec ;" }
+        - { text: "Passer chaque valeur dans htmlspecialchars avant de l'écrire dans le fichier" }

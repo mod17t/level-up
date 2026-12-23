@@ -1,0 +1,3 @@
+- Réflexive, symétrique, antisymétrique, transitive : chaque propriété se lit directement dans sa définition.
+- Une relation d'équivalence découpe l'ensemble en classes disjointes ; chaque élément est dans exactement une classe.
+- La fermeture transitive d'une relation, c'est l'accessibilité dans le graphe de ses couples.

@@ -1,0 +1,15 @@
+slug: le-304-qui-economise
+title: Le 304 qui économise
+type: php
+context: Scène · catalogue
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.http]
+estimatedMinutes: 20
+hints:
+  - "Combien d'empreintes un en-tête If-None-Match peut-il contenir ?"
+  - "Pour un GET, W/\"abc\" et \"abc\" désignent-ils des versions différentes ?"
+why: Qu'économise un 304, et pour qui ?
+php:
+  entry: src/ConditionalGet.php
+  bootstrap: bootstrap.php

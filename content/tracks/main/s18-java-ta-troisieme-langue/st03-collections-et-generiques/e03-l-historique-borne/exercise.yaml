@@ -1,0 +1,14 @@
+slug: l-historique-borne
+title: L'historique borné
+type: java
+context: Silice · mesures
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.collections, algo.file]
+estimatedMinutes: 30
+hints:
+  - "Quelle structure permet d'ajouter à un bout et de retirer à l'autre en temps constant ?"
+  - "Que doit exiger la signature de maximum pour pouvoir appeler compareTo ?"
+why: "Pourquoi une `ArrayDeque` plutôt qu'une `ArrayList` pour garder les derniers éléments ?"
+java:
+  entry: src/silice/Historique.java

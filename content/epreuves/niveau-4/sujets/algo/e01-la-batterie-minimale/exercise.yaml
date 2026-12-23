@@ -1,0 +1,12 @@
+slug: la-batterie-minimale
+title: 'La batterie minimale'
+type: python
+context: Volta · réseau de livraison
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.dijkstra, algo.union-find]
+difficulty: moyen
+estimatedMinutes: 40
+timeoutMs: 10000
+python:
+  entry: batterie.py

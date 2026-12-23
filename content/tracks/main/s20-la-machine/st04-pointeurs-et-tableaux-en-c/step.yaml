@@ -1,0 +1,26 @@
+title: Pointeurs et tableaux en C
+summary: >
+  Manipuler des adresses : lire et écrire à travers un pointeur, parcourir un tableau, une chaîne ou une structure,
+  et savoir pourquoi le C ne t'arrête pas quand tu en sors.
+ticket:
+  id: SIL-1840
+  text: >
+    Le banc envoie ses mesures en trames d'octets. Le lecteur actuel lit une case de trop sur les trames pleines :
+    selon les jours, rien ne se voit, ou tout le rapport est faux.
+introduces: [systemes.pointeurs]
+objectives:
+  - "Expliquer ce que contient un pointeur, et rendre plusieurs résultats à travers des pointeurs."
+  - "Parcourir un tableau avec des indices ou avec un pointeur, sans jamais lire hors des limites."
+  - "Écrire des fonctions sur les chaînes du C, zéro final compris."
+  - "Décrire une donnée avec une struct, et relire un entier octet par octet (boutisme)."
+recap:
+  - "Un pointeur contient une adresse ; *p désigne ce qui s'y trouve, &x donne l'adresse de x."
+  - "t[i] s'écrit aussi *(t + i) : ajouter 1 à un pointeur avance d'un élément, pas d'un octet."
+  - "Un tableau passé à une fonction devient l'adresse de sa première case : sa taille se passe à part."
+  - "Une chaîne est un tableau de char fini par un zéro, qui prend une case de plus que ses lettres."
+  - "Sortir d'un tableau est un comportement indéfini : le programme peut continuer avec des données fausses."
+checks:
+  - question: "Pourquoi sizeof t / sizeof t[0] ne donne-t-il pas la taille d'un tableau reçu en paramètre ?"
+    answer: "Le paramètre est un pointeur : sizeof t vaut 8 octets, quelle que soit la longueur du tableau. Il faut passer la longueur à part."
+  - question: "Combien d'octets faut-il réserver pour la chaîne « P8 » ?"
+    answer: "Trois : 'P', '8' et le zéro final."

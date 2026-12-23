@@ -1,0 +1,44 @@
+slug: les-alertes-en-retard
+title: Les alertes en retard
+type: quiz
+context: Vigie · astreinte
+scaffold: free
+aiPolicy: no-ai
+concepts: [devops.observabilite, debogage.messages-d-erreur]
+estimatedMinutes: 25
+quiz:
+  questions:
+    - prompt: Pourquoi les clients de nombreux projets sont-ils touchés, et pas seulement le projet 311 ?
+      choices:
+        - { text: "Le consommateur 3 réessaie le même message sans fin ; tous les messages placés derrière lui dans la partition attendent", correct: true }
+        - { text: "Le projet 311 envoie tellement de métriques qu'il sature toute la file, et les autres projets passent après lui" }
+        - { text: "L'API refuse les métriques des autres projets tant que le 311 est en erreur" }
+        - { text: "Les quatre consommateurs sont bloqués sur des messages du projet 311" }
+    - prompt: Pourquoi les tableaux de bord de l'API n'ont-ils rien montré ?
+      choices:
+        - { text: "L'API accepte les messages sans erreur ; l'échec se produit plus tard, dans le traitement asynchrone", correct: true }
+        - { text: "Un message invalide ne peut pas atteindre la file : l'API l'aurait refusé et ses tableaux de bord l'auraient montré" }
+        - { text: "La file a saturé : les consommateurs n'arrivaient plus à suivre, et les messages ont été perdus en route" }
+    - prompt: Quelle est ta première action ?
+      choices:
+        - { text: "Mettre le message p3:884213 de côté, dans une file des messages en échec, pour débloquer la partition sans le perdre", correct: true }
+        - { text: "Redémarrer le consommateur 3 pour qu'il reparte sur un état propre et reprenne la partition là où il s'était arrêté" }
+        - { text: "Ajouter des consommateurs sur la partition 3 pour absorber le retard" }
+        - { text: "Vider la partition 3 pour repartir des messages qui arrivent" }
+    - prompt: Quelles corrections durables proposer ? Coche toutes les bonnes réponses.
+      choices:
+        - { text: "Limiter les tentatives, puis déplacer le message vers la file des messages en échec", correct: true }
+        - { text: "Valider les métriques à la réception et refuser les invalides par une erreur 422", correct: true }
+        - { text: "Ajouter des partitions au sujet pour absorber le retard, sans toucher au message qui échoue" }
+        - { text: "Attendre une minute entre deux tentatives, sans limite de nombre" }
+    - prompt: Quelle alerte aurait détecté le problème en quelques minutes ?
+      choices:
+        - { text: "L'âge du plus vieux message de chaque partition au-dessus de 5 minutes", correct: true }
+        - { text: "Le CPU moyen des consommateurs au-dessus de 90 % pendant cinq minutes" }
+        - { text: "Le taux d'erreurs de l'API au-dessus de 1 % sur la route des métriques" }
+        - { text: "Le nombre total de messages reçus par minute, en baisse brutale" }
+    - prompt: "Le message mis de côté contient la valeur « NaN% ». Que faire de lui ?"
+      choices:
+        - { text: "Le garder pour reproduire le bug dans un test, corriger, puis décider s'il faut le rejouer", correct: true }
+        - { text: "Le supprimer : il est invalide, personne n'en a besoin" }
+        - { text: "Le rejouer tout de suite dans la partition 3, maintenant qu'elle est débloquée" }

@@ -1,0 +1,3 @@
+- La dichotomie divise l'espace par deux à chaque essai : log2(n) essais.
+- Elle suppose un critère monotone : bon avant un certain point, mauvais après.
+- Une entrée minimale qui échoue encore rend le bug lisible.

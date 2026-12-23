@@ -1,0 +1,24 @@
+{
+  "name": "@level-up/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Schémas, chargement, compilation et vérification du contenu pédagogique (dossier content/).",
+  "exports": { ".": "./src/index.ts", "./bundle": "./src/bundle-types.ts" },
+  "scripts": {
+    "build": "node src/cli.ts build",
+    "check-content": "node src/cli.ts check",
+    "test": "node --test test/*.test.ts",
+    "check": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@level-up/grader-c": "workspace:*",
+    "@level-up/grader-java": "workspace:*",
+    "@level-up/grader-php": "workspace:*",
+    "@level-up/grader-python": "workspace:*",
+    "@level-up/grader-sql": "workspace:*",
+    "marked": "^18.4.0",
+    "yaml": "^2.8.0",
+    "zod": "^4.6.0"
+  }
+}

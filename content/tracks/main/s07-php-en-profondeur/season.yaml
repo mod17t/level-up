@@ -1,0 +1,22 @@
+number: 7
+title: PHP en profondeur
+app: FlottO
+ticket: Importer les relevés de télématique sans saturer la mémoire
+level: 2
+summary: >
+  FlottO reçoit chaque nuit les relevés des boîtiers de télématique de ses véhicules : des millions de lignes.
+  L'import actuel charge tout en mémoire et plante. Tu passes du PHP qui marche au PHP d'une équipe exigeante :
+  des types vérifiés par PHPStan, des enums et des objets immuables, des générateurs pour traiter les flux, la SPL,
+  Composer et les standards PSR, et ce que fait le moteur sous ton code. Le ticket final : un import qui tient en
+  mémoire, quelle que soit la taille du fichier.
+claudeMoment: >
+  Donne à Claude l'énoncé du ticket final et demande-lui un import. Lis sa version comme en revue : charge-t-elle
+  tout en mémoire ? Traite-t-elle le compteur qui recule et le statut inconnu ? Quels types aurait-elle du mal à
+  passer au niveau maximal de PHPStan ? Puis compare avec la tienne.
+objectives:
+  - "Lire un rapport PHPStan et corriger les erreurs qu'il signale, en particulier les valeurs possiblement nulles."
+  - "Remplacer des chaînes magiques par des enums et écrire des objets immuables."
+  - "Traiter un flux de données avec des générateurs, sans le charger en mémoire."
+  - "Choisir la bonne structure de la SPL et connaître ses pièges."
+  - "Expliquer Composer, l'autoload PSR-4, le copy-on-write et le cycle de vie d'une requête PHP."
+prerequisites: "La saison 6 (objets, interfaces, exceptions, injection) et le PHP moderne de la saison 1 (types stricts, `readonly`, `match`)."

@@ -1,0 +1,4 @@
+- `[expr for x in xs if cond]` construit une liste filtrée et transformée.
+- `sorted(xs, key=…)` compare les clés ; une clé faite d'un tuple compare élément par élément.
+- Le tri de Python est stable : à clé égale, l'ordre d'origine est conservé.
+- `{expr for x in xs}` construit un ensemble, sans doublon.

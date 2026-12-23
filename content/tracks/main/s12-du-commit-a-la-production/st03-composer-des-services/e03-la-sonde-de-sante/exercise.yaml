@@ -1,0 +1,16 @@
+slug: la-sonde-de-sante
+title: La sonde de santé
+type: php
+context: FlottO · production
+scaffold: completion
+aiPolicy: no-ai
+concepts: [devops.compose]
+estimatedMinutes: 30
+hints:
+  - "De combien de façons une vérification peut-elle échouer ?"
+  - "L'état global dépend de deux questions : une vérification indispensable a-t-elle échoué ? Une facultative ?"
+  - "Dans quel ordre json_encode écrit-il les clés d'un tableau associatif ? Est-ce l'ordre attendu ?"
+why: Pourquoi une vérification trop lente compte-t-elle comme un échec ?
+php:
+  entry: src/HealthEndpoint.php
+  bootstrap: bootstrap.php

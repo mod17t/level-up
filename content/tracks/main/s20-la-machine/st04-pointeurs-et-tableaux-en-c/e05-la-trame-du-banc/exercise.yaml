@@ -1,0 +1,14 @@
+slug: la-trame-du-banc
+title: La trame du banc
+type: c
+context: Silice · banc de mesure
+scaffold: free
+aiPolicy: no-ai
+concepts: [systemes.pointeurs, systemes.entiers-machine]
+estimatedMinutes: 80
+why: Pourquoi ne pas convertir directement l'adresse des octets en pointeur vers struct trame, et lire les champs ?
+hints:
+  - "Avant chaque lecture d'un octet, quelle condition garantit qu'il existe dans le tampon ?"
+  - "Quels nombres viennent de l'extérieur, et que se passe-t-il si chacun d'eux ment ?"
+  - "Dans lire_flux, que reste-t-il à lire après une trame, et à partir de quelle adresse ?"
+c: { entry: trame.c }

@@ -1,0 +1,14 @@
+slug: la-charge-des-batteries
+title: La charge des batteries
+type: python
+context: Volta · batteries
+scaffold: completion
+aiPolicy: no-ai
+concepts: [python.bases]
+estimatedMinutes: 25
+hints:
+  - "Quelle est la toute première chose à vérifier sur chaque relevé, avant de l'additionner ?"
+  - "Un dictionnaire vide et une liste vide sont-ils vrais ou faux ?"
+why: "Pourquoi vérifier toutes les charges avant de calculer quoi que ce soit ?"
+python:
+  entry: batteries.py

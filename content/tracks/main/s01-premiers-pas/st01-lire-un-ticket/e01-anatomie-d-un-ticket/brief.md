@@ -1,0 +1,3 @@
+- Un **critère d'acceptation** se vérifie : on peut écrire un test qui passe ou échoue.
+- Le **besoin** répond à *pourquoi* ; les **critères** répondent à *quoi* ; le **hors périmètre** dit ce qu'on ne fait pas.
+- Une **zone d'ombre** est une question dont la réponse change le code.

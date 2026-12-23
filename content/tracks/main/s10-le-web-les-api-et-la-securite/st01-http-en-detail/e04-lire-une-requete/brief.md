@@ -1,0 +1,4 @@
+- Une requête : ligne de requête, en-têtes, ligne vide, corps de Content-Length octets.
+- Une requête ambiguë (deux longueurs différentes, espace avant les deux-points) se refuse : c'est la porte du request smuggling.
+- En PHP, une chaîne est une suite d'octets : un caractère accentué en UTF-8 occupe plusieurs octets.
+- `preg_match` vérifie qu'une chaîne entière respecte un motif avec `^` et `$` (ou `\z` pour exclure un saut de ligne final).

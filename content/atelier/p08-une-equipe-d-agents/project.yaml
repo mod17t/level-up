@@ -1,0 +1,16 @@
+title: Une équipe d'agents
+part: A
+build: "Une app perso (suivi sportif, budget, bibliothèque de jeux…) construite avec une petite équipe de sous-agents : un relecteur, un testeur, un rédacteur de documentation."
+gesture: "Les sous-agents (.claude/agents/<nom>.md, /agents) : un en-tête name, description, tools, model ; un contexte séparé ; l'exécution en parallèle ; les worktrees Git."
+lasting: "Isoler le contexte. Un vérificateur indépendant voit ce que l'auteur ne voit pas."
+verifiedOn: '2026-12-03'
+minutes: 240
+files:
+  - path: .claude/agents/relecteur.md
+    check: agent-md
+    purpose: "Un relecteur de code qui ne peut rien modifier : il lit, cherche et rend un rapport."
+checklist:
+  - "Mon relecteur a trouvé au moins un vrai problème dans du code écrit par la session principale."
+  - "Il n'a que des outils de lecture : il ne peut pas « corriger » lui-même ce qu'il critique."
+  - J'ai lancé deux sous-agents en parallèle sur deux tâches indépendantes.
+  - "J'ai fait travailler deux sessions sur deux branches en même temps, chacune dans son worktree."

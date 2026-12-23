@@ -1,0 +1,3 @@
+- Un bug se corrige après l'avoir reproduit par le plus petit test possible.
+- Un arbre de segments rangé dans un tableau : les feuilles sont dans `arbre[n:]`, et le nœud `i` combine ses enfants `2i` et `2i + 1`.
+- Comparer, case par case, le tableau réel au tableau attendu sur un tout petit exemple désigne la ligne fautive.

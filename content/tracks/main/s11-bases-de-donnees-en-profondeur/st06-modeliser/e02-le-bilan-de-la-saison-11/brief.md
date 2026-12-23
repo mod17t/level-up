@@ -1,0 +1,4 @@
+- Index : égalités puis une plage ; une fonction sur la colonne l'empêche.
+- Transactions : tout ou rien ; point de sauvegarde dans la transaction d'un appelant.
+- Isolation : la mise à jour perdue se prévient par un verrou ou une version.
+- Fenêtres : calculer sur un groupe sans fusionner les lignes.

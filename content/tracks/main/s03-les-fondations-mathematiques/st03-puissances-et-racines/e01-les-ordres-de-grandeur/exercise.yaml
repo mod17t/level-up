@@ -1,0 +1,40 @@
+slug: les-ordres-de-grandeur
+title: Les ordres de grandeur
+type: quiz
+context: Arène · inscriptions
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [maths.puissances]
+estimatedMinutes: 6
+why: Pourquoi 2¹⁰ ≈ 1 000 permet-il d'estimer de tête n'importe quelle puissance de 2 ?
+quiz:
+  questions:
+    - prompt: À quoi est égal 2³ × 2⁴ ?
+      choices:
+        - { text: '2⁷', correct: true }
+        - { text: '2¹²' }
+        - { text: '4⁷' }
+    - prompt: À quoi est égal 2³ + 2³ ?
+      choices:
+        - { text: '2⁶' }
+        - { text: '2⁴', correct: true }
+        - { text: '4³' }
+    - prompt: Les inscriptions doublent chaque jour, à partir d'une seule. Environ combien après 30 jours ?
+      choices:
+        - { text: 'Une soixantaine' }
+        - { text: 'Environ un million' }
+        - { text: 'Environ un milliard', correct: true }
+    - prompt: Qu'affiche ce code ?
+      code:
+        language: php
+        source: |
+          echo -3 ** 2;
+      choices:
+        - { text: '9' }
+        - { text: '-9', correct: true }
+        - { text: '-6' }
+    - prompt: Entre quels entiers se trouve √200 ?
+      choices:
+        - { text: '14 et 15', correct: true }
+        - { text: '13 et 14' }
+        - { text: '19 et 20' }

@@ -1,0 +1,45 @@
+slug: le-bilan-de-la-saison-11
+title: Le bilan de la saison 11
+type: quiz
+context: FlottO · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.index, sql.explain, sql.n-plus-un, sql.transactions, sql.isolation, sql.fenetrage, sql.modelisation]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "La recherche des amendes WHERE agency_id = ? AND issued_at >= ? ORDER BY issued_at est lente. Quel index ?"
+      choices:
+        - { text: "(agency_id, issued_at)", correct: true }
+        - { text: "(issued_at, agency_id)" }
+        - { text: "Un index sur chaque colonne, séparément" }
+    - prompt: "EXPLAIN : type = ALL, possible_keys = NULL, key = NULL, sur WHERE UPPER(plate) = ? alors qu'idx_plate existe. Que faire ?"
+      choices:
+        - { text: "Comparer la colonne nue : stocker les plaques en majuscules et passer la valeur en majuscules", correct: true }
+        - { text: "Ajouter FORCE INDEX (idx_plate) pour obliger MySQL à se servir de l'index sur les plaques malgré la fonction" }
+        - { text: "Créer un second index sur plate, que MySQL choisira cette fois" }
+    - prompt: "La page des agences fait 1 + 3N requêtes. Quel test ajouter avec la correction ?"
+      choices:
+        - { text: "Un test qui compte les requêtes pour beaucoup d'agences et exige un nombre fixe", correct: true }
+        - { text: "Un test qui vérifie que la page répond en moins d'une seconde avec trois agences" }
+        - { text: "Aucun : un EXPLAIN de la requête principale suffit à le prouver" }
+    - prompt: "Un import affecte 50 véhicules dans une transaction ; le service d'affectation est appelé 50 fois. Comment le service gère-t-il sa propre atomicité ?"
+      choices:
+        - { text: "Avec un point de sauvegarde, sans valider la transaction de l'import", correct: true }
+        - { text: "Avec beginTransaction et commit à chacun des 50 appels" }
+        - { text: "Il ne fait rien : c'est à l'import de gérer l'atomicité de chaque appel" }
+    - prompt: "Deux employés modifient la même fiche depuis deux navigateurs. Quel mécanisme prévient le second ?"
+      choices:
+        - { text: "Une colonne version vérifiée dans l'UPDATE", correct: true }
+        - { text: "SELECT … FOR UPDATE au chargement du formulaire" }
+        - { text: "Le niveau REPEATABLE READ" }
+    - prompt: "Le classement des conducteurs par kilomètres dans chaque agence, avec les ex æquo au même rang et un saut ensuite. Quelle fonction ?"
+      choices:
+        - { text: "RANK() OVER (PARTITION BY agency_id ORDER BY km DESC)", correct: true }
+        - { text: "ROW_NUMBER() OVER (ORDER BY km DESC)" }
+        - { text: "DENSE_RANK() OVER (PARTITION BY agency_id ORDER BY km)" }
+    - prompt: "Le total par véhicule des pleins et des amendes est trop élevé. Cause probable ?"
+      choices:
+        - { text: "Les deux tables de faits sont jointes avant d'être agrégées : les lignes se multiplient", correct: true }
+        - { text: "Un index manquant, qui fait lire certaines lignes plusieurs fois" }
+        - { text: "Le niveau d'isolation, qui laisse voir des pleins pas encore validés" }

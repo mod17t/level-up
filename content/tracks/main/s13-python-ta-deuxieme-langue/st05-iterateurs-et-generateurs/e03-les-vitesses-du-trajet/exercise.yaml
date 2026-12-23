@@ -1,0 +1,14 @@
+slug: les-vitesses-du-trajet
+title: Les vitesses du trajet
+type: python
+context: Volta · télémétrie
+scaffold: completion
+aiPolicy: no-ai
+concepts: [python.iterateurs]
+estimatedMinutes: 30
+hints:
+  - "Une vitesse se calcule entre deux trames qui se suivent : quel outil donne ces paires ?"
+  - "distance_totale reçoit peut-être un itérateur : combien de fois peux-tu le parcourir ?"
+why: "Pourquoi écrire `vitesses` comme un générateur plutôt que renvoyer une liste ?"
+python:
+  entry: trajet.py

@@ -1,0 +1,11 @@
+slug: les-cameras-muettes
+title: Les caméras muettes
+type: sql
+context: Vigie · supervision
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.null, sql.select-where]
+estimatedMinutes: 5
+sql:
+  engine: '5.7'
+  ordered: true

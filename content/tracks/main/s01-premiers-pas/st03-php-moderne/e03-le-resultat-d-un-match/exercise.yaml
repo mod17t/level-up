@@ -1,0 +1,15 @@
+slug: le-resultat-d-un-match
+title: Le résultat d'un match
+type: php
+context: Arène · classement
+scaffold: completion
+aiPolicy: no-ai
+concepts: [php.syntaxe-moderne]
+estimatedMinutes: 10
+hints:
+  - Quelles sont les trois situations possibles entre buts marqués et buts encaissés ?
+  - match peut-il prendre directement un cas d'enum comme valeur à comparer ?
+why: "Pourquoi lister chaque cas de l'enum dans le `match` plutôt que finir par un `default` ?"
+php:
+  entry: src/MatchResult.php
+  bootstrap: bootstrap.php

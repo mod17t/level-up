@@ -1,0 +1,12 @@
+slug: la-pagination-des-alertes
+title: 'La pagination des alertes'
+type: php
+context: Vigie · API publique
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [conception.api-rest, conception.http]
+estimatedMinutes: 50
+timeoutMs: 8000
+php:
+  entry: src/AlertsEndpoint.php
+  bootstrap: bootstrap.php

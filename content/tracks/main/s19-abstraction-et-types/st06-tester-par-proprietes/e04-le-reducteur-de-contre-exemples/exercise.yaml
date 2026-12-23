@@ -1,0 +1,16 @@
+slug: le-reducteur-de-contre-exemples
+title: Le réducteur de contre-exemples
+type: java
+context: Silice · outils de test
+scaffold: free
+aiPolicy: no-ai
+concepts: [tests.par-proprietes, java.fonctions-ordre-superieur]
+estimatedMinutes: 50
+timeoutMs: 5000
+why: "Pourquoi l'extrait renvoyé est-il « minimal » au sens de l'énoncé, mais pas forcément le plus court possible ?"
+hints:
+  - "Quand un retrait réussit, quelle liste examines-tu ensuite ?"
+  - "Après un dernier tour où tu as retiré quelque chose, que sais-tu des éléments examinés au début de ce tour ?"
+  - "Sur dix mille éléments, combien d'essais faut-il pour écarter d'un coup la moitié de la liste ?"
+java:
+  entry: src/silice/Reducteur.java

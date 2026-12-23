@@ -1,0 +1,22 @@
+slug: les-quatre-deploiements
+title: Les quatre déploiements
+type: parsons
+context: FlottO · déploiement
+scaffold: completion
+aiPolicy: no-ai
+concepts: [devops.deploiement]
+estimatedMinutes: 5
+hints:
+  - "À chaque étape, la version déployée juste avant fonctionne-t-elle encore ?"
+parsons:
+  language: text
+  lines:
+    - "Ajouter la colonne driver_ref, vide et facultative"
+    - "Déployer un code qui écrit driver_id et driver_ref, et lit driver_id"
+    - "Recopier driver_id dans driver_ref pour les lignes existantes"
+    - "Déployer un code qui écrit les deux et lit driver_ref"
+    - "Rendre driver_id facultative, puis déployer un code qui ne l'utilise plus"
+    - "Supprimer la colonne driver_id"
+  distractors:
+    - "Renommer driver_id en driver_ref et déployer le nouveau code"
+    - "Supprimer driver_id avant de recopier les données"

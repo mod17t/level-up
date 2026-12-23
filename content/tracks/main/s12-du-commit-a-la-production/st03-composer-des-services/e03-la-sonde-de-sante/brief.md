@@ -1,0 +1,3 @@
+- Prête : ses dépendances indispensables répondent (sinon, pas de trafic).
+- Une sonde est rapide, distingue l'indispensable du facultatif, et ne révèle aucun détail interne.
+- `JSON_UNESCAPED_UNICODE` garde les accents tels quels.

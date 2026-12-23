@@ -1,0 +1,3 @@
+- Une classe qui reçoit ses dépendances n'en crée aucune elle-même : l'heure vient de l'horloge reçue.
+- Les objets `DateTimeImmutable` se comparent avec `<`, `<=` et `>` ; `modify` renvoie une nouvelle date.
+- `format('d/m/Y')` et `format('H\hi')` mettent une date en forme (`\h` affiche la lettre h).

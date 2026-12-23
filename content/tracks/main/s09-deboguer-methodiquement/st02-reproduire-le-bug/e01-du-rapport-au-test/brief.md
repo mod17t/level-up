@@ -1,0 +1,2 @@
+- On reproduit avant de corriger : un test qui échoue pour la bonne raison.
+- Le test minimal ne garde que les données nécessaires au bug.

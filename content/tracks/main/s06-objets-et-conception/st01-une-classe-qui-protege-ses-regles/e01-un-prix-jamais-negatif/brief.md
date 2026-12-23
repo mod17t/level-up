@@ -1,0 +1,3 @@
+- Un invariant est une règle que l'objet garantit lui-même, à tout moment.
+- Une propriété `readonly` ne s'affecte qu'une fois, à la construction.
+- Un objet-valeur ne change jamais : ses méthodes renvoient de nouveaux objets.

@@ -1,0 +1,7 @@
+- `pipefail` rend le tube en échec si `mysqldump` échoue.
+- Les dépendances avant le code dans le Dockerfile ; `.git` hors du contexte.
+- « Démarré » n'est pas « prêt » : la sonde et `service_healthy`.
+- Seul le chemin critique fixe la durée du pipeline.
+- Expansion d'abord : l'ancienne version continue de fonctionner.
+- La sonde décide ; le retour est un changement de lien.
+- Symptôme, fenêtre, volume minimal.

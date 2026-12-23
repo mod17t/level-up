@@ -1,0 +1,3 @@
+- Une saisie collée dans la requête peut **devenir du SQL**.
+- `prepare` + `execute` : la valeur voyage à part et reste une donnée.
+- Un paramètre est une valeur, jamais un nom de colonne ; dans `LIKE`, `%` et `_` sont des jokers.

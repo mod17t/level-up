@@ -1,0 +1,35 @@
+slug: la-tournee-qui-change-toute-seule
+title: La tournée qui change toute seule
+type: quiz
+context: Silice · valeurs partagées
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [java.valeurs-immuables]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Dans la première version, pourquoi soir contient-elle B9 alors que personne n'a appelé soir ?"
+      choices:
+        - { text: "Les deux tournées désignent la même liste : le constructeur a gardé la référence, sans copie", correct: true }
+        - { text: "Le mot final manque devant la variable bancs, donc Java met à jour toutes les tournées" }
+        - { text: "Les deux tournées ont le même contenu, et Java fusionne les objets égaux" }
+    - prompt: "Dans la seconde version, on remplace List.copyOf(bancs) par Collections.unmodifiableList(bancs). Que devient la tournée ?"
+      choices:
+        - { text: "Elle suit encore les changements faits à la liste de l'appelant", correct: true }
+        - { text: "Elle reste immuable : les deux écritures refusent add de la même façon" }
+        - { text: "Elle est protégée, mais l'appelant ne peut plus modifier sa propre liste" }
+    - prompt: "Un collègue écrit matin.avecBanc(\"B9\"); seul sur sa ligne, puis affiche matin. Que voit-il ?"
+      choices:
+        - { text: "La tournée d'avant : le résultat de l'appel est perdu", correct: true }
+        - { text: "La tournée avec B9 : la méthode ajoute le banc à la liste de matin" }
+        - { text: "Une UnsupportedOperationException, car la liste est non modifiable" }
+    - prompt: "avecBanc termine par new Tournee(nom, suite). Que garantit ce passage par le constructeur ?"
+      choices:
+        - { text: "La nouvelle tournée respecte les mêmes règles que les autres", correct: true }
+        - { text: "La liste suite n'est pas copiée une seconde fois" }
+        - { text: "L'ancienne tournée est libérée tout de suite de la mémoire" }
+    - prompt: "L'accesseur bancs() rend la liste interne, sans copie. Dans la seconde version, est-ce un danger ?"
+      choices:
+        - { text: "Non : cette liste refuse toute modification", correct: true }
+        - { text: "Oui : l'appelant peut y ajouter un banc sans passer par avecBanc" }
+        - { text: "Oui : il faut toujours copier à la sortie, même une liste non modifiable" }

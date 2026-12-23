@@ -1,0 +1,106 @@
+slug: cinq-symptomes
+title: Cinq symptômes
+type: quiz
+context: Scène · revue
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [conception.solid]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Extrait 1 : quel principe est en cause ?"
+      code:
+        language: php
+        source: |
+          final class TicketMailer
+          {
+              public function send(Order $order): void
+              {
+                  $total = 0;
+                  foreach ($order->lines as $l) { $total += $l->cents; }
+                  $html = "<h1>Merci !</h1><p>Total : " . number_format($total / 100, 2, ',', ' ') . " €</p>";
+                  mail($order->email, 'Vos billets', $html);
+              }
+          }
+      choices:
+        - { text: "Responsabilité unique : calcul, mise en forme et envoi au même endroit", correct: true }
+        - { text: "Liskov : la fonction ne peut pas être remplacée par une autre" }
+        - { text: "Ségrégation des interfaces : la fonction expose trop de méthodes publiques à ses appelants" }
+    - prompt: "Extrait 2 : quel principe est en cause ?"
+      code:
+        language: php
+        source: |
+          interface Venue
+          {
+              public function seats(): int;
+              public function parkingSpots(): int;
+              public function cateringMenu(): array;
+          }
+
+          final class OpenAirStage implements Venue
+          {
+              public function seats(): int { return 2000; }
+              public function parkingSpots(): int { return 0; }
+              public function cateringMenu(): array { return []; }
+          }
+      choices:
+        - { text: "Ségrégation des interfaces : une interface trop large impose des méthodes vides", correct: true }
+        - { text: "Ouvert-fermé : chaque nouvelle classe oblige à modifier l'interface" }
+        - { text: "Inversion des dépendances : les classes dépendent d'une interface" }
+    - prompt: "Extrait 3 : quel principe est en cause ?"
+      code:
+        language: php
+        source: |
+          final class ReminderService
+          {
+              public function due(array $bookings): array
+              {
+                  $now = new DateTimeImmutable();
+                  return array_filter($bookings, fn ($b) => $b->startsAt <= $now->modify('+2 days'));
+              }
+          }
+      choices:
+        - { text: "Inversion des dépendances : le métier dépend directement de l'horloge système", correct: true }
+        - { text: "Responsabilité unique : la classe calcule et lit l'heure à la fois" }
+        - { text: "Liskov : l'horloge système ne se comporte pas comme les autres horloges, elle ne peut donc pas les remplacer" }
+    - prompt: "Extrait 4 : quel principe est en cause ?"
+      code:
+        language: php
+        source: |
+          function exportLine(Order $o, string $format): string
+          {
+              return match ($format) {
+                  'csv' => implode(';', [$o->id, $o->total->cents]),
+                  'json' => json_encode(['id' => $o->id, 'total' => $o->total->cents]),
+              };
+          }
+      choices:
+        - { text: "Ouvert-fermé : chaque nouveau format modifie cette fonction", correct: true }
+        - { text: "Ségrégation des interfaces : la fonction connaît trop de formats" }
+        - { text: "Liskov : un format ne peut pas remplacer un autre format" }
+    - prompt: "Extrait 5 : quel principe est en cause ?"
+      code:
+        language: php
+        source: |
+          class Show
+          {
+              /** Réserve des places ; lève une exception seulement si la salle est pleine. */
+              public function book(int $seats): void { /* … */ }
+          }
+
+          final class ArchivedShow extends Show
+          {
+              public function book(int $seats): void
+              {
+                  throw new LogicException('Ce spectacle est archivé');
+              }
+          }
+      choices:
+        - { text: "Liskov : la sous-classe ne tient pas la promesse que `Show` fait sur `book`", correct: true }
+        - { text: "Ouvert-fermé : chaque nouveau cas oblige à modifier la classe `Show`" }
+        - { text: "Responsabilité unique : la sous-classe réserve et archive à la fois" }
+    - prompt: "En revue, quel commentaire sur l'extrait 3 est le plus utile ?"
+      choices:
+        - { text: "« Avec l'heure système en dur, ce calcul ne peut pas être testé pour un jour précis : tu peux recevoir une horloge en paramètre du constructeur ? »", correct: true }
+        - { text: "« Ça viole le D de SOLID, il faut appliquer l'inversion des dépendances partout dans cette classe, comme le veut la règle. »" }
+        - { text: "« Je n'aime pas ce style, réécris-le comme dans le reste du projet. »" }

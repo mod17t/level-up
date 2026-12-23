@@ -1,0 +1,45 @@
+{
+  "hash": "7a3c29edf6c2eead",
+  "results": {
+    "1-base": {
+      "columns": [
+        "name",
+        "site"
+      ],
+      "rows": [
+        [
+          "Quai nord",
+          "Entrepôt"
+        ],
+        [
+          "Quai sud",
+          "Entrepôt"
+        ],
+        [
+          "Parking",
+          "Siège"
+        ]
+      ]
+    },
+    "2-pile-a-l-heure": {
+      "columns": [
+        "name",
+        "site"
+      ],
+      "rows": [
+        [
+          "Cour",
+          "Atelier"
+        ],
+        [
+          "Porte A",
+          "Atelier"
+        ],
+        [
+          "Porte B",
+          "Atelier"
+        ]
+      ]
+    }
+  }
+}

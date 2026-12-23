@@ -1,0 +1,7 @@
+- Rejouer un POST sans risque : la clé d'idempotence (étape 2).
+- L'injection SQL de la saison 2 se règle par une requête préparée ; l'échappement HTML est un autre contexte.
+- Chaque contexte d'affichage a son échappement, appliqué à la sortie (étape 5).
+- L'algorithme d'un jeton est imposé par le serveur (étape 4).
+- Un correctif de sécurité arrive avec son test, comme tout correctif de bug (saison 9).
+- Une signature se compare en temps constant : un test fonctionnel ne voit pas la différence, un attaquant qui chronomètre, si (étape 4).
+- La modélisation des menaces se fait avant le code (étape 6).

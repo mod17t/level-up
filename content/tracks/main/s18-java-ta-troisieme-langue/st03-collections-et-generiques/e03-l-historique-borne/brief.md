@@ -1,0 +1,4 @@
+- Une classe générique déclare son paramètre de type : `class Boite<T>` ; une méthode générique le déclare avant son type de retour : `static <T> T premier(List<T> l)`.
+- Un paramètre de type peut être contraint, comme une interface contraint les classes qui l'implémentent.
+- Chaque collection a ses coûts : retirer le premier élément d'une `ArrayList` décale tous les éléments suivants.
+- `List.copyOf` renvoie une copie non modifiable.

@@ -1,0 +1,35 @@
+slug: les-trois-directions
+title: Les trois directions
+type: quiz
+context: Volta · trajets en quartier
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.memoisation]
+estimatedMinutes: 9
+quiz:
+  questions:
+    - prompt: "Dans la version naïve, combien de fois trajets(1, 1) est-il appelé pendant le calcul de trajets(2, 2) ?"
+      choices:
+        - { text: "3 : une fois par chacun des trois appels faits depuis (2, 2) qui y mènent, par (1, 2), (2, 1) et directement", correct: true }
+        - { text: "1 : dans la version naïve, chaque position n'est calculée qu'une fois, puisque Python garde le résultat" }
+        - { text: "9 : une fois pour chaque carrefour du quartier de 3 × 3" }
+    - prompt: "Avec @cache, combien d'états différents sont calculés pour trajets(10, 10) ?"
+      choices:
+        - { text: "121 : toutes les paires (i, j) avec i et j de 0 à 10", correct: true }
+        - { text: "Autant que de trajets possibles, puisque chaque trajet est un état" }
+        - { text: "20 : la longueur du plus long trajet de (10, 10) à l'origine" }
+    - prompt: "Pourquoi trajets_ouverts définit-elle depuis(i, j) à l'intérieur, plutôt que d'écrire @cache sur une fonction depuis(plan, i, j) ?"
+      choices:
+        - { text: "Le plan est une liste, non hachable : @cache lèverait TypeError ; et le cache repart à vide à chaque plan", correct: true }
+        - { text: "Parce qu'une fonction mémoïsée ne peut pas recevoir trois arguments : @cache n'en accepte que deux au plus" }
+        - { text: "Pour que la fonction soit plus courte à écrire, sans autre raison" }
+    - prompt: "Lequel de ces problèmes ne gagne rien à être mémoïsé ?"
+      choices:
+        - { text: "Compter les zones d'une arborescence : chaque sous-zone n'est visitée qu'une fois", correct: true }
+        - { text: "Compter les façons de découper une étiquette en codes connus, à partir de chaque position de l'étiquette" }
+        - { text: "Calculer le n-ième terme de la suite de Fibonacci par sa définition récursive" }
+    - prompt: "Dans le correcteur, une fonction @cache qui appelle min sur un générateur s'enfonce de 200 niveaux. Que se passe-t-il ?"
+      choices:
+        - { text: "La pile d'appels de l'interpréteur est épuisée : il faut remplir une table avec des boucles", correct: true }
+        - { text: "Rien : @cache transforme la récursion en boucle automatiquement, la profondeur n'a donc plus d'importance" }
+        - { text: "Le résultat est faux, mais le programme continue sans erreur" }

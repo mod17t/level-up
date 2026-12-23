@@ -1,0 +1,51 @@
+slug: deux-tableaux-de-bord
+title: Deux tableaux de bord
+type: predict
+context: Vigie · tableau de bord
+scaffold: completion
+aiPolicy: no-ai
+concepts: [php.classes]
+estimatedMinutes: 6
+hints:
+  - "Combien d'objets `Board` le programme crée-t-il, et chacun a-t-il son propre `$seen` ?"
+  - "Que vaut `$this` pendant l'appel `$b->record(4)` ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      final class Board
+      {
+          private int $seen = 0;
+
+          public function __construct(private string $camera) {}
+
+          public function record(int $events): void
+          {
+              $this->seen += $events;
+          }
+
+          public function label(): string
+          {
+              return $this->camera . ':' . $this->seen;
+          }
+
+          public static function header(): string
+          {
+              return 'Vigie';
+          }
+      }
+
+      $a = new Board('CAM-1');
+      $b = new Board('CAM-2');
+      $a->record(3);
+      $b->record(4);
+      $a->record(2);
+      echo Board::header(), "\n";
+      echo $a->label(), "\n";
+      echo $b->label(), "\n";
+  answers:
+    - |
+      Vigie
+      CAM-1:5
+      CAM-2:4

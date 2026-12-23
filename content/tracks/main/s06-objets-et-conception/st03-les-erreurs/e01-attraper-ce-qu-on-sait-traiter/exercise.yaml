@@ -1,0 +1,30 @@
+slug: attraper-ce-qu-on-sait-traiter
+title: Attraper ce qu'on sait traiter
+type: quiz
+context: Scène · paiement
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [conception.exceptions]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Pourquoi `PaymentDeclined` est-elle une classe à part, au lieu d'une `RuntimeException` avec un message ?"
+      choices:
+        - { text: "Pour que l'appelant puisse attraper ce cas précis, et seulement lui", correct: true }
+        - { text: "Parce qu'un message d'exception ne peut pas contenir d'accents" }
+        - { text: "Pour que l'exception soit plus rapide à lever : PHP n'a pas à construire ni à analyser de message" }
+    - prompt: "Le prestataire de paiement est en panne et lève `GatewayUnavailable`. Que fait `pay` ?"
+      choices:
+        - { text: "Rien de spécial : l'exception remonte à l'appelant, la commande reste en attente", correct: true }
+        - { text: "Elle attrape l'exception, marque la commande en échec et renvoie `false`, comme pour un refus de carte" }
+        - { text: "Elle réessaie jusqu'à ce que le prestataire réponde de nouveau" }
+    - prompt: "Pourquoi `markPaid()` est-il appelé après `charge()`, et pas avant ?"
+      choices:
+        - { text: "Si le débit échoue, la commande ne doit pas être marquée payée", correct: true }
+        - { text: "Pour que la banque reçoive l'identifiant de commande à jour" }
+        - { text: "L'ordre n'a aucune importance" }
+    - prompt: "Qui affiche le message « Votre carte a été refusée » à l'utilisateur ?"
+      choices:
+        - { text: "Le contrôleur qui appelle `pay` et voit `false`, pas `Checkout`", correct: true }
+        - { text: "`Checkout`, dans son `catch`, avec un `echo` du message d'erreur" }
+        - { text: "`PaymentDeclined`, qui affiche le message dans son constructeur" }

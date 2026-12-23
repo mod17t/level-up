@@ -1,0 +1,16 @@
+slug: les-bornes-de-recharge
+title: Les bornes de recharge
+type: python
+context: Volta · bornes de recharge
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.np-completude, algo.backtracking]
+estimatedMinutes: 55
+timeoutMs: 10000
+why: Pourquoi ta recherche exacte ne dépend-elle presque pas du nombre de carrefours, et pourquoi ton placement approché ne dépasse-t-il jamais deux fois le minimum ?
+hints:
+  - "Une rue sans borne : quels sont les seuls choix possibles pour la couvrir ? Combien de branches cela fait-il, et sur combien de niveaux au plus ?"
+  - "Comment être sûr que le premier placement trouvé est le plus petit ?"
+  - "Pour l'approché : quelles rues ont déclenché un ajout, et que peut-on dire de leurs extrémités ? Combien de bornes le meilleur placement doit-il au moins leur consacrer ?"
+python:
+  entry: bornes.py

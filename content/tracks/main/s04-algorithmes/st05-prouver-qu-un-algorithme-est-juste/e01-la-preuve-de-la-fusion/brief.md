@@ -1,0 +1,3 @@
+- Un invariant est vrai avant le premier tour et chaque tour le garde vrai.
+- La terminaison se prouve avec une quantité entière positive qui diminue à chaque tour.
+- À la sortie, invariant et condition d'arrêt donnent ensemble le résultat.

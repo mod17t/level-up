@@ -1,0 +1,13 @@
+slug: les-seuils-d-alerte
+title: "Les seuils d'alerte"
+type: php
+context: Vigie · réglage des alertes
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.binary-search, algo.sommes-cumulees, algo.sorting]
+difficulty: moyen
+estimatedMinutes: 40
+timeoutMs: 8000
+php:
+  entry: src/Thresholds.php
+  bootstrap: bootstrap.php

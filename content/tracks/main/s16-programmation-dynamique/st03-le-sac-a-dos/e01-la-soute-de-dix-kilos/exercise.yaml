@@ -1,0 +1,35 @@
+slug: la-soute-de-dix-kilos
+title: La soute de dix kilos
+type: quiz
+context: Volta · chargement des soutes
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.sac-a-dos]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Que représente la case de la ligne « + B », colonne 7 ?"
+      choices:
+        - { text: "La meilleure priorité totale avec les colis A et B seulement, dans 7 kg", correct: true }
+        - { text: "La priorité du colis B seul quand il reste 7 kg dans la soute" }
+        - { text: "Le poids total chargé quand la soute fait 7 kg, avec A et B" }
+    - prompt: "On remonte la table depuis la dernière case (48). Quels colis sont dans le chargement ?"
+      choices:
+        - { text: "B et C : 48 ≠ 30 donc C est pris, il reste 5 kg ; 24 ≠ 0 donc B est pris ; il reste 0 kg", correct: true }
+        - { text: "A et C : 48 est la somme des priorités de A et de C, qui tiennent tous les deux dans la soute de 10 kg" }
+        - { text: "A seul : c'est le colis au meilleur rapport priorité par kilo" }
+    - prompt: "Combien de cases a la table pour 50 colis et une soute de 200 kg (poids entiers) ?"
+      choices:
+        - { text: "51 × 201, un peu plus de 10 000", correct: true }
+        - { text: "2⁵⁰, un par sous-ensemble" }
+        - { text: "50 × 50" }
+    - prompt: "Les poids sont donnés en grammes et la soute fait 500 kg. Quel est le risque ?"
+      choices:
+        - { text: "La table a 500 001 colonnes par ligne : le coût dépend de la capacité, pas seulement du nombre de colis", correct: true }
+        - { text: "Aucun : le coût ne dépend que du nombre de colis, pas de la capacité de la soute ni de l'unité choisie pour les poids" }
+        - { text: "Les grammes ne sont pas des entiers, la table ne peut pas les indexer" }
+    - prompt: "Pourquoi le colis A, au meilleur rapport priorité / kilo, n'est-il pas dans le meilleur chargement ?"
+      choices:
+        - { text: "Il laisse 4 kg où aucun autre colis ne tient : un colis ne se coupe pas, et la place perdue coûte plus cher", correct: true }
+        - { text: "Parce que la table traite toujours le premier colis en dernier, et qu'il ne reste alors plus de place pour lui" }
+        - { text: "Parce que sa priorité de 30 est plus faible que celle des autres colis" }

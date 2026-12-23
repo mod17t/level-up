@@ -1,0 +1,26 @@
+title: L'assembleur
+summary: >
+  Lire et écrire l'assembleur x86-64 : registres, adresses, comparaisons et sauts, pile et convention d'appel, en
+  partant du P8 que tu connais déjà.
+ticket:
+  id: SIL-1860
+  text: >
+    Une fonction du banc rend un résultat faux une fois sur deux, et seulement quand une autre l'appelle. Le C est
+    irréprochable : le coupable est un morceau d'assembleur qui abîme un registre.
+introduces: [systemes.assembleur]
+objectives:
+  - "Traduire une petite fonction C en assembleur, et retrouver le C à partir de l'assembleur."
+  - "Calculer une adresse [base + indice*taille + décalage] et choisir la bonne largeur de registre."
+  - "Écrire une condition et une boucle avec cmp et des sauts signés ou non signés."
+  - "Respecter la convention d'appel : arguments, résultat, registres à préserver, pile alignée."
+recap:
+  - "Les six premiers arguments entiers arrivent dans rdi, rsi, rdx, rcx, r8, r9 ; le résultat repart dans rax."
+  - "rbx, rbp et r12 à r15 doivent être rendus intacts ; un appel peut abîmer tous les autres, sauf rsp."
+  - "Les crochets lisent ou écrivent la mémoire ; lea fait le même calcul d'adresse sans y toucher."
+  - "jl et jg comparent des nombres signés, jb et ja des nombres non signés."
+  - "Avant un call, rsp est un multiple de 16 : l'adresse de retour prend les 8 octets suivants."
+checks:
+  - question: "Une fonction garde un compteur dans rcx et appelle une autre fonction dans sa boucle. Quel est le risque ?"
+    answer: "rcx n'est pas préservé : l'appel peut le changer. Il faut un registre préservé, sauvé au début et remis à la fin, ou une place sur la pile."
+  - question: "Quelle différence entre mov rax, [rdi+8] et lea rax, [rdi+8] ?"
+    answer: "mov lit les 8 octets rangés à cette adresse ; lea met l'adresse elle-même dans rax."

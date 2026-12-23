@@ -1,0 +1,12 @@
+slug: les-notifications-de-scene
+title: 'Les notifications de Scène'
+type: php
+context: Scène · ancien module de notifications
+scaffold: free
+aiPolicy: no-ai
+concepts: [legacy.refactoring, conception.interfaces, legacy.tests-de-caracterisation]
+estimatedMinutes: 25
+timeoutMs: 8000
+php:
+  entry: src/notifications.php
+  bootstrap: bootstrap.php

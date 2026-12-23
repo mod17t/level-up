@@ -1,0 +1,25 @@
+slug: la-file-de-l-atelier
+title: La file de l'atelier
+type: quiz
+context: FlottO · atelier
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [php.spl, algo.complexite]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Pourquoi la nouvelle version tient-elle quand la file atteint 200 000 messages ?"
+      choices:
+        - { text: "`dequeue` retire en O(1), alors que `array_shift` renumérote tout le tableau à chaque retrait", correct: true }
+        - { text: "`SplQueue` compresse les messages en mémoire : la file prend dix fois moins de place, et le serveur ne manque plus de mémoire" }
+        - { text: "`SplQueue` traite plusieurs messages en parallèle, sur plusieurs processus" }
+    - prompt: "Quel est le coût total de l'ancienne boucle pour vider n messages ?"
+      choices:
+        - { text: "O(n²) : n retraits, chacun en O(n)", correct: true }
+        - { text: "O(n) : un retrait par message" }
+        - { text: "O(n log n), comme un tri" }
+    - prompt: "Il faudrait maintenant traiter d'abord les messages des véhicules en panne. Quelle structure ?"
+      choices:
+        - { text: "Une file de priorité (un tas)", correct: true }
+        - { text: "Une pile" }
+        - { text: "Un tableau trié avec `sort` à chaque ajout" }

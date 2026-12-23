@@ -1,0 +1,25 @@
+slug: annuler-et-retablir
+title: Annuler et rétablir
+type: quiz
+context: Vigie · éditeur de règles
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.pile]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Après `apply('A')`, `apply('B')`, `undo()`, `apply('C')`, que renvoie `redo()` ?"
+      choices:
+        - { text: "`null` : la nouvelle action C a vidé la pile de rétablissement", correct: true }
+        - { text: "`'B'` : l'action annulée reste disponible tant qu'on ne relance pas undo" }
+        - { text: "`'C'` : redo rejoue la dernière action appliquée" }
+    - prompt: "Pourquoi deux piles, et pas un tableau avec un curseur qu'on déplace ?"
+      choices:
+        - { text: "Les deux marchent ; les piles rendent chaque opération évidente et en O(1) sans gérer d'indice", correct: true }
+        - { text: "Déplacer un curseur dans un tableau coûte O(n²) à chaque annulation, car il faut décaler tous les éléments" }
+        - { text: "Un tableau PHP ne peut pas servir d'historique : seule une `SplStack` garantit l'ordre" }
+    - prompt: "Que coûtent `apply`, `undo` et `redo` ?"
+      choices:
+        - { text: "O(1) amorti chacune : une action n'est vidée qu'après avoir été empilée", correct: true }
+        - { text: "O(n) chacune : on parcourt tout l'historique pour retrouver la dernière action faite" }
+        - { text: "O(log n) chacune : les deux piles sont rangées comme un arbre de recherche équilibré" }

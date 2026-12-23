@@ -1,0 +1,16 @@
+slug: les-proprietes-des-relations
+title: Les propriétés des relations
+type: python
+context: Volta · registre
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.ensembles]
+estimatedMinutes: 40
+timeoutMs: 8000
+why: Pourquoi ta fermeture transitive est-elle juste, c'est-à-dire transitive, contenant R, et sans aucun couple en trop ?
+hints:
+  - "Pour vérifier la transitivité sans essayer tous les triplets de E, à partir de quoi faut-il partir : des éléments, ou des couples présents ?"
+  - "Dans une équivalence, la classe d'un élément est l'ensemble de ses partenaires : comment éviter de la recalculer pour chacun de ses membres ?"
+  - "Dans la fermeture transitive, (x, z) est présent exactement quand z est atteignable depuis x : comment trouver tous les éléments atteignables depuis x, en suivant les couples de proche en proche ?"
+python:
+  entry: relations.py

@@ -1,0 +1,4 @@
+- Les annotations documentent le code et servent aux vérificateurs statiques (mypy, pyright).
+- Python ne les vérifie pas quand il exécute le code.
+- `X | None` pour une valeur facultative ; `Iterable[X]` accepte tout ce qu'on peut parcourir.
+- `Protocol` décrit un comportement attendu, sans héritage ; `TypedDict` la forme d'un dict.

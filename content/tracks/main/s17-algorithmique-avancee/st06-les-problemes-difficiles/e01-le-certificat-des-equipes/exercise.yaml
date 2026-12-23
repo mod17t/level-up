@@ -1,0 +1,37 @@
+slug: le-certificat-des-equipes
+title: Le certificat des équipes
+type: quiz
+context: Volta · équipes de robots
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.np-completude]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Pourquoi le problème « existe-t-il une équipe d'au moins k robots ? » est-il dans NP ?"
+      choices:
+        - { text: "Une équipe proposée se vérifie en O(n + m), en temps polynomial", correct: true }
+        - { text: "Aucun algorithme polynomial ne le résout, ce que NP veut dire" }
+        - { text: "On peut essayer les 2ⁿ ensembles de robots un par un" }
+    - prompt: "Sur 10 robots, couverture_minimale renvoie 4 robots. Quelle est la taille de la plus grande équipe ?"
+      choices:
+        - { text: "6", correct: true }
+        - { text: "4" }
+        - { text: "5" }
+        - { text: "On ne peut pas le savoir sans tout essayer" }
+    - prompt: "Tu veux prouver que le placement des bornes de recharge est NP-difficile. Quelle réduction écris-tu ?"
+      choices:
+        - { text: "D'un problème NP-complet connu vers le placement des bornes", correct: true }
+        - { text: "Du placement des bornes vers un problème NP-complet connu" }
+        - { text: "Du placement des bornes vers un problème qu'on sait résoudre en temps polynomial" }
+    - prompt: "Lequel de ces problèmes se résout en temps polynomial ?"
+      choices:
+        - { text: "Colorier un graphe en 2 couleurs", correct: true }
+        - { text: "Colorier un graphe en 3 couleurs" }
+        - { text: "Trouver le plus long chemin simple" }
+        - { text: "Trouver un cycle hamiltonien" }
+    - prompt: "Le sac à dos (en version de décision) est NP-complet, mais la table de la saison 16 le résout en O(n × W). Pourquoi n'est-ce pas contradictoire ?"
+      choices:
+        - { text: "W s'écrit en log₂ W bits : le temps est exponentiel en la taille de W", correct: true }
+        - { text: "La table de la saison 16 ne donne qu'une valeur approchée du meilleur chargement du sac" }
+        - { text: "Le sac à dos n'est NP-complet que pour plus de cent objets à ranger" }

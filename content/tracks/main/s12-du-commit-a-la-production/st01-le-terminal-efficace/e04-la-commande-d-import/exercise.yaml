@@ -1,0 +1,16 @@
+slug: la-commande-d-import
+title: La commande d'import
+type: php
+context: FlottO · import des relevés
+scaffold: free
+aiPolicy: no-ai
+concepts: [devops.terminal]
+estimatedMinutes: 50
+hints:
+  - "Quelles sont les deux grandes parties du travail, et laquelle peut décider du code de sortie 2 ?"
+  - "Comment savoir si un argument qui commence par un tiret est une option ou un nom de fichier ?"
+  - "Une date comme 2026-02-30 est-elle refusée par toutes les façons de lire une date ? Comment vérifier que la date lue est bien celle écrite ?"
+why: Pourquoi le planificateur ne voyait-il jamais les échecs de l'ancienne commande ?
+php:
+  entry: src/ImportCommand.php
+  bootstrap: bootstrap.php

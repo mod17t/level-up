@@ -1,0 +1,3 @@
+- Les trois premiers arguments arrivent dans `rdi`, `rsi` et `rdx` ; un `int32_t` n'occupe que la moitié basse.
+- Les crochets désignent une case de la mémoire, sauf dans `lea`.
+- `g` et `l` (« greater », « less ») comparent des nombres signés, `a` et `b` (« above », « below ») des non signés.

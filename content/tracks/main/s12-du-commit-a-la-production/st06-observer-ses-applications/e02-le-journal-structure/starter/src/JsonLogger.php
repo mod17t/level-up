@@ -1,0 +1,50 @@
+<?php
+
+final class JsonLogger
+{
+    private const LEVELS = ['debug' => 0, 'info' => 1, 'warning' => 2, 'error' => 3];
+
+    /** @var array<string, mixed> */
+    private array $context = [];
+
+    /** @param resource $stream */
+    public function __construct(private Clock $clock, private $stream, private string $minLevel = 'info') {}
+
+    /** @param array<string, mixed> $context */
+    public function withContext(array $context): self
+    {
+        $copy = clone $this;
+        $copy->context = $context + $this->context;
+        return $copy;
+    }
+
+    /** @param array<string, mixed> $context */
+    public function log(string $level, string $message, array $context = []): void
+    {
+        if (!isset(self::LEVELS[$level])) {
+            throw new InvalidArgumentException("niveau inconnu : $level");
+        }
+        if (self::LEVELS[$level] < self::LEVELS[$this->minLevel]) {
+            return;
+        }
+
+        $line = ['ts' => $this->clock->now()->format('Y-m-d\TH:i:s\Z'), 'level' => $level, 'msg' => $message];
+        $line = array_merge($line, $this->context, $context);
+
+        // À compléter : l'heure en UTC, les champs réservés, le masquage, les exceptions.
+
+        fwrite($this->stream, json_encode($line) . "\n");
+    }
+
+    /** @param array<string, mixed> $context */
+    public function info(string $message, array $context = []): void
+    {
+        $this->log('info', $message, $context);
+    }
+
+    /** @param array<string, mixed> $context */
+    public function error(string $message, array $context = []): void
+    {
+        $this->log('error', $message, $context);
+    }
+}

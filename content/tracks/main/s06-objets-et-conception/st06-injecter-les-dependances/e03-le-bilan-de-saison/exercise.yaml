@@ -1,0 +1,45 @@
+slug: le-bilan-de-saison
+title: Le bilan de saison
+type: quiz
+context: Scène · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.injection, conception.invariants, conception.exceptions, algo.complexite, securite.injection-sql, legacy.tests-de-caracterisation, php.syntaxe-moderne]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Tu dois modifier une méthode de 200 lignes sans tests, dans le code de la billetterie. Par quoi commences-tu ?"
+      choices:
+        - { text: "Des tests qui figent ce qu'elle fait aujourd'hui, avant de toucher une ligne", correct: true }
+        - { text: "La découper en petites classes, puis écrire les tests de chaque classe" }
+        - { text: "La réécrire en partant de la spécification, pour repartir sur du propre sans traîner les défauts de l'ancienne" }
+    - prompt: "`Show::book()` reçoit une quantité de 0. Que doit-il se passer ?"
+      choices:
+        - { text: "Une exception : un objet ne doit jamais accepter un état ou une demande qui viole ses règles", correct: true }
+        - { text: "Un `return false`, que l'appelant devra vérifier avant de continuer : une exception serait trop brutale" }
+        - { text: "Rien : `book(0)` ne change pas l'état, il n'y a donc aucune règle à protéger" }
+    - prompt: "Pour vérifier qu'un e-mail de réservation est dans une liste de 50 000 adresses bloquées, à chaque réservation, que choisis-tu ?"
+      choices:
+        - { text: "Un tableau indexé par adresse, construit une fois, puis `isset` : une recherche en temps constant", correct: true }
+        - { text: "`in_array` sur la liste, à chaque réservation : une seule ligne, et PHP optimise déjà la recherche" }
+        - { text: "Trier la liste à chaque réservation, puis chercher par dichotomie" }
+    - prompt: "La recherche de spectacles fait `\"... WHERE title LIKE '%$q%'\"`. Ton commentaire de revue ?"
+      choices:
+        - { text: "Requête préparée avec un paramètre : sinon la saisie peut devenir du SQL", correct: true }
+        - { text: "Échapper la saisie avec `addslashes($q)` avant de la concaténer" }
+        - { text: "Rien : c'est une recherche en lecture seule, elle ne modifie aucune donnée" }
+    - prompt: "Le paiement échoue parce que la banque ne répond pas. `Checkout::pay()` ne connaît que le refus de carte. Que doit-il faire de cette panne ?"
+      choices:
+        - { text: "La laisser remonter : un niveau au-dessus saura réessayer ou prévenir", correct: true }
+        - { text: "L'attraper et renvoyer `false`, comme un refus" }
+        - { text: "L'attraper et l'ignorer, puis marquer la commande payée" }
+    - prompt: "Que fait `declare(strict_types=1);` quand on passe `'12'` à une fonction qui attend un `int` ?"
+      choices:
+        - { text: "Une `TypeError` : pas de conversion silencieuse", correct: true }
+        - { text: "Il convertit `'12'` en `12` en silence, comme sans la déclaration" }
+        - { text: "Un avertissement dans le journal, puis l'exécution continue avec `12`" }
+    - prompt: "`ReportService` lit la date avec `new DateTimeImmutable()` et écrit directement dans `/var/exports`. Que proposes-tu pour pouvoir le tester ?"
+      choices:
+        - { text: "Lui injecter une horloge et un écrivain de fichiers, sous forme d'interfaces", correct: true }
+        - { text: "Lancer les tests chaque nuit à heure fixe, dans un dossier dédié" }
+        - { text: "Ajouter un paramètre `$isTest` au constructeur pour changer de comportement" }

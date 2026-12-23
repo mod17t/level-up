@@ -1,0 +1,26 @@
+number: 19
+title: Abstraction et types
+app: Silice
+ticket: Le registre des recettes
+level: 4
+summary: >
+  Le tri des puces marche, et tout le monde s'en sert. C'est là que les ennuis commencent : une méthode dont
+  personne ne sait ce qu'elle promet, un planning modifié dans le dos de son propriétaire, des règles de tri
+  écrites en `if` imbriqués que plus personne n'ose toucher. Tu apprends à écrire du code sur lequel d'autres
+  peuvent s'appuyer sans le lire : des contrats précis, des objets dont tu peux prouver la justesse, des
+  valeurs qui ne changent pas, des fonctions qui se combinent, des types où un cas oublié ne compile pas, et
+  des tests qui cherchent eux-mêmes le contre-exemple. À la fin, tu écris le registre des recettes, qui garde
+  toutes les versions des règles de tri sans jamais les recopier.
+claudeMoment: >
+  Donne à Claude le contrat d'une méthode que tu as écrite cette saison (le commentaire seul, sans le code) et
+  demande-lui une implémentation. Passe-la dans tes tests par propriétés. Si elle échoue, est-ce le code qui est
+  faux ou ton contrat qui laissait un cas dans le flou ? Corrige le contrat, puis recommence, jusqu'à ce que le
+  commentaire suffise à lui seul.
+objectives:
+  - "Écrire le contrat d'une méthode (ce qu'elle exige, ce qu'elle garantit) et dire lequel de deux contrats est le plus fort."
+  - "Écrire l'invariant de représentation d'une classe, et démontrer que chaque méthode le préserve."
+  - "Remplacer un état partagé modifiable par des valeurs immuables, et combiner des fonctions plutôt que recopier des boucles."
+  - "Modéliser un domaine avec des records et des interfaces scellées, de sorte qu'un cas oublié ne compile pas."
+  - "Écrire des tests par propriétés qui trouvent un contre-exemple et le réduisent."
+  - "Écrire une structure persistante qui garde ses anciennes versions en partageant leur mémoire."
+prerequisites: "Les saisons 14 (la récurrence), 15 (récursion et arbres) et 18 (Java, ta troisième langue)."

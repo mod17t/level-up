@@ -1,0 +1,28 @@
+title: Les fonctions et leur croissance
+summary: >
+  Une fonction comme une machine qui transforme une entrée en sortie, le tableau de valeurs, les familles de
+  fonctions et laquelle finit par dépasser les autres, et les fonctions par morceaux.
+ticket:
+  id: ARE-45
+  text: >
+    Appliquer la grille tarifaire par tranches des tournois d'entreprise, et dire à un organisateur combien de
+    joueurs il peut inscrire avec son budget.
+introduces: [maths.fonctions]
+objectives:
+  - "Calculer et lire un tableau de valeurs pour comprendre une fonction."
+  - "Reconnaître les familles constante, logarithmique, affine, carrée et exponentielle, et les classer par croissance."
+  - "Écrire une fonction par morceaux sans erreur aux frontières."
+  - "Inverser une fonction croissante pour répondre à « jusqu'où peut-on aller ? »."
+recap:
+  - "Une fonction associe à chaque entrée une seule sortie : f(n) = 3n + 1."
+  - "Quand n grandit : log n ≪ n ≪ n log n ≪ n² ≪ 2ⁿ ; les constantes ne décident que pour les petites valeurs."
+  - "Affine : on ajoute toujours la pente ; carrée : × 4 quand n double ; exponentielle : élevée au carré."
+  - "Une fonction par morceaux se teste à chaque frontière, des deux côtés."
+  - "Pour une fonction croissante, « le plus grand n tel que f(n) ≤ budget » se trouve en inversant chaque morceau."
+checks:
+  - question: "f(n) = 5n − 2. Que vaut f(4) ?"
+    answer: "18 : 5 × 4 − 2."
+  - question: "Pour n = 10, qui est le plus grand : n², 100n ou 2ⁿ ?"
+    answer: "2ⁿ = 1 024, devant 100n = 1 000 et n² = 100."
+  - question: "Quand n double, que devient n² ?"
+    answer: "Il est multiplié par 4, car (2n)² = 4n²."

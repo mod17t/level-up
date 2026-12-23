@@ -1,0 +1,3 @@
+- Kruskal examine les liaisons par coût croissant et refuse celles dont les deux bouts sont déjà reliés.
+- Un sommet est terminé quand tous ses voisins ont été vus.
+- Le second parcours de Kosaraju suit les flèches inversées, en partant des sommets terminés en dernier.

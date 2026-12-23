@@ -1,0 +1,24 @@
+title: Composer et les standards PSR
+summary: >
+  Ce que font vraiment `composer.json`, `composer.lock` et l'autoload PSR-4, ce que veulent dire `^` et `~`, et
+  pourquoi coder contre les interfaces PSR.
+ticket:
+  id: FLO-640
+  text: >
+    Une mise à jour de dépendance a cassé la production un vendredi soir : quelqu'un avait lancé `composer update` au
+    lieu de `composer install` en déploiement. Il est temps que toute l'équipe comprenne ce que fait Composer.
+introduces: [php.composer-psr]
+objectives:
+  - "Expliquer le rôle de `composer.json` et `composer.lock`, et quand utiliser `install` ou `update`."
+  - "Dire quelles versions accepte une contrainte `^`, `~` ou `.*`."
+  - "Retrouver le fichier d'une classe à partir de la configuration PSR-4."
+recap:
+  - "`composer.json` : ce qu'on accepte ; `composer.lock` : ce qui est installé, et il se committe."
+  - "`composer install` installe le lock (CI, production) ; `composer update` le recalcule et passe en revue."
+  - "`^1.4` accepte de 1.4.0 à 2.0.0 exclu ; avant 1.0, `^0.4` s'arrête à 0.5.0."
+  - "PSR-4 : on retire le préfixe d'espace de noms, les `\\` deviennent des `/`, on ajoute `.php`."
+checks:
+  - question: "Pourquoi ne jamais lancer `composer update` dans un déploiement ?"
+    answer: "Il installe les dernières versions permises par `composer.json`, jamais testées ensemble. `composer install` installe exactement le lock, celui qui a passé la CI."
+  - question: "Avec `\"psr-4\": {\"Flotto\\\\\": \"src/\"}`, où se trouve la classe `Flotto\\Fleet\\Vehicle` ?"
+    answer: "Dans `src/Fleet/Vehicle.php`."

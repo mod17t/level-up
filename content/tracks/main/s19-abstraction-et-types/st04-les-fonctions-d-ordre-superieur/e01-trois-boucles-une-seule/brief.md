@@ -1,0 +1,4 @@
+- Une méthode qui renvoie une lambda la fabrique ; le corps de la lambda ne s'exécute qu'à l'appel de `apply`.
+- Une lambda garde la valeur des paramètres qu'elle utilise, même après la fin de la méthode qui l'a créée.
+- `f.andThen(g)` applique `f`, puis `g` sur le résultat ; l'ordre compte.
+- `Function.identity()` est la fonction qui rend ce qu'elle reçoit.

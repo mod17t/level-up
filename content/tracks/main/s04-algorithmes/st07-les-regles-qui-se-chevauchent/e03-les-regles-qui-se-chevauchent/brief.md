@@ -1,0 +1,3 @@
+- Comparer chaque paire de règles coûte O(n²) : le volume du ticket l'interdit.
+- Le cours montre ce qu'un tri préalable permet de faire en un seul passage.
+- Pense aux règles qui se touchent, et à une longue règle qui en couvre plusieurs.

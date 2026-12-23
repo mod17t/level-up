@@ -1,0 +1,24 @@
+title: Le parc de véhicules
+summary: >
+  Découvrir le métier du gestionnaire de parc et écrire tes premières requêtes : choisir des colonnes, filtrer,
+  trier, limiter.
+ticket:
+  id: FLO-201
+  text: >
+    L'atelier veut la liste des véhicules en service qui ont atteint le seuil de révision (30 000 km), du plus
+    kilométré au moins kilométré, puis les cinq prochaines révisions à planifier.
+introduces: [metier.vocabulaire-flotte, sql.select-where, sql.order-by-limit]
+objectives:
+  - "Traduire un ticket en `SELECT … FROM … WHERE … ORDER BY … LIMIT`."
+  - "Écrire un tri à plusieurs critères, avec un départage déterministe."
+  - "Relier les mots du métier aux valeurs des colonnes."
+recap:
+  - "L'ordre d'écriture est fixe : SELECT, FROM, WHERE, ORDER BY, LIMIT."
+  - "Sans ORDER BY, aucun ordre n'est garanti ; un dernier critère rend le tri déterministe."
+  - "LIMIT s'applique après le tri."
+  - "Un mot du ticket (« en service ») correspond à une valeur précise en base."
+checks:
+  - question: "Comment écrire « au moins 30 000 » en SQL ?"
+    answer: "`>= 30000` : « au moins » inclut la valeur elle-même."
+  - question: "Pourquoi ajouter un critère de tri que le ticket ne demande pas ?"
+    answer: "Pour départager les égalités : sans lui, deux lignes égales peuvent sortir dans un ordre différent à chaque exécution."

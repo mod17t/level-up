@@ -1,0 +1,45 @@
+slug: le-bilan-de-la-saison-8
+title: Le bilan de la saison 8
+type: quiz
+context: Vigie · bilan
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.pile, algo.file, algo.liste-chainee, algo.arbre-binaire, algo.tas, algo.table-de-hachage, algo.binary-search, php.generateurs, php.analyse-statique]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "Un éditeur doit vérifier que chaque balise ouverte est fermée dans le bon ordre. Quelle structure ?"
+      choices:
+        - { text: "Une pile", correct: true }
+        - { text: "Une file" }
+        - { text: "Un tas" }
+    - prompt: "Il faut garder les 500 dernières positions GPS d'un véhicule, en mémoire fixe. Que choisis-tu ?"
+      choices:
+        - { text: "Un tampon circulaire de 500 cases", correct: true }
+        - { text: "Un tableau avec `array_shift` au-delà de 500" }
+        - { text: "Un arbre binaire de recherche par date" }
+    - prompt: "Des millions de mesures sont déjà triées par date, et l'on ne fait que des recherches. Que choisis-tu ?"
+      choices:
+        - { text: "La recherche binaire sur le tableau trié : rien à construire", correct: true }
+        - { text: "Un arbre binaire de recherche, en insérant les mesures dans l'ordre" }
+        - { text: "Un tas" }
+    - prompt: "Des tâches arrivent sans cesse avec une priorité ; il faut toujours traiter la plus urgente. Quelle structure ?"
+      choices:
+        - { text: "Un tas (file de priorité)", correct: true }
+        - { text: "Une liste triée, réordonnée à chaque ajout" }
+        - { text: "Une pile" }
+    - prompt: "Un cache doit retrouver une entrée en O(1) et évincer la moins récemment utilisée en O(1). Quelle combinaison ?"
+      choices:
+        - { text: "Une table de hachage et une liste doublement chaînée", correct: true }
+        - { text: "Un tableau trié par date d'utilisation, mis à jour à chaque lecture" }
+        - { text: "Un arbre binaire de recherche, rangé par date d'utilisation" }
+    - prompt: "Un import lit un fichier de 4 Go ligne par ligne et ne garde que des compteurs par caméra. Que vaut sa mémoire ?"
+      choices:
+        - { text: "Proportionnelle au nombre de caméras, pas à la taille du fichier", correct: true }
+        - { text: "Proportionnelle à la taille du fichier, que PHP charge en entier" }
+        - { text: "Constante : une lecture ligne par ligne ne garde jamais rien" }
+    - prompt: "À un niveau strict, l'analyse statique signale que la clé `'cam-9'` peut ne pas exister dans `$counts`, sur `$counts['cam-9']++`. Que fais-tu ?"
+      choices:
+        - { text: "J'initialise la clé si elle manque : `$counts[$k] = ($counts[$k] ?? 0) + 1`", correct: true }
+        - { text: "Je mets `@` devant l'expression pour masquer l'avertissement" }
+        - { text: "Rien : PHP crée la clé tout seul, l'analyse est trop prudente" }

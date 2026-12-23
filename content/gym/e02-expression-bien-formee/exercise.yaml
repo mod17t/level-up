@@ -1,0 +1,13 @@
+slug: expression-bien-formee
+title: Une expression bien formée
+type: php
+context: Vigie · règles d'alerte
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.pile]
+difficulty: facile
+pattern: Pile
+estimatedMinutes: 15
+php:
+  entry: src/Brackets.php
+  bootstrap: bootstrap.php

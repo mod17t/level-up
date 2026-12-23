@@ -1,0 +1,4 @@
+- `groupingBy(clé, fabrique, collecteur)` regroupe dans la map choisie et agrège chaque groupe : `counting()`, `averagingInt(…)`.
+- `map`, `sorted`, `distinct` transforment ; `Collectors.joining(", ")` assemble des chaînes.
+- `max(comparateur)` renvoie un `Optional`, vide pour un stream vide ; en cas d'égalité, il ne garde pas forcément le premier.
+- `Comparator.reverseOrder()` trie dans l'ordre décroissant.

@@ -1,0 +1,5 @@
+- Un fichier objet est un en-tête suivi de tables ; l'en-tête dit combien d'entrées contient chacune.
+- `memcpy(vers, depuis, n)` copie n octets ; `memcmp(a, b, n)` vaut 0 si n octets sont égaux.
+- Une chaîne C est un tableau de `char` fini par un zéro.
+- Une taille annoncée par un fichier est une affirmation, pas une vérité.
+- Une fonction peut rendre une struct : l'appelant en reçoit une copie.

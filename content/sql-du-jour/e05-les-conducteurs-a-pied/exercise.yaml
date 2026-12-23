@@ -1,0 +1,11 @@
+slug: les-conducteurs-a-pied
+title: Les conducteurs à pied
+type: sql
+context: FlottO · affectations
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.left-join, sql.null]
+estimatedMinutes: 8
+sql:
+  engine: '5.7'
+  ordered: true

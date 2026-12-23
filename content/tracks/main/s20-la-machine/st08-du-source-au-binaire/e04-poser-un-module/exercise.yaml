@@ -1,0 +1,14 @@
+slug: poser-un-module
+title: Poser un module à son adresse
+type: c
+context: Silice · micrologiciel
+scaffold: free
+aiPolicy: no-ai
+concepts: [outillage.compilation, systemes.processeur]
+estimatedMinutes: 45
+difficulty: moyen
+hints:
+  - "Qu'est-ce qui dit où chercher l'adresse d'un symbole : son nom, ou son genre ?"
+  - "À quel moment sais-tu que plus rien ne peut échouer ? Qu'as-tu déjà écrit dans l'image à cet instant ?"
+c:
+  entry: pose.c

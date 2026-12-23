@@ -1,0 +1,54 @@
+slug: les-trois-parcours
+title: Les trois parcours
+type: predict
+context: Vigie · index des caméras
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.arbre-binaire]
+estimatedMinutes: 7
+hints:
+  - "Dessine d'abord l'arbre en insérant les clés dans l'ordre donné."
+  - "Pour chaque parcours, où se place l'affichage du nœud par rapport aux deux appels récursifs ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      final class N
+      {
+          public ?N $l = null;
+          public ?N $r = null;
+          public function __construct(public int $k) {}
+      }
+
+      function insert(?N $n, int $k): N
+      {
+          if ($n === null) {
+              return new N($k);
+          }
+          if ($k < $n->k) {
+              $n->l = insert($n->l, $k);
+          } else {
+              $n->r = insert($n->r, $k);
+          }
+          return $n;
+      }
+
+      function in(?N $n): string { return $n === null ? '' : in($n->l) . "$n->k " . in($n->r); }
+      function pre(?N $n): string { return $n === null ? '' : "$n->k " . pre($n->l) . pre($n->r); }
+      function post(?N $n): string { return $n === null ? '' : post($n->l) . post($n->r) . "$n->k "; }
+      function height(?N $n): int { return $n === null ? 0 : 1 + max(height($n->l), height($n->r)); }
+
+      $root = null;
+      foreach ([50, 30, 70, 20, 40, 90, 80] as $k) {
+          $root = insert($root, $k);
+      }
+      echo in($root), "\n", pre($root), "\n", post($root), "\n", height($root), "\n";
+
+      $line = null;
+      foreach ([1, 2, 3, 4, 5] as $k) {
+          $line = insert($line, $k);
+      }
+      echo height($line), "\n";
+  answers:
+    - "20 30 40 50 70 80 90\n50 30 20 40 70 90 80\n20 40 30 80 90 70 50\n4\n5"

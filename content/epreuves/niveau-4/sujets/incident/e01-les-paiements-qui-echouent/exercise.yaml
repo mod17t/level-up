@@ -1,0 +1,50 @@
+slug: les-paiements-qui-echouent
+title: Les paiements qui échouent
+type: quiz
+context: Scène · astreinte
+scaffold: free
+aiPolicy: no-ai
+concepts: [devops.observabilite, sql.transactions]
+estimatedMinutes: 25
+quiz:
+  questions:
+    - prompt: La base est à 12 % de CPU, mais les requêtes de paiement attendent une connexion pendant 10 secondes. Qu'est-ce que cela indique ?
+      choices:
+        - { text: "Les connexions sont occupées par des requêtes qui attendent autre chose, pas par des requêtes SQL qui travaillent", correct: true }
+        - { text: "La base est saturée par les écritures et ne répond plus aux paiements, même si le CPU ne le montre pas encore" }
+        - { text: "Le réseau entre l'application et la base est coupé par intermittence" }
+        - { text: "Les requêtes SQL du paiement sont devenues lentes après la mise en production" }
+    - prompt: Qu'est-ce qui garde une connexion occupée pendant plusieurs secondes ?
+      choices:
+        - { text: "L'appel HTTP au prestataire, fait pendant que la transaction est ouverte", correct: true }
+        - { text: "La génération des billets PDF, faite pendant la transaction" }
+        - { text: "Le nouveau calcul des frais de service, qui relit tout le panier" }
+        - { text: "Les lectures de GET /api/shows, très nombreuses à cette heure-là" }
+    - prompt: Quelle explication rend compte de tous les signaux ?
+      choices:
+        - { text: "Le prestataire ralentit, chaque paiement garde sa connexion pendant tout l'appel, et un pool réduit à 5 s'épuise : les paiements suivants attendent puis échouent", correct: true }
+        - { text: "La nouvelle bibliothèque PDF consomme toute la mémoire du serveur d'application, ce qui ralentit chaque requête et fait échouer les paiements en cascade" }
+        - { text: "Le prestataire est en panne : aucun paiement ne peut aboutir, quelle que soit la version déployée" }
+        - { text: "Le nouveau calcul des frais lève une exception sur certains paniers, qui échouent en 5xx" }
+    - prompt: Il est 14 h 20. Quelle est ta première action ?
+      choices:
+        - { text: "Revenir à la version 4.11, qui rétablit un pool de 20, puis vérifier que le taux de 5xx redescend", correct: true }
+        - { text: "Corriger tout de suite le code du paiement et déployer le correctif" }
+        - { text: "Redémarrer la base de données pour libérer les connexions bloquées" }
+        - { text: "Attendre que le prestataire règle ses lenteurs, puisque la cause est chez lui" }
+    - prompt: Une fois la situation stabilisée, quelles corrections durables proposer ? Coche toutes les bonnes réponses.
+      choices:
+        - { text: "Appeler le prestataire hors transaction : réserver et valider, appeler, puis enregistrer", correct: true }
+        - { text: "Donner un délai maximum court à l'appel au prestataire", correct: true }
+        - { text: "Passer le pool à 200 connexions pour ne plus jamais en manquer, même quand le prestataire ralentit" }
+        - { text: "Supprimer la transaction autour de la réservation, pour que la connexion soit rendue plus tôt" }
+    - prompt: Quel signal aurait dû alerter dès 13 h 58, avant les premiers échecs ?
+      choices:
+        - { text: "L'attente d'une connexion libre au pool, qui a grimpé avant que les requêtes échouent", correct: true }
+        - { text: "Le CPU de la base au-dessus de 80 % pendant plus de cinq minutes" }
+        - { text: "Le nombre de requêtes par minute sur GET /api/shows, en forte hausse" }
+    - prompt: Dans le compte rendu de l'incident, quelle phrase a sa place ?
+      choices:
+        - { text: "« Le paiement garde une connexion pendant un appel externe ; ce défaut existait avant, la réduction du pool l'a rendu visible. »", correct: true }
+        - { text: "« Le prestataire est responsable de l'incident : ses lenteurs ont bloqué nos paiements, nous n'avions aucun moyen de les éviter. »" }
+        - { text: "« Le prestataire est responsable de l'incident : ses lenteurs ont bloqué nos paiements. »" }

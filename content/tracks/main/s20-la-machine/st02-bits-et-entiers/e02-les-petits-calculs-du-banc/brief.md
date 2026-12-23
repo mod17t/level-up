@@ -1,0 +1,5 @@
+- Une fonction C : type rendu, nom, paramètres typés, puis un corps entre accolades. Il n'y a pas de classe autour.
+- Entre deux entiers, `/` coupe la partie décimale et `%` donne le reste.
+- `bool`, `true` et `false` viennent de `<stdbool.h>` ; `&&` veut dire « et », `||` veut dire « ou ».
+- Les paramètres sont des copies : une fonction peut modifier les siens sans rien changer chez l'appelant.
+- `printf("%d\n", x);` affiche un `int`, `%u` un entier non signé ; il faut alors `#include <stdio.h>` en haut du fichier.

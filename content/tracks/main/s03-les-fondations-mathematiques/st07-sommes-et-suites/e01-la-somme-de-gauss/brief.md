@@ -1,0 +1,3 @@
+- 1 + 2 + … + n = n(n + 1)/2, et il y a n(n − 1)/2 paires parmi n objets.
+- 1 + 2 + 4 + … + 2ᵏ⁻¹ = 2ᵏ − 1.
+- Le terme numéro n d'une suite arithmétique : on ajoute la raison n − 1 fois.

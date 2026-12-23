@@ -1,0 +1,4 @@
+- Une méthode `@Test` par règle, avec un `@DisplayName` qui la décrit.
+- `assertTrue`, `assertFalse`, `assertEquals(attendu, obtenu)`, `assertThrows(Type.class, () -> …)`.
+- Les bogues se cachent aux frontières : pile dessus, juste au-delà, juste en deçà, et des deux côtés d'une valeur.
+- Calcule tes valeurs attendues à la main à partir des commentaires, pas en relançant le code.

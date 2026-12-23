@@ -1,0 +1,13 @@
+slug: les-reconnexions-du-boitier
+title: 'Les reconnexions du boîtier'
+type: php
+context: FlottO · boîtiers embarqués
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.sommes, maths.puissances, maths.logarithmes]
+difficulty: facile
+estimatedMinutes: 18
+timeoutMs: 8000
+php:
+  entry: src/Reconnexion.php
+  bootstrap: bootstrap.php

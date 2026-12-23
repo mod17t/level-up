@@ -1,0 +1,4 @@
+- Le constructeur compact d'un record valide et peut réaffecter ses paramètres avant que Java ne remplisse les champs.
+- `trim()` retire les espaces autour, `toUpperCase(Locale.ROOT)` met en majuscules sans dépendre de la langue.
+- Un record peut avoir des constantes `static final` et des méthodes ; ses accesseurs portent le nom des composants.
+- Entre deux `int`, `/` est une division entière.

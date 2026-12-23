@@ -1,0 +1,24 @@
+{
+  "name": "@level-up/grader-php",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Exécute des tests PHPUnit 10 sur du code PHP 8.3, dans php-wasm (WebAssembly), avec délai maximal.",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "assets"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@php-wasm/node": "3.1.54",
+    "@php-wasm/universal": "3.1.54"
+  }
+}

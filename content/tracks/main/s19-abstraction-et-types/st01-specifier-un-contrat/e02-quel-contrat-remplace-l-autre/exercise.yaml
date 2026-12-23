@@ -1,0 +1,75 @@
+slug: quel-contrat-remplace-l-autre
+title: Quel contrat remplace l'autre
+type: quiz
+context: Silice · contrats
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.contrats]
+estimatedMinutes: 15
+hints:
+  - "B accepte-t-il toutes les entrées que A permettait ?"
+  - "Peux-tu trouver une entrée, et une réponse que l'un permet et que l'autre interdit ?"
+  - "Ce qui n'est pas écrit est-il promis ?"
+quiz:
+  questions:
+    - prompt: "Moyenne d'une liste de fréquences. Lequel peut remplacer l'autre sans casser d'appelant ?"
+      code:
+        language: text
+        source: |
+          A. Exige : la liste n'est pas vide. Renvoie la moyenne des fréquences.
+          B. Renvoie la moyenne des fréquences, ou 0 si la liste est vide.
+      choices:
+        - { text: "B peut remplacer A, mais pas l'inverse", correct: true }
+        - { text: "A peut remplacer B, mais pas l'inverse" }
+        - { text: "Aucun des deux ne peut remplacer l'autre" }
+        - { text: "Chacun peut remplacer l'autre" }
+    - prompt: "Plus petite fréquence d'une liste. Lequel peut remplacer l'autre sans casser d'appelant ?"
+      code:
+        language: text
+        source: |
+          A. Renvoie la plus petite fréquence. Lève IllegalArgumentException si la liste est vide.
+          B. Renvoie la plus petite fréquence, ou -1 si la liste est vide.
+      choices:
+        - { text: "B peut remplacer A : une valeur renvoyée est plus simple à traiter qu'une exception" }
+        - { text: "A peut remplacer B : une exception est plus stricte qu'une valeur renvoyée" }
+        - { text: "Aucun ne peut remplacer l'autre : pour la liste vide, chacun interdit la réponse de l'autre", correct: true }
+    - prompt: "Quel contre-exemple montre que A ne peut pas remplacer B ?"
+      code:
+        language: text
+        source: |
+          A. Renvoie une puce de consommation minimale.
+          B. Renvoie une puce de consommation minimale ; à égalité, celle dont la fréquence est la plus haute.
+      choices:
+        - { text: "Une puce à 900 mW et une à 1100 mW : A permet de renvoyer celle à 1100 mW" }
+        - { text: "Deux puces à 900 mW, l'une à 3000 MHz et l'autre à 3200 MHz : A permet la première, B l'interdit", correct: true }
+        - { text: "Deux puces à 900 mW, l'une à 3000 MHz et l'autre à 3200 MHz : B permet la seconde, alors que A l'interdit" }
+    - prompt: "Rangement d'une liste de puces. Lequel peut remplacer l'autre sans casser d'appelant ?"
+      code:
+        language: text
+        source: |
+          A. Renvoie une liste des mêmes puces, par fréquence croissante. La liste reçue n'est pas modifiée.
+          B. Renvoie une liste des mêmes puces, par fréquence croissante.
+      choices:
+        - { text: "Chacun peut remplacer l'autre : ils renvoient la même liste" }
+        - { text: "B peut remplacer A : son contrat est plus court, donc plus simple à respecter pour tout le monde" }
+        - { text: "A peut remplacer B, mais pas l'inverse : B laisse le droit de modifier la liste reçue", correct: true }
+    - prompt: "Recherche d'une fréquence. Lequel peut remplacer l'autre sans casser d'appelant ?"
+      code:
+        language: text
+        source: |
+          A. Exige : la liste est triée et contient x. Renvoie le premier indice de x.
+          B. Exige : la liste contient x. Renvoie un indice de x.
+      choices:
+        - { text: "Aucun ne peut remplacer l'autre : B exige moins, mais il garantit moins aussi", correct: true }
+        - { text: "B peut remplacer A : il exige moins, et c'est tout ce qui compte pour les appelants" }
+        - { text: "A peut remplacer B : il garantit plus, et la précondition ne concerne que l'auteur de la méthode" }
+    - prompt: "Mesure d'une fréquence réelle f. Lequel peut remplacer l'autre sans casser d'appelant ?"
+      code:
+        language: text
+        source: |
+          A. Exige : la sonde est branchée. Renvoie une valeur à 10 MHz de f au plus.
+          B. Exige : la sonde est branchée. Renvoie une valeur à 2 MHz de f au plus.
+      choices:
+        - { text: "A peut remplacer B : une valeur à 2 MHz près est aussi une valeur à 10 MHz près" }
+        - { text: "Aucun ne peut remplacer l'autre : ils ne renvoient pas la même valeur" }
+        - { text: "B peut remplacer A : une valeur à 2 MHz près l'est aussi à 10 MHz près", correct: true }

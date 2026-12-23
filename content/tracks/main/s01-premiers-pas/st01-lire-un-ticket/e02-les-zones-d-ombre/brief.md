@@ -1,0 +1,3 @@
+- Passe chaque phrase au crible : **limites**, **répétitions**, **états**, **égalités**.
+- Une bonne question change le code selon la réponse ; une question de présentation ne compte pas.
+- Ce qui est renvoyé à un autre ticket est hors périmètre, pas une zone d'ombre.

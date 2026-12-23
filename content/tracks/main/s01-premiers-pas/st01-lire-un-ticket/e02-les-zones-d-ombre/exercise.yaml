@@ -1,0 +1,30 @@
+slug: les-zones-d-ombre
+title: Les zones d'ombre d'un ticket
+type: quiz
+context: Arène · inscriptions
+scaffold: completion
+aiPolicy: no-ai
+concepts: [pratiques.lire-un-ticket]
+estimatedMinutes: 5
+hints:
+  - Pour chaque phrase du ticket, que se passe-t-il à la limite (zéro, le maximum, deux fois la même chose) ?
+  - Qu'est-ce qui change le code selon la réponse, et qu'est-ce qui ne le change pas ?
+quiz:
+  questions:
+    - prompt: Quelles questions faut-il poser **avant de coder** ce ticket ? (plusieurs réponses)
+      choices:
+        - { text: 'Une équipe peut-elle être inscrite deux fois au même tournoi ?', correct: true }
+        - { text: 'Que se passe-t-il si le tournoi est déjà complet ?', correct: true }
+        - { text: 'Le tournoi accepte-t-il des inscriptions après le premier match ?', correct: true }
+        - { text: 'Quelle couleur exacte pour le bouton « S''inscrire » de la page ?' }
+        - { text: 'Faut-il utiliser une boucle foreach ou array_map ?' }
+    - prompt: Le ticket dit « 16 équipes maximum ». Quelle inscription est la **première refusée** ?
+      choices:
+        - { text: 'La 16ᵉ' }
+        - { text: 'La 17ᵉ', correct: true }
+        - { text: 'Aucune, le ticket ne le précise pas.' }
+    - prompt: Lequel de ces éléments est **hors périmètre** ?
+      choices:
+        - { text: 'Refuser une inscription quand le tournoi est complet.' }
+        - { text: 'Envoyer un courriel de confirmation à l''équipe.', correct: true }
+        - { text: 'Enregistrer l''équipe dans le tournoi.' }

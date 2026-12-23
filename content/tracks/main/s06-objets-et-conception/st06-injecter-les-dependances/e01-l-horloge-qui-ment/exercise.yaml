@@ -1,0 +1,30 @@
+slug: l-horloge-qui-ment
+title: L'horloge qui ment
+type: quiz
+context: Scène · rappels
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [conception.injection]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Dans le test, pourquoi l'horloge est-elle figée au 10 mars 2027 à 20 h ?"
+      choices:
+        - { text: "Pour que le résultat soit le même quel que soit le jour où le test tourne", correct: true }
+        - { text: "Parce que `DateTimeImmutable` refuse les dates futures quand on ne lui donne pas de fuseau horaire" }
+        - { text: "Pour accélérer le test" }
+    - prompt: "Que vérifie le test grâce au faux envoi ?"
+      choices:
+        - { text: "Le nombre de messages et leurs destinataires, sans rien envoyer", correct: true }
+        - { text: "Que le serveur de messagerie répond bien, sans attendre le vrai envoi" }
+        - { text: "Rien : il sert seulement à éviter une erreur pendant le test" }
+    - prompt: "Où l'application crée-t-elle la vraie horloge et le vrai envoi ?"
+      choices:
+        - { text: "À un seul endroit, qui assemble les objets au démarrage", correct: true }
+        - { text: "Dans `ReminderService`, avec un `if` qui détecte les tests" }
+        - { text: "Dans chaque méthode qui en a besoin, au moment où elle s'en sert" }
+    - prompt: "Faut-il aussi injecter `Price` dans `ReminderService` ?"
+      choices:
+        - { text: "Non : un objet-valeur sans lien avec le monde extérieur se crée directement", correct: true }
+        - { text: "Oui : tout objet utilisé par un service doit lui être injecté" }
+        - { text: "Oui : sans injection, PHP refuse le `new` dans un service" }

@@ -1,0 +1,11 @@
+slug: les-vehicules-attribues
+title: 'Les véhicules attribués'
+type: sql
+context: FlottO · affectations
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.inner-join]
+estimatedMinutes: 7
+sql:
+  engine: '5.7'
+  ordered: true

@@ -1,0 +1,44 @@
+slug: l-ordre-des-yield
+title: L'ordre des yield
+type: predict
+context: FlottO · télématique
+scaffold: completion
+aiPolicy: no-ai
+concepts: [php.generateurs]
+estimatedMinutes: 6
+hints:
+  - "Que fait l'appel `numbers()` seul, avant toute boucle ?"
+  - "Suis un élément à la fois à travers les deux fonctions, dans l'ordre où la boucle les demande."
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      function numbers(): Generator
+      {
+          echo "[début]\n";
+          for ($i = 1; $i <= 3; $i++) {
+              echo "lit $i\n";
+              yield $i;
+          }
+          echo "[fin]\n";
+      }
+
+      function doubled(iterable $items): Generator
+      {
+          foreach ($items as $n) {
+              echo "double $n\n";
+              yield $n * 2;
+          }
+      }
+
+      $gen = doubled(numbers());
+      echo "prêt\n";
+      foreach ($gen as $value) {
+          echo "reçu $value\n";
+          if ($value === 4) {
+              break;
+          }
+      }
+  answers:
+    - "prêt\n[début]\nlit 1\ndouble 1\nreçu 2\nlit 2\ndouble 2\nreçu 4"

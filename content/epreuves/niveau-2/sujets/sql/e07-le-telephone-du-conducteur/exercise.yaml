@@ -1,0 +1,11 @@
+slug: le-telephone-du-conducteur
+title: 'Le téléphone du conducteur'
+type: sql
+context: FlottO · annuaire
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.coalesce, sql.null]
+estimatedMinutes: 7
+sql:
+  engine: '5.7'
+  ordered: true

@@ -1,0 +1,4 @@
+- `bin` affiche l'écriture binaire sans zéros inutiles à gauche.
+- `x & -x` isole le bit à 1 le plus bas ; `x & (x - 1)` l'efface.
+- En Python, `&` passe avant les comparaisons.
+- `a ^ a` vaut 0, et l'ordre des XOR ne compte pas.

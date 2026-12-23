@@ -1,0 +1,4 @@
+- Une méthode `default` d'une interface a un corps et peut appeler les autres méthodes de l'interface.
+- Une méthode `static` d'une interface s'appelle sur l'interface : `Critere.frequenceMin(3000)`.
+- Une interface à une seule méthode abstraite peut être implémentée par une lambda : `p -> …`.
+- `&&` et `||` n'évaluent leur second opérande que si c'est nécessaire.

@@ -1,0 +1,2 @@
+- set -euo pipefail en tête de script ; les variables entre guillemets.
+- Dans un tube, seul le dernier code compte sans pipefail.

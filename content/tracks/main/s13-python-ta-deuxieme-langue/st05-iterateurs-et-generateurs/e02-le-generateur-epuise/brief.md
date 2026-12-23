@@ -1,0 +1,4 @@
+- Le corps d'un générateur ne commence qu'au premier `next`, et avance d'un `yield` à la fois.
+- Un générateur parcouru jusqu'au bout est épuisé : un second parcours ne donne rien.
+- `pairwise` donne les paires consécutives ; `groupby` regroupe les éléments consécutifs égaux.
+- `islice` arrête de tirer sur un générateur infini dès qu'il a ce qu'il faut.

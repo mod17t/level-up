@@ -1,0 +1,4 @@
+- Une méthode qui peut laisser sortir une exception vérifiée l'annonce : `throws CalibrageInvalideException`.
+- `indexOf("=")` donne la position du premier `=`, ou `-1` ; `substring` découpe autour.
+- `Integer.parseInt` lève `NumberFormatException`, une exception non vérifiée.
+- `Optional.ofNullable(v)` est vide si `v` vaut `null` ; `orElse` donne une valeur par défaut.

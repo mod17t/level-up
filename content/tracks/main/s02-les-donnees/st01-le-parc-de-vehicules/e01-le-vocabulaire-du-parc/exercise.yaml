@@ -1,0 +1,31 @@
+slug: le-vocabulaire-du-parc
+title: Le vocabulaire du parc
+type: quiz
+context: FlottO · parc
+scaffold: completion
+aiPolicy: no-ai
+concepts: [metier.vocabulaire-flotte]
+estimatedMinutes: 4
+why: Pourquoi ne supprime-t-on jamais un véhicule vendu de la base ?
+quiz:
+  questions:
+    - prompt: Qu'est-ce qui identifie un véhicule de façon unique dans un parc ?
+      choices:
+        - { text: 'Son modèle (Clio, 308…).' }
+        - { text: 'Son immatriculation.', correct: true }
+        - { text: 'Son conducteur attitré.' }
+    - prompt: Le ticket parle des « véhicules en service ». Quels statuts gardes-tu ?
+      choices:
+        - { text: 'active', correct: true }
+        - { text: 'active et maintenance' }
+        - { text: 'Tous sauf sold' }
+    - prompt: Un véhicule de pool…
+      choices:
+        - { text: '…n''a pas de conducteur attitré : il est partagé.', correct: true }
+        - { text: "…a été vendu : il reste en base pour l'historique." }
+        - { text: "…est immobilisé en atelier en attendant une révision." }
+    - prompt: Quelles informations peuvent déclencher une intervention de l'atelier ? (plusieurs réponses)
+      choices:
+        - { text: 'Le kilométrage relevé.', correct: true }
+        - { text: 'La date de la prochaine révision.', correct: true }
+        - { text: 'La couleur du véhicule.' }

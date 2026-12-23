@@ -1,0 +1,4 @@
+- Lire une case, c'est lire une question complète : « avec ces colis-là, dans cette capacité-là ».
+- La remontée compare chaque case à celle du dessus : une différence signale un colis nécessaire.
+- Le coût suit la taille de la table, qui dépend de la capacité : c'est ce qu'on appelle pseudo-polynomial.
+- Le glouton par rapport valeur / poids est optimal seulement quand on peut couper les objets.

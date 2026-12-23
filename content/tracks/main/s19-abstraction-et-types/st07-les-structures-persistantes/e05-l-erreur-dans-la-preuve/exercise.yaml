@@ -1,0 +1,77 @@
+slug: l-erreur-dans-la-preuve
+title: L'erreur dans la preuve
+type: quiz
+context: Silice · registre
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.structures-persistantes, algo.preuve]
+estimatedMinutes: 20
+hints:
+  - "Pour chaque ligne, demande-toi : d'où vient cette affirmation ? D'une ligne au-dessus, du code, ou de nulle part ?"
+  - "Peux-tu dessiner un arbre de trois nœuds où toutes les lignes sauf une sont vraies ?"
+why: Pourquoi l'immuabilité rend-elle la preuve de l'invariant plus courte que pour un arbre modifiable ?
+quiz:
+  questions:
+    - prompt: "On veut prouver qu'ajouter une clé à un arbre binaire de recherche (ABR) donne un ABR. On traite ici le cas où la clé est plus petite que celle du nœud. À quelle ligne la preuve est-elle insuffisante ?"
+      code:
+        language: text
+        source: |
+          1. Base : ajouter une clé à l'arbre vide donne un nœud seul, qui est un ABR.
+          2. Hérédité : le nœud n est un ABR ; on suppose la propriété vraie pour ses deux côtés.
+          3. Le nouveau côté gauche est un ABR, par hypothèse de récurrence.
+          4. Le côté droit est partagé, sans changement : c'est toujours un ABR.
+          5. Les deux côtés sont des ABR, donc le nouveau nœud est un ABR.
+      choices:
+        - { text: "Ligne 5 : il faut aussi que la clé de n sépare les clés de gauche des clés de droite", correct: true }
+        - { text: "Ligne 1 : la base doit partir d'un arbre d'une clé, pas de l'arbre vide" }
+        - { text: "Ligne 4 : le côté droit doit être recopié, sinon il reste à l'ancienne version" }
+    - prompt: "Un arbre a pour hauteur h (le nombre de nœuds du plus long chemin depuis la racine). On veut borner le nombre de nœuds créés quand on ajoute une clé absente. Où est l'erreur ?"
+      code:
+        language: text
+        source: |
+          1. La recherche de la place visite au plus h nœuds, un par niveau.
+          2. Chaque nœud visité est recréé une fois, avec un côté neuf.
+          3. Les nœuds non visités sont partagés, on n'en crée aucun.
+          4. Donc l'ajout crée au plus h nœuds.
+      choices:
+        - { text: "Ligne 4 : le nœud de la clé ajoutée n'est pas compté", correct: true }
+        - { text: "Ligne 2 : le dernier nœud visité est réutilisé, il n'a pas d'enfant à recopier" }
+        - { text: "Ligne 1 : la recherche peut visiter les deux côtés d'un nœud, donc jusqu'à 2 × h nœuds" }
+    - prompt: "Dans cet arbre, on change la valeur associée à f. Combien de nœuds la nouvelle version crée-t-elle ?"
+      code:
+        language: text
+        source: |
+          L'arbre (la racine en haut) :
+
+                m
+              /   \
+             d     t
+            / \     \
+           b   f     w
+      choices:
+        - { text: "3 : le nœud f et les deux nœuds au-dessus de lui, d et m", correct: true }
+        - { text: "1 : le nœud f, car sa clé et sa place ne changent pas" }
+        - { text: "4 : les nœuds m, d, b et f, car b est le voisin de f" }
+    - prompt: "« Tous les nœuds sont des records, donc une ancienne version du dictionnaire ne change jamais. » Dans quel cas cette preuve s'effondre-t-elle ?"
+      choices:
+        - { text: "Quand les valeurs rangées sont des ArrayList que l'on modifie ensuite", correct: true }
+        - { text: "Quand deux versions partagent plus de la moitié de leurs nœuds" }
+        - { text: "Quand on retire une clé : le nœud disparaît aussi des versions précédentes" }
+        - { text: "Quand l'arbre n'est pas équilibré, car des nœuds sont alors déplacés" }
+    - prompt: "Pour retirer un nœud qui a deux enfants, cette preuve met une autre clé à sa place. À quelle ligne se trompe-t-elle ?"
+      code:
+        language: text
+        source: |
+          1. On prend la plus petite clé p du côté gauche.
+          2. p est plus petite que toutes les clés du côté droit, car p vient de la gauche.
+          3. p est plus grande que toutes les autres clés du côté gauche.
+          4. Donc p sépare les deux côtés : à la racine, l'ordre est gardé.
+      choices:
+        - { text: "Ligne 3 : p est la plus petite de gauche, donc les autres clés de gauche sont plus grandes", correct: true }
+        - { text: "Ligne 2 : une clé du côté gauche peut être plus grande qu'une clé du côté droit" }
+        - { text: "Ligne 4 : une clé qui sépare les deux côtés ne suffit pas à garder l'ordre à la racine" }
+    - prompt: "Un registre a 4 000 recettes. On garde 10 000 versions, et chaque modification crée 13 nœuds. Combien de nœuds ces 10 000 versions ajoutent-elles, et combien en faudrait-il en recopiant l'arbre entier à chaque fois ?"
+      choices:
+        - { text: "130 000, contre 40 millions avec des copies", correct: true }
+        - { text: "52 000, contre 40 millions avec des copies" }
+        - { text: "130 000, contre 400 millions avec des copies" }

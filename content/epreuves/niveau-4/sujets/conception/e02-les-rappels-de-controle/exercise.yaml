@@ -1,0 +1,41 @@
+slug: les-rappels-de-controle
+title: Les rappels de contrôle
+type: quiz
+context: FlottO · conception d'un module
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.interfaces, conception.solid, sql.transactions]
+estimatedMinutes: 20
+quiz:
+  questions:
+    - prompt: D'où le module tient-il la date du jour ?
+      choices:
+        - { text: "D'une horloge reçue dans le constructeur, derrière une interface : les tests lui donnent la date qu'ils veulent", correct: true }
+        - { text: "De new DateTimeImmutable() appelé au moment du calcul des rappels, la source la plus fiable pour connaître la date réelle" }
+        - { text: "D'une constante globale définie au démarrage de l'application" }
+    - prompt: Comment le module envoie-t-il les e-mails ?
+      choices:
+        - { text: "Il dépend d'une interface Notifier qu'il définit lui-même ; l'adaptateur du prestataire l'implémente, à l'extérieur du module", correct: true }
+        - { text: "Il appelle directement la bibliothèque du prestataire depuis le service, ce qui évite une couche d'abstraction inutile" }
+        - { text: "Il dépend d'une interface définie dans la bibliothèque du prestataire" }
+    - prompt: Comment garantir qu'un rappel n'est envoyé qu'une fois, même si deux lancements se chevauchent ?
+      choices:
+        - { text: "Une table des rappels avec une contrainte unique sur (véhicule, date limite) : seul le lancement qui réussit l'insertion envoie", correct: true }
+        - { text: "Vérifier par un SELECT qu'aucun rappel n'existe pour ce véhicule et cette date limite, puis l'insérer s'il n'y en a pas" }
+        - { text: "Faire confiance à la tâche planifiée, qui ne se lance qu'une seule fois par nuit" }
+    - prompt: Dans quel ordre enregistrer et envoyer, pour ne rien perdre ni doubler ?
+      choices:
+        - { text: "Enregistrer le rappel « à envoyer », envoyer, le marquer « envoyé » ; une reprise renvoie ceux restés « à envoyer » depuis un moment", correct: true }
+        - { text: "Tout faire dans une transaction : si l'envoi échoue, l'annulation efface aussi l'e-mail, et une reprise le renverra plus tard" }
+        - { text: "Envoyer d'abord, puis enregistrer le rappel « envoyé » ; une reprise renvoie tout rappel absent de la table" }
+    - prompt: Quels tests écrire pour le module, avec une horloge et un Notifier factices ? Coche toutes les bonnes réponses.
+      choices:
+        - { text: "Un véhicule dont la limite tombe dans 30 jours reçoit un rappel", correct: true }
+        - { text: "Un second lancement le même jour n'envoie rien", correct: true }
+        - { text: "Un envoi qui échoue laisse le rappel « à envoyer »", correct: true }
+        - { text: "Un e-mail arrive vraiment dans une boîte de test du prestataire" }
+    - prompt: "L'équipe hésitait entre la tâche de nuit et une file de messages. Quelle note de décision sera la plus utile dans un an ?"
+      choices:
+        - { text: "« Tâche de nuit plutôt qu'une file : 2 000 véhicules, aucun besoin de temps réel, rien de nouveau à exploiter. Conséquence : un rappel peut partir jusqu'à 24 h plus tard. À revoir au-delà de 100 000 véhicules. »", correct: true }
+        - { text: "« On a choisi la tâche de nuit, qui convient mieux au projet pour le moment : elle est plus simple, l'équipe la connaît déjà, et une file de messages demanderait trop de travail à mettre en place. »" }
+        - { text: "« Les files de messages sont trop compliquées à mettre en place pour l'équipe. »" }

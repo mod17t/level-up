@@ -1,0 +1,61 @@
+slug: les-versions-et-leurs-morceaux
+title: Les versions et leurs morceaux
+type: predict
+context: Silice · registre
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.structures-persistantes]
+estimatedMinutes: 15
+hints:
+  - "Pour chaque ajout, quels nœuds la méthode visite-t-elle avant de s'arrêter ?"
+  - "Quand la clé est déjà là, que renvoie le dernier appel ? Et les appels qui l'attendaient ?"
+predict:
+  code:
+    language: java
+    source: |
+      import java.util.List;
+
+      public class Main {
+          record Noeud(Noeud gauche, String cle, Noeud droite) {}
+
+          static int crees = 0;
+
+          static Noeud noeud(Noeud gauche, String cle, Noeud droite) {
+              crees++;
+              return new Noeud(gauche, cle, droite);
+          }
+
+          static Noeud ajouter(Noeud n, String cle) {
+              if (n == null) {
+                  return noeud(null, cle, null);
+              }
+              int ordre = cle.compareTo(n.cle());
+              if (ordre < 0) {
+                  return noeud(ajouter(n.gauche(), cle), n.cle(), n.droite());
+              }
+              if (ordre > 0) {
+                  return noeud(n.gauche(), n.cle(), ajouter(n.droite(), cle));
+              }
+              return n;
+          }
+
+          public static void main(String[] args) {
+              Noeud v1 = null;
+              for (String cle : List.of("m", "d", "t", "b", "f")) {
+                  v1 = ajouter(v1, cle);
+              }
+              System.out.println(crees);
+
+              crees = 0;
+              Noeud v2 = ajouter(v1, "r");
+              System.out.println(crees);
+              System.out.println((v1.gauche() == v2.gauche()) + " " + (v1.droite() == v2.droite()));
+              System.out.println(v1.droite().gauche() + " " + v2.droite().gauche().cle());
+
+              Noeud v3 = ajouter(v2, "f");
+              System.out.println((v3 == v2) + " " + v3.equals(v2));
+              System.out.println((v3.gauche() == v2.gauche()) + " " + (v3.gauche().gauche() == v2.gauche().gauche()));
+          }
+      }
+  answers:
+    - "11\n3\ntrue false\nnull r\nfalse true\nfalse true"

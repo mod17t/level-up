@@ -1,0 +1,3 @@
+- `intdiv(a, b)` donne le quotient entier, `a % b` le reste, toujours entre 0 et b − 1.
+- L'arrondi se choisit selon la question : ici, chaque équipe doit avoir une poule.
+- Teste les frontières : une poule exactement pleine, une seule équipe, le dernier terrain.

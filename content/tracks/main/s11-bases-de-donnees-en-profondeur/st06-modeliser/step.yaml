@@ -1,0 +1,25 @@
+title: Modéliser
+summary: >
+  Ranger chaque fait à un seul endroit, relier les tables par des clés étrangères, choisir les bons types et
+  contraintes, puis assembler toute la saison dans un tableau de bord.
+ticket:
+  id: FLO-1000
+  text: >
+    La direction veut un tableau de bord des coûts 2027 : pour chaque véhicule en service, carburant, entretien,
+    total, rang dans son agence et part des dépenses de l'agence. L'ancien export additionnait les pleins et les
+    réparations dans une même jointure, et certains totaux étaient multipliés.
+introduces: [sql.modelisation]
+objectives:
+  - "Repérer une donnée recopiée et la ranger dans sa propre table, reliée par une clé étrangère."
+  - "Choisir types et contraintes pour que la base refuse les données incohérentes."
+  - "Agréger chaque table de faits séparément avant de joindre, pour éviter les totaux multipliés."
+recap:
+  - "Un fait, un endroit : 1re forme (une valeur par case), 2e (toute la clé), 3e (rien ne dépend d'une colonne non clé)."
+  - "Un à plusieurs : clé étrangère côté « plusieurs ». Plusieurs à plusieurs : une table d'association."
+  - "L'argent en DECIMAL, jamais en FLOAT ; les contraintes (NOT NULL, UNIQUE, FOREIGN KEY, CHECK) protègent quel que soit le code."
+  - "Joindre deux tables de faits sur la même clé multiplie les lignes : on agrège chacune d'abord, dans une CTE."
+checks:
+  - question: "Pourquoi joindre les pleins et les réparations d'un véhicule avant de sommer fausse-t-il les totaux ?"
+    answer: "Chaque plein est associé à chaque réparation : 3 pleins et 2 réparations donnent 6 lignes, chaque plein est compté deux fois et chaque réparation trois fois."
+  - question: "Pourquoi garder le nom de l'agence dans sa propre table plutôt que dans chaque véhicule ?"
+    answer: "Le nom dépend de l'agence, pas du véhicule : recopié, il faudrait le modifier partout, et un oubli crée une incohérence."

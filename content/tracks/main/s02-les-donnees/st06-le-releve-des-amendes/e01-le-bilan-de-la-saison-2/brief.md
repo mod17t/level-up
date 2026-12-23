@@ -1,0 +1,3 @@
+- Ce bilan reprend toute la saison, avec des notions de la saison 1.
+- Réponds de mémoire d'abord ; les erreurs te disent quoi réviser.
+- Pour les questions sur `NULL`, demande-toi si la condition est vraie, fausse ou inconnue.

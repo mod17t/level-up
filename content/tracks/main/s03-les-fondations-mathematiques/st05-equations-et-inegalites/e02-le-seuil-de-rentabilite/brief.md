@@ -1,0 +1,3 @@
+- Même opération des deux côtés ; diviser par un négatif retourne le sens.
+- Le plus petit entier se lit après un arrondi vers le haut, et `intdiv(a + b − 1, b)` le calcule sans virgule.
+- Regarde le signe du coefficient avant de diviser.

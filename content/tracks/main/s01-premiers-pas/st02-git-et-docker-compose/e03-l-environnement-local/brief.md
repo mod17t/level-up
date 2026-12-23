@@ -1,0 +1,3 @@
+- Un service = un conteneur ; il se joint par son **nom** sur le réseau de Compose.
+- `ports: ["hôte:conteneur"]` : le premier nombre est sur ta machine.
+- `up -d`, `logs`, `exec`, `down` : démarrer, lire, entrer, arrêter.

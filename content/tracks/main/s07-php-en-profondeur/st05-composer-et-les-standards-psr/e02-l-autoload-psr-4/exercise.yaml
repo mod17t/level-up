@@ -1,0 +1,15 @@
+slug: l-autoload-psr-4
+title: L'autoload PSR-4
+type: php
+context: FlottO · outillage
+scaffold: completion
+aiPolicy: no-ai
+concepts: [php.composer-psr]
+estimatedMinutes: 15
+hints:
+  - "Plusieurs préfixes peuvent convenir : lequel la règle choisit-elle ?"
+  - "Qu'est-ce qui distingue le préfixe `Flotto\\` d'une classe `FlottoLegacy\\Report` ?"
+why: Pourquoi la règle choisit-elle le préfixe le plus long ?
+php:
+  entry: src/Psr4Map.php
+  bootstrap: bootstrap.php

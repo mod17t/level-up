@@ -1,0 +1,4 @@
+- L'invariant de représentation est vrai avant chaque appel : une méthode peut compter dessus.
+- L'hérédité se vérifie sur les paires de voisins : celles qui sont nouvelles, et celles qui n'ont pas bougé.
+- Sur une `List`, `indexOf(x)` et `remove(x)` cherchent avec `equals` ; un record compare ses composants.
+- `List.copyOf` renvoie une copie figée ; `Optional.of(x)` et `Optional.empty()` disent si une réponse existe.

@@ -1,0 +1,60 @@
+slug: la-majoration-des-amendes
+title: La majoration des amendes
+type: quiz
+context: FlottO · ancien module amendes
+scaffold: free
+aiPolicy: no-ai
+concepts: [legacy.lire-du-code]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: Que renvoie `calcul_majoration(100, 30, false)` ?
+      code:
+        language: php
+        source: |
+          <?php
+          // amendes.inc.php — écrit en 2011, jamais retouché
+          $TAUX = 1.1;
+
+          function calcul_majoration($montant, $jours, $recidive)
+          {
+              global $TAUX;
+              $res = $montant;
+              if ($jours > 45) {
+                  $res = $res * 1.5;
+                  if ($recidive) $res = $res + 50;
+              } elseif ($jours > 15) {
+                  $res = $res * 1.2;
+              }
+              if ($recidive && $jours <= 45) {
+                  $res += 20;
+              }
+              return round($res);
+          }
+      choices:
+        - { text: '100' }
+        - { text: '110' }
+        - { text: '120', correct: true }
+        - { text: '150' }
+    - prompt: Que renvoie `calcul_majoration(100, 60, true)` ?
+      choices:
+        - { text: '150' }
+        - { text: '170' }
+        - { text: '200', correct: true }
+        - { text: '220' }
+    - prompt: Que renvoie `calcul_majoration(100, 15, true)` ?
+      choices:
+        - { text: '100' }
+        - { text: '120', correct: true }
+        - { text: '140' }
+        - { text: '170' }
+    - prompt: Laquelle de ces affirmations sur `calcul_majoration` est vraie ?
+      choices:
+        - { text: 'La variable globale $TAUX n''a aucun effet sur le résultat', correct: true }
+        - { text: 'Un retard de 45 jours exactement est majoré de 50 %' }
+        - { text: 'Un récidiviste paie toujours exactement 20 de plus qu''un non-récidiviste' }
+    - prompt: Avant de modifier cette fonction, tu écris des tests de caractérisation. Quelle paire de retards couvre la frontière entre deux branches ?
+      choices:
+        - { text: '45 et 46 jours', correct: true }
+        - { text: '30 et 31 jours' }
+        - { text: '0 et 100 jours' }

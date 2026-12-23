@@ -1,0 +1,12 @@
+slug: les-missions-de-la-nuit
+title: 'Les missions de la nuit'
+type: python
+context: Volta · planification
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.tabulation, algo.binary-search]
+difficulty: moyen
+estimatedMinutes: 40
+timeoutMs: 10000
+python:
+  entry: missions.py

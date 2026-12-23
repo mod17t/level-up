@@ -1,0 +1,46 @@
+slug: l-attribut-de-classe-partage
+title: L'attribut de classe partagé
+type: predict
+context: Volta · modèle des robots
+scaffold: completion
+aiPolicy: no-ai
+concepts: [python.classes]
+estimatedMinutes: 9
+hints:
+  - "missions est-il créé une fois par robot, ou une fois pour la classe ?"
+  - "Qu'est-ce que order=True compare, et dans quel ordre ?"
+predict:
+  code:
+    language: python
+    source: |
+      from dataclasses import dataclass, FrozenInstanceError
+
+      class Robot:
+          missions = []
+          vitesse = 6
+
+          def __init__(self, ident):
+              self.ident = ident
+
+          def affecter(self, mission):
+              self.missions.append(mission)
+
+      a, b = Robot("R-1"), Robot("R-2")
+      a.affecter("M-1")
+      b.vitesse = 4
+      print(b.missions, a.vitesse, b.vitesse, Robot.vitesse)
+      print(Robot("R-1") == Robot("R-1"))
+
+      @dataclass(order=True, frozen=True)
+      class Colis:
+          priorite: int
+          ident: str
+
+      lot = [Colis(2, "C-9"), Colis(1, "C-4"), Colis(2, "C-1")]
+      print([c.ident for c in sorted(lot)], Colis(1, "C-4") in lot)
+      try:
+          lot[0].priorite = 3
+      except FrozenInstanceError:
+          print("figé", len({Colis(1, "C-4"), Colis(1, "C-4")}))
+  answers:
+    - "['M-1'] 6 4 6\nFalse\n['C-4', 'C-1', 'C-9'] True\nfigé 1"

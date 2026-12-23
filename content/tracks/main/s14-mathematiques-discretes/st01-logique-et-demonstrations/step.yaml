@@ -1,0 +1,31 @@
+title: Logique et démonstrations
+summary: >
+  Propositions, tables de vérité, implication et contraposée, quantificateurs, et les quatre façons de
+  démontrer. Puis un moteur de règles qui déduit tout ce qui découle de faits connus et justifie chaque
+  conclusion par une preuve vérifiable.
+ticket:
+  id: VOL-1101
+  text: >
+    Le moteur de règles de Volta décide si un robot peut partir (« batterie pleine et capteurs testés alors
+    prêt »). Il tourne en boucle sur toutes les règles jusqu'à ce que plus rien ne change, et met plusieurs
+    minutes sur les vingt mille règles de la nouvelle ville. L'équipe sécurité veut en plus, pour chaque robot
+    autorisé, la liste des règles qui justifient l'autorisation.
+introduces: [maths.logique]
+objectives:
+  - "Construire la table de vérité d'une formule et reconnaître une tautologie ou deux formules équivalentes."
+  - "Distinguer une implication de sa réciproque, sa contraposée et sa négation, et nier un énoncé quantifié."
+  - "Choisir entre démonstration directe, par contraposée, par l'absurde ou par cas, et réfuter par un contre-exemple."
+  - "Déduire tout ce qui découle de règles « si … alors … » en temps linéaire, avec une preuve vérifiable."
+recap:
+  - "`A ⇒ B` n'est fausse que si A est vraie et B fausse ; elle équivaut à `¬B ⇒ ¬A` et à `¬A ∨ B`, pas à `B ⇒ A`."
+  - "`¬(∀x, P(x))` équivaut à `∃x, ¬P(x)` : un contre-exemple suffit à réfuter un énoncé universel."
+  - "Une table de vérité de n variables a 2ⁿ lignes : c'est une preuve par cas exhaustive."
+  - "Appliquer une règle dont toutes les prémisses sont connues (modus ponens), jusqu'à ne plus rien déduire, donne toutes les conséquences."
+  - "Une preuve se vérifie en la rejouant : chaque étape n'utilise que ce qui est déjà établi."
+checks:
+  - question: "« Si un robot est en charge, il est à l'arrêt. » Le robot R7 est à l'arrêt. Peut-on conclure qu'il est en charge ?"
+    answer: "Non : ce serait utiliser la réciproque. On peut seulement conclure, d'un robot qui roule, qu'il n'est pas en charge (contraposée)."
+  - question: "Quelle est la négation de « tous les quais ont au moins un robot » ?"
+    answer: "« Il existe un quai sans aucun robot. » La négation échange « pour tout » et « il existe », et nie la propriété."
+  - question: "Pourquoi une boucle qui repasse sur toutes les règles jusqu'à stabilité peut-elle être quadratique ?"
+    answer: "Si chaque passage ne déduit qu'un fait (règles en ordre défavorable), il faut autant de passages que de règles, chacun relisant toutes les règles."

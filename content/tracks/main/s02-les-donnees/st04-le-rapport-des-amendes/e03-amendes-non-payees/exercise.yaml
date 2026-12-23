@@ -1,0 +1,15 @@
+slug: amendes-non-payees
+title: Amendes non payées par conducteur
+type: sql
+context: FlottO · amendes
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.left-join, sql.group-by, sql.coalesce]
+estimatedMinutes: 15
+hints:
+  - "Un conducteur dont toutes les amendes sont payées doit apparaître : à quel moment de la requête risque-t-il de disparaître ?"
+  - "Que vaut la somme d'aucune valeur en SQL, et que compte COUNT(*) sur une ligne sans amende jointe ?"
+why: "Pourquoi le filtre sur les amendes impayées doit-il être dans le `ON` et pas dans le `WHERE` ?"
+sql:
+  engine: '5.7'
+  ordered: true

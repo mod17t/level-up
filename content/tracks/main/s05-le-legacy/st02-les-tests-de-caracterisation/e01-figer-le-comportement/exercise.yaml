@@ -1,0 +1,30 @@
+slug: figer-le-comportement
+title: Figer le comportement
+type: quiz
+context: FlottO · TCO
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [legacy.tests-de-caracterisation]
+estimatedMinutes: 5
+quiz:
+  questions:
+    - prompt: "Le code compte 1 mois pour 59 jours ; la règle métier en voudrait 2. Que doit affirmer le test de caractérisation ?"
+      choices:
+        - { text: "1 : il fige ce que fait le code aujourd'hui, et son nom signale l'anomalie", correct: true }
+        - { text: "2 : un test de caractérisation doit vérifier la bonne règle métier, pas reproduire le bug qu'on vient de découvrir" }
+        - { text: "Rien : on ne fige pas un bug, on attend qu'il soit corrigé" }
+    - prompt: "Comment trouver la valeur attendue d'un test de caractérisation ?"
+      choices:
+        - { text: "On exécute le code avec cette entrée et on recopie ce qu'il renvoie", correct: true }
+        - { text: "On la calcule à la main d'après la spécification du métier" }
+        - { text: "On la demande au métier, qui connaît la règle attendue" }
+    - prompt: "Quelles entrées choisir en priorité ?"
+      choices:
+        - { text: "Celles qui passent de part et d'autre de chaque condition du code (chaque if, chaque seuil)", correct: true }
+        - { text: "Des valeurs tirées au hasard, en grand nombre, pour couvrir des cas que personne n'a prévus" }
+        - { text: "Le cas le plus courant, une seule fois, puisque c'est lui qui compte" }
+    - prompt: "Après un refactoring, un test de caractérisation échoue. Que fais-tu ?"
+      choices:
+        - { text: "Le refactoring a changé un comportement : on l'annule ou on le corrige", correct: true }
+        - { text: "Le comportement a évolué avec le nouveau code : on met à jour la valeur attendue du test pour qu'il repasse" }
+        - { text: "Le test est devenu obsolète avec le nouveau code : on le supprime" }

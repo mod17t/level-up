@@ -1,0 +1,4 @@
+- Une fonction pure donne toujours le même résultat pour la même entrée, et ne change rien d'autre.
+- Une opération est associative si `(a ⊕ b) ⊕ c = a ⊕ (b ⊕ c)` pour toutes les valeurs.
+- L'élément neutre ne change rien : on peut le combiner autant de fois que l'on veut.
+- Un seul contre-exemple suffit pour refuser une loi ; des exemples qui marchent ne la démontrent pas.

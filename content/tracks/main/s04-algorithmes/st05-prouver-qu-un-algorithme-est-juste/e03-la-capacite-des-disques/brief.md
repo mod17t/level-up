@@ -1,0 +1,3 @@
+- Une question oui/non monotone se résout par recherche binaire sur la plage des réponses possibles.
+- Chaque tour de cette recherche coûte une vérification : compte le coût total avant d'écrire.
+- Énonce l'invariant de ta recherche avant de la coder ; il te dira quels cas tester.

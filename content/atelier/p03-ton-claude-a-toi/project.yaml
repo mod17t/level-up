@@ -1,0 +1,41 @@
+title: Ton Claude à toi
+part: A
+build: "Un Claude Code réglé pour toi : tes préférences, les règles de ton projet, ce qu'il a le droit de faire."
+gesture: "CLAUDE.md (utilisateur et projet), /init, /memory, .claude/settings.json et ses permissions, les styles de sortie (Learning, Explanatory), la ligne de statut."
+lasting: "Le contexte est une ressource limitée : tout ce qui est chargé à chaque session a un coût."
+verifiedOn: '2026-12-03'
+minutes: 90
+files:
+  - path: CLAUDE.md
+    check: claude-md
+    purpose: Le fichier de projet de ton jeu, chargé à chaque session.
+  - path: .claude/settings.json
+    check: settings-json
+    purpose: "Les permissions du projet : ce que Claude fait sans demander, et ce qu'il ne fait jamais."
+    calls:
+      - tool: Read
+        arg: .env
+        expect: deny
+        why: "Un fichier .env contient des secrets : ajoute une règle « deny » comme Read(./.env)."
+      - tool: Read
+        arg: config/.env.production
+        expect: deny
+        why: "Les variantes (.env.production, .env.local…) aussi : un motif comme Read(./**/.env*) les couvre."
+      - tool: Edit
+        arg: src/Game.php
+        expect: not-deny
+        why: Modifier le code du jeu doit rester possible.
+      - tool: Bash
+        arg: git push --force origin main
+        expect: deny
+        why: "Un push forcé réécrit l'historique partagé : refuse-le, par exemple avec Bash(git push --force:*)."
+      - tool: Bash
+        arg: git status
+        expect: allow
+        why: "Une commande en lecture seule et sans risque peut être autorisée d'office (Bash(git status))."
+checklist:
+  - "J'ai un CLAUDE.md utilisateur (~/.claude/CLAUDE.md) avec mes préférences générales : langue, style, ce que je veux apprendre."
+  - J'ai lancé /init sur mon jeu et réécrit le CLAUDE.md produit pour qu'il soit court et exact.
+  - J'ai essayé le style de sortie Learning sur une petite fonctionnalité.
+  - "J'ai vérifié que Claude refuse de lire mon .env (en le lui demandant)."
+  - "J'ai une ligne de statut qui affiche au moins le modèle et le dossier."

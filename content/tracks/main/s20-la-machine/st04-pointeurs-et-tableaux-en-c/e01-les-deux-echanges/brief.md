@@ -1,0 +1,4 @@
+- Un argument est toujours copié, y compris quand c'est une adresse.
+- `&x` donne l'adresse de x ; `*p` désigne la case dont p contient l'adresse.
+- Le nom d'un tableau passé à une fonction devient l'adresse de sa première case ; `t + 1` est l'adresse de la suivante.
+- Sortir d'un tableau est un comportement indéfini : aucun résultat n'est garanti.

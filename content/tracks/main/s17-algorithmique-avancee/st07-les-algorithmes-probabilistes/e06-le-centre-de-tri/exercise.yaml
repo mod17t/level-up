@@ -1,0 +1,13 @@
+slug: le-centre-de-tri
+title: Le centre de tri
+type: python
+context: Volta · centre de tri
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [algo.trie, algo.arbre-de-segments, algo.analyse-amortie]
+estimatedMinutes: 90
+timeoutMs: 8000
+difficulty: moyen
+why: Pour chaque opération du centre, quelle structure as-tu choisie, quel est son coût, et quelle version naïve aurait été trop lente sur un plan de dix mille quais ?
+python:
+  entry: centre.py

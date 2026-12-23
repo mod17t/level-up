@@ -1,0 +1,59 @@
+slug: la-requete-a-la-main
+title: La requête à la main
+type: predict
+context: Volta · tableau de bord des quais
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.arbre-de-segments]
+estimatedMinutes: 12
+hints:
+  - "Dessine le tableau : les feuilles d'abord, en arbre[n:], puis chaque case i de n - 1 à 1 comme la somme des cases 2i et 2i + 1."
+  - "Pendant la requête, écris g et d à chaque tour, avant et après la division par 2."
+  - "Pour cinq quais, l'arbre n'est pas « joli » : un nœud peut regrouper des quais qui ne sont pas une moitié exacte."
+predict:
+  code:
+    language: python
+    source: |
+      class ArbreSommes:
+          def __init__(self, valeurs):
+              self.n = n = len(valeurs)
+              self.arbre = [0] * n + list(valeurs)
+              for i in range(n - 1, 0, -1):
+                  self.arbre[i] = self.arbre[2 * i] + self.arbre[2 * i + 1]
+
+          def modifier(self, i, valeur):
+              i += self.n
+              self.arbre[i] = valeur
+              while i > 1:
+                  i //= 2
+                  self.arbre[i] = self.arbre[2 * i] + self.arbre[2 * i + 1]
+
+          def somme(self, g, d):
+              total = 0
+              g += self.n
+              d += self.n
+              while g < d:
+                  if g % 2 == 1:
+                      print("prend", g)
+                      total += self.arbre[g]
+                      g += 1
+                  if d % 2 == 1:
+                      d -= 1
+                      print("prend", d)
+                      total += self.arbre[d]
+                  g //= 2
+                  d //= 2
+              return total
+
+
+      a = ArbreSommes([5, 3, 7, 1])
+      print(a.arbre)
+      print(a.somme(1, 4))
+      a.modifier(2, 0)
+      print(a.arbre)
+
+      b = ArbreSommes([2, 4, 1, 3, 5])
+      print(b.arbre)
+      print(b.somme(0, 3))
+  answers:
+    - "[0, 16, 8, 8, 5, 3, 7, 1]\nprend 5\nprend 3\n11\n[0, 9, 8, 1, 5, 3, 0, 1]\n[0, 15, 10, 5, 8, 2, 4, 1, 3, 5]\nprend 5\nprend 3\n7"

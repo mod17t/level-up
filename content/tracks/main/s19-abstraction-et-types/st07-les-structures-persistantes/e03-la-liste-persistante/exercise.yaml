@@ -1,0 +1,16 @@
+slug: la-liste-persistante
+title: La liste persistante
+type: java
+context: Silice · registre
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.structures-persistantes, java.types-algebriques]
+estimatedMinutes: 35
+timeoutMs: 8000
+hints:
+  - "Quels nœuds de l'ancienne version ne peuvent pas servir dans la nouvelle ?"
+  - "Pour fabriquer un nœud, lequel de ses deux composants doit déjà exister ?"
+  - "Combien d'appels restent en attente si une méthode s'appelle elle-même une fois par élément ?"
+why: Pourquoi mettre deux listes bout à bout recopie-t-il la première, mais jamais la seconde ?
+java:
+  entry: src/silice/Liste.java

@@ -1,0 +1,40 @@
+slug: les-anagrammes-en-collision
+title: Les anagrammes en collision
+type: predict
+context: Vigie · index
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.table-de-hachage]
+estimatedMinutes: 6
+hints:
+  - "Calcule la somme des codes de chaque clé : a vaut 97, b 98, c 99, d 100, e 101."
+  - "Après le doublement, recalcule chaque case avec le nouveau modulo."
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      function weakHash(string $key): int
+      {
+          return array_sum(array_map('ord', str_split($key)));
+      }
+
+      function place(array $keys, int $capacity): void
+      {
+          $buckets = array_fill(0, $capacity, []);
+          foreach ($keys as $key) {
+              $buckets[weakHash($key) % $capacity][] = $key;
+          }
+          foreach ($buckets as $i => $bucket) {
+              if ($bucket !== []) {
+                  echo "$i: ", implode(',', $bucket), "\n";
+              }
+          }
+          echo "--\n";
+      }
+
+      $keys = ['ab', 'ba', 'c', 'dd', 'e'];
+      place($keys, 4);
+      place($keys, 8);
+  answers:
+    - "0: dd\n1: e\n3: ab,ba,c\n--\n0: dd\n3: ab,ba,c\n5: e\n--"

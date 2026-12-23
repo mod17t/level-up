@@ -1,0 +1,3 @@
+- Deux congruences x ≡ r₁ (mod m₁) et x ≡ r₂ (mod m₂) sont compatibles si et seulement si r₁ ≡ r₂ (mod pgcd(m₁, m₂)).
+- Leur solution, quand elle existe, est unique modulo ppcm(m₁, m₂) = m₁ m₂ / pgcd(m₁, m₂).
+- Euclide étendu donne l'inverse d'un nombre premier avec le module.

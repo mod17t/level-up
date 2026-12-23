@@ -1,0 +1,36 @@
+slug: les-pieges-de-php
+title: Les pièges de PHP
+type: predict
+context: Arène · revue de code
+scaffold: completion
+aiPolicy: no-ai
+concepts: [debogage.bugs-classiques, php.arrays]
+estimatedMinutes: 8
+hints:
+  - "Pour chaque comparaison avec ==, les deux côtés sont-ils des chaînes numériques ?"
+  - "Après la première boucle, sur quoi pointe encore $p ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      function show(bool $b): string { return $b ? 'vrai' : 'faux'; }
+
+      echo show(0.1 + 0.2 == 0.3), ' ', show(abs(0.1 + 0.2 - 0.3) < 1e-9), "\n";
+      echo show('1e1' == '10'), ' ', show('abc' == 0), ' ', show(null == false), "\n";
+      echo show('10' < '9'), ' ', show('10' < '9a'), "\n";
+
+      $teams = ['Ours', 'Loups'];
+      echo array_search('Ours', $teams) ? 'trouvé' : 'absent', "\n";
+
+      $points = [1, 2, 3];
+      foreach ($points as &$p) {
+          $p *= 10;
+      }
+      foreach ($points as $p) {
+      }
+      echo implode(',', $points), "\n";
+
+      echo count(range(1, 10, 3)), ' ', strlen('Arène'), "\n";
+  answers:
+    - "faux vrai\nvrai faux vrai\nfaux vrai\nabsent\n10,20,20\n4 6"

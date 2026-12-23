@@ -1,0 +1,4 @@
+- Un `int32_t` va de `INT32_MIN` = −2³¹ à `INT32_MAX` = 2³¹ − 1 : il y a un négatif de plus que de positifs.
+- Un dépassement signé est un comportement indéfini, même si l'on regarde le résultat après coup : le mal est fait.
+- `(int64_t) a` convertit `a` en 64 bits ; si un côté d'une opération est un `int64_t`, l'autre le devient aussi.
+- Entre deux entiers, `/` coupe vers zéro.

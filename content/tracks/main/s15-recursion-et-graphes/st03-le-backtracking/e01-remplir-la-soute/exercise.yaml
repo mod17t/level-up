@@ -1,0 +1,35 @@
+slug: remplir-la-soute
+title: Remplir la soute
+type: quiz
+context: Volta · chargement
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.backtracking]
+estimatedMinutes: 9
+quiz:
+  questions:
+    - prompt: "Pourquoi l'appel récursif reçoit-il j + 1 et non i ?"
+      choices:
+        - { text: "Pour ne proposer que les colis suivants : chaque combinaison n'est produite qu'une fois, dans l'ordre", correct: true }
+        - { text: "Pour que la récursion s'arrête plus vite, sans aucun effet sur les combinaisons qu'elle finit par produire" }
+        - { text: "Pour sauter un colis sur deux" }
+    - prompt: "Que se passe-t-il si on retire la ligne choisis.pop() ?"
+      choices:
+        - { text: "Les colis d'une branche restent dans choisis quand on explore les suivantes : les solutions sont fausses", correct: true }
+        - { text: "Rien : la liste choisis est recréée à chaque appel récursif, elle repart donc vide pour chaque branche" }
+        - { text: "La fonction lève IndexError" }
+    - prompt: "Pourquoi les poids sont-ils triés au début ?"
+      choices:
+        - { text: "Pour pouvoir faire break : dès qu'un colis est trop lourd, tous les suivants le sont aussi", correct: true }
+        - { text: "Parce que le backtracking exige des données triées pour fonctionner, sinon il manque des combinaisons" }
+        - { text: "Pour que les résultats sortent triés du plus lourd au plus léger" }
+    - prompt: "Que renvoie chargements([4, 4, 2], 6) avec ce code ?"
+      choices:
+        - { text: "[[2, 4], [2, 4]] : les deux colis de 4 kg sont des colis différents", correct: true }
+        - { text: "[[2, 4]] : les deux colis de 4 kg donnent la même combinaison, comptée une fois" }
+        - { text: "[[4, 2]] : la combinaison sort dans l'ordre de la liste de départ" }
+    - prompt: "Combien de nœuds l'arbre des choix a-t-il au plus pour n colis, sans élagage ?"
+      choices:
+        - { text: "2ⁿ, un par sous-ensemble", correct: true }
+        - { text: "n², un par paire de colis comparés" }
+        - { text: "n!, un par ordre possible des colis" }

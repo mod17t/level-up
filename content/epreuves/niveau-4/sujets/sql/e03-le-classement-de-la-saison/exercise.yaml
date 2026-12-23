@@ -1,0 +1,70 @@
+slug: le-classement-de-la-saison
+title: Le classement de la saison
+type: quiz
+context: Arène · classement
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.explain, sql.index]
+estimatedMinutes: 20
+quiz:
+  questions:
+    - prompt: Combien de fois, environ, la ligne 2 du plan est-elle exécutée ?
+      choices:
+        - { text: "Une fois par joueur européen gardé par la ligne 1 : environ 8 000 fois", correct: true }
+        - { text: "Une seule fois : MySQL met le résultat en cache" }
+        - { text: "80 000 fois : une par ligne de players, européenne ou non" }
+        - { text: "2 400 000 fois : une par partie" }
+    - prompt: À chacune de ces exécutions, que fait MySQL sur `matches` ?
+      choices:
+        - { text: "Il parcourt toute la table : aucun index ne permet de trouver les parties d'un joueur", correct: true }
+        - { text: "Il utilise idx_played, puisque c'est le seul index de la table et que MySQL prend toujours l'index disponible" }
+        - { text: "Il lit idx_played puis trie en mémoire : un ORDER BY sur played_at impose toujours l'index de cette colonne" }
+    - prompt: Quel index sur `matches` transforme le mieux la ligne 2 ?
+      choices:
+        - { text: "(player_id, season, score)", correct: true }
+        - { text: "(season)" }
+        - { text: "(score, player_id, season)" }
+        - { text: "(season, score)" }
+    - prompt: Avec cet index, la ligne 1 reste en `type = ALL` sur `players`. Que faire ?
+      choices:
+        - { text: "Rien pour l'instant : lire une fois 80 000 lignes coûte peu ; on mesure à nouveau avant d'ajouter un index sur region", correct: true }
+        - { text: "Ajouter tout de suite un index sur region : type = ALL est toujours un problème, quelle que soit la taille de la table" }
+        - { text: "Supprimer le ORDER BY, qui provoque à lui seul le parcours complet" }
+    - prompt: "Une collègue propose une réécriture avec une jointure. Laquelle renvoie les mêmes joueurs, y compris ceux qui n'ont joué aucune partie de la saison 7 ?"
+      code:
+        language: sql
+        source: |
+          -- A
+          SELECT p.nickname, MAX(m.score) AS best
+          FROM players p
+          LEFT JOIN matches m ON m.player_id = p.id AND m.season = 7
+          WHERE p.region = 'EU'
+          GROUP BY p.id, p.nickname
+          ORDER BY best DESC LIMIT 20;
+
+          -- B
+          SELECT p.nickname, MAX(m.score) AS best
+          FROM players p
+          LEFT JOIN matches m ON m.player_id = p.id
+          WHERE p.region = 'EU' AND m.season = 7
+          GROUP BY p.id, p.nickname
+          ORDER BY best DESC LIMIT 20;
+
+          -- C
+          SELECT p.nickname, MAX(m.score) AS best
+          FROM players p
+          JOIN matches m ON m.player_id = p.id AND m.season = 7
+          WHERE p.region = 'EU'
+          GROUP BY p.nickname
+          ORDER BY best DESC LIMIT 20;
+      choices:
+        - { text: "A", correct: true }
+        - { text: "B" }
+        - { text: "C" }
+        - { text: "A et B" }
+    - prompt: "Après l'index, EXPLAIN ANALYZE montre pour la ligne 2 : 8 000 boucles de 0,01 ms chacune. Qu'en conclure ? Coche toutes les bonnes réponses."
+      choices:
+        - { text: "La sous-requête dépendante est devenue acceptable : chaque exécution ne coûte presque plus rien", correct: true }
+        - { text: "« DEPENDENT SUBQUERY » n'est un problème que si chaque exécution est coûteuse", correct: true }
+        - { text: "Il faut quand même la réécrire en jointure, une sous-requête dépendante est toujours lente" }
+        - { text: "8 000 boucles signifient que l'index n'est pas utilisé" }

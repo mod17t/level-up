@@ -1,0 +1,11 @@
+slug: le-cout-du-carburant
+title: 'Le coût du carburant'
+type: sql
+context: FlottO · carburant
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.group-by, sql.inner-join]
+estimatedMinutes: 8
+sql:
+  engine: '5.7'
+  ordered: true

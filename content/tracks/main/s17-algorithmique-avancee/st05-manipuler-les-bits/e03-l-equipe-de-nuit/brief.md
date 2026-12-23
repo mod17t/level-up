@@ -1,0 +1,4 @@
+- Le droit `i` est le bit `i` ; un ensemble de droits est l'union de ses bits.
+- Un ensemble pris dans `n` éléments tient dans un entier de `0` à `2 ** n - 1`.
+- `x & -x` isole le bit à 1 le plus bas, `x & (x - 1)` l'efface, `bit_length` donne la position du plus haut.
+- L'inclusion s'écrit avec `&` et `==`.

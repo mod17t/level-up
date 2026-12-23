@@ -1,0 +1,42 @@
+slug: qui-est-en-tete
+title: Qui est en tête ?
+type: quiz
+context: Arène · classement
+scaffold: free
+aiPolicy: no-ai
+concepts: [legacy.lire-du-code]
+estimatedMinutes: 6
+why: Pourquoi initialiser $max à 0 est-il une erreur, même si les points ne sont jamais négatifs ?
+quiz:
+  questions:
+    - prompt: Que renvoie `leader(['Albatros' => 4, 'Bisons' => 7, 'Castors' => 7])` ?
+      code:
+        language: php
+        source: |
+          function leader(array $points): string
+          {
+              $leader = '';
+              $max = 0;
+              foreach ($points as $team => $p) {
+                  if ($p > $max) {
+                      $max = $p;
+                      $leader = $team;
+                  }
+              }
+              return $leader;
+          }
+      choices:
+        - { text: "'Albatros'" }
+        - { text: "'Bisons'", correct: true }
+        - { text: "'Castors'" }
+        - { text: "'' (chaîne vide)" }
+    - prompt: Que renvoie `leader(['Albatros' => 0, 'Bisons' => 0])`, en début de tournoi ?
+      choices:
+        - { text: "'Albatros' : à égalité, la première équipe de la liste reste en tête" }
+        - { text: "'Bisons' : à égalité, la dernière équipe lue remplace la précédente" }
+        - { text: "'' (chaîne vide)", correct: true }
+    - prompt: Quelle correction donne le premier du tableau dans tous les cas, y compris en début de tournoi ?
+      choices:
+        - { text: 'Remplacer $p > $max par $p >= $max' }
+        - { text: 'Initialiser $max à PHP_INT_MIN', correct: true }
+        - { text: 'Initialiser $leader à ''Albatros''' }

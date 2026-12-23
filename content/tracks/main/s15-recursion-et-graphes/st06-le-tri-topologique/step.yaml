@@ -1,0 +1,25 @@
+title: Le tri topologique
+summary: >
+  Ordonner des tâches qui dépendent les unes des autres : compter les dépendances restantes, faire passer les
+  tâches prêtes, détecter les cycles, et obtenir un ordre déterministe ou des vagues parallèles.
+ticket:
+  id: VOL-1350
+  text: >
+    Les mises à jour des robots se déploient module par module : le pilote des moteurs avant la navigation, la
+    carte avant le planificateur. Aujourd'hui, l'ordre est tenu à la main dans un document, et un oubli a déjà
+    immobilisé une flotte. Volta veut le calculer à partir des dépendances déclarées.
+introduces: [algo.tri-topologique]
+objectives:
+  - "Calculer un ordre compatible avec des dépendances par l'algorithme de Kahn."
+  - "Détecter un cycle de dépendances et dire quels modules il bloque."
+  - "Rendre l'ordre déterministe avec un tas, et regrouper les tâches en vagues parallèles."
+recap:
+  - "Degré entrant : le nombre de dépendances pas encore faites ; une tâche à 0 est prête."
+  - "Faire une tâche prête, puis retirer un au degré de chacune de ses suivantes."
+  - "Des tâches restantes à la fin forment un cycle, ou en dépendent."
+  - "Un tas (heapq) à la place de la file : la plus petite tâche prête d'abord, ordre unique."
+checks:
+  - question: "Si toutes les tâches ont au moins une dépendance, que donne l'algorithme de Kahn ?"
+    answer: "Rien : aucune tâche n'est prête au départ, donc le graphe contient forcément un cycle."
+  - question: "Pourquoi un module qui dépend d'un cycle sans en faire partie est-il aussi bloqué ?"
+    answer: "Son degré ne tombe jamais à zéro : une de ses dépendances ne sera jamais faite."

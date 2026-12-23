@@ -1,0 +1,67 @@
+slug: une-boucle-au-lieu-de-deux
+title: Une boucle au lieu de deux
+type: predict
+context: Silice · étalonnage
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.fonctions-ordre-superieur, maths.recurrence]
+estimatedMinutes: 25
+hints:
+  - "Dans g(f(3)), quelle fonction reçoit le 3 en premier ?"
+  - "Dans l'hérédité, pour quelle liste, plus courte que celle de l'étape, a-t-on le droit de supposer la loi ?"
+  - "Pour chaque ligne de la preuve, qu'est-ce qui a changé par rapport à la ligne du dessus, et quelle règle autorise ce changement ?"
+predict:
+  code:
+    language: text
+    source: |
+      PARTIE 1. Une liste de trois nombres
+
+      f(x) = x + 10        g(x) = 2 × x        liste : [3, 5, 1]
+
+      Deux boucles, map(f) puis map(g) :
+          après map(f) : [13, 15, 11]
+          après map(g) : [26, (1), 22]
+
+      Une seule boucle, map(g∘f) :
+          (g∘f)(3) = g(f(3)) = g(13)  = 26
+          (g∘f)(5) = g(f(5)) = g((2)) = la même valeur qu'au trou (1)
+          (g∘f)(1) = g(f(1)) = g(11)  = (3)
+
+      Les deux listes sont égales. Attention à l'ordre des fonctions :
+          (f∘g)(3) = f(g(3)) = f(6)   = (4), et non 26
+
+      PARTIE 2. N'importe quelle liste
+
+      Définition de map :
+          D0 : map(f)([])               = []
+          D1 : map(f)(x suivi de reste) = f(x) suivi de map(f)(reste)
+
+      Loi à démontrer, pour toute liste l :
+          map(g)(map(f)(l)) = map(g∘f)(l)
+
+      Base, l = [] :
+          à gauche : map(g)(map(f)([])) = map(g)( (5) ) = []     par D0, deux fois
+          à droite : map(g∘f)([])       = []                     par D0
+
+      Hérédité. On suppose la loi vraie pour la liste (6).
+      On la démontre pour la liste x suivi de reste :
+          map(g)(map(f)(x suivi de reste))
+        = map(g)(f(x) suivi de map(f)(reste))         par D1, pour f
+        = (7) suivi de map(g)(map(f)(reste))          par D1, pour g
+        = (7) suivi de map(g∘f)(reste)                par (8)
+        = (g∘f)(x) suivi de map(g∘f)(reste)           par (9)
+        = map(g∘f)( (10) )                            par D1, pour g∘f
+
+      Réponses possibles pour les trous (5) à (10) :
+          A : x suivi de reste
+          B : g(f(x))
+          C : la définition de la composée
+          D : []
+          E : l'hypothèse de récurrence
+          F : reste
+          G : f(g(x))
+          H : la base
+          I : g(x)
+  answers:
+    - "30\n15\n22\n16\nD\nF\nB\nE\nC\nA"
+    - "30\n15\n22\n16\nd\nf\nb\ne\nc\na"

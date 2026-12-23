@@ -1,0 +1,3 @@
+- Un en-tête annonce des fonctions ; il ne contient pas leur code.
+- Un fichier objet est la traduction d'**un seul** fichier `.c`.
+- Une relocation est une note laissée à l'outil suivant : où écrire, et l'adresse de quoi.

@@ -1,0 +1,32 @@
+slug: les-ordres-de-passage
+title: Les ordres de passage
+type: parsons
+context: Volta · tournées
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.backtracking]
+estimatedMinutes: 9
+hints:
+  - "Des ordres de passage : faut-il proposer seulement les arrêts suivants, ou tous ceux qui restent ?"
+  - "Que contient la liste partagée à la fin, et que faut-il donc enregistrer ?"
+parsons:
+  language: python
+  lines:
+    - "def ordres(arrets):"
+    - "    resultats, chemin = [], []"
+    - "    def explorer(restants):"
+    - "        if not restants:"
+    - "            resultats.append(list(chemin))"
+    - "            return"
+    - "        for i, arret in enumerate(restants):"
+    - "            chemin.append(arret)"
+    - "            explorer(restants[:i] + restants[i + 1:])"
+    - "            chemin.pop()"
+    - "    explorer(list(arrets))"
+    - "    return resultats"
+  distractors:
+    - "            resultats.append(chemin)"
+    - "            explorer(restants[i + 1:])"
+    - "            restants.remove(arret)"
+  python:
+    entry: ordres.py

@@ -1,0 +1,25 @@
+title: Le pipeline d'intégration continue
+summary: >
+  Lire un pipeline GitLab CI, comprendre ce qui fixe sa durée (stages, needs, chemin critique), distinguer cache et
+  artefacts, et traiter les tests clignotants qui apprennent à ignorer le rouge.
+ticket:
+  id: FLO-1140
+  text: >
+    Le pipeline met vingt-deux minutes, et un tiers des pipelines rouges repassent au vert si on les relance.
+    L'équipe a pris l'habitude de relancer sans lire. Il faut accélérer le pipeline et séparer les vrais échecs
+    des tests clignotants.
+introduces: [devops.integration-continue]
+objectives:
+  - "Lire un .gitlab-ci.yml : stages, jobs, needs, cache, artefacts."
+  - "Calculer la durée d'un pipeline et son chemin critique."
+  - "Distinguer un test cassé d'un test clignotant à partir de l'historique."
+recap:
+  - "Un stage commence quand tous les jobs du précédent ont réussi ; needs permet de démarrer dès que ses dépendances sont finies."
+  - "La durée d'un pipeline est celle de son plus long chemin : accélérer un autre job ne sert à rien."
+  - "Le cache accélère sans garantie ; les artefacts transmettent des fichiers de façon garantie."
+  - "Un test clignotant passe et échoue sur le même code : on le répare ou on le met en quarantaine, avec un ticket."
+checks:
+  - question: "Le job phpstan dure 3 minutes et n'est pas sur le chemin critique. Que gagne-t-on à le rendre deux fois plus rapide ?"
+    answer: "Rien sur la durée du pipeline : elle est fixée par le plus long chemin."
+  - question: "Pourquoi ne pas transmettre vendor/ d'un job à l'autre par le cache ?"
+    answer: "Le cache peut être absent ou partagé entre branches ; un job qui en dépend échoue au hasard. Les artefacts sont garantis pour le pipeline."

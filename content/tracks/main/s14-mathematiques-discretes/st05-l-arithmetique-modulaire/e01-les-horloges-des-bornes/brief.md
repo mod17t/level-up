@@ -1,0 +1,3 @@
+- Les congruences se réduisent à chaque étape pour +, − et × ; pas pour la division.
+- a est inversible modulo m si et seulement si pgcd(a, m) = 1.
+- Fermat : pour p premier et a non multiple de p, a^(p − 1) ≡ 1 (mod p).

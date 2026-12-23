@@ -1,0 +1,25 @@
+slug: l-annuaire-trie
+title: L'annuaire trié
+type: quiz
+context: FlottO · relevés
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [sql.index]
+estimatedMinutes: 7
+quiz:
+  questions:
+    - prompt: "Pourquoi l'index (recorded_at, vehicle_id) ne servait-il qu'à moitié ?"
+      choices:
+        - { text: "La plage sur recorded_at vient en premier : après elle, vehicle_id ne sert plus à chercher", correct: true }
+        - { text: "Un index ne peut pas contenir de date : recorded_at était ignorée" }
+        - { text: "L'ordre des colonnes d'un index n'a aucune importance : il manquait simplement une troisième colonne à l'index" }
+    - prompt: "Pourquoi le nouvel index évite-t-il aussi le tri ?"
+      choices:
+        - { text: "Pour un vehicle_id fixé, les entrées sont déjà rangées par recorded_at", correct: true }
+        - { text: "MySQL trie toujours avec un index quand la table en possède un" }
+        - { text: "LIMIT 50 supprime le tri : MySQL s'arrête après 50 lignes" }
+    - prompt: "Pourquoi l'index seul sur odometer est-il inutile pour cette page ?"
+      choices:
+        - { text: "Aucune condition ni aucun tri de la page ne porte sur odometer", correct: true }
+        - { text: "Un index sur un entier n'est jamais utilisé par MySQL pour une recherche" }
+        - { text: "Il entre en conflit avec la clé primaire, que MySQL préfère toujours" }

@@ -1,0 +1,44 @@
+# Évaluation de la recherche : 10 questions sur la documentation fictive de l'API FlottO.
+# expected : les passages qui contiennent la réponse ; retrieved : ce que ma recherche a renvoyé, dans l'ordre.
+k: 3
+questions:
+  - id: creer-vehicule
+    question: Comment déclarer un nouveau véhicule dans le parc ?
+    expected: [vehicules.md#creer]
+    retrieved: [vehicules.md#creer, vehicules.md#modifier, conducteurs.md#creer]
+  - id: limite-requetes
+    question: Combien de requêtes par minute l'API accepte-t-elle ?
+    expected: [limites.md#quotas]
+    retrieved: [limites.md#quotas, erreurs.md#429, authentification.md#jetons]
+  - id: erreur-429
+    question: Que faire quand l'API répond 429 ?
+    expected: [erreurs.md#429, limites.md#quotas]
+    retrieved: [erreurs.md#429, limites.md#quotas, erreurs.md#500]
+  - id: affecter-conducteur
+    question: Comment attribuer un véhicule à un conducteur ?
+    expected: [affectations.md#creer]
+    retrieved: [conducteurs.md#creer, affectations.md#creer, vehicules.md#creer]
+  - id: amendes-impayees
+    question: Comment lister les amendes qui ne sont pas encore payées ?
+    expected: [amendes.md#filtrer]
+    retrieved: [amendes.md#filtrer, amendes.md#payer, conducteurs.md#lister]
+  - id: pagination
+    question: Comment obtenir la page suivante d'une liste ?
+    expected: [pagination.md#curseur]
+    retrieved: [pagination.md#curseur, vehicules.md#lister, amendes.md#filtrer]
+  - id: renouveler-jeton
+    question: Mon jeton d'accès a expiré, comment en obtenir un nouveau ?
+    expected: [authentification.md#renouveler]
+    retrieved: [authentification.md#jetons, authentification.md#renouveler, erreurs.md#401]
+  - id: kilometrage
+    question: Où envoyer le relevé kilométrique d'un véhicule ?
+    expected: [vehicules.md#kilometrage]
+    retrieved: [vehicules.md#modifier, entretien.md#planifier, vehicules.md#creer]
+  - id: webhook-signature
+    question: Comment vérifier qu'un webhook vient bien de FlottO ?
+    expected: [webhooks.md#signature]
+    retrieved: [webhooks.md#signature, webhooks.md#evenements, authentification.md#jetons]
+  - id: supprimer-conducteur
+    question: Que deviennent les amendes quand on supprime un conducteur ?
+    expected: [conducteurs.md#supprimer, amendes.md#conservation]
+    retrieved: [conducteurs.md#supprimer, amendes.md#conservation, conducteurs.md#creer]

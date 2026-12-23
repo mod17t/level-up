@@ -1,0 +1,2 @@
+- Une requête : ligne de requête, en-têtes, ligne vide, corps de Content-Length octets.
+- GET est sûre, PUT et DELETE idempotentes, POST ni l'une ni l'autre.

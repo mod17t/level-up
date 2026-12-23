@@ -1,0 +1,2 @@
+- Nouvel identifiant de session à la connexion : contre la fixation de session.
+- Cookie de session : HttpOnly, Secure, SameSite ; expiration d'inactivité et durée maximale.

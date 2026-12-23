@@ -1,0 +1,4 @@
+- Le rollBack se fait dans le chemin d'erreur, avant de relancer l'exception ; sans ERRMODE_EXCEPTION, une erreur passe en silence.
+- Les vérifications « lire puis écrire » se font dans la transaction.
+- SAVEPOINT, ROLLBACK TO et RELEASE annulent une partie d'une transaction sans toucher au reste.
+- `$pdo->inTransaction()` dit si une transaction est déjà ouverte.

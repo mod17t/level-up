@@ -1,0 +1,35 @@
+slug: la-revue-de-code
+title: La revue de code
+type: quiz
+context: Scène · revue
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.solid, conception.composition]
+estimatedMinutes: 10
+quiz:
+  questions:
+    - prompt: "Une merge request retire `final` de `Show` et ajoute `class VipShow extends Show`, qui redéfinit `remaining()` pour renvoyer toujours 10, « pour garder des places VIP ». Quel est le risque principal ?"
+      choices:
+        - { text: "Un code qui reçoit un `Show` peut vendre au-delà de la jauge : la sous-classe ne tient pas la promesse de sa mère", correct: true }
+        - { text: "Aucun : redéfinir une méthode est fait pour ça, et `VipShow` reste un `Show` que l'on peut passer partout où un `Show` est attendu" }
+        - { text: "La classe sera plus lente, car chaque appel passe par la classe mère" }
+    - prompt: "Une MR ajoute une méthode `exportPdf()` à l'interface `PricingRule`, et l'écrit vide dans les règles qui n'en ont pas besoin. Ton commentaire ?"
+      choices:
+        - { text: "« L'export n'est pas une règle de prix : une interface à part éviterait d'imposer une méthode vide à toutes les règles »", correct: true }
+        - { text: "« Il faudrait plutôt lever une exception dans les règles qui n'exportent pas, pour que l'oubli se voie »" }
+        - { text: "« OK, c'est plus simple d'avoir tout dans la même interface »" }
+    - prompt: "Une MR ajoute une branche `'abonne' => ...` dans le `match` de `FeePolicies::for`, utilisé aussi par l'API partenaires. Que demander d'abord ?"
+      choices:
+        - { text: "Si l'API partenaires doit vraiment appliquer ce nouveau cas, et un test qui le prouve", correct: true }
+        - { text: "De renommer la variable `$channel`, dont le nom ne dit pas assez ce qu'elle contient ni d'où vient sa valeur" }
+        - { text: "Rien : c'est une seule ligne, sans effet sur le reste de l'application" }
+    - prompt: "Une MR remplace `new Capped(new PercentDiscount(25), 4000)` par une classe `GroupDiscount` qui fait les deux. Quel argument contre ?"
+      choices:
+        - { text: "Le plafond ne sera plus réutilisable pour les autres règles, et chaque combinaison demandera sa classe", correct: true }
+        - { text: "Une classe de plus ralentit le chargement de l'application, puisque PHP doit la lire à chaque requête" }
+        - { text: "Aucun argument : une classe unique est toujours plus simple à lire que deux" }
+    - prompt: "Une classe `OrderService` de 900 lignes gère panier, paiement, e-mails et export. La MR y ajoute 40 lignes pour les remboursements. Que proposer, sans bloquer la MR ?"
+      choices:
+        - { text: "Accepter, et ouvrir un ticket pour extraire le paiement et les remboursements dans leur propre classe", correct: true }
+        - { text: "Refuser la MR tant que la classe n'est pas réécrite entièrement : ajouter 40 lignes aggrave le problème" }
+        - { text: "Accepter sans rien dire : une grande classe est le signe d'un code mature" }

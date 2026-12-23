@@ -1,0 +1,3 @@
+- Une exception interrompt le `try` à la ligne où elle est levée et saute au `catch` correspondant.
+- `finally` s'exécute toujours, même quand le `try` ou le `catch` contient un `return`.
+- `echo` affiche la valeur renvoyée par la fonction une fois que celle-ci est entièrement terminée.

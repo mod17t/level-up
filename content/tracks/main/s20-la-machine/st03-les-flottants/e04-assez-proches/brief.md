@@ -1,0 +1,5 @@
+- Avec NaN, `==`, `<`, `<=`, `>` et `>=` sont faux ; `!=` est vrai.
+- `fabs(x)` donne la valeur absolue d'un `double` ; `INFINITY` est l'infini positif. Les deux viennent de `<math.h>`.
+- Infini − infini vaut NaN ; un infini moins un nombre fini reste infini ; une part de l'infini est l'infini.
+- Tolérance absolue : un écart fixé. Tolérance relative : une part de la taille des nombres.
+- Un tableau reçu en paramètre ne connaît pas sa taille : on la passe à part, et les indices vont de 0 à `n - 1`.

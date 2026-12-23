@@ -1,0 +1,2 @@
+- Une bascule de lien est atomique : le retour arrière est un changement de lien.
+- Après la bascule, la sonde de santé décide ; en cas d'échec, retour à la version précédente.

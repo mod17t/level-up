@@ -1,0 +1,15 @@
+slug: les-tris-a-la-carte
+title: Les tris à la carte
+type: java
+context: Silice · tris
+scaffold: free
+aiPolicy: no-ai
+concepts: [java.streams]
+estimatedMinutes: 35
+why: Pourquoi construire le comparateur une fois, à partir de la description, plutôt que de relire la description à chaque comparaison ?
+hints:
+  - "Comment associer chaque nom de clé à un comparateur, sans une cascade de if ?"
+  - "Avec plusieurs clés, quel comparateur sert à départager, et comment l'enchaîner au précédent ?"
+  - "Quand faut-il appliquer reversed : sur le comparateur d'une seule clé, ou sur la chaîne entière ?"
+java:
+  entry: src/silice/Tris.java

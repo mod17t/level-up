@@ -1,0 +1,3 @@
+- Un cache LRU combine une table (clé vers nœud) et une liste doublement chaînée (ordre d'utilisation).
+- Chaque modification de la liste met à jour tous les liens concernés : suivant, précédent, tête, queue.
+- Un bug se reproduit par un test qui échoue avant de se corriger.

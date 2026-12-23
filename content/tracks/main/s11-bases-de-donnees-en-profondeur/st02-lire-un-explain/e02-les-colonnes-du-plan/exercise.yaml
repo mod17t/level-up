@@ -1,0 +1,36 @@
+slug: les-colonnes-du-plan
+title: Les colonnes du plan
+type: quiz
+context: FlottO · revue des requêtes
+scaffold: completion
+aiPolicy: no-ai
+concepts: [sql.explain, sql.n-plus-un]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Quel type de lecture est le moins cher pour trouver une ligne par sa clé primaire ?"
+      choices:
+        - { text: "const", correct: true }
+        - { text: "range" }
+        - { text: "index" }
+        - { text: "ALL" }
+    - prompt: "type = index, Extra = Using index. Que fait MySQL ?"
+      choices:
+        - { text: "Il lit tout l'index, sans lire la table", correct: true }
+        - { text: "Il trouve une seule ligne par l'index" }
+        - { text: "Il ignore l'index" }
+    - prompt: "Une jointure : la première table lit 2 000 lignes, la seconde 500 lignes par ligne de la première (type ALL). Combien de lignes examinées environ ?"
+      choices:
+        - { text: "1 000 000", correct: true }
+        - { text: "2 500 : on additionne les lignes lues dans chaque table" }
+        - { text: "2 000 : seule la première table compte, la seconde est lue par index" }
+    - prompt: "Que signale Using temporary avec un GROUP BY ?"
+      choices:
+        - { text: "MySQL construit une table intermédiaire pour regrouper, faute d'index dans l'ordre du regroupement", correct: true }
+        - { text: "Une table créée par l'application elle-même pour garder les résultats du regroupement entre deux requêtes" }
+        - { text: "Un index temporaire que MySQL construit sans coût pour accélérer le tri" }
+    - prompt: "Une page de 200 trajets fait 401 requêtes. Quelle correction ?"
+      choices:
+        - { text: "Collecter les identifiants de véhicules et de conducteurs, puis deux requêtes avec IN (…)", correct: true }
+        - { text: "Ajouter un index sur chaque table pour que chaque requête soit plus rapide" }
+        - { text: "Mettre chaque requête dans une transaction pour les envoyer ensemble" }

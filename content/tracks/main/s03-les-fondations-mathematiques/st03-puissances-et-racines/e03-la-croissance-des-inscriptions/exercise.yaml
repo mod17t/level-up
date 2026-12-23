@@ -1,0 +1,16 @@
+slug: la-croissance-des-inscriptions
+title: La croissance des inscriptions
+type: php
+context: Arène · inscriptions
+scaffold: free
+aiPolicy: no-ai
+concepts: [maths.puissances]
+estimatedMinutes: 25
+hints:
+  - "Combien de tours fait une boucle qui double un nombre jusqu'à dépasser un milliard ? Est-ce un problème ?"
+  - "Si `sqrt` renvoie un nombre très légèrement faux, comment savoir avec des entiers seulement si ton candidat est trop petit, ou trop grand d'une unité ?"
+  - "Que doivent renvoyer tes méthodes quand l'objectif est déjà atteint, ou quand il n'y a aucun joueur ?"
+why: "Pourquoi `(int) ceil(sqrt($joueurs))` ne suffit-il pas pour un très grand nombre de joueurs ?"
+php:
+  entry: src/Croissance.php
+  bootstrap: bootstrap.php

@@ -1,0 +1,45 @@
+{
+  "hash": "00f9ef2c95bf81ea",
+  "results": {
+    "1-base": {
+      "columns": [
+        "plate",
+        "drivers"
+      ],
+      "rows": [
+        [
+          "AB-111-CD",
+          "2"
+        ],
+        [
+          "EF-222-GH",
+          "1"
+        ],
+        [
+          "IJ-333-KL",
+          "1"
+        ]
+      ]
+    },
+    "2-anonymes": {
+      "columns": [
+        "plate",
+        "drivers"
+      ],
+      "rows": [
+        [
+          "MN-444-OP",
+          "2"
+        ],
+        [
+          "UV-666-WX",
+          "1"
+        ],
+        [
+          "QR-555-ST",
+          "0"
+        ]
+      ]
+    }
+  }
+}

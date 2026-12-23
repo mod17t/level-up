@@ -1,0 +1,3 @@
+- La sortie d'un NON-ET vaut 0 seulement si ses deux entrées valent 1.
+- Une porte dont les deux entrées sont reliées au même fil calcule le contraire de ce fil.
+- Une table de vérité a une ligne par combinaison des entrées.

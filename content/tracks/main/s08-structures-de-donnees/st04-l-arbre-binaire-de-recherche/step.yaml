@@ -1,0 +1,24 @@
+title: L'arbre binaire de recherche
+summary: >
+  La recherche binaire de la saison 4, dans une structure où l'on peut aussi insérer : chercher et insérer en
+  O(hauteur), parcourir dans l'ordre trié, et ne visiter que les branches utiles d'un intervalle.
+ticket:
+  id: VIG-730
+  text: >
+    L'index des caméras doit répondre vite à « quelles caméras ont un numéro entre 4 000 et 4 099 ? », tout en
+    acceptant des ajouts permanents. Un tableau trié coûte trop cher à chaque ajout.
+introduces: [algo.arbre-binaire]
+objectives:
+  - "Insérer et chercher dans un arbre binaire de recherche."
+  - "Écrire les parcours infixe et préfixe, et prédire leur ordre."
+  - "Répondre à une requête par intervalle en ne visitant que les branches utiles, et mesurer la hauteur."
+recap:
+  - "Dans un ABR, tout le sous-arbre gauche est plus petit que le nœud, tout le droit plus grand."
+  - "Chercher et insérer coûtent O(hauteur) : environ O(log n) si les clés arrivent dans le désordre, O(n) si elles arrivent triées."
+  - "Le parcours infixe (gauche, nœud, droite) sort les clés triées."
+  - "Une requête par intervalle ne descend dans un sous-arbre que s'il peut contenir des clés de l'intervalle."
+checks:
+  - question: "On insère 1, 2, 3, …, 1 000 dans cet ordre. Quelle est la hauteur de l'arbre ?"
+    answer: "1 000 : chaque clé est plus grande que la précédente et devient l'enfant droit ; l'arbre est une liste, et chercher coûte O(n)."
+  - question: "Pendant une requête [40, 60], on est sur le nœud 30. Faut-il visiter son sous-arbre gauche ?"
+    answer: "Non : tout ce qui est à gauche de 30 est plus petit que 30, donc hors de l'intervalle."

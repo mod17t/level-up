@@ -1,0 +1,14 @@
+slug: les-coordonnees-perdues
+title: Les coordonnées perdues
+type: java
+context: Silice · carte des défauts
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.collections]
+estimatedMinutes: 25
+why: Pourquoi un HashSet ne retrouve-t-il pas une coordonnée égale quand seul equals est redéfini ?
+hints:
+  - "Que doit garantir hashCode pour deux coordonnées que equals déclare égales ?"
+  - "La signature de ton equals est-elle exactement celle d'Object ? Qu'en dit le compilateur avec @Override ?"
+java:
+  entry: src/silice/Coordonnee.java

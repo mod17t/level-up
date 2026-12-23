@@ -1,0 +1,3 @@
+- Le même parcours glouton donne des résultats différents selon l'ordre dans lequel il voit les éléments.
+- Un tri stable garde l'ordre d'origine des éléments de même clé.
+- Dans une table de jetons, une case vaut un de plus que la meilleure case atteignable en retirant un jeton.

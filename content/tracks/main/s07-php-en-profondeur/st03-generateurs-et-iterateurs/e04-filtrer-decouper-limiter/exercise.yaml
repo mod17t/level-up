@@ -1,0 +1,15 @@
+slug: filtrer-decouper-limiter
+title: Filtrer, découper, limiter
+type: php
+context: FlottO · télématique
+scaffold: free
+aiPolicy: no-ai
+concepts: [php.generateurs]
+estimatedMinutes: 25
+hints:
+  - "Pour `take` : à quel moment sais-tu que tu as fini ? Avant ou après avoir demandé l'élément suivant ?"
+  - "Pour `chunk` : que reste-t-il dans le paquet en cours quand la source est épuisée ?"
+why: Pourquoi l'ordre entre le `yield` et le test de fin compte-t-il dans `take` ?
+php:
+  entry: src/Streams.php
+  bootstrap: bootstrap.php

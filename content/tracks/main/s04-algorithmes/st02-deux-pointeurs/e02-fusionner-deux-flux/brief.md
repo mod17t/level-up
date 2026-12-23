@@ -1,0 +1,3 @@
+- Deux indices, une comparaison par tour, on avance seulement l'indice de la liste choisie.
+- N'oublie pas les éléments restants après la boucle principale.
+- À heure égale, le ticket impose une priorité : `<=` ou `<` ?

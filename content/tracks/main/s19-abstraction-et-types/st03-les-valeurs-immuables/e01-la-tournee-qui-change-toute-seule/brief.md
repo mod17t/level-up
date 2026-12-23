@@ -1,0 +1,4 @@
+- Une variable ou un champ contient une référence ; `=` et le passage d'un argument copient la référence, pas l'objet.
+- `final` interdit de réaffecter le champ, pas de modifier l'objet qu'il désigne.
+- `List.copyOf` renvoie une copie non modifiable ; `Collections.unmodifiableList` renvoie une vue sur la liste reçue.
+- Une méthode « avec… » renvoie un nouvel objet et ne touche pas à l'ancien.

@@ -1,0 +1,4 @@
+- Une classe reçoit ses collaborateurs par son constructeur et ne crée pas elle-même ce qui varie.
+- On compose de petits objets qui partagent une interface plutôt que d'écrire une classe par combinaison.
+- Un objet invalide ne doit pas exister : le constructeur vérifie ce qu'il reçoit.
+- On n'attrape une exception que si l'on sait la traiter ; sinon on la laisse remonter.

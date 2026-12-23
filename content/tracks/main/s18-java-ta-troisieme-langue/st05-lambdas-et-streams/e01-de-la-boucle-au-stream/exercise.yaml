@@ -1,0 +1,30 @@
+slug: de-la-boucle-au-stream
+title: De la boucle au stream
+type: quiz
+context: Silice · rapport de lot
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [java.streams]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Pourquoi groupingBy reçoit-il () -> new EnumMap<>(Categorie.class) ?"
+      choices:
+        - { text: "Pour choisir la map résultat : une EnumMap rend les catégories dans l'ordre de l'enum", correct: true }
+        - { text: "Parce que groupingBy ne sait pas créer de map tout seul : sans fabrique, il lève une exception à l'exécution" }
+        - { text: "Pour que les puces de chaque catégorie soient triées par fréquence" }
+    - prompt: "Que contient la map pour une catégorie dont aucune puce ne passe le filtre ?"
+      choices:
+        - { text: "Rien : la catégorie n'y figure pas, groupingBy ne crée que les clés rencontrées", correct: true }
+        - { text: "La catégorie associée à 0.0, la moyenne d'un groupe vide, que groupingBy ajoute pour chaque catégorie connue" }
+        - { text: "La catégorie associée à NaN, faute de puce pour diviser" }
+    - prompt: "La version en boucle utilisait deux maps (somme et nombre). Que remplace averagingInt ?"
+      choices:
+        - { text: "Le cumul de la somme et du nombre, puis la division, pour chaque groupe", correct: true }
+        - { text: "Seulement la division finale : la somme et le nombre restent à calculer" }
+        - { text: "Le filtre sur la consommation, qui écarte les puces sans mesure" }
+    - prompt: "Que se passe-t-il si on appelle deux fois collect sur la même variable Stream ?"
+      choices:
+        - { text: "IllegalStateException : un stream ne se parcourt qu'une fois", correct: true }
+        - { text: "Le second appel renvoie une map vide, sans erreur" }
+        - { text: "Le stream est relu depuis le début, comme une liste" }

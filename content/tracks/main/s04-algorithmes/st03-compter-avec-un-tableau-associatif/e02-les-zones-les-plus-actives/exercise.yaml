@@ -1,0 +1,15 @@
+slug: les-zones-les-plus-actives
+title: Les détections par zone
+type: php
+context: Vigie · zones
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.hashing, php.arrays]
+estimatedMinutes: 10
+hints:
+  - Quelle doit être la clé du tableau, et quelle valeur y ranges-tu ?
+  - Quelle fonction trie un tableau associatif par ses clés ?
+why: "Pourquoi compter avec un tableau associatif plutôt que chercher la zone dans une liste à chaque événement ?"
+php:
+  entry: src/ZoneStats.php
+  bootstrap: bootstrap.php

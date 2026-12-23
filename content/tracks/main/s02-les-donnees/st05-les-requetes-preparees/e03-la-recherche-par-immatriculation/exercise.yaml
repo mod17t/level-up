@@ -1,0 +1,15 @@
+slug: la-recherche-par-immatriculation
+title: La recherche par immatriculation
+type: php
+context: FlottO · sécurité
+scaffold: free
+aiPolicy: no-ai
+concepts: [securite.injection-sql, sql.select-where]
+estimatedMinutes: 15
+hints:
+  - "La saisie doit voyager à part de la requête : quelles méthodes de PDO le permettent ?"
+  - "Le motif LIKE est construit en PHP : que faire des caractères % et _ tapés par l'utilisateur ?"
+why: Pourquoi échapper les apostrophes soi-même (addslashes) n'est-il pas une bonne protection ?
+php:
+  entry: src/VehicleSearch.php
+  bootstrap: bootstrap.php

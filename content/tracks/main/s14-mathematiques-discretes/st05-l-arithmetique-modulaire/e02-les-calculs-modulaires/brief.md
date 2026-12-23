@@ -1,0 +1,3 @@
+- Euclide étendu suit, pour chaque reste, son écriture comme combinaison de a et b.
+- a est inversible modulo m si et seulement si pgcd(a, m) = 1 ; Bézout donne l'inverse.
+- Exponentiation rapide : un carré par bit de l'exposant, une multiplication par bit à 1, réduction à chaque étape.

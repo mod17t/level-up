@@ -1,0 +1,4 @@
+- Une fonction récursive a un cas de base et s'appelle sur un problème plus petit.
+- Une information qui descend passe en paramètre ; une information qui remonte passe par la valeur de retour.
+- Le code après l'appel récursif s'exécute à la remontée.
+- Python lève `RecursionError` au-delà d'environ 1000 appels imbriqués.

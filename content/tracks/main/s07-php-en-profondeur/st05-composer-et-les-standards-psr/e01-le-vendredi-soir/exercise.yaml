@@ -1,0 +1,30 @@
+slug: le-vendredi-soir
+title: Le vendredi soir
+type: quiz
+context: FlottO · déploiement
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [php.composer-psr]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Pourquoi la production a-t-elle reçu flotto-tools/journal 3.9 alors que tout le monde avait 3.5.2 ?"
+      choices:
+        - { text: "`composer update` a recalculé les versions dans la limite de `^3.5`, en ignorant le lock", correct: true }
+        - { text: "Composer met toujours les bibliothèques à jour quand il tourne en production" }
+        - { text: "Le fichier composer.lock était corrompu et Composer l'a ignoré" }
+    - prompt: "Quelle commande le script de déploiement corrigé doit-il lancer ?"
+      choices:
+        - { text: "`composer install --no-dev`", correct: true }
+        - { text: "`composer update --no-dev`" }
+        - { text: "`composer require flotto-tools/journal`" }
+    - prompt: "Que faire du fichier `composer.lock` dans le dépôt de l'application ?"
+      choices:
+        - { text: "Le committer, et relire ses changements en revue", correct: true }
+        - { text: "L'ajouter au `.gitignore` : il est regénéré à chaque installation" }
+        - { text: "Le supprimer avant chaque déploiement" }
+    - prompt: "La contrainte `^3.5` aurait-elle accepté la version 4.0 ?"
+      choices:
+        - { text: "Non : `^3.5` s'arrête avant 4.0.0", correct: true }
+        - { text: "Oui : `^` accepte toutes les versions supérieures" }
+        - { text: "Seulement avec `--no-dev`" }

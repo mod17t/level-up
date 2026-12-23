@@ -1,0 +1,3 @@
+- Le compilateur traduit un fichier à la fois et oublie tout du précédent.
+- L'éditeur de liens reçoit des fichiers objets : des octets, des noms et des relocations, sans types ni macros.
+- `nm` : majuscule pour un symbole exporté, minuscule pour un symbole local, `U` pour un symbole attendu.

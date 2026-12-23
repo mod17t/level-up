@@ -1,0 +1,54 @@
+slug: qui-sort-en-premier
+title: Qui sort en premier ?
+type: predict
+context: FlottO · atelier
+scaffold: completion
+aiPolicy: no-ai
+concepts: [php.spl]
+estimatedMinutes: 6
+hints:
+  - "Pour chaque structure, demande-toi : qui est en tête, le plus ancien, le plus récent, le plus petit ou le plus prioritaire ?"
+  - "Un même objet ajouté deux fois à un `SplObjectStorage` compte-t-il deux fois ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $stack = new SplStack();
+      foreach (['a', 'b', 'c'] as $x) {
+          $stack->push($x);
+      }
+      foreach ($stack as $x) {
+          echo $x;
+      }
+      echo "\n";
+
+      $queue = new SplQueue();
+      foreach (['a', 'b', 'c'] as $x) {
+          $queue->enqueue($x);
+      }
+      echo $queue->dequeue(), ' ', count($queue), "\n";
+
+      $heap = new SplMinHeap();
+      foreach ([5, 1, 3] as $n) {
+          $heap->insert($n);
+      }
+      echo $heap->extract(), ' ', $heap->top(), "\n";
+
+      $repairs = new SplPriorityQueue();
+      $repairs->insert('vidange', 1);
+      $repairs->insert('freins', 3);
+      $repairs->insert('pneus', 2);
+      while (!$repairs->isEmpty()) {
+          echo $repairs->extract(), ' ';
+      }
+      echo "\n";
+
+      $seen = new SplObjectStorage();
+      $truck = new stdClass();
+      $seen->attach($truck);
+      $seen->attach($truck);
+      $seen->attach(new stdClass());
+      echo count($seen), "\n";
+  answers:
+    - "cba\na 2\n1 3\nfreins pneus vidange\n2"

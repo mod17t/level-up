@@ -1,0 +1,5 @@
+- Un `uint8_t` va de 0 à 255 ; y ranger un nombre plus grand ne garde que les 8 bits du bas.
+- Dans un calcul ou une comparaison, un type plus petit que `int` est d'abord converti en `int`.
+- Entre un `int32_t` et un `uint32_t`, tout se fait en non signé.
+- Une comparaison vaut 1 si elle est vraie, 0 sinon.
+- `%d` affiche un signé, `%u` un non signé, `%X` de l'hexadécimal, `%08X` le même sur 8 chiffres.

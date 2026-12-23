@@ -1,0 +1,3 @@
+- `??=` crée la case à 0 la première fois ; `++` compte.
+- `arsort` trie par valeur décroissante en gardant les clés.
+- À égalité, l'ordre d'origine est conservé (tri stable).

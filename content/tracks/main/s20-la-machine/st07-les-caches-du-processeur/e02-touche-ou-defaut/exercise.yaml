@@ -1,0 +1,75 @@
+slug: touche-ou-defaut
+title: Touche ou défaut ?
+type: quiz
+context: Silice · banc de mesure
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.caches]
+estimatedMinutes: 25
+hints:
+  - "Pour chaque adresse, quel est son numéro de bloc, et quels autres blocs visent le même ensemble ?"
+  - "Combien de lignes différentes la boucle touche-t-elle, et une ligne est-elle encore là quand on y revient ?"
+  - "Le même programme ferait-il encore ce défaut avec un cache de même taille où une ligne va n'importe où ?"
+quiz:
+  questions:
+    - prompt: "Cache PETIT. Comment se découpe l'adresse 300 ?"
+      choices:
+        - { text: "étiquette 1, ensemble 1, décalage 12", correct: true }
+        - { text: "étiquette 1, ensemble 4, décalage 12" }
+        - { text: "étiquette 9, ensemble 1, décalage 12" }
+        - { text: "étiquette 4, ensemble 5, décalage 4" }
+    - prompt: "Cache PETIT, vide au départ. On lit les adresses 0, 40, 256, 8, puis 44. Combien de touches ?"
+      choices:
+        - { text: "0" }
+        - { text: "1", correct: true }
+        - { text: "2" }
+        - { text: "3" }
+    - prompt: "Même suite d'adresses (0, 40, 256, 8, 44), cache À DEUX VOIES, vide au départ. Combien de touches ?"
+      choices:
+        - { text: "1" }
+        - { text: "2", correct: true }
+        - { text: "3" }
+        - { text: "4" }
+    - prompt: "Lignes de 64 octets, grand cache vide. `t` est un tableau de 1 024 `int32_t` qui commence au début d'une ligne. On remplace le pas de 8 par un pas de 16. Que devient le nombre de défauts ?"
+      code:
+        language: c
+        source: |
+          int32_t s = 0;
+          for (size_t i = 0; i < 1024; i += 8) {
+              s += t[i];
+          }
+      choices:
+        - { text: "Il est divisé par deux : on lit deux fois moins de cases du tableau, donc deux fois moins de lignes" }
+        - { text: "Il ne change pas : chacune des 64 lignes du tableau est encore touchée", correct: true }
+        - { text: "Il double : un pas plus long saute par-dessus les cases déjà chargées" }
+    - prompt: "Cache PETIT, vide au départ. `a` commence à l'adresse 0 et `b` à l'adresse 256. Combien de défauts pour ces 128 lectures ?"
+      code:
+        language: c
+        source: |
+          // a et b : 64 int32_t chacun ; à chaque tour, a[i] est lu, puis b[i]
+          int32_t s = 0;
+          for (size_t i = 0; i < 64; i++) {
+              s += a[i] * b[i];
+          }
+      choices:
+        - { text: "8" }
+        - { text: "16" }
+        - { text: "64" }
+        - { text: "128", correct: true }
+    - prompt: "Pour la boucle de la question précédente, quel changement ramène le nombre de défauts à 16 ?"
+      choices:
+        - { text: "Passer au cache À DEUX VOIES, de même taille totale", correct: true }
+        - { text: "Lire `b[i]` avant `a[i]` à chaque tour de la boucle, sans rien changer d'autre" }
+        - { text: "Parcourir les deux tableaux de la dernière case à la première" }
+    - prompt: "Un cache de 32 Kio, pleinement associatif et LRU, a des lignes de 64 octets. On parcourt deux fois de suite, du début à la fin, un tableau de 1 Mio. Que sont les défauts du second parcours ?"
+      choices:
+        - { text: "Il n'y en a aucun : le premier parcours a déjà chargé tout le tableau dans le cache" }
+        - { text: "Des défauts obligatoires : chaque parcours lit le tableau comme si c'était la première fois" }
+        - { text: "Des défauts de capacité : le tableau contient bien plus de lignes que le cache", correct: true }
+        - { text: "Des défauts de conflit : plusieurs blocs du tableau visent le même ensemble" }
+    - prompt: "Un ensemble de 3 voies, vide, avec la règle LRU. On lit les blocs A, B, C, A, D, qui visent tous cet ensemble. Quels blocs y sont à la fin ?"
+      choices:
+        - { text: "A, C et D", correct: true }
+        - { text: "B, C et D" }
+        - { text: "A, B et D" }
+        - { text: "A, B et C" }

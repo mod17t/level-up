@@ -1,0 +1,2 @@
+- Un index composite sert de gauche à droite : colonnes en égalité, puis une seule colonne en plage.
+- Un ORDER BY qui suit l'index (après les égalités) évite le tri.

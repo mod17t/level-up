@@ -1,0 +1,3 @@
+- RSA : n = pq, φ = (p − 1)(q − 1), e premier avec φ, d = e⁻¹ mod φ ; chiffrer mᵉ mod n, déchiffrer cᵈ mod n.
+- La sécurité repose sur la difficulté de factoriser n.
+- Un nombre composé n a un diviseur premier au plus égal à √n.

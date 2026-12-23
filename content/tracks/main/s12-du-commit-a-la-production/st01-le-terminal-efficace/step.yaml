@@ -1,0 +1,25 @@
+title: Le terminal efficace
+summary: >
+  Enchaîner de petites commandes par des tubes, séparer la sortie des erreurs, lire les codes de sortie, écrire
+  des scripts qui s'arrêtent à la première erreur, et faire des commandes PHP qui se comportent de même.
+ticket:
+  id: FLO-1110
+  text: >
+    Cette nuit, l'API a renvoyé des erreurs 500 pendant vingt minutes. Il faut retrouver dans les journaux les
+    clients touchés, puis fiabiliser la commande d'import des relevés : lancée par le planificateur, elle échoue
+    sans le dire et mélange ses messages à ses données.
+introduces: [devops.terminal]
+objectives:
+  - "Composer un tube de commandes pour répondre à une question sur un journal."
+  - "Distinguer sortie et erreurs, et rediriger chacune où il faut."
+  - "Utiliser les codes de sortie, et écrire une commande PHP qui les respecte."
+recap:
+  - "Le tube | branche la sortie d'une commande sur l'entrée de la suivante ; uniq -c ne compte que des lignes consécutives."
+  - "Sortie (1) pour les résultats, erreurs (2) pour les messages ; cmd > f 2>&1 met tout dans f."
+  - "0 = succès, autre chose = échec (2 = mauvais usage) ; dans un tube, seul le dernier code compte sans pipefail."
+  - "set -euo pipefail en tête de script ; les variables entre guillemets."
+checks:
+  - question: "Pourquoi sort avant uniq -c ?"
+    answer: "uniq ne fusionne que les lignes identiques qui se suivent ; trier les regroupe."
+  - question: "Une commande d'import écrit « 12 relevés importés » sur sa sortie standard. Quel problème pour un script qui la branche sur une autre commande ?"
+    answer: "Le message se mêle aux données : la commande suivante le traite comme une donnée. Les messages vont sur la sortie d'erreur."

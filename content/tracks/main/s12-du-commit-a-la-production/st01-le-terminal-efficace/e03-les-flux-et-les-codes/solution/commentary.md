@@ -1,0 +1,5 @@
+- Les redirections se lisent de gauche à droite : `2>&1` copie la destination **actuelle** de la sortie.
+- Sans `pipefail`, le code d'un tube est celui de sa dernière commande.
+- Mauvais usage : code 2 et aide sur la sortie d'erreur, pour que le script appelant le voie.
+- `&&` enchaîne sur un succès : c'est ainsi qu'on évite de pousser du code rouge.
+- `$(ls)` découpe sur les espaces ; le motif `*` du shell produit un mot par fichier.

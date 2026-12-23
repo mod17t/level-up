@@ -1,0 +1,3 @@
+- Deux plages `[s1, e1)` et `[s2, e2)` se chevauchent si `s1 < e2` et `s2 < e1`.
+- Fin **exclue** : deux plages qui se touchent ne se chevauchent pas.
+- Dessine les plages sur un axe avant de répondre.

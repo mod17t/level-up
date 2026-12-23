@@ -1,0 +1,4 @@
+- `==` compare l'identité de deux objets, `equals` leur contenu ; deux listes égales ont les mêmes éléments dans le même ordre.
+- `new ArrayList<>(l)` et `List.copyOf(l)` copient la liste au moment de l'appel ; `Collections.unmodifiableList(l)` est une vue sur `l`.
+- `HashMap` choisit une case d'après le `hashCode` de la clé au moment de `put`, et ne la déplace pas ensuite.
+- `get` renvoie `null` pour une clé que la table ne trouve pas ; `remove(2)` sur une liste retire l'élément d'indice 2.

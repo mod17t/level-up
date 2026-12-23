@@ -1,0 +1,15 @@
+slug: les-boucles-de-sens-unique
+title: Les boucles de sens unique
+type: python
+context: Volta · rues à sens unique
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.dfs]
+estimatedMinutes: 50
+why: Pourquoi un arc vers un sommet terminé ne forme-t-il jamais une boucle, alors qu'un arc vers un sommet en cours en forme toujours une ?
+hints:
+  - "Pendant un parcours en profondeur, qu'est-ce qui distingue un carrefour terminé d'un carrefour encore sur le chemin en cours ?"
+  - "Si ta pile contient le chemin en cours, où se trouve la boucle quand tu tombes sur un carrefour en cours ?"
+  - "Pour les pièges : depuis quels carrefours peut-on rejoindre le dépôt ? Et si toutes les flèches étaient retournées ?"
+python:
+  entry: sens_unique.py

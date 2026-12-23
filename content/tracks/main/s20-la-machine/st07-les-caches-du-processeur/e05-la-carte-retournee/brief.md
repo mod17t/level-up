@@ -1,0 +1,4 @@
+- Une case voisine est dans la même ligne de cache ; une case située `colonnes` cases plus loin est le plus souvent dans une autre.
+- Échanger deux boucles change l'ordre des accès. C'est permis quand le résultat ne dépend pas de cet ordre.
+- Traiter par blocs : finir tout le travail d'un petit morceau, dont toutes les lignes tiennent dans le cache, avant de passer au suivant.
+- Le dernier morceau d'une dimension peut être plus court que les autres.

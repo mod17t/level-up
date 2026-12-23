@@ -1,0 +1,5 @@
+- La sonde « vivante » ne regarde que le processus : une dépendance lente ne justifie pas un redémarrage.
+- La sonde « prête » retire le trafic quand une dépendance indispensable manque.
+- Facultatif en panne : l'application rend un service partiel, la sonde le dit sans la couper.
+- Une sonde publique ne révèle rien d'interne : un état par vérification, pas de message.
+- `-v` supprime aussi les volumes.

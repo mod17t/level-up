@@ -1,0 +1,24 @@
+level: 2
+title: Épreuve du niveau 2
+minutes: 120
+passPercent: 80
+retakeDays: 7
+sections:
+  - id: ticket
+    title: Ticket guidé
+    count: 1
+    about: Un petit ticket PHP, découpé en étapes, vérifié par des tests visibles et cachés.
+  - id: sql
+    title: Requêtes SQL
+    count: 6
+    about: Six requêtes sur une base MySQL, dont certaines avec un jeu de données caché.
+  - id: algo
+    title: Boucles et calculs
+    count: 3
+    about: >-
+      Trois petits problèmes en PHP : parcourir un tableau, ou calculer juste avec les mathématiques de la saison 3
+      (pourcentages, puissances, logarithmes, équations, sommes). Au moins un calcul par tentative.
+  - id: legacy
+    title: Lecture de code existant
+    count: 1
+    about: Un extrait de vieux code PHP à comprendre sans l'exécuter.

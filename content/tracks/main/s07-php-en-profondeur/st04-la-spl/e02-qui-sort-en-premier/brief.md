@@ -1,0 +1,3 @@
+- `SplStack` : dernier entré, premier sorti ; `SplQueue` : premier entré, premier sorti.
+- `SplMinHeap` garde le plus petit en tête ; `SplPriorityQueue` la plus haute priorité.
+- `SplObjectStorage` est un ensemble d'objets.

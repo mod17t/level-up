@@ -1,0 +1,13 @@
+slug: le-tableau-de-bord-des-couts
+title: Le tableau de bord des coûts
+type: sql
+context: FlottO · direction
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [sql.modelisation, sql.fenetrage, sql.group-by, sql.left-join, sql.coalesce]
+estimatedMinutes: 50
+difficulty: moyen
+why: Pourquoi l'ancien export multipliait-il certains totaux, et pourquoi pas tous ?
+sql:
+  engine: '8.4'
+  ordered: true

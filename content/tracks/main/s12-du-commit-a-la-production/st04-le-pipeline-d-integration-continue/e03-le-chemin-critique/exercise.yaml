@@ -1,0 +1,16 @@
+slug: le-chemin-critique
+title: Le chemin critique
+type: php
+context: FlottO · intégration continue
+scaffold: free
+aiPolicy: no-ai
+concepts: [devops.integration-continue]
+estimatedMinutes: 50
+hints:
+  - "Quels jobs un job attend-il quand il n'a pas de needs ?"
+  - "À quel moment un job peut-il être planifié ?"
+  - "Pour remonter le chemin critique, que dois-tu avoir retenu pour chaque job pendant la planification ?"
+why: Pourquoi optimiser un job hors du chemin critique ne raccourcit-il pas le pipeline ?
+php:
+  entry: src/PipelinePlan.php
+  bootstrap: bootstrap.php

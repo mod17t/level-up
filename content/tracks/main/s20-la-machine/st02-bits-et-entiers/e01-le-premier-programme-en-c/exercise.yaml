@@ -1,0 +1,40 @@
+slug: le-premier-programme-en-c
+title: Le premier programme en C
+type: quiz
+context: Silice · outils du P8
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [systemes.langage-c, systemes.entiers-machine]
+estimatedMinutes: 15
+quiz:
+  questions:
+    - prompt: "Quel est le rôle de la ligne 1, `#include <stdio.h>` ?"
+      choices:
+        - { text: "Elle annonce `printf` à gcc : son nom et ce qu'elle attend", correct: true }
+        - { text: "Elle charge la bibliothèque pendant l'exécution, comme un `require` en PHP" }
+        - { text: "Elle crée le binaire `stdio`, que le système lance avant `main`" }
+    - prompt: "La somme des quatre relevés vaut 182. Pourquoi la première ligne affiche-t-elle 45, et pas 45,5 ?"
+      choices:
+        - { text: "`%d` cache la partie décimale ; la fonction, elle, rend bien 45,5" }
+        - { text: "Entre deux entiers, `/` donne un entier : la partie décimale est coupée", correct: true }
+        - { text: "gcc arrondit toute division au nombre pair le plus proche, donc à 45" }
+    - prompt: "On place la fonction `moyenne` après `main`, sans rien changer d'autre. Que se passe-t-il ?"
+      choices:
+        - { text: "Rien : gcc lit tout le fichier avant de vérifier les appels, comme le compilateur Java" }
+        - { text: "Le programme compile, mais il commence par `moyenne`, la dernière fonction écrite" }
+        - { text: "gcc se plaint : à la ligne de l'appel, `moyenne` n'a pas encore été annoncée", correct: true }
+    - prompt: "On écrit par erreur `if (nombre = 0)` au lieu de `if (nombre == 0)`. Que se passe-t-il ?"
+      choices:
+        - { text: "gcc refuse de compiler : une affectation n'est pas une condition, exactement comme en Java" }
+        - { text: "gcc avertit et compile ; `nombre` devient 0, puis on divise par zéro", correct: true }
+        - { text: "La fonction rend 0 à chaque appel, puisque la condition est toujours vraie" }
+    - prompt: "Pourquoi la dernière ligne affiche-t-elle 255, puis -1, pour le même octet ?"
+      choices:
+        - { text: "Ce sont les mêmes huit bits ; en signé, le plus haut compte pour −128", correct: true }
+        - { text: "La conversion inverse les huit bits, puis ajoute 1 pour changer le signe" }
+        - { text: "L'octet a débordé pendant l'affichage, car `%d` n'accepte que des petits nombres" }
+    - prompt: "Tu corriges `releves.c`, tu relances `./releves`, et l'affichage n'a pas changé. Quelle est l'explication la plus probable ?"
+      choices:
+        - { text: "Le système garde en mémoire le dernier affichage de chaque programme" }
+        - { text: "Il fallait aussi changer l'option `-std=gnu17`, qui dépend de la version du fichier" }
+        - { text: "Le binaire est l'ancien : il faut relancer gcc après chaque changement", correct: true }

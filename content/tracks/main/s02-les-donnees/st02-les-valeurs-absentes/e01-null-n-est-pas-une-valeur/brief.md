@@ -1,0 +1,3 @@
+- Toute comparaison avec `NULL` (même `NULL = NULL`) est **inconnue**.
+- `WHERE` garde une ligne seulement si la condition est **vraie**.
+- La fiche « La valeur absente (NULL) » détaille la logique à trois valeurs.

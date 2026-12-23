@@ -1,0 +1,15 @@
+slug: la-moyenne-par-jour
+title: La moyenne par jour
+type: sql
+context: FlottO · relevés
+scaffold: completion
+aiPolicy: no-ai
+concepts: [sql.fenetrage]
+estimatedMinutes: 15
+hints:
+  - "La fenêtre w est déjà définie : comment lire, depuis une ligne, une colonne de la ligne qui la précède ?"
+  - "Quelle fonction MySQL compte les jours entre deux dates, et dans quel ordre lui donner les dates pour un écart positif ?"
+why: "Pourquoi n'y a-t-il aucun cas particulier à écrire pour le premier relevé de chaque véhicule ?"
+sql:
+  engine: '8.4'
+  ordered: true

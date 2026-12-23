@@ -1,0 +1,2 @@
+- `array_shift` retire le premier élément et renumérote les clés restantes.
+- Un tampon circulaire écrit à l'indice `(i + 1) % n` et écrase le plus ancien quand il est plein.

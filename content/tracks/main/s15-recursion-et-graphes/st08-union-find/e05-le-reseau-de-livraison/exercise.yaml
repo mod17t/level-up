@@ -1,0 +1,12 @@
+slug: le-reseau-de-livraison
+title: Le réseau de livraison
+type: python
+context: Volta · réseau de livraison
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [algo.union-find, algo.dijkstra, algo.backtracking, algo.dfs]
+estimatedMinutes: 90
+difficulty: moyen
+why: Pour la tournée, pourquoi calculer d'abord les distances entre le dépôt et les arrêts, plutôt que de relancer un itinéraire pour chaque ordre de passage essayé ?
+python:
+  entry: reseau.py

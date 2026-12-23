@@ -1,0 +1,1 @@
+- depends_on seul attend le démarrage du conteneur ; condition: service_healthy attend que sa sonde réussisse.

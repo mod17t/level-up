@@ -1,0 +1,3 @@
+- Étoiles et barres : n objets identiques sur k emplacements, C(n + k − 1, k − 1) façons.
+- Inclusion-exclusion : compter « aucun défaut » en alternant les signes sur les défauts forcés.
+- Modulo un premier p, diviser par x revient à multiplier par son inverse ; Fermat le donne : `pow(x, p - 2, p)`.

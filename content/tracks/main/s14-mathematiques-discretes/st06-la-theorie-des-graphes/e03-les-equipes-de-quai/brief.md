@@ -1,0 +1,3 @@
+- Un graphe est biparti si et seulement s'il n'a aucun cycle de longueur impaire.
+- Dans un parcours en largeur, deux voisins ont des distances à la racine qui diffèrent d'au plus 1.
+- Un algorithme certifiant renvoie une solution, ou une preuve vérifiable qu'il n'y en a pas.

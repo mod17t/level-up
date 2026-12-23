@@ -1,0 +1,3 @@
+- Un bug qui dépend de l'heure se reproduit en injectant une horloge et en la figeant dans le test.
+- `setTimezone` renvoie la même date vue dans un autre fuseau horaire.
+- `modify('next saturday')` donne le samedi strictement après la date, `modify('saturday')` peut donner la date elle-même.

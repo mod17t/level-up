@@ -1,0 +1,4 @@
+- Même opération des deux côtés de la balance.
+- Diviser par un négatif retourne le sens d'une inégalité.
+- Le plus petit entier se lit après l'arrondi vers le haut.
+- Une réponse se vérifie en la remplaçant dans l'énoncé.

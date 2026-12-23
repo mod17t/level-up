@@ -1,0 +1,3 @@
+- Un cas d'enum s'écrit `Outcome::Win` et peut être la valeur renvoyée par une branche de `match`.
+- `match (true)` permet de comparer deux nombres dans chaque branche.
+- Le type de retour (`: Outcome`, `: int`) est vérifié : renvoie exactement ce type.

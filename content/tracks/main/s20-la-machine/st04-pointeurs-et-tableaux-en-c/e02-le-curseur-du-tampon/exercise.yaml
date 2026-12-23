@@ -1,0 +1,64 @@
+slug: le-curseur-du-tampon
+title: Le curseur du tampon
+type: predict
+context: Silice · banc de mesure
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.pointeurs]
+estimatedMinutes: 20
+hints:
+  - "Pour chaque étoile : l'opération porte-t-elle sur le pointeur, ou sur la case qu'il désigne ?"
+  - "Quand une fonction change un paramètre, est-ce sa copie ou une case de l'appelant qui change ?"
+  - "Dans nom, où se trouve le premier zéro à partir de l'adresse donnée à printf ?"
+predict:
+  code:
+    language: c
+    source: |
+      #include <stdint.h>
+      #include <stdio.h>
+
+      struct curseur {
+          const int32_t *ici;
+          int32_t lus;
+      };
+
+      void avancer(struct curseur *c, int32_t pas) {
+          c->ici += pas;
+          c->lus += pas;
+          pas = 0;
+      }
+
+      void doubler(int32_t *x) {
+          *x = *x * 2;
+          x++;
+      }
+
+      int main(void) {
+          int32_t t[5] = {10, 20, 30, 40, 50};
+          int32_t *p = t;
+          int32_t a = *p++;
+          int32_t b = *p;
+          (*p)++;
+          printf("%d %d %d\n", a, b, t[1]);
+
+          p = &t[3];
+          printf("%d %d %d\n", (int)(p - t), p[1], *(p - 1));
+
+          doubler(p);
+          doubler(&t[0]);
+          printf("%d %d %d\n", *p, t[0], t[1]);
+
+          struct curseur c = {t, 0};
+          struct curseur d = c;
+          int32_t pas = 2;
+          avancer(&c, pas);
+          printf("%d %d %d %d\n", *c.ici, c.lus, *d.ici, pas);
+
+          char nom[6] = "U12";
+          printf("%zu %zu %zu\n", sizeof t, sizeof p, sizeof nom);
+          nom[1] = '\0';
+          printf("[%s] [%s]\n", nom, nom + 2);
+          return 0;
+      }
+  answers:
+    - "10 20 21\n3 50 30\n80 20 21\n30 2 20 2\n20 8 6\n[U] [2]"

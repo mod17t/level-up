@@ -1,0 +1,4 @@
+- Un « et » (record) multiplie les nombres de valeurs ; un « ou » (interface scellée, enum) les additionne.
+- Un `switch` sans `default` doit couvrir tout ce que le type permet ; une branche `when` ne prend qu'une partie de son cas.
+- Les branches sont essayées de haut en bas, la première qui convient l'emporte.
+- Récurrence structurelle : la base traite les feuilles, l'hérédité suppose la propriété vraie pour les parties d'un nœud.

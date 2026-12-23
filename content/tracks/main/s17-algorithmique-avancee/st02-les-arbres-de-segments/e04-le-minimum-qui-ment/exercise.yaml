@@ -1,0 +1,16 @@
+slug: le-minimum-qui-ment
+title: Le minimum qui ment
+type: python
+context: Volta · bornes de recharge
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.arbre-de-segments]
+estimatedMinutes: 40
+timeoutMs: 7000
+why: Pour chacun des trois signalements, quelle ligne en était la cause, et quel est le plus petit cas qui le reproduit ?
+hints:
+  - "Commence par reproduire chaque signalement avec le plus petit nombre de bornes possible, et écris-le comme un test."
+  - "Pour chaque case de self.arbre, que devrait-elle contenir ? Affiche le tableau juste après la construction, puis après une recharge."
+  - "La docstring de minimum dit « comprises ». Que fait la boucle de la borne d ?"
+python:
+  entry: bornes.py

@@ -1,0 +1,4 @@
+- Contrat : exiger moins ou garantir plus rend un contrat plus fort.
+- Invariant : vrai après le constructeur, gardé par chaque méthode ; `equals` compare les valeurs représentées.
+- Valeurs immuables, fonctions qui se combinent, types scellés et `switch` sans `default`.
+- Propriétés : vraies pour toutes les entrées permises. Structures persistantes : on ne recrée que le chemin.

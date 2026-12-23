@@ -1,0 +1,34 @@
+slug: compter-les-tours
+title: Compter les tours
+type: predict
+context: Arène · calendrier
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.sommes, maths.logarithmes]
+estimatedMinutes: 6
+hints:
+  - "Pour chaque valeur de $i, combien de fois tourne la boucle sur $j ?"
+  - "Quelles valeurs prend $k avant de dépasser 1 000 ?"
+predict:
+  code:
+    language: php
+    source: |
+      <?php
+      $n = 6;
+      $matchs = 0;
+      for ($i = 0; $i < $n; $i++) {
+          for ($j = $i + 1; $j < $n; $j++) {
+              $matchs++;
+          }
+      }
+      $tours = 0;
+      for ($k = 1; $k < 1000; $k *= 2) {
+          $tours++;
+      }
+      $somme = 0;
+      for ($p = 1; $p <= 10; $p++) {
+          $somme += $p;
+      }
+      echo "$matchs $tours $somme";
+  answers:
+    - "15 10 55"

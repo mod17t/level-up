@@ -1,0 +1,17 @@
+slug: le-dictionnaire-persistant
+title: Le dictionnaire persistant
+type: java
+context: Silice · registre
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.structures-persistantes, algo.arbre-binaire, conception.invariant-de-representation]
+estimatedMinutes: 60
+difficulty: difficile
+timeoutMs: 8000
+hints:
+  - "Quand la clé cherchée est à gauche d'un nœud, quels composants de ce nœud la nouvelle version peut-elle reprendre tels quels ?"
+  - "Pour retirer un nœud qui a deux enfants, quelle clé peut prendre sa place sans casser l'ordre ?"
+  - "Que doit renvoyer ta méthode récursive pour que le nœud du dessus puisse être recréé ?"
+why: "Pourquoi une modification ne recopie-t-elle que le chemin de la racine au nœud touché, et pas l'arbre entier ?"
+java:
+  entry: src/silice/Dictionnaire.java

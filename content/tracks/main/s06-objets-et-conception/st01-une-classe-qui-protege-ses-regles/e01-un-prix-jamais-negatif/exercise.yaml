@@ -1,0 +1,35 @@
+slug: un-prix-jamais-negatif
+title: Un prix jamais négatif
+type: quiz
+context: Scène · tarifs
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [conception.invariants]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Dans la classe `Price` ci-dessus, pourquoi le constructeur est-il privé ?"
+      choices:
+        - { text: "Pour que toute création passe par `fromCents`, qui vérifie la règle", correct: true }
+        - { text: "Pour accélérer la création des objets, qui évitent l'appel du constructeur" }
+        - { text: "Parce qu'une classe `final` impose un constructeur privé" }
+    - prompt: "`add` crée le résultat avec `new self(...)` sans vérifier qu'il est positif. Est-ce un oubli ?"
+      choices:
+        - { text: "Non : la somme de deux prix positifs ou nuls est forcément positive ou nulle", correct: true }
+        - { text: "Oui : il faudrait toujours repasser par `fromCents`, même pour une somme" }
+        - { text: "Non : `readonly` vérifie le signe de la valeur à chaque affectation" }
+    - prompt: "Que se passe-t-il avec `$price->cents = 0;` sur un prix existant ?"
+      choices:
+        - { text: "Une erreur : une propriété `readonly` ne se modifie pas après la construction", correct: true }
+        - { text: "Le prix passe à 0 : la propriété est publique, donc modifiable" }
+        - { text: "Rien : PHP ignore en silence l'affectation, et la propriété `readonly` garde sa valeur de construction" }
+    - prompt: "Après `$total = $a->add($b);`, que vaut `$a` ?"
+      choices:
+        - { text: "Le même prix qu'avant : `add` renvoie un nouvel objet", correct: true }
+        - { text: "La somme des deux prix : `add` ajoute `$b` dans `$a` et le renvoie" }
+        - { text: "Il n'existe plus : `add` le remplace par le nouvel objet" }
+    - prompt: "Pourquoi `int $cents` plutôt que `float $euros` ?"
+      choices:
+        - { text: "Les centimes entiers sont exacts ; les nombres à virgule accumulent des erreurs d'arrondi", correct: true }
+        - { text: "Un entier prend moins de place en mémoire qu'un nombre à virgule : c'est la seule différence" }
+        - { text: "PHP ne sait pas multiplier ni comparer des nombres à virgule" }

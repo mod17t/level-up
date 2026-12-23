@@ -1,0 +1,24 @@
+title: Composer plutôt qu'hériter
+summary: >
+  Combiner des règles de prix sans écrire une sous-classe par combinaison : de petits objets qui partagent une
+  interface, assemblés par d'autres objets de la même interface.
+ticket:
+  id: SCN-130
+  text: >
+    Le marketing veut cumuler les remises : tarif étudiant le dimanche, remise de groupe plafonnée, code promo par
+    dessus. Avec une sous-classe par combinaison, l'équipe en compte déjà onze.
+introduces: [conception.composition]
+objectives:
+  - "Reconnaître l'explosion de sous-classes que provoque l'héritage pour combiner des comportements."
+  - "Assembler des objets d'une même interface pour obtenir un comportement composé."
+  - "Écrire un décorateur qui enveloppe un objet et modifie son résultat."
+recap:
+  - "L'héritage combine mal : une sous-classe par combinaison, et leur nombre explose."
+  - "La composition assemble de petits objets qui partagent une interface ; l'assemblage implémente la même interface."
+  - "Un décorateur enveloppe un objet de la même interface et ajuste son résultat."
+  - "On hérite quand la sous-classe est vraiment un cas particulier utilisable partout à la place de sa mère, et que la hiérarchie reste courte."
+checks:
+  - question: "3 remises cumulables avec l'héritage : combien de classes au pire pour couvrir toutes les combinaisons ? Et avec la composition ?"
+    answer: "Avec l'héritage, une par combinaison non vide : 7 (2³ − 1). Avec la composition : les 3 règles plus une classe qui les enchaîne, soit 4, et une remise de plus n'ajoute qu'une classe."
+  - question: "`ChainedRules` implémente `PricingRule`. Pourquoi est-ce important ?"
+    answer: "Une chaîne s'utilise alors partout où une règle est attendue, et peut même contenir d'autres chaînes ou être enveloppée dans un décorateur. L'appelant ne voit aucune différence."

@@ -1,0 +1,4 @@
+- Backtracking : choisir, explorer, annuler ; l'état revient à l'identique après chaque essai.
+- Une solution s'enregistre en copie.
+- Combinaisons : l'appel suivant ne propose que les éléments suivants.
+- Élaguer : couper une branche dès qu'elle ne peut plus aboutir.

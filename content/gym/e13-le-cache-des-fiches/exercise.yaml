@@ -1,0 +1,17 @@
+slug: le-cache-des-fiches
+title: Le cache des fiches
+type: java
+context: Silice · fiches des puces
+scaffold: free
+aiPolicy: no-ai
+concepts: [algo.table-de-hachage, algo.liste-chainee]
+difficulty: difficile
+pattern: Table de hachage et liste doublement chaînée
+estimatedMinutes: 40
+timeoutMs: 10000
+hints:
+  - "Quelle structure retrouve une fiche par sa clé en O(1) ? Et quelle structure garde l'ordre des usages en permettant de déplacer un élément en O(1) ?"
+  - "Pour retirer un maillon du milieu d'une liste en O(1), que doit-il connaître de ses voisins ?"
+  - "Une écriture sur une clé déjà présente compte-t-elle comme un usage ? Fait-elle grossir le cache ?"
+java:
+  entry: src/gym/Cache.java

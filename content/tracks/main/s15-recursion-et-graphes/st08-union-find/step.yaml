@@ -1,0 +1,29 @@
+title: Union-find
+summary: >
+  Suivre des groupes qui fusionnent au fil des événements, et dire presque instantanément si deux éléments sont
+  dans le même groupe ; relier tout un réseau au moindre coût avec Kruskal ; puis assembler toute la saison dans le module du réseau de livraison.
+ticket:
+  id: VOL-1300
+  text: >
+    Les travaux se terminent et les trottoirs rouvrent un par un. Volta veut savoir, après chaque réouverture,
+    combien de secteurs restent isolés, puis réunir dans un seul module tout ce que l'équipe a demandé cette
+    saison : secteurs, trajets, tournées et liaisons à construire.
+introduces: [algo.union-find, algo.arbre-couvrant]
+objectives:
+  - "Implémenter union-find avec union par taille et compression de chemin, sans récursion."
+  - "Suivre le nombre de groupes au fil des fusions, et détecter qu'une liaison est redondante."
+  - "Construire un arbre couvrant minimal avec Kruskal, et justifier le glouton par la propriété de coupe."
+  - "Combiner parcours, Dijkstra, backtracking et union-find dans un module complet."
+recap:
+  - "Chaque groupe est un arbre ; sa racine le représente ; trouver(x) remonte jusqu'à la racine."
+  - "Unir : accrocher la racine du petit groupe sous celle du grand (union par taille)."
+  - "Compression : après une recherche, chaque nœud du chemin pointe directement vers la racine."
+  - "Deux éléments déjà dans le même groupe : l'union ne fait rien, et la liaison ferme un cycle."
+  - "Kruskal : trier les liaisons par coût, garder celles qui unissent deux groupes différents ; la propriété de coupe le justifie."
+checks:
+  - question: "Pourquoi union-find ne convient-il pas quand les trottoirs se ferment ?"
+    answer: "Il sait fusionner des groupes, pas les séparer : une fermeture demanderait de reconstruire les groupes."
+  - question: "Sans union par taille ni compression, quel est le pire cas de trouver ?"
+    answer: "O(n) : les unions peuvent former une longue chaîne, que chaque recherche remonte entièrement."
+  - question: "Pourquoi la liaison la moins chère qui traverse une coupe appartient-elle à un arbre couvrant minimal ?"
+    answer: "Si un arbre minimal ne la contient pas, l'y ajouter ferme un cycle qui traverse la coupe une seconde fois, par une liaison au moins aussi chère : on échange les deux, et l'arbre obtenu n'est pas plus cher."

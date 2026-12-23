@@ -1,0 +1,31 @@
+title: La théorie des graphes
+summary: >
+  Les théorèmes de graphes que les algorithmes utilisent, avec leur démonstration : lemme des poignées de main,
+  caractérisations des arbres, graphes bipartis et cycles impairs, chemins et cycles eulériens, coloration. Puis
+  des algorithmes qui renvoient une solution ou une preuve qu'il n'y en a pas.
+ticket:
+  id: VOL-1151
+  text: >
+    La balayeuse de nuit doit passer une fois et une seule dans chaque rue, et l'équipe veut savoir si c'est
+    possible avant de lancer le calcul. Le service des quais veut répartir les robots en deux équipes, chaque
+    paire de robots incompatibles étant séparée, et, quand c'est impossible, une preuve à montrer aux
+    responsables.
+introduces: [maths.graphes]
+objectives:
+  - "Utiliser le lemme des poignées de main et les caractérisations des arbres dans une démonstration."
+  - "Démontrer qu'un graphe est biparti si et seulement s'il n'a pas de cycle impair, et produire l'un ou l'autre."
+  - "Reconnaître un graphe eulérien par les degrés et construire un chemin eulérien en temps linéaire."
+  - "Écrire un algorithme certifiant : une solution, ou une preuve vérifiable qu'il n'y en a pas."
+recap:
+  - "La somme des degrés vaut deux fois le nombre d'arêtes : il y a un nombre pair de sommets de degré impair."
+  - "Un graphe connexe à n sommets est un arbre si et seulement s'il a n − 1 arêtes."
+  - "Biparti ⟺ aucun cycle de longueur impaire ; un parcours en largeur trouve l'un ou l'autre."
+  - "Cycle eulérien ⟺ arêtes connexes et tous les degrés pairs ; chemin ⟺ arêtes connexes et exactement deux degrés impairs."
+  - "Hierholzer construit le circuit en O(m) en greffant des cycles ; passer par chaque sommet une fois (hamiltonien) est NP-complet."
+checks:
+  - question: "Une ville a 7 carrefours, chacun relié à exactement 3 rues. Est-ce possible ?"
+    answer: "Non : la somme des degrés vaudrait 21, un nombre impair, alors qu'elle vaut deux fois le nombre de rues."
+  - question: "Pourquoi un cycle de longueur impaire empêche-t-il de colorier un graphe en deux couleurs ?"
+    answer: "Le long du cycle, les couleurs doivent alterner ; après un nombre impair de pas, on revient au départ avec la couleur opposée à la sienne."
+  - question: "Pourquoi une rue dont un bout a un degré impair est-elle un problème pour un cycle eulérien ?"
+    answer: "Chaque passage par un carrefour utilise une rue pour entrer et une pour sortir ; un cycle consomme donc les rues de chaque carrefour par paires, ce qui impose un degré pair partout."

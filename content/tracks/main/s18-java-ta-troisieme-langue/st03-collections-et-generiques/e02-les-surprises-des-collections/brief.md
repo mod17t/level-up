@@ -1,0 +1,4 @@
+- Sur une `List`, `remove(int)` retire par indice et `remove(Object)` retire une valeur.
+- `merge(cle, 1, Integer::sum)` compte les occurrences ; `getOrDefault` renvoie une valeur par défaut pour une clé absente.
+- `List.of` crée une liste non modifiable.
+- `TreeMap` et `TreeSet` trient leurs clés dans l'ordre naturel ; pour des chaînes, c'est l'ordre des codes de caractères.

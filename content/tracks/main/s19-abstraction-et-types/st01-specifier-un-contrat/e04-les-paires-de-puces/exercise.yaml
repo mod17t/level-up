@@ -1,0 +1,16 @@
+slug: les-paires-de-puces
+title: Les paires de puces
+type: java
+context: Silice · contrats
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.contrats, java.collections, algo.sorting]
+estimatedMinutes: 40
+timeoutMs: 8000
+why: Le contrat ne promet pas le plus grand nombre de paires. Qu'est-ce que ce choix apporte à la personne qui écrit la méthode, et que coûte-t-il aux appelants ?
+hints:
+  - "Qu'est-ce que le contrat promet, et qu'est-ce qu'il te laisse décider ?"
+  - "Dans quel ordre examiner les puces pour savoir vite si l'une d'elles a encore une partenaire possible ?"
+  - "Comment vérifier, à la fin, que deux puces restées seules ne pouvaient pas aller ensemble ?"
+java:
+  entry: src/silice/Modules.java

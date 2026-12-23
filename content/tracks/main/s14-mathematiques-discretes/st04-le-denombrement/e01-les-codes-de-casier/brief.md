@@ -1,0 +1,3 @@
+- Choix exclusifs : somme ; choix successifs : produit. « Au moins un » se compte souvent par complément.
+- Étoiles et barres : k objets identiques sur n emplacements, C(n + k − 1, k) façons.
+- L'inclusion-exclusion alterne les signes ; le principe des tiroirs garantit une collision.

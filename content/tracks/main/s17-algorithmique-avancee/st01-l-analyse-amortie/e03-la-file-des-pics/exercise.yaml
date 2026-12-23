@@ -1,0 +1,16 @@
+slug: la-file-des-pics
+title: La file des pics
+type: python
+context: Volta · centre de tri
+scaffold: completion
+aiPolicy: no-ai
+concepts: [algo.analyse-amortie, algo.pile, algo.file]
+estimatedMinutes: 35
+timeoutMs: 6000
+hints:
+  - "Chaque élément de la pile d'entrée connaît déjà le maximum de ce qui est sous lui. Que doit savoir chaque élément de la pile de sortie ?"
+  - "Quand tu verses l'entrée dans la sortie, dans quel ordre les éléments arrivent-ils, et que vaut le maximum sous chacun d'eux à ce moment ?"
+  - "Pour pics_glissants, combien de fois chaque niveau entre-t-il et sort-il de la file sur toute la journée ?"
+why: "Pourquoi le transfert d'une pile à l'autre ne rend-il pas la file lente ?"
+python:
+  entry: pics.py

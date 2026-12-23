@@ -1,0 +1,4 @@
+- On lit l'EXPLAIN de haut en bas et on traite d'abord le plus gros nombre de `rows`.
+- Une fonction sur une colonne indexée se réécrit presque toujours en plage sur la valeur brute.
+- Une sous-requête corrélée devient une jointure sur un calcul groupé fait une seule fois.
+- On relit l'EXPLAIN après chaque changement, pour vérifier l'effet.

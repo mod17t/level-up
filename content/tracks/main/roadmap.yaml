@@ -1,0 +1,411 @@
+# Feuille de route du parcours principal : de débutant à crack (5 paliers, 37 saisons).
+# Source unique du plan : chaque saison écrite (dossier sNN-…) doit y figurer avec le même numéro, le même titre,
+# le même palier, le même contexte et les mêmes étapes. Les saisons sans dossier sont affichées « à venir ».
+#
+# Trois langages, chacun avec son rôle, appris à fond :
+#   PHP (priorité : le travail) aux paliers 1 à 3, Python pour l'algorithmique et l'IA, Java pour les
+#   systèmes, la concurrence et l'architecture distribuée. SQL tout du long. Shell et YAML pour le DevOps.
+#   C écrit aux saisons 20, 21 et 29 (la machine, le système, la mémoire non sûre), assembleur x86-64 lu et
+#   écrit à la saison 20, CUDA en lecture seulement, comme une loupe.
+# Niveau visé : le tronc commun d'informatique des grandes universités (mathématiques discrètes, probabilités,
+#   algorithmique en deux cours, théorie du calcul, organisation des machines, systèmes, réseaux, compilateurs,
+#   sécurité, apprentissage automatique) et les entretiens des grandes entreprises technologiques.
+# Contextes fictifs : Arène, FlottO, Vigie, Scène (le métier) ; Volta (robots de livraison autonomes), Silice
+# (puces de calcul), Nébula (labo d'IA). Aucune entreprise réelle.
+
+tiers:
+  - level: 1
+    name: Débutant
+    promise: >
+      Tu écris du code PHP qui marche, tu lis un ticket, tu interroges une base de données et tu maîtrises les
+      mathématiques de base dont le code a besoin.
+  - level: 2
+    name: Intermédiaire
+    promise: >
+      Tu écris du PHP propre, testé et efficace, tu connais le langage en profondeur, tu reprends du code existant
+      sans le casser et tu débogues avec méthode.
+  - level: 3
+    name: Avancé
+    promise: >
+      Tu sécurises une application Web PHP, tu maîtrises ta base de données et la chaîne qui mène ton code en
+      production, puis tu passes à Python pour les mathématiques discrètes et l'algorithmique fondamentale et
+      avancée : preuves, dénombrement, graphes, programmation dynamique, structures et techniques avancées.
+  - level: 4
+    name: Élite
+    promise: >
+      Tu passes à Java, au C et à l'assembleur, et tu comprends ce qui se passe sous ton code, d'une porte logique
+      à des milliers de machines : abstraction et types, processeur et mémoire, système d'exploitation,
+      performance, concurrence, les limites théoriques du calcul, l'algorithmique des concours, ton propre langage
+      compilé, réseaux, systèmes distribués, sécurité et cryptographie, architecture à grande échelle.
+  - level: 5
+    name: Crack
+    promise: >
+      De retour en Python, avec les mathématiques qu'il faut, tu construis toi-même ce qui fait l'informatique de
+      pointe : apprentissage automatique, transformers, calcul sur GPU, IA appliquée au code, production fiable.
+      Et tu le prouves sur des sujets inédits, en temps limité.
+
+seasons:
+  # ── Débutant ────────────────────────────────────────────────────────────────────────────────────────
+  - number: 1
+    title: Premiers pas
+    level: 1
+    app: Arène
+    language: PHP
+    summary: Lire un ticket, Git et Docker Compose, PHP 8.3 moderne, lire du code, premier test.
+    steps: [Lire un ticket, Git et Docker Compose, PHP 8.3 moderne, Lire du code, Premier test PHPUnit]
+  - number: 2
+    title: Les données
+    level: 1
+    app: FlottO
+    language: SQL
+    summary: SELECT, NULL, jointures, GROUP BY, requêtes préparées.
+    steps: [Le parc de véhicules, Les valeurs absentes, Qui conduit quoi, Le rapport des amendes, Les requêtes préparées, Le relevé des amendes]
+
+  - number: 3
+    title: Les fondations mathématiques
+    level: 1
+    app: Arène
+    language: PHP
+    summary: >
+      Les mathématiques dont un développeur a besoin, reprises depuis le début avec des nombres concrets : calculs
+      et divisions entières, fractions et pourcentages, puissances, logarithmes, équations, fonctions et sommes.
+    steps: [Les nombres et les opérations, "Fractions, proportions et pourcentages", Puissances et racines, Les logarithmes, Équations et inégalités, Les fonctions et leur croissance, Sommes et suites]
+
+  # ── Intermédiaire ───────────────────────────────────────────────────────────────────────────────────
+  - number: 4
+    title: Algorithmes
+    level: 2
+    app: Vigie
+    language: PHP
+    summary: >
+      Complexité, deux pointeurs, hachage, recherche binaire, intervalles, puis prouver qu'une boucle est juste
+      (invariant, terminaison, recherche sur la réponse) et les sommes cumulées.
+    steps: [Le coût d'un algorithme, Deux pointeurs, Compter avec un tableau associatif, La recherche binaire, Prouver qu'un algorithme est juste, Les sommes cumulées, Les règles qui se chevauchent]
+  - number: 5
+    title: Le legacy
+    level: 2
+    app: FlottO
+    language: PHP
+    summary: Lire un vieux contrôleur, tests de caractérisation, refactorer sans casser.
+    steps: [Un vieux contrôleur, Les tests de caractérisation, Refactorer sans casser, Le ticket du TCO]
+  - number: 6
+    title: Objets et conception
+    level: 2
+    app: Scène
+    language: PHP
+    summary: >
+      Des classes qui protègent leurs règles, des interfaces, des erreurs bien traitées, la composition, SOLID par
+      l'exemple et l'injection de dépendances.
+    steps: [Une classe qui protège ses règles, Interfaces et polymorphisme, Les erreurs, Composer plutôt qu'hériter, SOLID par l'exemple, Injecter les dépendances]
+  - number: 7
+    title: PHP en profondeur
+    level: 2
+    app: FlottO
+    language: PHP
+    summary: >
+      Le PHP d'une équipe exigeante : typage strict vérifié par PHPStan, enums et objets immuables, générateurs, la
+      SPL, Composer et les standards PSR, et ce que fait le moteur sous ton code.
+    steps: [Typage strict et PHPStan, Enums et objets immuables, Générateurs et itérateurs, La SPL, Composer et les standards PSR, Ce que fait le moteur PHP]
+  - number: 8
+    title: Structures de données
+    level: 2
+    app: Vigie
+    language: PHP
+    summary: >
+      Construire soi-même pile, file, liste chaînée, arbre binaire de recherche, tas et table de hachage, et savoir
+      laquelle choisir.
+    steps: [La pile, La file, La liste chaînée, L'arbre binaire de recherche, Le tas et la file de priorité, Une table de hachage maison]
+  - number: 9
+    title: Déboguer méthodiquement
+    level: 2
+    app: Arène
+    language: PHP
+    summary: >
+      La compétence qui sépare les bons des très bons : lire un message d'erreur, reproduire, isoler par dichotomie,
+      tracer l'état, reconnaître les bugs classiques, puis corriger avec un test qui empêche le retour du bug.
+    steps: [Lire un message d'erreur, Reproduire le bug, Isoler par dichotomie, Tracer l'état, Les bugs classiques, Le correctif et son test]
+
+  # ── Avancé ──────────────────────────────────────────────────────────────────────────────────────────
+  - number: 10
+    title: Le Web, les API et la sécurité
+    level: 3
+    app: Scène
+    language: PHP
+    summary: >
+      HTTP en détail, concevoir une API REST, mots de passe et sessions, jetons et OAuth2, les failles OWASP (XSS,
+      CSRF, SSRF) et la modélisation des menaces. Directement utile au travail.
+    steps: [HTTP en détail, Concevoir une API, Mots de passe et sessions, Jetons et OAuth2, Les failles du Web, Modéliser les menaces]
+  - number: 11
+    title: Bases de données en profondeur
+    level: 3
+    app: FlottO
+    language: SQL et PHP
+    summary: >
+      Ce qui se passe sous une requête : index B-tree, EXPLAIN, transactions et ACID, niveaux d'isolation, verrous,
+      N+1 vu depuis PHP, fonctions de fenêtrage et modélisation.
+    steps: [Les index, Lire un EXPLAIN, Les transactions, L'isolation, Les fonctions de fenêtrage, Modéliser]
+  - number: 12
+    title: Du commit à la production
+    level: 3
+    app: FlottO
+    language: Shell, YAML et PHP
+    summary: >
+      La culture DevOps, en lien direct avec ton Docker Compose du travail : terminal efficace, conteneurs vus de
+      l'intérieur, services composés, pipeline d'intégration continue, déploiement, et les premières bases de
+      l'observabilité (logs structurés, métriques, alertes).
+    steps: [Le terminal efficace, Les conteneurs de l'intérieur, Composer des services, Le pipeline d'intégration continue, Déployer, Observer ses applications]
+  - number: 13
+    title: Python, ta deuxième langue
+    level: 3
+    app: Volta
+    language: Python
+    summary: >
+      Une transition en douceur : tu reprends en Python des problèmes déjà résolus en PHP, puis tu apprends ce qui
+      est propre à Python (compréhensions, décorateurs, dataclasses, générateurs, tests et typage).
+    steps: [De PHP à Python, "Listes, dictionnaires et compréhensions", "Fonctions, closures et décorateurs", Classes et dataclasses, Itérateurs et générateurs, Tester et typer]
+  - number: 14
+    title: Mathématiques discrètes
+    level: 3
+    app: Volta
+    language: Python
+    summary: >
+      Les mathématiques de tout le reste, chacune programmée et vérifiée : logique et démonstrations (contraposée,
+      absurde), récurrence simple et forte, ensembles, relations et fonctions, dénombrement, arithmétique modulaire
+      jusqu'à un RSA miniature, théorie des graphes, probabilités discrètes.
+    steps: [Logique et démonstrations, La récurrence, "Ensembles, relations et fonctions", Le dénombrement, L'arithmétique modulaire, La théorie des graphes, Les probabilités discrètes]
+  - number: 15
+    title: Récursion et graphes
+    level: 3
+    app: Volta
+    language: Python
+    summary: >
+      Récursion, preuve par récurrence et pile d'appels, diviser pour régner, backtracking, parcours en largeur et
+      en profondeur, tri topologique, Dijkstra et union-find, sur le réseau de livraison de Volta.
+    steps: [La récursion, Diviser pour régner, Le backtracking, Le parcours en largeur, Le parcours en profondeur, Le tri topologique, Dijkstra, Union-find]
+  - number: 16
+    title: Programmation dynamique
+    level: 3
+    app: Volta
+    language: Python
+    summary: >
+      Reconnaître un problème à sous-problèmes, mémoïser, tabuler, puis les grands classiques : sac à dos, plus
+      longue sous-séquence commune, distance d'édition, tables sur intervalles et sur arbres, et quand un glouton
+      suffit.
+    steps: [Mémoïser, Tabuler, Le sac à dos, Les sous-séquences, La distance d'édition, Intervalles et arbres, Glouton ou dynamique]
+
+  - number: 17
+    title: Algorithmique avancée
+    level: 3
+    app: Volta
+    language: Python
+    summary: >
+      Le niveau au-dessus des classiques : analyse amortie, arbres de segments, tries et algorithmes sur les
+      chaînes, graphes avancés (arbre couvrant, composantes fortement connexes), manipulation de bits, problèmes
+      NP-complets (réductions, approximation), algorithmes probabilistes.
+    steps: [L'analyse amortie, Les arbres de segments, Les tries et les chaînes, Les graphes avancés, Manipuler les bits, Les problèmes difficiles, Les algorithmes probabilistes]
+
+  # ── Élite ───────────────────────────────────────────────────────────────────────────────────────────
+  - number: 18
+    title: Java, ta troisième langue
+    level: 4
+    app: Silice
+    language: Java
+    summary: >
+      Le pont depuis le PHP objet du palier 2 : tu reprends des classes que tu connais, puis tu apprends ce qui
+      est propre à Java (records, collections et génériques, exceptions et ressources, streams, JUnit).
+    steps: [De PHP à Java, "Classes, records et interfaces", Collections et génériques, "Exceptions, ressources et Optional", Lambdas et streams, Tester avec JUnit et livrer]
+  - number: 19
+    title: Abstraction et types
+    level: 4
+    app: Silice
+    language: Java
+    summary: >
+      Ce que les grands cursus enseignent après le premier langage : spécifier un contrat, invariant de
+      représentation et fonction d'abstraction, valeurs immuables, fonctions d'ordre supérieur, types algébriques
+      (records, interfaces scellées, filtrage par motif), tests par propriétés et structures persistantes. Les
+      premières preuves s'y évaluent : compléter une preuve à trous, remettre des étapes dans l'ordre, trouver
+      l'erreur d'une preuve fausse.
+    steps: [Spécifier un contrat, Invariant de représentation et fonction d'abstraction, Les valeurs immuables, Les fonctions d'ordre supérieur, Les types algébriques, Tester par propriétés, Les structures persistantes]
+  - number: 20
+    title: La machine
+    level: 4
+    app: Silice
+    language: C et assembleur
+    summary: >
+      Ce que ton code devient, des portes logiques au binaire : un processeur construit à partir de portes, bits et
+      entiers, flottants IEEE 754, pointeurs et tableaux, pile et tas gérés à la main en C, l'assembleur x86-64 et
+      ses conventions d'appel, les caches du processeur, la compilation et l'édition des liens.
+    steps: [Des portes logiques au processeur, Bits et entiers, Les flottants, Pointeurs et tableaux en C, Pile et tas en C, L'assembleur, Les caches du processeur, Du source au binaire]
+  - number: 21
+    title: Le système d'exploitation
+    level: 4
+    app: Silice
+    language: C et Java
+    summary: >
+      Ce que fait le système sous chaque programme : processus et appels système, tubes et signaux,
+      ordonnancement, mémoire virtuelle et pagination, fichiers et systèmes de fichiers, puis un mini-shell écrit
+      en C qui réunit tout.
+    steps: [Processus et appels système, Tubes et signaux, L'ordonnancement, La mémoire virtuelle, Fichiers et systèmes de fichiers, Un mini-shell]
+  - number: 22
+    title: Performance
+    level: 4
+    app: Silice
+    language: Java
+    summary: >
+      La suite directe de la machine et du système : mesurer avant d'optimiser, profiler, les constantes cachées,
+      la mémoire de la JVM et le ramasse-miettes, penser en tableaux, un benchmark honnête.
+    steps: [Mesurer avant d'optimiser, Profiler, Les constantes comptent, La mémoire de la JVM, Le ramasse-miettes, Penser en tableaux, Un benchmark honnête]
+  - number: 23
+    title: Concurrence
+    level: 4
+    app: Nébula
+    language: Java
+    summary: >
+      Threads et accès concurrents, verrous, interblocages, producteurs et consommateurs, exécuteurs et futures,
+      atomicité et modèle mémoire de Java.
+    steps: [Les accès concurrents, Les verrous, Les interblocages, Producteurs et consommateurs, Exécuteurs et futures, L'atomicité et le modèle mémoire]
+  - number: 24
+    title: Les limites du calcul
+    level: 4
+    app: Nébula
+    language: Java
+    summary: >
+      La théorie qui dit ce qu'un programme peut faire, et à quel prix : automates finis, des expressions
+      régulières aux automates, grammaires, machines de Turing, problèmes qu'aucun programme ne peut décider,
+      classes P et NP, réductions et NP-complétude. Les preuves y sont évaluées sans IA : preuves à trous,
+      étapes à remettre dans l'ordre, erreur à trouver dans une preuve fausse, contre-exemple vérifié par le code.
+    steps: [Les automates, Des expressions régulières aux automates, Les grammaires, Les machines de Turing, Ce qu'aucun programme ne peut décider, P et NP, Les réductions et la NP-complétude]
+  - number: 25
+    title: Algorithmique de pointe
+    level: 4
+    app: Volta
+    language: Python
+    summary: >
+      Le second cours d'algorithmique des grandes universités, et le niveau des concours. Une étape-pont
+      d'abord : les probabilités dont l'algorithmique a besoin (variance, lois classiques, variables
+      indicatrices et linéarité de l'espérance, inégalités de Markov et de Tchebychev), reprises en saison 31.
+      Puis prouver un glouton,
+      poids négatifs et plus courts chemins entre toutes les paires, flots et coupes, couplages, programmation
+      linéaire, hachage universel et esquisses de flux, transformée de Fourier rapide, problèmes de concours.
+    steps: [Les probabilités de l'algorithmique, Prouver un glouton, Les poids négatifs, "Flots, coupes et couplages", La programmation linéaire, Hachage universel et esquisses, La transformée de Fourier rapide, Les problèmes de concours]
+  - number: 26
+    title: Langages et compilateurs
+    level: 4
+    app: Nébula
+    language: Java
+    summary: >
+      Construire son propre langage, de bout en bout : analyse lexicale, analyse syntaxique, arbre syntaxique et
+      interprète, portée, fermetures et environnements, vérification des types, compilation vers une machine à
+      pile, puis les optimisations classiques. Le moyen le plus sûr de comprendre tous les langages que tu
+      utiliseras.
+    steps: [L'analyse lexicale, L'analyse syntaxique, L'arbre syntaxique et l'interprète, "Portée, fermetures et environnements", Les types, Compiler vers une machine à pile, Optimiser le code compilé]
+  - number: 27
+    title: Réseaux
+    level: 4
+    app: Volta
+    language: Java
+    summary: >
+      Ce qui circule entre deux machines, couche par couche : paquets, IP et routage, TCP et sa fiabilité, le
+      contrôle de congestion, DNS, HTTP et la latence, puis un transport fiable écrit de tes mains au-dessus d'un
+      réseau qui perd, duplique et désordonne.
+    steps: [Les couches et les paquets, IP et le routage, "TCP : livrer sans perte", Le contrôle de congestion, "DNS, HTTP et la latence", Construire un transport fiable]
+  - number: 28
+    title: Systèmes distribués
+    level: 4
+    app: Nébula
+    language: Java
+    summary: >
+      Plusieurs machines qui doivent s'entendre malgré les pannes : réessais et idempotence, horloges logiques,
+      réplication et cohérence, consensus, partitions et théorème CAP, puis Raft implémenté et éprouvé sous
+      pannes simulées.
+    steps: [Réessayer sans doublon, Les horloges logiques, La réplication, Le consensus, Les partitions et CAP, Implémenter Raft]
+  - number: 29
+    title: Sécurité et cryptographie
+    level: 4
+    app: Silice
+    language: Python et C
+    summary: >
+      Les fondations de la sécurité, au niveau d'un cours universitaire : hachage et authentification de messages,
+      chiffrement symétrique et ses modes, clés publiques (Diffie-Hellman, RSA), signatures et certificats, TLS
+      de bout en bout, la mémoire non sûre du C, les attaques par canal auxiliaire, l'audit d'un système.
+    steps: [Hacher et authentifier, Chiffrer, Les clés publiques, Signer et certifier, TLS de bout en bout, La mémoire non sûre, Les canaux auxiliaires, Auditer un système]
+  - number: 30
+    title: Architecture des systèmes distribués
+    level: 4
+    app: Nébula
+    language: Java
+    summary: >
+      Concevoir un système qui tient à grande échelle : estimer à la louche, cache, limiteur de débit,
+      partitionnement et hachage cohérent, stockage (arbres B, journaux structurés en fusion), événements et files
+      de messages, transactions distribuées (sagas), puis un document de conception défendu par écrit.
+    steps: [Estimer à la louche, Le cache, Limiter le débit, Répartir les données, Les moteurs de stockage, Événements et files de messages, Les transactions distribuées, Le document de conception]
+  # ── Crack ───────────────────────────────────────────────────────────────────────────────────────────
+  - number: 31
+    title: Les maths de l'apprentissage
+    level: 5
+    app: Nébula
+    language: Python
+    summary: >
+      Retour à Python par une étape-pont, puis les mathématiques dont l'IA et les décisions produit ont besoin, au
+      niveau des cours de probabilités des grandes universités (en prolongeant l'étape-pont de la saison 25),
+      chacune programmée et vérifiée : vecteurs et
+      matrices, décompositions, dérivées et gradient, variables aléatoires, lois, espérance et variance, loi des
+      grands nombres et loi normale, estimer et tester.
+    steps: [Retour à Python, Vecteurs et matrices, Décomposer une matrice, Dérivées et gradient, Probabilités et variables aléatoires, "Lois, espérance et variance", Les grands nombres et la loi normale, Estimer et tester]
+  - number: 32
+    title: Apprentissage automatique de zéro
+    level: 5
+    app: Nébula
+    language: Python
+    summary: >
+      Sans bibliothèque : évaluer honnêtement, régression et descente de gradient, classification, dérivation
+      automatique, réseau de neurones et rétropropagation, surapprentissage.
+    steps: [Évaluer honnêtement, La descente de gradient, Classer, La dérivation automatique, Le réseau de neurones, Le surapprentissage]
+  - number: 33
+    title: Transformers et modèles de langage
+    level: 5
+    app: Nébula
+    language: Python
+    summary: >
+      Tokenisation BPE, plongements, softmax stable et attention, un bloc transformer, échantillonnage, évaluer un
+      modèle de langage.
+    steps: [La tokenisation, Les plongements, L'attention, Le bloc transformer, Échantillonner, Évaluer un modèle]
+  - number: 34
+    title: GPU et calcul parallèle
+    level: 5
+    app: Silice
+    language: Python, et CUDA en lecture
+    summary: >
+      Pourquoi les transformers de la saison précédente tournent sur GPU : le modèle d'exécution, les accès mémoire,
+      le produit matriciel par tuiles, la réduction parallèle, Amdahl et roofline, l'entraînement sur plusieurs GPU.
+    steps: [Le modèle d'exécution, Les accès mémoire, Le produit matriciel par tuiles, La réduction parallèle, Les limites du parallélisme, Entraîner sur plusieurs GPU]
+  - number: 35
+    title: L'IA appliquée au code
+    level: 5
+    app: Nébula
+    language: Python
+    summary: >
+      La seule saison du parcours principal où l'IA est le sujet d'étude : ce que fait vraiment un assistant de code,
+      relire du code généré, spécifier pour être bien compris, des tests qui attrapent les erreurs de l'IA,
+      construire un agent de code, évaluer un outil d'IA. En lien avec l'Atelier IA.
+    steps: [Ce que fait un assistant de code, Relire du code généré, Spécifier pour être bien compris, Des tests qui attrapent l'IA, Construire un agent de code, Évaluer un outil d'IA]
+  - number: 36
+    title: Production et fiabilité
+    level: 5
+    app: Volta
+    language: Python et Java
+    summary: >
+      La suite de « Du commit à la production », à l'échelle : logs, métriques et traces corrélés, objectifs de
+      fiabilité et budget d'erreur, diagnostic d'incident, déploiement progressif, postmortem, sécurité en
+      production.
+    steps: [Observer, Les objectifs de fiabilité, Diagnostiquer un incident, Déployer sans risque, Le postmortem, La sécurité en production]
+  - number: 37
+    title: Le niveau des grandes boîtes
+    level: 5
+    app: Toutes
+    language: PHP, Python, Java et SQL
+    summary: >
+      Ce que demandent les meilleures équipes : problèmes inédits chronométrés dans le langage de ton choix,
+      conception de système en entretien, revue de code exigeante, écrit technique, entretien comportemental,
+      projet final.
+    steps: [Problèmes inédits chronométrés, Concevoir en entretien, La revue exigeante, Écrire pour décider, Raconter son travail, Le projet final]

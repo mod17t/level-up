@@ -1,0 +1,14 @@
+slug: les-mesures-du-tampon
+title: Les mesures du tampon
+type: c
+context: Silice · banc de mesure
+scaffold: completion
+aiPolicy: no-ai
+concepts: [systemes.pointeurs]
+estimatedMinutes: 35
+why: Pourquoi extremes rend-elle un bool en plus de ses deux résultats, au lieu de mettre 0 dans *mini et *maxi quand il n'y a aucune mesure ?
+hints:
+  - "Dans extremes, quelle valeur de départ est juste pour n'importe quel tableau non vide ?"
+  - "Dans inverser, combien d'échanges faut-il pour cinq mesures, et pour quatre ?"
+  - "Dans deplacer, dessine n = 3, source = 0, destination = 1 : quelle case est lue après avoir été écrasée ?"
+c: { entry: mesures.c }

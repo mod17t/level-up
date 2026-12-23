@@ -1,0 +1,3 @@
+- Une case compare les deux derniers éléments des préfixes qu'elle représente.
+- Égaux : on les apparie. Différents : l'un des deux au moins est laissé de côté.
+- La remontée suit le chemin qui explique chaque valeur ; une règle de préférence départage les égalités.

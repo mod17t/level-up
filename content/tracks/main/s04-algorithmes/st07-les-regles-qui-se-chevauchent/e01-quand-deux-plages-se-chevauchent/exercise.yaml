@@ -1,0 +1,29 @@
+slug: quand-deux-plages-se-chevauchent
+title: Quand deux plages se chevauchent
+type: quiz
+context: Vigie · règles horaires
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.intervals]
+estimatedMinutes: 5
+quiz:
+  questions:
+    - prompt: Les plages [480, 540) et [540, 600) se chevauchent-elles ?
+      choices:
+        - { text: 'Oui, elles partagent la minute 540.' }
+        - { text: 'Non : la première s''arrête juste avant 540.', correct: true }
+    - prompt: Quelle condition dit que [a, b) et [c, d) se chevauchent ?
+      choices:
+        - { text: 'a < d && c < b', correct: true }
+        - { text: 'a <= d && c <= b' }
+        - { text: 'c > a && c < b' }
+    - prompt: Pourquoi la troisième condition proposée ci-dessus est-elle insuffisante ?
+      choices:
+        - { text: 'Elle rate une plage [c, d) qui commence avant [a, b) et finit dedans.', correct: true }
+        - { text: 'Elle est fausse quand les deux plages sont identiques, mais seulement dans ce cas.' }
+        - { text: 'Elle est juste, simplement plus lente.' }
+    - prompt: Les règles sont triées par début. Une règle commence avant la fin la plus tardive des règles déjà vues. Que peux-tu en conclure ?
+      choices:
+        - { text: 'Elle chevauche au moins une règle déjà vue.', correct: true }
+        - { text: 'Elle chevauche toutes les règles déjà vues.' }
+        - { text: 'Rien, il faut la comparer à chacune.' }

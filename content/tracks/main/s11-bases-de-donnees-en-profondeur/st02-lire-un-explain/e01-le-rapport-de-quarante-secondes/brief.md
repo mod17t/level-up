@@ -1,0 +1,2 @@
+- key vide malgré un index : possible_keys NULL, la requête l'empêche ; possible_keys rempli, MySQL l'a écarté.
+- DEPENDENT SUBQUERY se réexécute pour chaque ligne.

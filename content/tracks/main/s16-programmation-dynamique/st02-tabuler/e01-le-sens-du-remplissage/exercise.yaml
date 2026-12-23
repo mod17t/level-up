@@ -1,0 +1,35 @@
+slug: le-sens-du-remplissage
+title: Le sens du remplissage
+type: quiz
+context: Volta · trajets en quartier
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [algo.tabulation]
+estimatedMinutes: 9
+quiz:
+  questions:
+    - prompt: "Pourquoi la table de trajets a-t-elle une ligne et une colonne de plus que le plan ?"
+      choices:
+        - { text: "Elles valent 0 et jouent le rôle de « hors du plan » : la case du bord peut lire sa voisine sans test", correct: true }
+        - { text: "Python exige une table plus grande que les données qu'elle décrit" }
+        - { text: "Pour y ranger le résultat final, dans la dernière ligne et la dernière colonne, à l'abri des calculs en cours" }
+    - prompt: "On remplace la boucle sur i par range(h) (de haut en bas), sans rien changer d'autre. Que renvoie trajets sur un plan ouvert de 3 × 3 ?"
+      choices:
+        - { text: "0 : la case (0, 0) est calculée en premier, à partir de cases encore à 0", correct: true }
+        - { text: "13, comme avant : l'ordre de remplissage n'a pas d'importance" }
+        - { text: "Une erreur IndexError, la case du bas n'existant pas encore" }
+    - prompt: "Pour un plan de 300 × 300, combien de cases garde trajets_econome à un instant donné ?"
+      choices:
+        - { text: "Environ 600 : deux lignes de 301 cases", correct: true }
+        - { text: "90 000, comme trajets : toute la table reste en mémoire" }
+        - { text: "3 : seulement les trois voisines lues pour la case en cours" }
+    - prompt: "Pourquoi trajets_econome ne permet-elle pas de retrouver un trajet, carrefour par carrefour ?"
+      choices:
+        - { text: "Les lignes déjà dépassées sont perdues : on ne peut plus remonter les choix depuis le départ", correct: true }
+        - { text: "Elle le permet, en relisant la ligne suivante à l'envers depuis l'arrivée jusqu'au départ" }
+        - { text: "Elle le permet, à condition de garder aussi la somme de chaque ligne avant de l'écraser par la suivante" }
+    - prompt: "Une autre table définit t[i][j] à partir de t[i - 1][j] et de t[i][j - 1]. Quel ordre convient ?"
+      choices:
+        - { text: "i croissant, et pour chaque i, j croissant", correct: true }
+        - { text: "i décroissant, et pour chaque i, j décroissant" }
+        - { text: "N'importe lequel, si la table est assez grande" }

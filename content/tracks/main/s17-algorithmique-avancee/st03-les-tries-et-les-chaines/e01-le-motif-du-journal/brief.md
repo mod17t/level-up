@@ -1,0 +1,3 @@
+- `pi[i]` est la longueur du plus long bord (préfixe propre qui est aussi suffixe) de `s[:i + 1]`.
+- Le coût total d'une boucle se compte avec ce qui augmente et ce qui diminue sur toute l'exécution.
+- Un algorithme qui ne revient jamais en arrière peut lire un flux.

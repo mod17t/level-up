@@ -1,0 +1,4 @@
+- Un problème à une dimension : la meilleure façon d'atteindre chaque position se calcule à partir des positions précédentes.
+- Tabuler supprime la limite de profondeur ; l'ordre de remplissage suit l'ordre de la route.
+- Deux critères classés par priorité se comparent d'un coup avec un tuple.
+- Retenir d'où vient chaque meilleure valeur permet de reconstruire la solution à la fin.

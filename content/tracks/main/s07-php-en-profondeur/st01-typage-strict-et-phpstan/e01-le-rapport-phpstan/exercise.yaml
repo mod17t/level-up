@@ -1,0 +1,25 @@
+slug: le-rapport-phpstan
+title: Le rapport PHPStan
+type: quiz
+context: FlottO · rapports
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [php.analyse-statique]
+estimatedMinutes: 6
+quiz:
+  questions:
+    - prompt: "Pourquoi PHPStan signale-t-il la ligne 9, alors que tous les tests passent ?"
+      choices:
+        - { text: "Le type `?Driver` autorise `null`, et aucun test ne couvre ce cas", correct: true }
+        - { text: "Parce que la propriété `name` n'est pas `readonly`" }
+        - { text: "C'est un faux positif : les tests passent, donc le code est juste" }
+    - prompt: "La correction proposée renvoie `'non attribué'` quand le conducteur est `null`. Qu'aurait donné l'ancien code dans ce cas ?"
+      choices:
+        - { text: "Un avertissement, puis une TypeError : la fonction renverrait `null` alors qu'elle promet une `string`", correct: true }
+        - { text: "Le texte `'non attribué'`, que PHP renvoie déjà pour une valeur nulle grâce à la conversion automatique de `null` en chaîne" }
+        - { text: "Le nom du conducteur précédent, resté dans la variable de la boucle" }
+    - prompt: "Que gagne-t-on à écrire `@param list<Vehicle> $vehicles` ?"
+      choices:
+        - { text: "PHPStan vérifie qu'on ne passe que des `Vehicle`, indexés 0, 1, 2…", correct: true }
+        - { text: "PHP refuse désormais tout autre tableau à l'exécution" }
+        - { text: "Rien : c'est un simple commentaire" }

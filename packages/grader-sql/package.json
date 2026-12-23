@@ -1,0 +1,17 @@
+{
+  "name": "@level-up/grader-sql",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Corrige des requêtes SQL sur de vrais MySQL 5.7 et 8.4 (Vercel Sandbox en production, MySQL local en CI).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "check": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@vercel/sandbox": "5.0.0"
+  }
+}

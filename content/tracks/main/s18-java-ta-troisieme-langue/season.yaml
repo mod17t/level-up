@@ -1,0 +1,25 @@
+number: 18
+title: Java, ta troisième langue
+app: Silice
+ticket: Le tri des puces
+level: 4
+summary: >
+  Silice fabrique des puces ; chaque plaquette sortie de l'usine passe sur un banc de test qui mesure la
+  fréquence, la consommation et la température de chaque puce, puis les classe en catégories de vente. Tout
+  l'outillage du banc est écrit en Java. Tu y arrives avec PHP et Python : tu commences par retraduire des
+  calculs connus, puis tu apprends ce qui est propre à Java, les types vérifiés à la compilation, les classes,
+  records et enums, les collections génériques, les exceptions vérifiées, les lambdas et les streams, et les
+  tests JUnit 5. À la fin, tu écris le tri des puces qui décide du sort de chaque puce d'une plaquette.
+claudeMoment: >
+  Prends une classe PHP de la saison 6 que tu connais bien (sans code réel de l'entreprise) et demande à
+  Claude de la traduire en Java idiomatique. Compare avec ta propre traduction : où a-t-il utilisé un record,
+  un enum, une interface, un stream ? Pour chaque différence, vérifie dans les fiches de la saison que c'est
+  bien le comportement attendu (égalité, null, division entière, exceptions vérifiées), et garde seulement ce
+  que tu sais expliquer.
+objectives:
+  - "Lire et écrire du Java en reliant chaque construction à son équivalent PHP, sans tomber dans les pièges des types et de la division."
+  - "Modéliser avec des classes encapsulées, des records, des enums et des interfaces."
+  - "Choisir la bonne collection, écrire du code générique et respecter le contrat d'equals et de hashCode."
+  - "Signaler une erreur avec la bonne exception, libérer une ressource dans tous les cas et remplacer null par Optional."
+  - "Transformer des données avec des lambdas et des streams, et tester du code Java avec JUnit 5."
+prerequisites: "Les saisons 6 (classes et interfaces), 8 (structures de données) et 13 (Python, ta deuxième langue)."

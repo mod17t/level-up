@@ -1,0 +1,3 @@
+- Une règle s'applique (modus ponens) quand toutes ses prémisses sont connues ; on continue jusqu'à ne plus rien déduire.
+- Repasser sur toutes les règles jusqu'à stabilité peut coûter O(r²) ; un compteur de prémisses manquantes par règle évite de les relire.
+- Une preuve se vérifie en la rejouant : chaque étape n'utilise que ce qui est déjà établi.

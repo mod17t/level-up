@@ -1,0 +1,24 @@
+title: Injecter les dépendances
+summary: >
+  Recevoir ses collaborateurs par le constructeur au lieu de les créer soi-même : le code devient testable,
+  configurable, et l'assemblage se fait à un seul endroit. Puis le ticket de la saison.
+ticket:
+  id: SCN-150
+  text: >
+    Livrer le tarif réduit (−30 %) et l'abonnement (−20 %, plafonné à 5 € par billet), avec les frais de chaque canal,
+    dans un calcul de prix testable et facile à reconfigurer.
+introduces: [conception.injection]
+objectives:
+  - "Remplacer un `new` d'un détail technique (horloge, envoi, base) par une dépendance reçue au constructeur."
+  - "Tester un service avec de fausses dépendances : une horloge figée, un envoi qui enregistre."
+  - "Câbler les objets à la main, à un seul endroit."
+recap:
+  - "Une classe reçoit ses dépendances par son constructeur, sous forme d'interfaces."
+  - "En test, on passe de fausses dépendances : une horloge figée, un faux envoi qui enregistre ce qu'il reçoit."
+  - "L'assemblage des vrais objets se fait à un seul endroit (une méthode de fabrication, le point d'entrée)."
+  - "Un conteneur d'injection automatise ce câblage ; il ne le remplace pas."
+checks:
+  - question: "Pourquoi un test qui dépend de `new DateTimeImmutable()` est-il fragile ?"
+    answer: "Son résultat dépend du jour et de l'heure où il tourne : il peut passer aujourd'hui et échouer demain, ou la veille d'un changement d'heure. Avec une horloge injectée, le test fixe l'instant."
+  - question: "Où écrit-on `new SmtpMailer(...)` dans une application bien câblée ?"
+    answer: "À un seul endroit : le point d'entrée ou une méthode de fabrication qui assemble les objets. Les classes métier ne voient que l'interface `Mailer`."

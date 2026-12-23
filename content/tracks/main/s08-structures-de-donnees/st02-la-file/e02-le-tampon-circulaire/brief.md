@@ -1,0 +1,2 @@
+- Un tampon circulaire écrit à l'indice `(i + 1) % n` et écrase le plus ancien quand il est plein.
+- L'opérateur `%` donne le reste de la division entière.

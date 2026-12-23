@@ -1,0 +1,5 @@
+- Parcourir une `SplStack` va du sommet vers le fond : `cba`.
+- `dequeue` rend le plus ancien, `a`, et il en reste 2.
+- Le tas rend le plus petit, 1 ; le nouveau plus petit, 3, est en tête.
+- La file de priorité rend la plus haute priorité d'abord : 3, 2, 1.
+- Un ensemble ne contient un objet qu'une fois : le camion attaché deux fois compte pour un, plus l'autre objet.

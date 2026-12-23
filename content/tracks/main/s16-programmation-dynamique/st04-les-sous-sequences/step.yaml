@@ -1,0 +1,26 @@
+title: Les sous-séquences
+summary: >
+  Comparer deux suites ou en étudier une seule : la plus longue sous-séquence commune, la plus longue portion
+  commune, la plus longue sous-séquence croissante, et la reconstruction de chacune à partir de sa table.
+ticket:
+  id: VOL-1440
+  text: >
+    Les robots enregistrent la suite des carrefours qu'ils traversent et les relevés de leur batterie. L'équipe
+    veut comparer deux tournées pour trouver ce qu'elles ont en commun, et repérer dans les relevés les plus
+    longues phases de recharge.
+introduces: [algo.sous-sequences]
+objectives:
+  - "Distinguer sous-séquence et portion contiguë, et écrire la récurrence de chacune."
+  - "Remplir la table de la plus longue sous-séquence commune et la remonter."
+  - "Calculer la plus longue sous-séquence croissante en O(n²) et la reconstruire avec les précédents."
+recap:
+  - "Sous-séquence : on garde l'ordre, pas forcément la contiguïté. Portion : contiguë."
+  - "Commune : éléments égaux → diagonale + 1 ; sinon → max du haut et de la gauche."
+  - "Portion commune : éléments égaux → diagonale + 1 ; sinon → 0. La réponse est le maximum de la table."
+  - "Croissante : fin[i] = 1 + max des fin[j] pour j < i et suite[j] < suite[i]. La réponse est max(fin)."
+  - "Pour reconstruire, remonter la table, ou retenir le précédent de chaque élément."
+checks:
+  - question: "Pour la plus longue sous-séquence croissante, pourquoi la réponse est-elle max(fin) et pas fin[-1] ?"
+    answer: "fin[i] ne compte que les sous-séquences qui se terminent par l'élément i ; la meilleure peut se terminer n'importe où."
+  - question: "Quand a[i - 1] et b[j - 1] diffèrent, pourquoi la table commune prend-elle le maximum du haut et de la gauche ?"
+    answer: "Ces deux éléments ne peuvent pas être appariés ensemble : la meilleure sous-séquence commune ignore au moins l'un des deux, donc vaut le meilleur des deux problèmes plus petits."

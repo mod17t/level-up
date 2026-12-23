@@ -1,0 +1,16 @@
+slug: l-affectation-atomique
+title: L'affectation atomique
+type: php
+context: FlottO · affectations
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.transactions]
+estimatedMinutes: 45
+hints:
+  - "Commence par le cas où personne n'a ouvert de transaction ; ajoute le point de sauvegarde ensuite."
+  - "Quel mode d'erreur le service doit-il imposer pour qu'une écriture ratée ne passe jamais en silence ?"
+  - "Après ROLLBACK TO, la marque existe toujours. Que faut-il faire pour la retirer ?"
+why: Pourquoi le service ne doit-il pas valider la transaction ouverte par l'appelant ?
+php:
+  entry: src/AssignmentService.php
+  bootstrap: bootstrap.php

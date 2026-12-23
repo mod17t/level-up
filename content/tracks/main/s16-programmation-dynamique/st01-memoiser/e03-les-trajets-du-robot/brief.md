@@ -1,0 +1,4 @@
+- Mémoïser, c'est garder la réponse de chaque état pour ne la calculer qu'une fois.
+- L'état ne contient que ce qui change d'un sous-problème à l'autre ; ce qui reste fixe est lu par fermeture.
+- Un cas « impossible » a besoin d'une valeur distincte de toute réponse possible, et d'un traitement à part quand on combine.
+- Un cache défini dans la fonction repart à vide à chaque appel de celle-ci.

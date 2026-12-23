@@ -1,0 +1,29 @@
+title: Les tries et les chaînes
+summary: >
+  Ranger des milliers de codes et d'adresses pour répondre aux questions de préfixe, puis chercher un motif
+  dans un long texte sans jamais revenir en arrière : le trie, la fonction préfixe de KMP et le hachage roulant.
+ticket:
+  id: VOL-1530
+  text: >
+    Le centre de tri reçoit des adresses tapées à la main et des journaux de scan de plusieurs millions de
+    caractères. Les opérateurs veulent une autocomplétion instantanée des adresses, et l'équipe technique veut
+    retrouver un motif dans les journaux ; la recherche actuelle s'effondre sur les journaux pleins de
+    répétitions.
+introduces: [algo.trie, algo.chaines]
+objectives:
+  - "Construire un trie avec des dicts, compter les mots d'un préfixe et les lister dans l'ordre, sans récursion."
+  - "Calculer la fonction préfixe d'une chaîne et en déduire occurrences, bords et période en O(n + m)."
+  - "Expliquer le hachage roulant, ses collisions et la façon de les rendre inoffensives."
+recap:
+  - "Trie : un nœud par préfixe distinct ; chercher ou ajouter un mot coûte O(longueur), et un compteur de passages donne le nombre de mots d'un préfixe."
+  - "Recherche naïve : O(n × m) dans le pire cas, sur les textes pleins de répétitions."
+  - "pi[i] = longueur du plus long bord de s[:i + 1] ; on la calcule en O(n) en essayant le bord du bord."
+  - "motif + séparateur + texte : chaque pi égal à la longueur du motif termine une occurrence."
+  - "Hachage roulant : chaque fenêtre en O(1), mais deux hachages égaux ne prouvent rien ; on vérifie."
+checks:
+  - question: "Un set de mots répond aussi vite qu'un trie à « ce mot existe-t-il ? ». Sur quelle question le trie gagne-t-il ?"
+    answer: "Sur les questions de préfixe : combien de mots commencent par ce préfixe, lesquels, quel est le plus long préfixe connu d'un code. Un set devrait parcourir tous les mots."
+  - question: "Pourquoi la boucle while de la fonction préfixe ne rend-elle pas l'algorithme quadratique ?"
+    answer: "k augmente d'au plus 1 par caractère et chaque tour du while le fait baisser : sur toute la chaîne, le while fait au plus n tours (argument d'agrégat)."
+  - question: "Deux fenêtres ont le même hachage roulant. Sont-elles égales ?"
+    answer: "Pas forcément : c'est peut-être une collision. On compare les chaînes, ou on combine deux hachages pour rendre l'erreur improbable."

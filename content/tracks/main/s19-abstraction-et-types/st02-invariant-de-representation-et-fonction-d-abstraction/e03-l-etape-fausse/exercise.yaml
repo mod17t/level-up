@@ -1,0 +1,124 @@
+slug: l-etape-fausse
+title: L'étape fausse
+type: quiz
+context: Silice · planning du banc
+scaffold: completion
+aiPolicy: no-ai
+concepts: [conception.invariant-de-representation, maths.recurrence]
+estimatedMinutes: 20
+hints:
+  - "La base est-elle là ? Chaque méthode, chaque sortie de méthode est-elle traitée ?"
+  - "Pour chaque étape : qu'utilise-t-elle, et l'a-t-on déjà démontré ?"
+  - "Peux-tu écrire une suite d'appels qui rend la conclusion fausse ?"
+quiz:
+  questions:
+    - prompt: "Un bac de plaquettes. Que vaut cette preuve ?"
+      code:
+        language: text
+        source: |
+          Invariant : 0 <= pleines <= capacite
+
+          Bac(int pleines, int capacite) { this.pleines = pleines; this.capacite = capacite; }
+          void ajouter() { if (pleines == capacite) throw new IllegalStateException("bac plein"); pleines++; }
+          void retirer() { if (pleines == 0) throw new IllegalStateException("bac vide"); pleines--; }
+
+          1. On suppose 0 <= pleines <= capacite avant un appel.
+          2. ajouter : si l'appel n'est pas refusé, pleines < capacite, donc pleines + 1 <= capacite.
+          3. retirer : si l'appel n'est pas refusé, pleines > 0, donc pleines - 1 >= 0.
+          4. Donc l'invariant est vrai après n'importe quelle suite d'appels.
+      choices:
+        - { text: "Elle est juste : `ajouter` et `retirer` préservent toutes deux l'invariant" }
+        - { text: "Il manque la base : `new Bac(5, 3)` est déjà un état interdit, avant tout appel", correct: true }
+        - { text: "L'étape 1 est fausse : on n'a jamais le droit de supposer l'invariant" }
+    - prompt: "Un relevé qui doit rester trié. Quelle est la première étape fausse ?"
+      code:
+        language: text
+        source: |
+          Invariant : les mesures de la liste sont rangées par ordre croissant.
+
+          Releve() { mesures = new ArrayList<>(); }
+          void ajouter(int m) { mesures.add(m); }          // m est placée à la fin
+
+          1. Après le constructeur, la liste est vide, donc triée.
+          2. On suppose la liste triée avant l'appel à ajouter.
+          3. Après l'appel, la liste est triée, puisque c'est l'invariant de la classe.
+          4. Comme m est à la fin d'une liste triée, m est la plus grande mesure.
+          5. Donc l'invariant est vrai après n'importe quelle suite d'appels.
+      choices:
+        - { text: "L'étape 1 : une liste vide n'est ni triée ni non triée, on ne peut rien en dire" }
+        - { text: "L'étape 2 : supposer la liste triée avant l'appel, c'est supposer ce qu'on veut démontrer" }
+        - { text: "L'étape 3 : elle suppose vrai, après l'appel, ce qu'il fallait démontrer", correct: true }
+        - { text: "L'étape 5 : la conclusion ne vaut que pour les suites d'un seul appel" }
+    - prompt: "Un planning. Les étapes 1 à 3 sont justes. Quelle étape est fausse ?"
+      code:
+        language: text
+        source: |
+          Invariant : la liste creneaux est triée et disjointe.
+
+          Planning() { creneaux = new ArrayList<>(); }
+          void reserver(Creneau c)  // démontrée à l'exercice précédent
+          boolean annuler(Creneau c)  // démontrée dans le cours
+          List<Creneau> creneaux() { return creneaux; }
+
+          1. Après le constructeur, la liste est vide : l'invariant est vrai.
+          2. reserver préserve l'invariant.
+          3. annuler préserve l'invariant.
+          4. creneaux() ne modifie pas la liste, donc cet appel préserve l'invariant.
+          5. Aucune autre méthode n'existe, donc l'invariant est toujours vrai.
+      choices:
+        - { text: "L'étape 5 : qui reçoit la liste peut la modifier sans passer par la classe", correct: true }
+        - { text: "L'étape 4 : renvoyer la liste la modifie, car l'appelant en reçoit une copie qu'il peut trier" }
+        - { text: "Aucune : le champ est privé, donc personne ne peut toucher à la liste en dehors de la classe" }
+    - prompt: "Un cumul de mesures. Quelle est la première étape fausse ?"
+      code:
+        language: text
+        source: |
+          Invariant : total est la somme des mesures de la liste, toutes strictement positives.
+
+          Cumul() { mesures = new ArrayList<>(); total = 0; }
+          void ajouter(int m) {
+              total += m;
+              if (m <= 0) throw new IllegalArgumentException("mesure invalide");
+              mesures.add(m);
+          }
+
+          1. Après le constructeur, la liste est vide et total vaut 0 : l'invariant est vrai.
+          2. On suppose l'invariant vrai avant l'appel. Si m > 0, la somme et total augmentent tous deux de m.
+          3. Si m <= 0, l'appel est refusé, donc rien n'a changé.
+          4. Donc l'invariant est vrai après n'importe quelle suite d'appels.
+      choices:
+        - { text: "L'étape 1 : la somme d'une liste vide n'existe pas, `total` ne peut pas lui être égal" }
+        - { text: "L'étape 2 : entre les deux instructions, `total` a changé et pas la liste, donc l'invariant est violé" }
+        - { text: "L'étape 3 : `total` a déjà changé quand l'exception est levée, et rien ne le remet en place", correct: true }
+    - prompt: "On ajoute `deplacer` au planning. Les preuves de `reserver` et d'`annuler` sont faites. Que vaut celle-ci ?"
+      code:
+        language: text
+        source: |
+          Invariant : la liste creneaux est triée et disjointe.
+
+          void deplacer(Creneau ancien, Creneau nouveau) { annuler(ancien); reserver(nouveau); }
+
+          1. On suppose la liste triée et disjointe avant l'appel.
+          2. annuler préserve l'invariant : la liste est triée et disjointe entre les deux instructions.
+          3. reserver préserve l'invariant, même quand la réservation est refusée.
+          4. Donc deplacer préserve l'invariant.
+      choices:
+        - { text: "Elle est fausse à l'étape 3 : si `reserver` refuse, l'ancien créneau est perdu et l'invariant est violé" }
+        - { text: "Elle est juste, même si un refus fait perdre l'ancien créneau : ce défaut-là relève du contrat", correct: true }
+        - { text: "Elle est fausse à l'étape 2 : l'invariant ne peut pas être vrai au milieu d'une méthode, seulement à la fin" }
+    - prompt: "Un ensemble d'identifiants. Quelle est la première étape fausse ?"
+      code:
+        language: text
+        source: |
+          Représente : l'ensemble des identifiants de la liste.
+          Invariant : la liste ids n'a pas de doublon. Elle suit l'ordre des ajouts.
+
+          boolean equals(Object autre) { return autre instanceof Ensemble e && ids.equals(e.ids); }
+
+          1. Deux listes égales contiennent les mêmes identifiants.
+          2. Donc deux objets que equals dit égaux représentent le même ensemble.
+          3. Donc deux objets qui représentent le même ensemble sont égaux pour equals.
+      choices:
+        - { text: "L'étape 1 : deux listes égales peuvent contenir des identifiants différents" }
+        - { text: "L'étape 2 : `equals` compare les adresses des deux listes, pas ce qu'elles contiennent" }
+        - { text: "L'étape 3 : `[A, B]` et `[B, A]` représentent le même ensemble, mais `equals` les dit différents", correct: true }

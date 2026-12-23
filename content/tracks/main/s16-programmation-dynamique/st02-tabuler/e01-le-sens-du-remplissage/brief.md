@@ -1,0 +1,3 @@
+- Une case ne doit lire que des cases déjà remplies : l'ordre des boucles en découle.
+- Une bordure de valeurs neutres évite de tester les bords.
+- Garder seulement les lignes utiles économise la mémoire, mais efface l'historique des choix.

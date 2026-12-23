@@ -1,0 +1,12 @@
+slug: les-revisions-en-retard
+title: 'Les révisions en retard'
+type: php
+context: FlottO · entretien
+scaffold: ticket
+aiPolicy: no-ai
+concepts: [pratiques.lire-un-ticket, php.arrays, tests.premier-test-phpunit]
+estimatedMinutes: 35
+timeoutMs: 8000
+php:
+  entry: src/Maintenance.php
+  bootstrap: bootstrap.php

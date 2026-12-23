@@ -1,0 +1,2 @@
+- Un fait, un endroit : 1re forme (une valeur par case), 2e (toute la clé), 3e (rien ne dépend d'une colonne non clé).
+- Plusieurs à plusieurs : une table d'association.

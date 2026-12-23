@@ -1,0 +1,39 @@
+slug: l-etat-des-bornes
+title: L'état des bornes
+type: quiz
+context: Volta · revue de code
+scaffold: free
+aiPolicy: no-ai
+concepts: [python.fonctions, python.collections, debogage.bugs-classiques]
+estimatedMinutes: 25
+quiz:
+  questions:
+    - prompt: "Que renvoie `available(['A', 'B', 'C'])` si A et B n'ont plus de place et que C en a une ?"
+      choices:
+        - { text: "['B', 'C']", correct: true }
+        - { text: "['C']" }
+        - { text: "['A', 'B', 'C']" }
+        - { text: "['A', 'C']" }
+    - prompt: Quels défauts donnent un résultat faux ou font planter le code ? Coche toutes les bonnes réponses.
+      choices:
+        - { text: "Retirer des éléments de la liste pendant qu'on la parcourt en saute certains", correct: true }
+        - { text: "Après trois échecs, data n'existe pas et la fonction lève une exception", correct: true }
+        - { text: "Le cache n'expire jamais : une borne pleine le reste pour toujours", correct: true }
+        - { text: "range(retries) fait une tentative de trop : quatre appels au service au lieu de trois" }
+        - { text: "L'URL construite par une f-string est plus lente qu'une concaténation et retarde chaque appel" }
+    - prompt: Quels risques en production ? Coche toutes les bonnes réponses.
+      choices:
+        - { text: "requests.get sans délai maximum peut attendre indéfiniment un service qui ne répond pas", correct: true }
+        - { text: "La liste seen par défaut est créée une seule fois et grossit à chaque appel", correct: true }
+        - { text: "except Exception masque les erreurs de programmation, et une réponse 500 passe pour une réponse valide", correct: true }
+        - { text: "Les import time et requests en haut du module ralentissent chaque appel à station_status" }
+    - prompt: Quelle réécriture de `available` proposer ?
+      choices:
+        - { text: "return [s for s in stations if station_status(s)[\"free_slots\"] > 0]", correct: true }
+        - { text: "for i in range(len(stations)): puis del stations[i] si la borne est pleine" }
+        - { text: "Garder la boucle et ajouter stations.sort() avant" }
+    - prompt: Quel commentaire de revue est le plus utile sur `seen=[]` ?
+      choices:
+        - { text: "« La valeur par défaut est évaluée une seule fois, à la définition : seen est partagée entre tous les appels et ne fait que grossir. Elle n'est jamais lue : on peut la supprimer. »", correct: true }
+        - { text: "« Les listes en paramètre par défaut, c'est une mauvaise pratique en Python, il faut l'éviter : remplace-la par None et crée la liste dans le corps de la fonction, comme le recommandent tous les guides. »" }
+        - { text: "« Renomme seen en stations_seen : le nom actuel ne dit pas ce que la liste contient. »" }

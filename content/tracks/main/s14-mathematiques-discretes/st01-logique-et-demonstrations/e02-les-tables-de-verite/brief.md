@@ -1,0 +1,3 @@
+- Une table de vérité de n variables a 2ⁿ lignes, qu'on peut énumérer dans un ordre fixe.
+- Une tautologie est vraie sur toutes les lignes ; deux formules équivalentes ont la même colonne.
+- Un contre-exemple suffit à réfuter un énoncé universel.

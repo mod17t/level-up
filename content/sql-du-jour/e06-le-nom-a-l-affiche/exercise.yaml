@@ -1,0 +1,11 @@
+slug: le-nom-a-l-affiche
+title: Le nom à l'affiche
+type: sql
+context: Scène · programmation
+scaffold: free
+aiPolicy: no-ai
+concepts: [sql.coalesce, sql.null]
+estimatedMinutes: 5
+sql:
+  engine: '8.4'
+  ordered: true

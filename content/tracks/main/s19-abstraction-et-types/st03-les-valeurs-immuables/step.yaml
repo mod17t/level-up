@@ -1,0 +1,25 @@
+title: Les valeurs immuables
+summary: >
+  Remplacer un objet partagé que tout le monde modifie par des valeurs qui ne changent pas : copies défensives,
+  méthodes qui renvoient une nouvelle valeur, égalité et clés sûres.
+ticket:
+  id: SIL-1730
+  text: >
+    La recette de tri du matin a été ajustée pour un essai, et toutes les recettes de la journée ont changé avec
+    elle : elles partageaient le même objet. L'équipe veut des recettes qu'on peut transmettre à n'importe qui
+    sans avoir peur de les retrouver modifiées.
+introduces: [java.valeurs-immuables]
+objectives:
+  - "Trouver l'origine d'un bogue dû à un objet modifiable partagé (alias)."
+  - "Écrire une classe vraiment immuable, y compris quand elle contient des collections."
+  - "Faire évoluer une valeur avec des méthodes qui en renvoient une nouvelle."
+recap:
+  - "Deux variables peuvent désigner le même objet : modifier l'un, c'est modifier l'autre."
+  - "Un record n'est immuable que si ses composants le sont : une liste se copie à l'entrée avec List.copyOf."
+  - "Une valeur immuable se partage sans copie, sert de clé sans danger et garde ses invariants pour toujours."
+  - "« Modifier » une valeur, c'est en construire une autre : l'ancienne reste disponible."
+checks:
+  - question: "record Lot(List<String> ids) {} : ce record est-il immuable ?"
+    answer: "Non : le champ est final, mais l'appelant garde la main sur la liste qu'il a passée. Il faut la copier dans le constructeur compact."
+  - question: "Pourquoi un objet modifiable est-il une mauvaise clé de HashMap ?"
+    answer: "Si son contenu change, son hashCode change aussi : la table le cherche dans la mauvaise case et ne le retrouve plus."

@@ -1,0 +1,22 @@
+title: Compter avec un tableau associatif
+summary: >
+  Compter des occurrences en un seul passage grâce au hachage, puis trier le résultat selon deux critères.
+ticket:
+  id: VIG-31
+  text: >
+    Repérer les 3 caméras qui ont produit le plus d'événements sur un site, pour les recadrer en priorité.
+introduces: []
+objectives:
+  - "Compter des occurrences en un passage avec un tableau associatif."
+  - "Choisir la bonne fonction de tri (valeur ou clé, clés conservées ou non)."
+  - "Trier sur deux critères, dont un sur la clé, et garder les k premiers."
+recap:
+  - "Le tableau associatif compteur : la clé est ce qu'on compte, `??=` puis `++`."
+  - "`asort`, `arsort`, `ksort` gardent les clés ; `sort` les jette."
+  - "Deux critères dont la clé : liste de paires et `usort`."
+  - "`array_slice(…, 0, $k, true)` garde les clés."
+checks:
+  - question: "Quelle fonction trie `['b' => 2, 'a' => 5]` par clé, en gardant les valeurs associées ?"
+    answer: "`ksort` : on obtient `['a' => 5, 'b' => 2]`."
+  - question: "Que devient la clé `'42'` dans un tableau PHP ?"
+    answer: "L'entier `42` : PHP convertit les chaînes numériques en clés entières."

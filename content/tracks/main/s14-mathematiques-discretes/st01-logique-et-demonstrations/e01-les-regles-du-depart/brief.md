@@ -1,0 +1,3 @@
+- `A ⇒ B` n'est fausse que si A est vraie et B fausse ; sa contraposée lui est équivalente, sa réciproque non.
+- Nier « pour tout » donne « il existe … qui ne … pas ».
+- Une table de vérité de n variables a 2ⁿ lignes.

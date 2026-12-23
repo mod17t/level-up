@@ -1,0 +1,15 @@
+slug: reessayer-l-envoi
+title: Réessayer l'envoi
+type: python
+context: Volta · passerelle des ordres
+scaffold: free
+aiPolicy: no-ai
+concepts: [python.decorateurs]
+estimatedMinutes: 45
+hints:
+  - "Combien de niveaux de fonctions faut-il pour un décorateur qui prend des paramètres ?"
+  - "Parmi tes niveaux de fonctions, lequel s'exécute au moment où l'on écrit reessayer(fois=0) ?"
+  - "Comment relancer la dernière exception attrapée, une fois les tentatives épuisées ?"
+why: Pourquoi ne réessayer que sur certaines exceptions, et pas sur toutes ?
+python:
+  entry: passerelle.py

@@ -1,0 +1,4 @@
+- Le constructeur compact d'un record peut réaffecter un paramètre : c'est la nouvelle valeur qui devient le composant.
+- `Map.copyOf(m)` est une copie non modifiable ; `new HashMap<>(m)` est une copie modifiable ; `Collections.unmodifiableMap(m)` est une vue.
+- `getOrDefault(cle, valeur)` lit une map avec une valeur de repli ; `remove(cle)` ne fait rien si la clé est absente.
+- Deux records sont égaux quand leurs composants sont égaux ; deux maps sont égales quand elles associent les mêmes valeurs aux mêmes clés.

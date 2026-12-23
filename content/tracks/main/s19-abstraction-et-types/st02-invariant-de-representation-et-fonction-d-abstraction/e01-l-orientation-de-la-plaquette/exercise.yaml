@@ -1,0 +1,35 @@
+slug: l-orientation-de-la-plaquette
+title: L'orientation de la plaquette
+type: quiz
+context: Silice · planning du banc
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [conception.invariant-de-representation]
+estimatedMinutes: 12
+quiz:
+  questions:
+    - prompt: "`new Orientation(450)` et `new Orientation(-270)` : que répond `equals` ?"
+      choices:
+        - { text: "true : les deux stockent 90, l'unique écriture de cette direction", correct: true }
+        - { text: "false : les angles reçus sont différents, donc les objets représentent deux valeurs différentes" }
+        - { text: "false : ce sont deux objets distincts, créés par deux `new`" }
+    - prompt: "Dans la preuve, quel est le rôle du constructeur ?"
+      choices:
+        - { text: "L'hérédité : il garde vrai un invariant qui l'était déjà" }
+        - { text: "L'hypothèse : on suppose qu'il a bien fait son travail" }
+        - { text: "La base : il rend l'invariant vrai avant tout appel", correct: true }
+    - prompt: "Où la preuve de `demiTour` se sert-elle de l'hypothèse « l'invariant est vrai avant l'appel » ?"
+      choices:
+        - { text: "Nulle part : les deux branches donnent toujours un nombre entre 0 et 359, quel que soit `degres`" }
+        - { text: "Dans les deux cas : elle donne `0 <= degres` pour l'un, `degres < 360` pour l'autre, ce que le `if` ne dit pas", correct: true }
+        - { text: "À la fin seulement, pour conclure que `degres` est encore entre 0 et 359 après l'appel" }
+    - prompt: "On remplace `Math.floorMod(angle, 360)` par `angle % 360` dans le constructeur. Qu'est-ce qui casse en premier ?"
+      choices:
+        - { text: "La base : pour -90, `degres` vaudrait -90, un état interdit", correct: true }
+        - { text: "L'hérédité : `demiTour` ne garderait plus un état permis" }
+        - { text: "Rien : `%` et `floorMod` donnent le même reste" }
+    - prompt: "Sans l'invariant, `degres` pourrait valoir 450. Comment écrire alors un `equals` juste ?"
+      choices:
+        - { text: "En gardant `degres == o.degres` : comparer les champs suffit toujours à comparer les valeurs" }
+        - { text: "En comparant les textes de `toString`, qui affichent `450°` et `90°`" }
+        - { text: "En comparant les directions représentées : `floorMod` de chaque champ", correct: true }

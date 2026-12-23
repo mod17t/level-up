@@ -1,0 +1,41 @@
+slug: le-defaut-partage
+title: Le défaut partagé
+type: predict
+context: Volta · lots de colis
+scaffold: completion
+aiPolicy: no-ai
+concepts: [python.fonctions]
+estimatedMinutes: 8
+hints:
+  - "Quand la liste par défaut de ajouter est-elle créée ?"
+  - "Une lambda lit-elle i au moment où elle est créée, ou au moment où elle est appelée ?"
+predict:
+  code:
+    language: python
+    source: |
+      def ajouter(colis, lot=[]):
+          lot.append(colis)
+          return lot
+
+      print(ajouter("C-1"), ajouter("C-2"), ajouter("C-3", []))
+
+      regles = [lambda poids: poids <= limite for limite in (5, 10, 25)]
+      print([r(8) for r in regles])
+
+      def compteur():
+          n = 0
+          def suivant():
+              nonlocal n
+              n += 1
+              return n
+          return suivant
+
+      a, b = compteur(), compteur()
+      print(a(), a(), b())
+
+      def envoyer(robot, *ordres, priorite=1, **options):
+          return f"{robot} {ordres} p{priorite} {sorted(options)}"
+
+      print(envoyer("R-07", "aller", "revenir", trace=True, priorite=3))
+  answers:
+    - "['C-1', 'C-2'] ['C-1', 'C-2'] ['C-3']\n[True, True, True]\n1 2 1\nR-07 ('aller', 'revenir') p3 ['trace']"

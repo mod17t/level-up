@@ -1,0 +1,26 @@
+slug: regrouper-par-plaquette
+title: Regrouper par plaquette
+type: parsons
+context: Silice · tableau de bord
+scaffold: completion
+aiPolicy: no-ai
+concepts: [java.collections]
+estimatedMinutes: 8
+hints:
+  - "L'énoncé impose-t-il un ordre des plaquettes ? Quelle Map le garantit ?"
+  - "Que renvoie put quand la clé était absente ?"
+parsons:
+  language: java
+  lines:
+    - "    public static Map<String, List<String>> parPlaquette(List<String> ids) {"
+    - "        Map<String, List<String>> groupes = new TreeMap<>();"
+    - "        for (String id : ids) {"
+    - "            String plaquette = id.substring(0, id.indexOf('-'));"
+    - "            groupes.computeIfAbsent(plaquette, cle -> new ArrayList<>()).add(id);"
+    - "        }"
+    - "        return groupes;"
+    - "    }"
+  distractors:
+    - "        Map<String, List<String>> groupes = new HashMap<>();"
+    - "            groupes.put(plaquette, new ArrayList<>()).add(id);"
+    - "            String plaquette = id.split(\"-\")[1];"

@@ -1,0 +1,16 @@
+slug: les-recharges-sans-limite
+title: Les recharges sans limite
+type: python
+context: Volta · recharges
+scaffold: completion
+aiPolicy: no-ai
+concepts: [maths.recurrence]
+estimatedMinutes: 40
+timeoutMs: 8000
+why: Pourquoi montants_impossibles peut-elle s'arrêter sans regarder les montants au-delà d'un certain point, et quel argument le garantit ?
+hints:
+  - "Dans la preuve des dominos, de combien recule l'hérédité, et que dit le reste de n dans la division par 3 sur le nombre de blocs de 5 ?"
+  - "Si tu trouves a montants consécutifs tous possibles, que peux-tu dire de tous les montants suivants, et par quelle récurrence ?"
+  - "Que se passe-t-il pour les montants qui ne sont pas multiples du PGCD de a et b ?"
+python:
+  entry: recharges.py

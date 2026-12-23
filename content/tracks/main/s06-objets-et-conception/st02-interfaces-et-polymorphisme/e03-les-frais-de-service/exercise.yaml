@@ -1,0 +1,16 @@
+slug: les-frais-de-service
+title: Les frais de service
+type: php
+context: Scène · frais
+scaffold: free
+aiPolicy: no-ai
+concepts: [conception.interfaces]
+estimatedMinutes: 25
+hints:
+  - Combien de calculs différents vois-tu dans le `match`, et combien de valeurs différentes ?
+  - Qu'ont en commun tous les cas, du point de vue de l'appelant ?
+  - "Où doit vivre la seule décision qui dépend encore du nom du canal ?"
+why: Avec ta version, que faut-il modifier pour ajouter un canal « borne » qui facture 1 € fixe ? Et avec l'ancienne ?
+php:
+  entry: src/Fees.php
+  bootstrap: bootstrap.php

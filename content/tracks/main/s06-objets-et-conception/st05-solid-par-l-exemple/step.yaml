@@ -1,0 +1,23 @@
+title: SOLID par l'exemple
+summary: >
+  Cinq repères pour des classes faciles à faire évoluer, appris par les symptômes qui les révèlent dans du vrai code,
+  et pratiqués en revue de code.
+ticket:
+  id: SCN-140
+  text: >
+    Un partenaire veut vendre nos billets depuis ses bornes, avec ses propres frais. Aujourd'hui, ajouter un canal
+    oblige à modifier la classe qui calcule les frais, et chaque modification a déjà cassé un autre canal.
+introduces: [conception.solid]
+objectives:
+  - "Reconnaître dans du code le symptôme de chacun des cinq principes SOLID."
+  - "Ajouter un cas sans modifier le code existant (ouvert-fermé)."
+  - "Argumenter un commentaire de revue par le risque concret, pas par le nom du principe."
+recap:
+  - "S : une seule raison de changer. O : on ajoute sans modifier. L : une sous-classe s'utilise partout à la place de sa mère. I : des interfaces petites. D : le métier dépend d'abstractions."
+  - "Chaque principe se repère par un symptôme : une classe qui fait tout, un `switch` modifié à chaque ajout, une méthode héritée qui lève une exception, des méthodes vides, un `new` d'un détail technique dans le métier."
+  - "Ce sont des repères, pas des lois : la question reste quel changement probable le code rend difficile."
+checks:
+  - question: "Une classe `Report` calcule les ventes, met en forme un PDF et l'envoie par e-mail. Quel principe, et quel risque concret ?"
+    answer: "La responsabilité unique : trois raisons de changer (le calcul, la mise en page, l'envoi). Modifier la mise en page oblige à retester le calcul, et deux personnes qui travaillent sur deux sujets différents modifient le même fichier."
+  - question: "`ReadOnlyShow extends Show` lève une exception dans `book()`. Quel principe est violé ?"
+    answer: "Liskov : partout où un `Show` est attendu, un `ReadOnlyShow` peut faire planter le code. Mieux vaut une interface plus petite (lire un spectacle) que ce type de sous-classe."

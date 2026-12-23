@@ -1,0 +1,2 @@
+- Un stage commence quand tous les jobs du précédent ont réussi ; needs permet de démarrer dès que ses dépendances sont finies.
+- La durée d'un pipeline est celle de son plus long chemin.

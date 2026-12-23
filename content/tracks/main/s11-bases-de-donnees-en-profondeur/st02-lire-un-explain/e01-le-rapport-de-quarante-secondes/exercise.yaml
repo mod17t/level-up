@@ -1,0 +1,25 @@
+slug: le-rapport-de-quarante-secondes
+title: Le rapport de quarante secondes
+type: quiz
+context: FlottO · rapport des trajets
+scaffold: worked-example
+aiPolicy: no-ai
+concepts: [sql.explain]
+estimatedMinutes: 8
+quiz:
+  questions:
+    - prompt: "Pourquoi l'index sur started_at n'était-il pas utilisé ?"
+      choices:
+        - { text: "DATE(started_at) applique une fonction à la colonne : l'arbre trié sur les valeurs brutes ne sert plus", correct: true }
+        - { text: "La table a trop de lignes : au-delà d'un million, MySQL ignore les index et préfère tout parcourir" }
+        - { text: "L'ORDER BY t.km DESC impose un tri à part (Using filesort), et ce tri empêche MySQL d'utiliser un index pour le WHERE" }
+    - prompt: "Que coûtait la sous-requête dépendante ?"
+      choices:
+        - { text: "Une exécution par trajet lu : des centaines de milliers d'exécutions", correct: true }
+        - { text: "Une seule exécution : MySQL met le résultat en cache pour tous les trajets" }
+        - { text: "Rien : une sous-requête est toujours fusionnée gratuitement avec la requête" }
+    - prompt: "Après la réécriture, que veut dire « Using index » sur la ligne de fuel_logs ?"
+      choices:
+        - { text: "L'index (vehicle_id, filled_at, liters) suffit : la table n'est pas lue", correct: true }
+        - { text: "Que MySQL a trié les lignes avec l'index, sans table temporaire" }
+        - { text: "Que l'index n'a pas pu servir et que la table a été lue en entier" }
