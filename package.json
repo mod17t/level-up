@@ -17,7 +17,7 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^26.6.12",
     "dependency-cruiser": "^18.9.0",
     "prettier": "^3.6.0",
     "prettier-plugin-svelte": "^3.4.0",
