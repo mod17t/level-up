@@ -17,7 +17,7 @@
     "@level-up/grader-php": "workspace:*",
     "@level-up/grader-python": "workspace:*",
     "@level-up/grader-sql": "workspace:*",
-    "marked": "^18.4.0",
+    "marked": "^18.4.2",
     "yaml": "^2.8.0",
     "zod": "^4.6.0"
   }
